@@ -6,13 +6,13 @@
 
 **Goal.** Design a gradual rollout and distinguish a change in customer traffic from a safety failure.
 
-[Key idea](#key-idea) · [Worked example](#worked-example) · [Practice](#practice) · [Quiz](#quiz) · [Interview](#interview)
+[Key idea](#key-idea) · [Worked example](#worked-example) · [Field case](#field-case) · [Practice](#practice) · [Quiz](#quiz) · [Interview](#interview)
 
 Know how to select evaluation cases and monitor a live service. Use Python 3.10+ offline.
 
 ## Key idea
 
-**Drift** means that the mix of cases has changed. An observed score can change as a consequence even if the service behaves exactly as before on each kind of case. A comparison group exposed to the same conditions helps separate these effects.
+**Input drift** means that the mix of cases has changed. An observed score can change as a consequence even if the service behaves exactly as before on each kind of case. A comparison group exposed to the same conditions helps separate these effects.
 
 A school help desk gets twice as many password resets during enrollment. Its average response time falls because those requests are quick. Before crediting a new assistant, compare similar requests from schools that used it and schools that kept their usual process.
 
@@ -34,6 +34,10 @@ flowchart LR
 ```
 
 Draft a local policy. Any missed mandatory inspection triggers rollback during exposure. A shift of ten percentage points or more in inspection share pauses expansion. Measure the absolute difference, so a drop and a rise of the same size count equally. The on-call support lead owns the switch. These invented thresholds require customer agreement.
+
+Track **assignment** separately from **exposure**. An account assigned to the candidate might never visit during the trial. Record its assignment anyway, and separately log when it actually receives a candidate response. Comparing only frequent visitors can distort the result if the new service changes how often people return.
+
+A **percentage point** is the distance between two percentages. A change from 10% to 15% is five percentage points. Relative to 10%, it is a 50% increase. The policy compares the five-point shift against the ten-point threshold, so that shift alone would allow review for expansion. It checks for a safety miss first, even when too few messages have arrived to judge the traffic mix.
 
 ## Worked example
 
@@ -80,6 +84,34 @@ rollback
 
 </details>
 
+## Field case
+
+### One busy account reverses the trial result
+
+A retailer assigns entire accounts to a returns trial so the same customer sees a consistent experience. The first report celebrates a higher self-service resolution rate. Operations asks whether a typical account benefited. Those questions use different units.
+
+Inspect a fictional pilot with four accounts. Each cell counts requests resolved without staff out of requests received.
+
+| Group | Busy account | Small account |
+| --- | --- | --- |
+| Candidate | 90/100 | 1/10 |
+| Current service | 80/100 | 6/10 |
+
+Pool requests and the candidate leads with 91/110, about 83%, against 86/110, about 78%. Give each account equal weight instead. The candidate averages (90% + 10%)/2 = 50%. The current service averages (80% + 60%)/2 = 70%.
+
+The request view helps forecast staff workload. The account view shows how strongly one busy customer influences that forecast. The 220 requests came from only four assigned accounts. Treating them as 220 independent assignments would overstate the evidence.
+
+Keep the original success measure, report both views, and recruit more accounts in each volume band before expanding. Continue to enforce the inspection stop rule independently.
+
+**A new customer mix.** Forecast 50 requests from each volume band per group. If the observed rates hold, which service resolves more?
+
+<details>
+<summary>Reweight by the proposed traffic</summary>
+
+The candidate resolves 45 + 5 = 50 per 100. The current service resolves 40 + 30 = 70. This scenario shows sensitivity to the mix. It cannot establish the effect for a new customer without more observations.
+
+</details>
+
 ## Practice
 
 ### 1. Quick check
@@ -109,10 +141,10 @@ With a missed inspection, roll back even when the case mix is within limits. The
 
 ## Quiz
 
-1. Which phase can collect candidate predictions without changing customer outcomes?
-   - A. An expansion to half the accounts
-   - B. A live split assigning ten accounts to the candidate
-   - C. A shadow run with writes disabled
+1. Two accounts resolve 9/10 and 1/2 requests without staff. Giving each account equal weight, what is the average resolution rate?
+   - A. About 83%
+   - B. About 17%
+   - C. 70%
 
 2. The team pauses expansion at a shift of ten percentage points. In 100 messages, the inspection share rises from 10% to 20% with no misses. What follows?
    - A. Doubling the share requires an immediate safety rollback.
@@ -127,7 +159,7 @@ With a missed inspection, roll back even when the case mix is within limits. The
 <details>
 <summary>Answers and explanations</summary>
 
-1. **C** — During shadowing, the current service continues to make every customer-facing decision.
+1. **C** — The two account rates are 90% and 50%, averaging 70%. Pooling ten successes across twelve requests would give the larger account more influence.
 2. **C** — The hold activates at a change of ten percentage points, including the boundary.
 3. **A** — The safety condition takes precedence over sample size in this policy.
 
@@ -147,7 +179,7 @@ The support lead should disable exposure on a missed inspection and verify fallb
 
 ## Sources
 
-- [OpenFeature evaluation context](https://github.com/open-feature/spec/blob/main/specification/sections/03-evaluation-context.md) defines targeting keys for identifying subjects during rollout.
+- [OpenFeature evaluation context](https://github.com/open-feature/spec/blob/main/specification/sections/03-evaluation-context.md#L24-L29) defines targeting keys for identifying subjects during rollout.
 - [Evidently examples](https://github.com/evidentlyai/evidently/blob/main/README.md) show how reference and current data distributions can be compared.
 - [Python random module](https://github.com/python/cpython/blob/3.12/Doc/library/random.rst) documents shuffling and limitations on reproducibility.
 

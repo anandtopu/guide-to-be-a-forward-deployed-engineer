@@ -6,13 +6,15 @@
 
 **Goal.** Build a permission matrix and test that account boundaries hold across database records, cached copies and files.
 
-[Key idea](#key-idea) · [Worked example](#worked-example) · [Practice](#practice) · [Quiz](#quiz) · [Interview](#interview)
+[Key idea](#key-idea) · [Worked example](#worked-example) · [Field case](#field-case) · [Practice](#practice) · [Quiz](#quiz) · [Interview](#interview)
 
 ## Key idea
 
 A role describes a person’s duties. A resource is the specific item they want to access. To grant permission, check both their role and their relationship to the item.
 
 Two teachers may both grade assignments, yet each should see work only from their assigned classes. Checking just the title “teacher” misses the class boundary. The same check must apply when a teacher downloads a file instead of reading it on screen.
+
+Write a permission as a sentence with four parts. “A dispatcher may reassign a shipment within an assigned depot while the shipment is open.” The actor is the dispatcher, the action is reassignment, the resource is a shipment and the conditions are depot membership and state. Change one part at a time in tests. Compare permitted and denied results so that a system denying every request cannot accidentally pass the suite.
 
 ## Scenario
 
@@ -80,6 +82,27 @@ file isolated
 
 </details>
 
+## Field case
+
+### A manager changes teams while an export waits
+
+A retailer allows managers to export their current region's sales. At 09:00 Arun requests a North report. The export queue is busy. At 09:05 Arun transfers to West. At 09:10 a background worker finally picks up the North request.
+
+A **policy decision has a lifetime**. The retailer requires current membership at generation and download. The worker's ability to read the sales database is a service permission. It says nothing about Arun's current right to receive the report.
+
+1. At submission, the service records the verified company, requester, report region and job ID. It returns a tracking number.
+2. At generation, the worker checks the original request against the current policy. Arun no longer qualifies. Record a restricted audit event and finish the job as denied.
+3. Show “Your access changed. Request a new report for your current region.” Rewriting North to West without asking would produce a report with a different meaning.
+
+**Change the timeline.** The worker finishes at 09:03 and Arun opens the download page at 09:12. Specify a test that should pass for an unchanged manager and fail for Arun.
+
+<details>
+<summary>Check the download boundary</summary>
+
+Give both managers separate synthetic North exports. Keep one manager assigned to North. Their own download should succeed. Arun's request should return no file bytes after the transfer. Use a download service that rechecks current access before delivery. A previously issued long-lived public link cannot enforce this policy.
+
+</details>
+
 ## Practice
 
 ### 1. Quick check
@@ -122,17 +145,17 @@ For the trainee, `read(session, "Alder", "row")` should give `"Alder-row"`. Both
    - B. Allow it for any user who can read one row
    - C. Deny until a specific permission is approved
 
-3. The database enforces membership correctly. Which other path still needs an isolation test?
-   - A. Cached responses and downloadable files
-   - B. Only expired login sessions
-   - C. Only the login page
+3. Company policy requires current membership to download a report. A user loses membership after generation. The file is already cached. What must the download service do?
+   - A. Trust the access recorded when the job ran
+   - B. Recheck membership and withhold the file
+   - C. Serve the cached file until its expiry
 
 <details>
 <summary>Answers and explanations</summary>
 
 1. **B** — Keeping the other inputs fixed makes an account mix-up visible.
 2. **C** — Bulk export is a separate ability with different consequences.
-3. **A** — Both stores can return copies without another database lookup.
+3. **B** — The policy applies at delivery. A cache entry proves that data was stored, never that the requester remains authorized.
 
 </details>
 
@@ -146,6 +169,7 @@ In two minutes, score one point each for trusted membership, default denial, sep
 
 - [OWASP authorization guidance](https://github.com/OWASP/CheatSheetSeries/blob/master/cheatsheets/Authorization_Cheat_Sheet.md) recommends checks on every request.
 - [OWASP tenant isolation](https://github.com/OWASP/CheatSheetSeries/blob/master/cheatsheets/Multi_Tenant_Security_Cheat_Sheet.md) covers tenant context across caches, data stores and files.
+- [OWASP on tenant-aware asynchronous work](https://github.com/OWASP/CheatSheetSeries/blob/master/cheatsheets/Multi_Tenant_Security_Cheat_Sheet.md#tenant-aware-asynchronous-work) covers worker authorization and time-sensitive permissions.
 
 ---
 

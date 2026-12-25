@@ -6,7 +6,7 @@
 
 **Goal.** Prove that a newly started service can retrieve a record it previously acknowledged.
 
-[Key idea](#key-idea) · [Worked example](#worked-example) · [Practice](#practice) · [Quiz](#quiz) · [Interview](#interview)
+[Key idea](#key-idea) · [Worked example](#worked-example) · [Field case](#field-case) · [Practice](#practice) · [Quiz](#quiz) · [Interview](#interview)
 
 Use Python 3.10+ and SQLite. You know HTTP responses and database commits. The test calls the service inside Python, so you won’t need a running web server.
 
@@ -15,6 +15,8 @@ Use Python 3.10+ and SQLite. You know HTTP responses and database commits. The t
 A backend receives requests and manages stored data. **Persistence** means the data survives the lifetime of the program that wrote it. A commit is the point at which the database accepts the change as a completed transaction.
 
 Imagine a café order shown on a cashier’s screen. The screen can go blank without losing the order if the kitchen can still retrieve it by number. To test that promise, open a fresh screen and look up the number without re-entering the order.
+
+Trace the lifetime of a value. A variable belongs to a running process. An in-memory database can hold many rows but usually disappears when its last connection closes. A database file can outlive both, provided the storage survives too. A useful test closes every connection and opens the same file from a new process. Replacing the host tests a different promise and may require persistent storage or recovery from a backup.
 
 ## Scenario
 
@@ -108,6 +110,31 @@ with TemporaryDirectory() as tmp:
 
 </details>
 
+## Field case
+
+### A repair saved twice after a kiosk lost Wi-Fi
+
+At a rail depot, one completed brake inspection should create one work order. At 08:14 the kiosk submits work for axle 3. The service commits order 901. The connection drops before the kiosk gets a response. At 08:15 the technician presses Save again. From the kiosk's perspective the first request could also have failed *before* commit.
+
+A database-generated order number cannot identify that retry. The kiosk never received it. Give the **operation** an identity before the first attempt. Save a reference such as `K7-118` with the draft, reuse it across restarts and enforce uniqueness on `(depot_id, reference)` in storage.
+
+| Request at depot East | What the service can establish | Reply |
+| --- | --- | --- |
+| K7-118, axle 3 | New reference, commit succeeds | Created 901 |
+| K7-118, axle 3 | Same normalized inspection fields | Existing 901 |
+| K7-118, axle 4 | Reused reference with different work | Conflict, review draft |
+
+An atomic insert with a uniqueness check settles simultaneous attempts. On conflict, read the original within the authorized depot and compare the fields. Silently overwriting axle 3 would erase inspection history.
+
+**Test the design.** Two technicians inspect the same axle independently. Would a unique key on depot and axle alone work?
+
+<details>
+<summary>Compare the records that should survive</summary>
+
+Keep two orders with distinct operation references. A retry repeats one inspection. A second inspection is a new event even if every measured value is identical. After restarting the service, look up both references and replay the first. Expect two rows and the original number for the replay.
+
+</details>
+
 ## Practice
 
 ### 1. Quick check
@@ -140,10 +167,10 @@ With the empty file, `found` is `("404 Not Found", {"error": "missing"})`. The t
 
 ## Quiz
 
-1. Which result should the test client receive when it submits a blank title?
-   - A. 400 with a validation error
-   - B. 201 with an empty title
-   - C. 404 because no record was stored
+1. Two kiosks both send reference 58 for different depots. References are unique only within a depot. Which rule prevents duplicate saves while preserving both orders?
+   - A. Make reference 58 unique across all depots
+   - B. Use a unique pair of verified depot and reference
+   - C. Create a new reference every time the client times out
 
 2. When can this service safely tell the client that a new ticket was stored?
    - A. As soon as it allocates a number
@@ -158,7 +185,7 @@ With the empty file, `found` is `("404 Not Found", {"error": "missing"})`. The t
 <details>
 <summary>Answers and explanations</summary>
 
-1. **A** — The request reached the correct route but failed validation.
+1. **B** — The pair separates independent depots and identifies retries within each depot. A new reference on retry would lose the link to the first attempt.
 2. **C** — An allocated number can still belong to a transaction that rolls back.
 3. **B** — This test reopens one file. Host replacement also requires storage to remain accessible.
 
@@ -177,6 +204,7 @@ Take three minutes. Score one each for identifying the commit boundary, testing 
 - [PEP 3333](https://github.com/python/peps/blob/main/peps/pep-3333.rst) defines the WSGI application interface.
 - [Python wsgiref](https://github.com/python/cpython/blob/3.12/Doc/library/wsgiref.rst) documents default values for test requests.
 - [Python SQLite](https://github.com/python/cpython/blob/3.12/Doc/library/sqlite3.rst) covers file-backed connections and transaction handling.
+- [PostgreSQL INSERT](https://github.com/postgres/postgres/blob/master/doc/src/sgml/ref/insert.sgml) describes conflict targets and the behavior of ON CONFLICT DO NOTHING. Comparing the original payload is an application decision.
 
 ---
 

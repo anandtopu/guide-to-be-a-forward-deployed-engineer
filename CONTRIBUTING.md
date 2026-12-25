@@ -37,6 +37,7 @@ The command fills in the catalog details in `lessons/DSC-06/README.md`. It refus
 
 - Start with a goal, an everyday explanation and a customer scenario. Define new terms as they appear. The offline quiz uses the first two paragraphs of the key idea and scenario for review.
 - Make the worked example readable with the code closed. Show actual input, an intermediate decision, the outcome and why it follows. Include a diagram with a text explanation.
+- Add a **Field case** before Practice. Start with a plain-text third-level heading that names a second customer problem. Walk through a realistic input and the consequences of a decision. Change one constraint, let the learner decide, then explain the outcome inside a details block. Link to the case from the topic guide. Cite the source for the underlying behavior and identify any local policy or simulated numbers.
 - Give two numbered exercises. Start with a quick prediction and then change one constraint for a hands-on task. Give each its own expandable answer. Keep any required input visible before the solution.
 - Write three multiple-choice questions with three distinct choices each. Include all the facts needed to solve them. Use the template’s numbering and indentation, one line per choice. Give one correct letter and a reason for every answer inside the details block. Vary the correct position.
 - End with a scored interview prompt, a short customer handoff, sources and links to the adjacent lessons.
@@ -85,7 +86,7 @@ Copy this prompt and replace the topic ID. A reviewer can use the same prompt wi
 Prepare one FDE lesson for DSC-06. Read CONTRIBUTING.md, its CATALOG.md row,
 prerequisites and any existing draft first. Open two reliable sources and
 summarize what they establish. Use an original customer case. Follow the
-template with a worked example, two exercises, an explained three-question
+template with a worked example, a field case, two exercises, an explained three-question
 quiz and an interview rubric. Update the topic guide. Run the example,
 python3 tools/quiz.py and python3 tools/check.py. Ask for
 independent review and record the results and next topic. Stop before

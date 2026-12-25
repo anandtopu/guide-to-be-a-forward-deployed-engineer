@@ -6,13 +6,15 @@
 
 **Goal.** Separate waiting time from hands-on work and pick the first delay to investigate.
 
-[Key idea](#key-idea) · [Worked example](#worked-example) · [Practice](#practice) · [Quiz](#quiz) · [Interview](#interview)
+[Key idea](#key-idea) · [Worked example](#worked-example) · [Field case](#field-case) · [Practice](#practice) · [Quiz](#quiz) · [Interview](#interview)
 
 ## Key idea
 
 Imagine a parcel spends 45 minutes on a shelf, then takes 60 seconds to scan. A scanner that works twice as fast saves 30 seconds. Picking up the parcel ten minutes earlier saves ten minutes.
 
 Use the same idea when you study software. Write down **when** each step starts and ends. Mark who is actively working and when the item is waiting. A long wait points to a question for the team, not necessarily a step you can remove.
+
+A **handoff** occurs when responsibility moves from one person or system to another. Record both sides. If a clerk sends a form at minute 4, the supervisor opens it at 12 and signs at 13, the nine-minute approval step contains eight minutes of waiting and one minute of review. A faster signature can save at most one minute. Ask what alerted the supervisor and when they were available before recommending another notification.
 
 ## Scenario
 
@@ -67,6 +69,34 @@ wait, work: (15, 3)
 
 </details>
 
+## Field case
+
+### Two people work while one customer waits
+
+You shadow a failed pickup. A floor worker looks for a parcel while a supervisor checks its release code. Each person reports several minutes of work. The customer says the whole visit lasted just twelve minutes.
+
+Draw these intervals from the observation sheet. Minute zero is arrival. An activity ending at minute 9 leaves minute 9 free for the next one.
+
+| Activity | Start | End | Person |
+| --- | ---: | ---: | --- |
+| Wait for counter | 0 | 2 | Customer |
+| Find parcel | 2 | 9 | Floor worker |
+| Check code | 3 | 8 | Supervisor |
+| Release parcel | 9 | 12 | Floor worker |
+
+Release needs both checks. The later finish, minute 9, controls when it can begin. Staff spend 7 + 5 + 3 = 15 minutes of labor during twelve minutes of customer time. Adding both work intervals to the initial wait would count five overlapping minutes twice.
+
+A faster code lookup cuts the supervisor’s work to two minutes. Release still starts at minute 9. That change frees the supervisor to help another customer, but this customer still leaves at minute 12.
+
+**Try a staffing change.** The supervisor can now start only at minute 7. Keep the original five-minute check. Test the faster lookup again.
+
+<details>
+<summary>Redraw the finish times</summary>
+
+The original check ends at 12 and release ends at 15. The faster check ends at 9, alongside the parcel search, so release ends at 12. The same improvement now saves the customer three minutes.
+
+</details>
+
 ## Practice
 
 ### 1. Draw a second timeline
@@ -109,8 +139,8 @@ Approval arrives at minute nine. Assignment takes one more minute. Total time is
 
 3. The ordinary case takes six minutes and the exception takes eighteen. What can you conclude from those two cases?
    - A. Approval delay is worth measuring across more exceptions
-   - B. Every ticket waits eleven minutes for approval
-   - C. The team always needs more reviewers
+   - B. The typical approval wait across all tickets is eleven minutes
+   - C. Adding a reviewer will save eleven minutes per exception
 
 <details>
 <summary>Answers and explanations</summary>
@@ -129,8 +159,8 @@ In two minutes, explain where to experiment. Award one point each for separating
 
 ## Sources
 
-- [Digital Services Playbook, Play 2](https://github.com/usds/playbook/blob/gh-pages/_plays/02.md) covers offline steps and measurements across a service.
-- [Play 12](https://github.com/usds/playbook/blob/gh-pages/_plays/12.md) connects observed performance to user feedback when deciding what to improve.
+- [Digital Services Playbook, Play 2](https://github.com/usds/playbook/blob/gh-pages/_plays/02.md#checklist) covers offline steps and measurements across a service.
+- [Play 12](https://github.com/usds/playbook/blob/gh-pages/_plays/12.md#key-questions) connects observed performance to user feedback when deciding what to improve.
 
 ---
 

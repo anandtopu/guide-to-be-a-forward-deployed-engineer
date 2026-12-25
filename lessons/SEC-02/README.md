@@ -6,13 +6,15 @@
 
 **Goal.** Distinguish a sign-in problem from an access problem by checking who issued a token, who should accept it and what it permits.
 
-[Key idea](#key-idea) · [Worked example](#worked-example) · [Practice](#practice) · [Quiz](#quiz) · [Interview](#interview)
+[Key idea](#key-idea) · [Worked example](#worked-example) · [Field case](#field-case) · [Practice](#practice) · [Quiz](#quiz) · [Interview](#interview)
 
 ## Key idea
 
 An identity provider is the service that verifies someone’s identity. A token is a credential a system can check. Its audience names the intended recipient. Its scope describes the permitted operations.
 
 A university recognizes a student’s campus login. A library app might receive permission to read that student’s loans. The same grant cannot be used to change a course registration because it targets a different service and operation.
+
+Separate three questions. Who signed in? Which application can call which service on that person's behalf? Which records can that person access today? The first belongs to authentication. The second concerns delegated access. The last depends on current business permissions. A read permission for the orders service is still too broad to determine whether a particular order belongs to the signed-in user's store.
 
 ## Scenario
 
@@ -68,6 +70,29 @@ at expiry: False
 
 </details>
 
+## Field case
+
+### Payroll sign-in works but delegated access expires
+
+An accountant uses company sign-in to open an expense app. The app needs to read receipts from a separate API. At 11:00 the screen still shows the accountant’s name, yet a background refresh fails. Walk through the evidence before recommending a new login.
+
+| Evidence at 11:00 | Meaning |
+| --- | --- |
+| App session valid until 16:00 | The app still recognizes the accountant |
+| Receipts access token expired at 10:55 | That grant can no longer authorize API reads |
+| User still assigned to cost center C2 | The application can consider C2 receipts after credential checks |
+
+Single sign-on lets multiple applications rely on an identity provider. Delegation lets an application perform specific work on someone's behalf. These lifetimes can differ. Use the approved identity library to renew access when allowed. If user interaction is required, explain why and preserve the expense draft. Never send the app's sign-in token as a replacement API credential.
+
+**Try the next request.** The library obtains a valid token for the receipts API with `receipts.read`. The user selects Approve on a C2 receipt. The API requires `receipts.approve` and an assigned reviewer. What should happen?
+
+<details>
+<summary>Separate the two decisions</summary>
+
+The read grant cannot approve anything, even in C2. Keep the item pending. Route it to an authorized reviewer through the normal approval process. Repeatedly refreshing the same read grant cannot add the missing permission. Record a reason code without logging credentials.
+
+</details>
+
 ## Practice
 
 ### 1. Quick check
@@ -110,17 +135,17 @@ The order token fails. The shipment token with read access and expiry 210 passes
    - B. Whether the clerk may access the requested order
    - C. Whether the token has unrelated write access
 
-3. How should unattended nightly reconciliation identify itself?
-   - A. Use whichever clerk logged in most recently
-   - B. Reuse the oldest still-valid user session
-   - C. Use its own service identity with explicit permissions
+3. An authenticated employee can read expenses. Approval requires both an approval grant and an assigned reviewer role. The employee has that role but only a read grant. What should happen?
+   - A. Approve using the reviewer role alone
+   - B. Approve after renewing the same read grant
+   - C. Leave the expense pending until both conditions hold
 
 <details>
 <summary>Answers and explanations</summary>
 
 1. **B** — The API checks an access token intended for its own service.
 2. **B** — An operation-level grant does not establish rights to every record.
-3. **C** — A separate identity gives the job limited access and makes its actions attributable.
+3. **C** — A valid sign-in and a reviewer role do not expand the set of operations granted to the application.
 
 </details>
 

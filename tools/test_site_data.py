@@ -31,8 +31,11 @@ class SiteDataTests(unittest.TestCase):
                 self.assertGreater(lesson["minutes"], 0)
                 self.assertTrue(lesson["level"] and lesson["goal"])
                 ids = [s["id"] for s in lesson["sections"] if s["id"] != "handoff"]
-                self.assertEqual(ids, ["key-idea", "scenario", "worked-example",
+                self.assertEqual(ids, ["key-idea", "scenario", "worked-example", "field-case",
                                        "practice", "interview", "sources"])
+                case = next(s for s in lesson["sections"] if s["id"] == "field-case")
+                self.assertTrue(case["markdown"].startswith("### " + lesson["caseTitle"] + "\n"))
+                self.assertIn("<summary>", case["markdown"])
                 markdown = "\n".join(section["markdown"] for section in lesson["sections"])
                 self.assertIn("```mermaid", markdown)
                 self.assertIn("<details>", markdown)

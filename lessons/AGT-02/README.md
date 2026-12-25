@@ -6,7 +6,7 @@
 
 **Goal.** Allow a model to propose an order lookup while the application validates the input and enforces account access.
 
-[Key idea](#key-idea) · [Worked example](#worked-example) · [Practice](#practice) · [Quiz](#quiz) · [Interview](#interview)
+[Key idea](#key-idea) · [Worked example](#worked-example) · [Field case](#field-case) · [Practice](#practice) · [Quiz](#quiz) · [Interview](#interview)
 
 Know API contracts and authorization scopes. Use Python 3.10+ offline.
 
@@ -34,6 +34,18 @@ flowchart LR
 ```
 
 Check the argument shape before reading anything. Check object access even when the type is valid. Limit the data query to the same verified customer account, also called a tenant. A program that lets a model choose an account makes identity part of untrusted input.
+
+A tool description gives the model a name, a purpose and a description of the expected arguments. When the model requests `lookup` for order 17, the application receives a proposal as data. The **dispatcher** is the code that chooses which registered function, if any, to run.
+
+Track three outcomes separately.
+
+| Outcome | Meaning | Order service contacted |
+| --- | --- | --- |
+| Invalid | The proposed fields or types violate the contract | No |
+| Denied | The request is valid but outside the caller’s rights | No |
+| Successful | The caller may read this order and the service returned a status | Yes |
+
+These are useful internal distinctions. A public denial should avoid confirming that another customer’s order exists.
 
 ## Worked example
 
@@ -82,6 +94,33 @@ denied
 
 </details>
 
+## Field case
+
+### Validate what comes back from a tool
+
+An order lookup passes the input checks. A service upgrade then changes the response. The model sees a large internal record, including fields the customer should never receive. A **response contract** specifies the fields that may leave the service boundary and what each value means.
+
+Use this invented trace. The authorized request is for Pine order 17. The customer interface accepts only `ready` or `queued`.
+
+| Service reply | Application decision |
+| --- | --- |
+| Pine, 17, ready, internal note | Return only the order and status |
+| Oak, 17, ready | Stop and report a scope mismatch |
+| Pine, 17, awaiting_parts | Report status unavailable |
+
+Before handing anything to the assistant, check that the account and order agree with the authorized request. Then validate the status against the agreed meanings. Construct a fresh object with the allowed fields. Simply deleting the current internal note risks exposing another private field in the next release.
+
+Responding “unavailable” for a new status can generate extra support calls. Count unknown statuses by service version so the owners can agree on a display rule. Keep private notes out of that count.
+
+**A product decision.** The service owner confirms that `awaiting_parts` belongs in the customer’s `queued` category. How would you roll out the mapping?
+
+<details>
+<summary>Test the revised boundary</summary>
+
+Add the explicit mapping after the account and order checks. Test the new status on Pine 17 and Oak 17. Pine should return queued, Oak should still fail, and an unrecognized future status should remain unavailable.
+
+</details>
+
 ## Practice
 
 ### 1. Quick check
@@ -116,10 +155,10 @@ The final log should be `[("pine", 17), ("oak", 17)]`. Use `dict(session, accoun
    - B. The name of the account to use
    - C. The requested order number
 
-2. Why inspect the service call log on an invalid request?
-   - A. To verify rejection happened before any access
-   - B. To show which account signed in last
-   - C. To measure response length
+2. The caller requests Pine order 17. The tool returns Oak order 17 with a valid status. What should the application do?
+   - A. Stop and record a scope mismatch before forwarding the result.
+   - B. Remove the account name and return only the status.
+   - C. Return the status because the order number matches.
 
 3. A valid order number belongs to two accounts. Which key should the data lookup use?
    - A. The account named in the conversation
@@ -130,7 +169,7 @@ The final log should be `[("pine", 17), ("oak", 17)]`. Use `dict(session, accoun
 <summary>Answers and explanations</summary>
 
 1. **C** — The application obtains identity and permissions from trusted session data.
-2. **A** — A final refusal cannot undo an earlier unauthorized lookup.
+2. **A** — The value belongs to a different account. Removing the account name would still disclose its order status.
 3. **B** — Account-specific order numbers can collide. The session determines which record may be read.
 
 </details>
@@ -150,7 +189,7 @@ Have the service owner review session expiry and per-account query filters. The 
 ## Sources
 
 - [OpenAI function tools](https://github.com/openai/openai-agents-python/blob/main/docs/tools.md) explains schemas derived from typed arguments.
-- [OpenAI tool guardrails](https://github.com/openai/openai-agents-python/blob/main/docs/guardrails.md) describes validating arguments before a function runs.
+- [OpenAI tool guardrails](https://github.com/openai/openai-agents-python/blob/main/docs/guardrails.md#tool-guardrails) describes validating arguments before a function runs.
 
 ---
 

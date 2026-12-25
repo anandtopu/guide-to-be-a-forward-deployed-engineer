@@ -6,13 +6,15 @@
 
 **Goal.** Choose when to acknowledge a request and show how the customer can check what happened next.
 
-[Key idea](#key-idea) · [Worked example](#worked-example) · [Practice](#practice) · [Quiz](#quiz) · [Interview](#interview)
+[Key idea](#key-idea) · [Worked example](#worked-example) · [Field case](#field-case) · [Practice](#practice) · [Quiz](#quiz) · [Interview](#interview)
 
 ## Key idea
 
 In a synchronous operation, the caller waits for the requested work to finish. In an asynchronous one, the service can accept responsibility now and finish later. The response needs to say exactly which step succeeded.
 
 A print shop gives you a job number as soon as it stores your file. The printer can run out of paper afterward. You still have a valid receipt, and the shop needs a separate way to tell you when the prints are ready.
+
+Choose storage by asking what must still be true after a crash. A database transaction can keep a business record and its pending work together. A queue can absorb bursts and distribute work to many consumers, but a separate broker creates another failure boundary. A cache can accelerate status lookups while the database remains authoritative. Start with the smallest set of systems that can keep the promises on the receipt.
 
 ## Scenario
 
@@ -68,6 +70,31 @@ pending 150 True
 
 </details>
 
+## Field case
+
+### A refund exists in the database but never reached finance
+
+The finance system accepts messages through a separate broker. A claim reviewer saves refund R84 in the claims database, then sends a message to finance. The process stops between those two actions. Finance sees nothing. Reversing the order creates a different risk. Finance might start a payment for a database change that later fails.
+
+Use a **transactional outbox**. It is a table of messages the application still owes another service. The claim change and the promise to send its event share one database transaction.
+
+```text
+After commit    refunds[R84] = approved     outbox[E9] = pending
+After delivery  finance receives E9         outbox[E9] = pending
+After receipt   finance confirms E9         outbox[E9] = sent
+```
+
+A separate process delivers pending rows. In this design, the sender waits for an application receipt from finance. A broker acknowledgment by itself only confirms the broker's part of the delivery. Now the application can recover work by reading the table. This also makes it possible to measure the age of the oldest unsent refund. There is still an interval between delivery and recording the receipt.
+
+**Rehearse a crash.** Finance records E9 and its payment instruction, but the sender dies before recording the receipt. Draw the two stores after the sender restarts. How many payments should be scheduled?
+
+<details>
+<summary>Follow the event across both stores</summary>
+
+The sender finds E9 pending and sends it again. Finance must recognize E9 and return its existing receipt. One way is to store the unique event ID and the payment instruction in the same local transaction. One instruction survives. Any later call to an external payment provider needs its own retry protection.
+
+</details>
+
 ## Practice
 
 ### 1. Quick check
@@ -100,10 +127,10 @@ The clerk’s claim waits nine minutes before the worker resumes. Actual complet
 
 ## Quiz
 
-1. If review takes 350 ms and other steps cost 150 ms, which statement holds?
-   - A. The total exceeds 500 ms
-   - B. The total meets the 500 ms limit exactly
-   - C. The total is 350 ms
+1. Finance commits an instruction for event E3, but its acknowledgment is lost. The sender retries. Which behavior preserves one instruction?
+   - A. Mark every outgoing event as sent before delivery
+   - B. Issue a fresh event ID for each attempt
+   - C. Look up E3 and return its original receipt if already recorded
 
 2. Which records must commit together in this design?
    - A. Claim and pending review job
@@ -118,7 +145,7 @@ The clerk’s claim waits nine minutes before the worker resumes. Actual complet
 <details>
 <summary>Answers and explanations</summary>
 
-1. **B** — The synchronous path adds all three sequential durations.
+1. **C** — The receiver must durably associate E3 with its instruction. A fresh ID makes the same work look new. Marking sent too early can lose work.
 2. **A** — Committing the claim alone could leave it with no scheduled work.
 3. **A** — The age of outstanding work tracks the delay behind a healthy intake service.
 
@@ -134,6 +161,7 @@ In two minutes, score one point each for explaining the promise, failure boundar
 
 - [Azure API guidelines](https://github.com/microsoft/api-guidelines/blob/vNext/azure/Guidelines.md) describe accepted requests and status monitors for long operations.
 - [RabbitMQ queue guidance](https://github.com/rabbitmq/rabbitmq-website/blob/main/docs/queues.md) explains durability and redelivery when choosing a separate broker.
+- [AWS transactional outbox sample](https://github.com/aws-samples/transactional-outbox-pattern/blob/main/README.md) explains the two-write failure and why consumers must handle duplicates.
 
 ---
 

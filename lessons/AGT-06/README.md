@@ -6,7 +6,7 @@
 
 **Goal.** Hand a specialist the minimum useful information and stop transfers when time or the case budget runs out.
 
-[Key idea](#key-idea) · [Worked example](#worked-example) · [Practice](#practice) · [Quiz](#quiz) · [Interview](#interview)
+[Key idea](#key-idea) · [Worked example](#worked-example) · [Field case](#field-case) · [Practice](#practice) · [Quiz](#quiz) · [Interview](#interview)
 
 Know paused workflows, expiration and limits on model actions. Use Python 3.10+ offline.
 
@@ -34,6 +34,10 @@ flowchart LR
 ```
 
 A payload is the data sent with a request. Select the smallest set of fields that lets the specialist act. Check authorization again when reading persisted facts. Give each case a handoff limit shared across agents. Without a shared counter each agent could start a fresh loop.
+
+Decide who owes the guest an answer. If reception asks billing for an invoice number and then replies to the guest, reception still owns the conversation. If billing takes over a dispute, the transfer also needs an explicit record of the new owner. Otherwise two teams may reply or both may wait.
+
+A **retention period** controls how long information is kept. An **access period** controls how long a particular session may use it. The hotel can retain a payment record after the chat expires. A later invoice request needs a fresh authorization check before any specialist reads that record.
 
 ## Worked example
 
@@ -80,6 +84,33 @@ assert records["H4"]["status"] == "paid"
 
 </details>
 
+## Field case
+
+### A filtered handoff still carries the old chat
+
+Reception sends billing a compact record for booking H4. The billing specialist unexpectedly mentions a meal preference. A handoff can carry several kinds of context. Filtering only the new record may leave the original conversation attached.
+
+Reconstruct this fictional handoff as the receiving specialist would see it.
+
+| Input channel | Contents |
+| --- | --- |
+| Saved chat | Guest requested a vegetarian meal |
+| Earlier tool result | Room 22 and booking H4 |
+| New transfer record | H4, paid, invoice requested |
+
+Billing needs the verified booking reference, payment state and task. Assemble those values from approved sources and inspect the complete outgoing request, including prior history and earlier tool results. The test should fail if room or meal information reaches the recipient, even when the final reply is perfectly polite.
+
+A summary can be shorter yet still include the private fact. Prefer an explicit field list and give billing a way to request missing information through an authorized lookup. That may require another interaction when a guest has multiple invoices.
+
+**A new billing rule.** The specialist must distinguish a deposit from the final payment. How should the record and the test change?
+
+<details>
+<summary>Extend the smallest useful record</summary>
+
+Add a verified payment type tied to H4. Test deposit, final payment and an unknown type that requires clarification. Confirm the receiving specialist can see the type and still receives neither the chat nor the room details. Recheck permission before the transfer.
+
+</details>
+
 ## Practice
 
 ### 1. Quick check
@@ -109,10 +140,10 @@ The second run returns `"expired"` after billing. Keep the number of transfers a
 
 ## Quiz
 
-1. A billing specialist needs to confirm payment for a booking. What should the handoff include?
-   - A. Only the room number
-   - B. The complete chat including dietary notes
-   - C. The booking reference and verified payment status
+1. A billing handoff record contains only approved fields. Which test could still uncover an accidental disclosure?
+   - A. Verify that the final invoice omits the guest’s meal preference.
+   - B. Check the full input received by billing, including history and earlier tool results.
+   - C. Inspect only the fields in the new transfer record.
 
 2. How could two agents exceed the two-transfer limit before the case expires?
    - A. They both check the same expiration time.
@@ -127,7 +158,7 @@ The second run returns `"expired"` after billing. Keep the number of transfers a
 <details>
 <summary>Answers and explanations</summary>
 
-1. **C** — Billing can find the case and see whether it was paid without unrelated personal information.
+1. **B** — The framework may attach prior context alongside the transfer record. Check the actual receiving boundary.
 2. **B** — Resetting the allowance defeats the intended case-wide limit.
 3. **C** — A persistent booking and temporary permission to act on it have separate lifetimes.
 
@@ -147,7 +178,7 @@ The reception lead should own unresolved transfers. Engineering must persist the
 
 ## Sources
 
-- [OpenAI handoffs](https://github.com/openai/openai-agents-python/blob/main/docs/handoffs.md) documents filtering the history passed to the next agent.
+- [OpenAI handoffs](https://github.com/openai/openai-agents-python/blob/main/docs/handoffs.md#input-filters) documents filtering the history passed to the next agent.
 - [Session memory](https://github.com/openai/openai-agents-python/blob/main/docs/sessions/index.md) distinguishes conversation history from saved execution state.
 - [Agent runner limits](https://github.com/openai/openai-agents-python/blob/main/docs/running_agents.md) describes bounded turns and handling exhausted runs.
 

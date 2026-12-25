@@ -6,13 +6,15 @@
 
 **Goal.** Use a request reference to separate time spent waiting in a queue from time spent doing work.
 
-[Key idea](#key-idea) · [Worked example](#worked-example) · [Practice](#practice) · [Quiz](#quiz) · [Interview](#interview)
+[Key idea](#key-idea) · [Worked example](#worked-example) · [Field case](#field-case) · [Practice](#practice) · [Quiz](#quiz) · [Interview](#interview)
 
 ## Key idea
 
 A request can trigger work in several programs. Put the same reference on related events so you can reconstruct one timeline even when other requests happen at the same time.
 
 A restaurant accepts an order in two minutes. Food preparation starts at minute one and ends at minute ten. Adding two minutes and nine minutes would give eleven, but the customer waited ten. Part of preparation overlapped the acknowledgment.
+
+A **span** records a timed operation inside a trace. Line up its start and end with the other spans. If a request launches a 60 ms rate lookup and a 90 ms stock lookup together and needs both, the longer branch determines when it can continue. Saving 20 ms on the shorter lookup does nothing for completion time here. The sequence that constrains the finish is the critical path.
 
 ## Scenario
 
@@ -69,6 +71,30 @@ queue and worker ms: (800, 70)
 
 </details>
 
+## Field case
+
+### The slowest branch disappears in the company dashboard
+
+A parcel company wants 95% of quote requests to finish within 500 ms. A dashboard displays a green total. One branch still reports long waits. Start with the counts for the same ten-minute window and the same definition of a completed request.
+
+| Branch | Completed requests | Within 500 ms | Share within target |
+| --- | --- | --- | --- |
+| Central | 990 | 980 | 99.0% |
+| Island | 10 | 2 | 20% |
+
+Across both branches the result is `(980 + 2) / (990 + 10) = 98.2%`. Averaging the two branch percentages gives about 59.5%. Those answer different questions. The first gives each **request** equal weight. The second gives each **branch** equal weight. Neither tells you why Island is slow.
+
+Use a duration histogram with a boundary at 500 ms. Compare longer windows for small branches. Pick a slow trace and a normal trace for the same operation. In the slow sample, 720 of 800 ms passed waiting for the rate provider. Look for repeated occurrences before assigning the cause to that vendor.
+
+**Design a dashboard review.** The manager wants every branch to meet the target individually. What should the display show for Island?
+
+<details>
+<summary>State the denominator and uncertainty</summary>
+
+Display 2 of 10 within target and 8 over, alongside the company total. One more success changes the share to 3 of 11. Show the sample count and a longer trend before treating this short window as typical. Investigate severe delays now.
+
+</details>
+
 ## Practice
 
 ### 1. Quick check
@@ -106,10 +132,10 @@ The new tuples are `("r8", "deliver", 81)` and `("r8", "indexed", 151)`. Request
    - B. The worker can finish long after acknowledgment
    - C. The API duration measures only the worker
 
-2. Which field best connects one request’s queue events to its worker events?
-   - A. The customer’s full email address
-   - B. The total number of active workers
-   - C. A unique request reference carried between the programs
+2. Branch A finishes 90 of 100 requests within target. B finishes 5 of 10 within target. What fraction of all requests meet the target?
+   - A. 70%
+   - B. 90%
+   - C. 95 of 110, about 86%
 
 3. What is the risk of using a different trace ID as a label for every metric sample?
    - A. The monitoring system may need a separate series per request
@@ -120,7 +146,7 @@ The new tuples are `("r8", "deliver", 81)` and `("r8", "indexed", 151)`. Request
 <summary>Answers and explanations</summary>
 
 1. **B** — The initial response and the user-visible result mark different milestones.
-2. **C** — A shared reference links events without copying customer details.
+2. **C** — Add the good counts and divide by the combined total. Averaging 90% and 50% weights branches equally even though their workloads differ.
 3. **A** — Each distinct label combination can create a series and increase storage or memory costs.
 
 </details>
@@ -136,6 +162,7 @@ In two minutes, earn one point each for user-visible latency, trace correlation,
 - [OpenTelemetry traces](https://github.com/open-telemetry/opentelemetry.io/blob/main/content/en/docs/concepts/signals/traces.md) explains span relationships and trace context.
 - [OpenTelemetry metrics](https://github.com/open-telemetry/opentelemetry.io/blob/main/content/en/docs/concepts/signals/metrics.md) discusses the cost of high-cardinality attributes.
 - [OWASP logging guidance](https://github.com/OWASP/CheatSheetSeries/blob/master/cheatsheets/Logging_Cheat_Sheet.md) lists sensitive values to exclude.
+- [OpenTelemetry Astronomy Shop](https://github.com/open-telemetry/opentelemetry-demo) provides a working multi-service application for practicing how to follow a request through dependencies.
 
 ---
 

@@ -6,7 +6,7 @@
 
 **Goal.** Give a supported answer using only the reader's authorized sources and recognize when to ask for help.
 
-[Key idea](#key-idea) · [Worked example](#worked-example) · [Practice](#practice) · [Quiz](#quiz) · [Interview](#interview)
+[Key idea](#key-idea) · [Worked example](#worked-example) · [Field case](#field-case) · [Practice](#practice) · [Quiz](#quiz) · [Interview](#interview)
 
 Know document permissions, retrieval and typed output. Use Python 3.10+ offline.
 
@@ -33,6 +33,10 @@ flowchart LR
 ```
 
 Auditors can see both policies. Without a traveler type the question is ambiguous, so ask which policy applies before quoting a limit. Missing and restricted information receive the same response so the reply does not reveal whether a private policy exists.
+
+Follow one request from login to the answer. The application gets the reader’s role from a verified session. The search service restricts the candidate set to documents available to that role. Then it selects the passages relevant to the question. Filtering only after selecting a single top result could leave a student empty-handed when a private staff page ranks above a useful student page.
+
+Keep the document ID beside the text as it travels through the application. If the answer cites P1, check what P1 says. A fact found elsewhere in the collection cannot repair an incorrect citation.
 
 ## Worked example
 
@@ -86,6 +90,31 @@ ask travel office
 
 </details>
 
+## Field case
+
+### A receipt proves the price but leaves approval open
+
+A student asks whether a $35 rail ticket bought yesterday will be reimbursed. In this fictional pilot the assistant drafts “Yes, your $35 ticket is covered and payment takes three days.” Break that sentence into claims a reviewer can independently confirm.
+
+| Evidence available to this student | What it establishes |
+| --- | --- |
+| Travel guide section 4 | Approved student trips have a $40 rail cap |
+| Receipt R8 | A $35 ticket was purchased yesterday |
+| Approval register | No result returned during the lookup |
+
+The amount is $5 under the cap. Neither the receipt nor the cap proves trip approval. A failed lookup leaves approval unknown. The permitted material also gives no payment deadline.
+
+Give a partial answer with each source beside the fact it supports. “Your receipt R8 shows $35. The travel guide, section 4, sets a $40 limit for approved trips. I couldn’t confirm approval or a payment date. Please check with the travel office.” A blanket refusal would discard the useful comparison. A confident promise could commit the office to a payment it never approved.
+
+**New evidence.** The student uploads an approval for a different trip on the same day. Which sentence can change?
+
+<details>
+<summary>Match the claim to the trip</summary>
+
+Keep the original conclusion. The date alone cannot connect that approval to this fare. Ask for the trip reference on the booking, then check the corresponding approval using the student’s current access.
+
+</details>
+
 ## Practice
 
 ### 1. Quick check
@@ -125,17 +154,17 @@ One possible reply is “rail limit is 40 dollars. [P1] Please ask the travel of
    - B. An additional copy of the rail rule
    - C. Support for that specific claim
 
-3. An auditor can see two valid limits for different travelers. What should happen first?
+3. An auditor can read both staff and student travel limits. The traveler type is missing. What should the assistant do before quoting a single limit?
    - A. Ask which traveler type applies.
-   - B. Always use the larger limit.
-   - C. Choose the first document by ID.
+   - B. Use the staff limit because the auditor has staff access.
+   - C. Use the lower amount as a conservative estimate.
 
 <details>
 <summary>Answers and explanations</summary>
 
 1. **B** — Restricting the input prevents private text from influencing the generated reply.
 2. **C** — A real source can be irrelevant to the claim.
-3. **A** — Clarifying the applicable policy resolves the ambiguity without guessing.
+3. **A** — The reader’s access determines which sources may be used. The traveler’s status determines which rule applies.
 
 </details>
 
@@ -153,7 +182,7 @@ Ask the travel office to confirm which policy applies to each traveler type. Pau
 
 ## Sources
 
-- [Azure search permissions](https://github.com/Azure-Samples/azure-search-openai-demo/blob/main/docs/login_and_acl.md) shows how document access changes with user identity.
+- [Azure search permissions](https://github.com/Azure-Samples/azure-search-openai-demo/blob/main/docs/login_and_acl.md#adding-data-with-document-level-access-control) shows how document access changes with user identity.
 - [Azure answer evaluation](https://github.com/Azure-Samples/azure-search-openai-demo/blob/main/docs/evaluation.md) discusses citation matching and the limits of automated evidence grading.
 
 ---

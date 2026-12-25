@@ -4,6 +4,17 @@
 
 The curriculum uses three kinds of evidence. Job descriptions help choose priorities, public exercises suggest practice formats, and technical documentation supports the implementation advice. The exercises, budgets, thresholds and time estimates in this guide are teaching choices. Employers set their own expectations.
 
+## Read a field case alongside its source
+
+Each lesson's **Sources** section links to the behavior being taught. The cases use fictional customers and constructed observations. When you adapt one, separate what the technology guarantees from the policy a customer has chosen.
+
+| Try this exercise | Check the underlying behavior | Decide with the customer |
+| --- | --- | --- |
+| [Audit a pickup dashboard](PLAN.md#audit-a-pickup-dashboard) | [SQLite's join example](https://github.com/sqlite/sqlite/blob/master/src/select.c#L426-L442) shows when a missing match still produces a row. | Does a late upload count as a timely acceptance, a missed notification or both? |
+| [Reconcile a refund](lessons/SYS-02/README.md#field-case) | [AWS's transactional outbox sample](https://github.com/aws-samples/transactional-outbox-pattern) explains why delivery may repeat. | Which receipt can finance use to prove the instruction was saved? |
+| [Check a report download](lessons/SEC-03/README.md#field-case) | [OWASP on asynchronous work](https://github.com/OWASP/CheatSheetSeries/blob/master/cheatsheets/Multi_Tenant_Security_Cheat_Sheet.md#tenant-aware-asynchronous-work) covers permissions that can change while work waits. | When must regional membership be checked? |
+| [Size a mixed workload](lessons/SPC-01/README.md#field-case) | [vLLM's serving guide](https://github.com/vllm-project/vllm/blob/main/docs/serving/parallelism_scaling.md) shows how to interpret cache capacity in tokens. | How much capacity should be kept available for live support? |
+
 ## What the role requires
 
 The [AI Engineering Field Guide’s analysis](https://github.com/alexeygrigorev/ai-engineering-field-guide/blob/bb0c198c99ca88a8a2343cecfd78135e5b7542a1/role/06-fde.md) counted 277 distinct job IDs at 159 companies across ten snapshots from February to November 2026. The authors selected titles containing “FDE” or “forward deploy” in an AI job dataset and classified the descriptions. The categories overlap. This sample favors AI roles and cannot estimate the entire FDE market or predict interview questions.

@@ -6,7 +6,7 @@
 
 **Goal.** Compare a baseline with two edited copies, recover missing records and protect changes made by both sides.
 
-[Key idea](#key-idea) · [Worked example](#worked-example) · [Practice](#practice) · [Quiz](#quiz) · [Interview](#interview)
+[Key idea](#key-idea) · [Worked example](#worked-example) · [Field case](#field-case) · [Practice](#practice) · [Quiz](#quiz) · [Interview](#interview)
 
 Use Python 3.10+ dictionaries and sets. You know how to apply changes by key. This offline exercise compares one account at one agreed snapshot time.
 
@@ -15,6 +15,16 @@ Use Python 3.10+ dictionaries and sets. You know how to apply changes by key. Th
 You and a colleague both start with a meeting at 10. You move it to 11 and your colleague moves it to 12. Neither new time matches the original, so choosing one automatically loses someone’s edit. If your colleague left it at 10, your 11 o’clock change would be the only edit to consider.
 
 The baseline represents the last version both sides accepted. It lets you distinguish a one-sided edit from a conflict.
+
+With only the two current values, 11 and 12, you cannot tell whether the meeting moved earlier, later or twice in different directions. A **three-way comparison** uses the baseline as the third value.
+
+| Last agreed | Your copy | Colleague’s copy | What the history reveals |
+| --- | --- | --- | --- |
+| 11 | 11 | 12 | Only your colleague changed it. |
+| 12 | 11 | 12 | Only you changed it. |
+| 10 | 11 | 12 | Both changed it differently. |
+
+The visible disagreement is identical in all three rows. Once a change is agreed and saved on both sides, update the baseline for that record. Otherwise the next edit will be judged against an outdated starting point.
 
 ## Scenario
 
@@ -47,6 +57,8 @@ Each letter below identifies a ticket. Compare the last agreed title with today�
 | E | — | — | Desk | Copy the new ticket. |
 
 Run the comparison again. Only C and D still need decisions. The source owns the shared title field. A local operator note would stay outside this comparison. In the program `None` represents an absent ID because all titles are text.
+
+Inspect the loop’s input before following its decisions. The `|` operator takes the **union** of the three sets of keys, including every ID seen in any copy. Looping over the source alone would miss B’s deletion. Looping over the local copy alone would miss E’s creation. The sample keeps the original baseline fixed for the repeat test and returns proposed actions without publishing local edits.
 
 To try a variation, expand the example, save the Python block as `demo.py` in an empty scratch directory and run `python3 demo.py` there.
 
@@ -92,6 +104,33 @@ print(actions)
 
 </details>
 
+## Field case
+
+### A completed change feed omits an unchanged ticket
+
+A connector switches from a nightly full export to a **delta feed**. A full export lists everything in scope. A delta lists changes since a saved point. Applying the full-export removal rule to a delta could erase most of a customer’s records.
+
+Start with agreed titles A Door, B Fan and C Lamp. The local team changes C to Bulb. Read this synthetic feed using the completion rules illustrated by Microsoft Graph.
+
+| Response | Records | Link |
+| --- | --- | --- |
+| First page | A becomes Hinge | Next page |
+| Second page | Empty | Next page |
+| Final page | B explicitly removed | Next round of changes |
+
+Continue through the empty page because a continuation link remains. Reconstruct the source view by starting from the saved source snapshot, changing A and removing B. The resulting source still contains C Lamp. C never appeared in the changes, so its source title stays as it was.
+
+Now compare against the baseline and local copy. Adopt Hinge, remove B and keep Bulb pending. Save the new feed position with the durable changes and any unresolved work.
+
+**One missing marker.** Suppose the last page instead contains no records and supplies the same kind of completion link. Should B disappear?
+
+<details>
+<summary>Explain what completion guarantees</summary>
+
+Keep B Fan. The link means this round of changes is complete. An unchanged ticket can be absent from every page. Only a confirmed removal or a separate complete snapshot justifies deleting B here.
+
+</details>
+
 ## Practice
 
 ### 1. Quick check
@@ -125,10 +164,10 @@ E cannot be repaired. Even B's deletion becomes uncertain. Stop before reconcili
    - B. The older baseline is restored
    - C. Both values are sent for conflict review
 
-2. A source export stops after page one. Can absent records now be removed locally?
-   - A. Yes, if the records were present in the previous snapshot
-   - B. No, the unseen pages could still contain them
-   - C. Only for IDs in alphabetical order
+2. A complete delta feed lists a change to A. Ticket B appeared in the saved snapshot and has no removal marker. What should the connector infer?
+   - A. B has been deleted because this round is complete
+   - B. B must have the same new value as A
+   - C. The feed provides no change for B, so retain its prior source value
 
 3. Which result after a second complete run supports safe reconciliation?
    - A. All actions repeat and update every row
@@ -139,7 +178,7 @@ E cannot be repaired. Even B's deletion becomes uncertain. Stop before reconcili
 <summary>Answers and explanations</summary>
 
 1. **A** — Both sides already agree. The equality check skips work.
-2. **B** — Deletion by absence requires reliable evidence of a complete export for the same scope.
+2. **C** — A delta omits unchanged records. Completion ends the round without turning a list of changes into a full inventory.
 3. **C** — The known repairs have already been applied. Pending edits and unresolved conflicts still need attention.
 
 </details>
@@ -154,7 +193,7 @@ Take four minutes. Award one point each for preserving C, identifying the missin
 
 ## Sources
 
-- [Microsoft Graph delta overview](https://github.com/microsoftgraph/microsoft-graph-docs-contrib/blob/main/concepts/delta-query-overview.md) distinguishes page continuation, completion and resynchronization.
+- [Microsoft Graph delta overview](https://github.com/microsoftgraph/microsoft-graph-docs-contrib/blob/main/concepts/delta-query-overview.md#L35-L49) distinguishes a page continuation link from a link for the next round of changes.
 - [Microsoft Graph user examples](https://github.com/microsoftgraph/microsoft-graph-docs-contrib/blob/main/concepts/delta-query-users.md) show explicit removal markers.
 - [dbt incremental guidance](https://github.com/dbt-labs/docs.getdbt.com/blob/current/website/docs/docs/build/incremental-models.md) explains updating records with a stable unique key.
 

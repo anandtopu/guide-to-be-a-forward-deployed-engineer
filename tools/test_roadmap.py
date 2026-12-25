@@ -31,6 +31,13 @@ flowchart LR
 ```
 ## Worked example
 Trace one event.
+## Field case
+### A second delivery
+What if two delays overlap?
+<details>
+<summary>Check the timeline</summary>
+Count the overlap once.
+</details>
 ## Practice
 ### 1. Trace it
 <details>
@@ -109,6 +116,7 @@ class RoadmapTests(unittest.TestCase):
 
     def test_incomplete_lesson_and_links(self):
         for token in ("# DSC-01", "**Goal.**", "## Key idea", "## Worked example", "## Practice",
+                      "## Field case", "### A second delivery", "<summary>Check the timeline",
                       "### 2.", "<summary>", "## Quiz", "mermaid", "https://two.example", "CATALOG.md"):
             with self.subTest(token=token):
                 self.lesson.write_text(LESSON.replace(token, "broken"), encoding="utf-8")

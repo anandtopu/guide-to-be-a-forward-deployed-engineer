@@ -14,11 +14,15 @@ Turn a broad request into a small experiment with a measurable result and a clea
 
 DSC-01 · 25 min · [Worked example](../lessons/DSC-01/README.md#worked-example) · [Practice](../lessons/DSC-01/README.md#practice) · [Quiz](../lessons/DSC-01/README.md#quiz)
 
+[Field case · The dashboard says eight minutes. The store says twenty.](../lessons/DSC-01/README.md#field-case)
+
 ### 2. [Stakeholders and decision rights](../lessons/DSC-02/README.md)
 
 Leave a meeting knowing who can approve each step, what you can do today and what must wait.
 
 DSC-02 · 20 min · [Worked example](../lessons/DSC-02/README.md#worked-example) · [Practice](../lessons/DSC-02/README.md#practice) · [Quiz](../lessons/DSC-02/README.md#quiz)
+
+[Field case · When an approval has an expiry date](../lessons/DSC-02/README.md#field-case)
 
 ### 3. [Workflow observation and decomposition](../lessons/DSC-03/README.md)
 
@@ -26,17 +30,23 @@ Separate waiting time from hands-on work and pick the first delay to investigate
 
 DSC-03 · 25 min · [Worked example](../lessons/DSC-03/README.md#worked-example) · [Practice](../lessons/DSC-03/README.md#practice) · [Quiz](../lessons/DSC-03/README.md#quiz)
 
+[Field case · Two people work while one customer waits](../lessons/DSC-03/README.md#field-case)
+
 ### 4. [Value, feasibility and uncertainty](../lessons/DSC-04/README.md)
 
 Calculate monthly hours saved after review work and test whether a different assumption changes your recommendation.
 
 DSC-04 · 25 min · [Worked example](../lessons/DSC-04/README.md#worked-example) · [Practice](../lessons/DSC-04/README.md#practice) · [Quiz](../lessons/DSC-04/README.md#quiz)
 
+[Field case · The monthly saving disappears on the night shift](../lessons/DSC-04/README.md#field-case)
+
 ### 5. [Scope, constraints and acceptance](../lessons/DSC-05/README.md)
 
 Write an agreement that distinguishes a successful rehearsal from permission to go live.
 
 DSC-05 · 30 min · [Worked example](../lessons/DSC-05/README.md#worked-example) · [Practice](../lessons/DSC-05/README.md#practice) · [Quiz](../lessons/DSC-05/README.md#quiz)
+
+[Field case · Agree on what happens when the clock runs out](../lessons/DSC-05/README.md#field-case)
 
 ## Try it without notes
 

@@ -6,7 +6,7 @@
 
 **Goal.** Find out whether a wrong answer arose from missing evidence or a mistake in using evidence.
 
-[Key idea](#key-idea) · [Worked example](#worked-example) · [Practice](#practice) · [Quiz](#quiz) · [Interview](#interview)
+[Key idea](#key-idea) · [Worked example](#worked-example) · [Field case](#field-case) · [Practice](#practice) · [Quiz](#quiz) · [Interview](#interview)
 
 Know reference labels, retrieval and evidence checks. Use Python 3.10+ offline.
 
@@ -34,6 +34,10 @@ flowchart LR
 ```
 
 Count recall only on answerable questions. Count support over claims the assistant actually made. Here a supported claim must match both the correct topic and the cited text. Measure required refusals on unanswerable questions. Also inspect incorrect refusals separately, since refusing every question avoids unsupported sentences without delivering value.
+
+For each test question, record the expected policy page before running search. Record the page actually sent to the generator as well. A search engine may find the right page and a later step may discard it to fit a length limit. Saving only the original search ranking would hide that failure.
+
+With one required page per answerable question, one correct page across two questions gives retrieval recall of 1/2. The question with no applicable policy belongs in a separate refusal check. If a system makes no claims at all, mark support as unmeasured because there is nothing to verify.
 
 ## Worked example
 
@@ -93,6 +97,31 @@ recall 2/2 support 1/2 refusal 1/1
 
 </details>
 
+## Field case
+
+### A perfectly supported answer omits a required warning
+
+A retailer asks whether a customer can return a sale item. The reviewer’s fictional reference contains three facts.
+
+1. Returns are allowed within 14 days.
+2. The item must be unused.
+3. Sale items qualify for store credit only.
+
+The search log shows that the assistant received the general returns page with facts 1 and 2. The sale policy with fact 3 was missing. Its reply says “Return unused items within 14 days.”
+
+**Support** asks how many claims in the reply have evidence. Both claims do, so support is 2/2. **Completeness** asks how many required facts the reply conveys. The answer gives only 2/3. A customer could reasonably expect a cash refund.
+
+Measure evidence coverage before changing the prompt. The supplied pages establish only 2/3 of the reference facts. Replay the same question with both authorized pages. If the warning now appears, investigate retrieval and page selection. If it stays missing, inspect how the answer step handles exceptions. Until resolved, avoid promising a refund method.
+
+**Change the reply.** Both pages now reach the assistant. It includes the first two facts and says “Your card will be credited.” Score evidence coverage, answer support and completeness.
+
+<details>
+<summary>Keep the three denominators separate</summary>
+
+The pages establish 3/3 required facts. The reply contains three claims, two supported, so support is 2/3. It conveys two of the three required facts correctly, so completeness is also 2/3. Flag the contradiction separately because the wrong payment method could cause harm.
+
+</details>
+
 ## Practice
 
 ### 1. Quick check
@@ -122,10 +151,10 @@ Use `assert generate("refund", "B") == pages["B"]`. The first tuple becomes `(1,
 
 ## Quiz
 
-1. The retrieved refund page says 30 days, yet the reply says 60 days. Which component should you investigate first?
-   - A. The number of unanswerable questions
-   - B. The answer generator
-   - C. The order in which test cases were loaded
+1. An answer states two supported facts and omits the third required fact. What are its support and completeness scores?
+   - A. Support 2/2 and completeness 2/3
+   - B. Support 2/3 and completeness 2/2
+   - C. Support 2/3 and completeness 2/3
 
 2. A system declines every question. Which measure could still look perfect here?
    - A. The number of completed customer answers
@@ -140,7 +169,7 @@ Use `assert generate("refund", "B") == pages["B"]`. The first tuple becomes `(1,
 <details>
 <summary>Answers and explanations</summary>
 
-1. **B** — The evidence was present and the reply contradicted it.
+1. **A** — Support considers the two claims made. Completeness uses all three required facts as its denominator.
 2. **B** — It correctly declines the one unsupported request. It also withholds two answers it should provide.
 3. **B** — A single controlled change lets you connect the difference to the evidence supplied.
 
@@ -160,7 +189,7 @@ Ask search engineering to inspect the exchange query. Ask the answer owner to ad
 
 ## Sources
 
-- [Ragas context recall implementation](https://github.com/explodinggradients/ragas/blob/main/src/ragas/metrics/_context_recall.py) illustrates judging sentence attribution against context. Our recall measure uses required document IDs.
+- [Ragas context recall implementation](https://github.com/explodinggradients/ragas/blob/main/src/ragas/metrics/_context_recall.py#L87-L119) illustrates judging sentence attribution against context. The worked example measures document recall. The field case checks individual facts.
 - [Azure evaluation guide](https://github.com/Azure-Samples/azure-search-openai-demo/blob/main/docs/evaluation.md) discusses citations and limits of automated grounding metrics.
 
 ---

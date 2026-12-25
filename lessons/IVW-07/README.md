@@ -6,13 +6,17 @@
 
 **Goal.** Tell a two-minute story that makes your personal decision, evidence and correction clear.
 
-[Key idea](#key-idea) · [Worked example](#worked-example) · [Practice](#practice) · [Quiz](#quiz) · [Interview](#interview)
+[Key idea](#key-idea) · [Worked example](#worked-example) · [Field case](#field-case) · [Practice](#practice) · [Quiz](#quiz) · [Interview](#interview)
 
 **Timed attempt.** Keep the solution closed. Go from practice to the [interview](#interview) and take the [quiz](#quiz) after the timer stops.
 
 ## Key idea
 
 “We improved the rollout” leaves the interviewer guessing what you did. Try a sentence with a decision and a way to check it. “I asked the night shift to try the new handoff. They found a missing escalation number, so I added it and watched the next shift complete the call.” This is a fictional model for the level of detail to aim for.
+
+Choose the moment when another reasonable person might have decided differently. Write down what you knew **at that time**. Later evidence can explain a correction, but it cannot justify the original choice retroactively.
+
+For the handoff example, a colleague might have suggested training everyone immediately. Rehearsing with one shift first delayed training by a day and exposed the missing number while the old procedure was still available. Now the interviewer can ask, “What would have made you train everyone immediately?”
 
 ## Scenario
 
@@ -60,6 +64,33 @@ print(review(trial), review(dict(trial, context=45)))
 
 </details>
 
+## Field case
+
+### An interviewer challenges your impact claim
+
+A candidate rehearses this fictional opening. “My dashboard cut the handoff delay in half.” The interviewer asks what else changed that week.
+
+Prepare a small **evidence table** before rehearsing. Give each claim a source you are allowed to describe and a limit on what it proves.
+
+| Claim | Evidence | Limit |
+| --- | --- | --- |
+| I added an age indicator | My reviewed change and a test at the ten-minute boundary | Verifies the feature |
+| Typical delay fell from 12 to 6 minutes | Median wait across 40 cases in each of two weeks | Different cases each week |
+| The dashboard caused the drop | A second dispatcher also joined the shift | The effects are mixed |
+
+The median is the middle of the ordered observations, averaging the two middle values for these even samples. The six-minute drop is half the original median. The dashboard’s individual contribution remains unknown.
+
+> **Revised answer** “I built the age indicator after watching an operator search the queue. The median fell from twelve to six minutes during launch week. Staffing also changed. I should have tracked shifts with comparable coverage before attributing the full drop to the dashboard.”
+
+**Your employer bars sharing volumes and timings.** Your notes show an operator found the overdue item unaided during a supervised exercise. Use that evidence in a shorter answer.
+
+<details>
+<summary>Try a version without private metrics</summary>
+
+“I proposed an age indicator and tested its boundary. In a supervised exercise the operator found the overdue item unaided. We changed staffing at launch, so I couldn’t isolate the effect on waiting times.” Use only observations you made and are permitted to share.
+
+</details>
+
 ## Practice
 
 ### 1. Separate the result from the claim
@@ -89,14 +120,14 @@ Notice where the speaker acknowledges a mistake and distinguishes fixture eviden
 ## Quiz
 
 1. What best establishes personal responsibility in a team project?
-   - A. The company’s revenue
+   - A. The team’s delivery date and total project budget
    - B. The decision you made and how others contributed
-   - C. A list of team tools
+   - C. The architecture diagram without a description of your contribution
 
-2. You have a test result and no live measurement. Which claim can you support?
+2. You replay ten test tickets successfully but have no live measurements. Which claim can you support?
    - A. The tested cases passed and live impact is unknown
-   - B. The feature saved a week of work
-   - C. All stores saw fewer errors
+   - B. The pilot eliminated the failure for every case like these ten
+   - C. The production error rate fell to zero during the replay
 
 3. Your answer runs 15 seconds over. What should you trim first?
    - A. Background unrelated to your decision
@@ -120,8 +151,9 @@ Notice where the speaker acknowledges a mistake and distinguishes fixture eviden
 
 ## Sources
 
-- [Vergadia’s interview notes](https://github.com/priyankavergadia/fde-cookbook/blob/main/04-interview-prep/README.md) suggest rehearsing ownership, disagreement and failed decisions.
-- [Vergadia’s customer skills](https://github.com/priyankavergadia/fde-cookbook/blob/main/03-soft-skills/five-skills.md) adapts explanations to the listener and emphasizes follow-through.
+- [U.S. Digital Services Playbook, Play 1](https://github.com/usds/playbook/blob/gh-pages/_plays/01.md#checklist) recommends documenting observed behavior and sharing findings with the team.
+- [Vergadia’s interview notes](https://github.com/priyankavergadia/fde-cookbook/blob/main/04-interview-prep/README.md#a-four-week-plan) suggest rehearsing ownership, disagreement and failed decisions.
+- [Vergadia’s customer skills](https://github.com/priyankavergadia/fde-cookbook/blob/main/03-soft-skills/five-skills.md#L5-L12) adapts explanations to the listener and emphasizes follow-through.
 
 ---
 

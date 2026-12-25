@@ -14,11 +14,15 @@ Compare two ways to flag urgent messages and spot a test that gives one an unfai
 
 AIM-01 · 30 min · [Worked example](../lessons/AIM-01/README.md#worked-example) · [Practice](../lessons/AIM-01/README.md#practice) · [Quiz](../lessons/AIM-01/README.md#quiz)
 
+[Field case · A better score that overwhelms dispatch](../lessons/AIM-01/README.md#field-case)
+
 ### 2. [Tokens, attention and generation](../lessons/AIM-02/README.md)
 
 Explain how a model chooses the next piece of text and leave room for its reply.
 
 AIM-02 · 30 min · [Worked example](../lessons/AIM-02/README.md#worked-example) · [Practice](../lessons/AIM-02/README.md#practice) · [Quiz](../lessons/AIM-02/README.md#quiz)
+
+[Field case · The most likely first word leads to a weaker phrase](../lessons/AIM-02/README.md#field-case)
 
 ### 3. [Model choice and hosting](../lessons/AIM-03/README.md)
 
@@ -26,11 +30,15 @@ Select a hosting option that meets every customer requirement and explain why a 
 
 AIM-03 · 30 min · [Worked example](../lessons/AIM-03/README.md#worked-example) · [Practice](../lessons/AIM-03/README.md#practice) · [Quiz](../lessons/AIM-03/README.md#quiz)
 
+[Field case · A fast laptop meets the morning queue](../lessons/AIM-03/README.md#field-case)
+
 ### 4. [Prompt design and structured responses](../lessons/AIM-04/README.md)
 
 Extract a supported number from a message and route uncertain cases to a person.
 
 AIM-04 · 25 min · [Worked example](../lessons/AIM-04/README.md#worked-example) · [Practice](../lessons/AIM-04/README.md#practice) · [Quiz](../lessons/AIM-04/README.md#quiz)
+
+[Field case · Two counts pass through one field](../lessons/AIM-04/README.md#field-case)
 
 ### 5. [Context management and fallback](../lessons/AIM-05/README.md)
 
@@ -38,11 +46,15 @@ Keep a customer's latest correction in a short prompt and ask for clarification 
 
 AIM-05 · 25 min · [Worked example](../lessons/AIM-05/README.md#worked-example) · [Practice](../lessons/AIM-05/README.md#practice) · [Quiz](../lessons/AIM-05/README.md#quiz)
 
+[Field case · A short history can split a tool exchange](../lessons/AIM-05/README.md#field-case)
+
 ### 6. [AI serving costs and routing](../lessons/AIM-06/README.md)
 
 Compare routing strategies using the full cost of a resolved case, including retries and staff time.
 
 AIM-06 · 30 min · [Worked example](../lessons/AIM-06/README.md#worked-example) · [Practice](../lessons/AIM-06/README.md#practice) · [Quiz](../lessons/AIM-06/README.md#quiz)
+
+[Field case · Find the hidden multiplier on the provider bill](../lessons/AIM-06/README.md#field-case)
 
 ## Try it without notes
 

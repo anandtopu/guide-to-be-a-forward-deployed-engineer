@@ -6,13 +6,15 @@
 
 **Goal.** Present a business decision using measured results, likely costs and a reason to stop.
 
-[Key idea](#key-idea) · [Worked example](#worked-example) · [Practice](#practice) · [Quiz](#quiz) · [Interview](#interview)
+[Key idea](#key-idea) · [Worked example](#worked-example) · [Field case](#field-case) · [Practice](#practice) · [Quiz](#quiz) · [Interview](#interview)
 
 ## Key idea
 
 **Released capacity** means time a team can use for other work. **Cash savings** require an actual drop in spending. If a clerk saves an hour and helps more customers on the same salary, that can be valuable even though payroll stays the same.
 
 Give a budget owner both the estimate and the condition behind it. “We could handle 30 more requests if we can move the saved time to the busy shift” is a claim someone can test.
+
+Keep three lines in your estimate. The first converts time into potential value. The second subtracts recurring expenses to get the **monthly net value**. The third lists one-time setup costs. With $500 of monthly value, $300 of monthly costs and a $1,000 installation, the net is $200 a month. Five full months at that rate recover the setup cost. A three-month contract would end too early. Ask how long the customer expects to use the system and whether usage will take time to grow.
 
 ## Scenario
 
@@ -61,6 +63,32 @@ for minutes in [1, 2, 3]:
 
 </details>
 
+## Field case
+
+### Finance asks which shift can actually use the hours
+
+A follow-up pilot clears the urgent-case check. The original estimate releases 40 hours a month at $30 per hour. The finance director asks, “Can we cover the Saturday queue with those hours?”
+
+A **sensitivity check** changes one assumption and recomputes the decision. Ask the roster planner where the saved minutes occur. In this fictional month the planner finds 24 hours on shifts with a waiting queue. The other 16 fall in quiet periods with no work that can move between shifts.
+
+| Planning assumption | Usable hours | Monthly value after $800 operating cost |
+| --- | ---: | ---: |
+| All saved time can be reused | 40 | $1,200 − $800 = $400 |
+| Current roster | 24 | $720 − $800 = −$80 |
+
+The original timing evidence still holds. Its financial interpretation changed. Funding a full rollout now would assume the team can rearrange work it has yet to identify.
+
+**Decision request.** “Approve one week of schedule testing. The roster lead will document tasks that fit the released time. Finance will review the result before the next depot starts.”
+
+**The planner finds five additional usable hours a month** but coordination costs another $100 monthly. Does this clear the positive-value condition?
+
+<details>
+<summary>Recalculate before recommending expansion</summary>
+
+Twenty-nine hours are worth $870. Monthly cost rises to $900, leaving a $30 shortfall. Hold expansion. At $30 per hour, even 30 usable hours would only cover the cost. The agreement requires a positive margin.
+
+</details>
+
 ## Practice
 
 ### 1. Check the investment threshold
@@ -102,8 +130,8 @@ With no misses, the base case takes six months to repay $2,400. The low case nev
    - C. Scale to every site
 
 3. What would justify reporting actual cash savings rather than additional capacity?
-   - A. Faster average handling alone
-   - B. Positive end-user feedback
+   - A. A shift plan that assigns the released time to more reviews
+   - B. A modeled reduction in staffing hours valued at the current wage
    - C. Verified lower overtime payments attributable to the change
 
 <details>
@@ -123,8 +151,9 @@ Take 90 seconds. Score one point each for leading with a decision, distinguishin
 
 ## Sources
 
-- [Vergadia’s readout](https://github.com/priyankavergadia/fde-cookbook/blob/main/03-soft-skills/templates/readout.md) connects an observed change to its business meaning and a decision.
-- [Pilot scope template](https://github.com/priyankavergadia/fde-cookbook/blob/main/03-soft-skills/templates/one-page-scope.md) prompts agreement on the baseline, target, timeframe and owner.
+- [U.S. Digital Services Playbook, Play 6](https://github.com/usds/playbook/blob/gh-pages/_plays/06.md#checklist) asks the product owner to document estimated costs and funding sources.
+- [Vergadia’s readout](https://github.com/priyankavergadia/fde-cookbook/blob/main/03-soft-skills/templates/readout.md#L5-L10) connects an observed change to its business meaning and a decision.
+- [Pilot scope template](https://github.com/priyankavergadia/fde-cookbook/blob/main/03-soft-skills/templates/one-page-scope.md#L5-L13) prompts agreement on the baseline, target, timeframe and owner.
 
 ---
 

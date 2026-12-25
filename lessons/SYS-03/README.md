@@ -6,13 +6,15 @@
 
 **Goal.** Read a failed web request one stage at a time and choose a next check supported by the evidence.
 
-[Key idea](#key-idea) · [Worked example](#worked-example) · [Practice](#practice) · [Quiz](#quiz) · [Interview](#interview)
+[Key idea](#key-idea) · [Worked example](#worked-example) · [Field case](#field-case) · [Practice](#practice) · [Quiz](#quiz) · [Interview](#interview)
 
 ## Key idea
 
 A network request crosses several boundaries. Finding the last stage that definitely succeeded helps you decide which team to call and what information to give them.
 
 Imagine sending a parcel. If the courier cannot find the street, checking the recipient’s office hours is premature. If a receptionist signed for delivery, you can focus on the handoff inside the building. A gateway plays a similar role when forwarding web requests.
+
+For a fresh HTTPS request over TCP, **DNS** maps the host name to an address. **TCP** establishes a reliable byte stream. **TLS** authenticates the server and protects the exchange. **HTTP** carries the application request and response. A load balancer can terminate the client's connection and open a separate one to a backend. A successful handshake with the balancer proves little about that second connection. Reused connections and HTTP/3 follow different timing paths.
 
 ## Scenario
 
@@ -72,6 +74,31 @@ HTTP
 
 </details>
 
+## Field case
+
+### Read a slow request without double-counting the handshake
+
+A branch manager says that opening a freight quote takes a second. An engineer blames the private network. Here is one simulated HTTPS request to the load balancer, using a fresh TCP connection without redirects or a proxy. The client reports **elapsed time since the start** at each milestone.
+
+| Client timing | Elapsed | Additional time |
+| --- | --- | --- |
+| Name resolved | 12 ms | 12 ms |
+| TCP connected | 52 ms | 40 ms |
+| TLS handshake complete | 110 ms | 58 ms |
+| First byte received | 930 ms | 820 ms |
+| Last byte received | 960 ms | 30 ms |
+
+The 820 ms gap includes sending the request, waiting for a backend and receiving the first response byte. The client cannot split those apart. Ask for the load balancer log for this request ID. It reports **710 ms waiting for an available backend** and **86 ms processing**. That leaves 24 ms in this interval unaccounted for. Start with the pool of healthy backends and their workload. Increasing download bandwidth targets just 30 ms here.
+
+**Compare another branch.** The TCP milestone is 52 ms, TLS completes at 830 ms and the first byte arrives at 900 ms. Should you start with the same queue?
+
+<details>
+<summary>Identify the interval that moved</summary>
+
+The handshake took 778 ms. Only 70 ms elapsed from the end of TLS to the first byte. Compare repeated fresh connections to the same endpoint and inspect approved gateway timing. These measurements locate a delay but cannot identify its cause on their own.
+
+</details>
+
 ## Practice
 
 ### 1. Quick check
@@ -104,10 +131,10 @@ At the first site, TCP succeeded but TLS verification failed. At the second, HTT
 
 ## Quiz
 
-1. Which record gives the strongest evidence that name resolution itself failed?
-   - A. TCP connection refused
-   - B. NXDOMAIN from the resolver
-   - C. HTTP 503 from a gateway
+1. From one common start, a fresh connection resolves at 20 ms, completes TCP at 80 ms, completes TLS at 150 ms and gets its first byte at 410 ms. How long passed after TLS until the first byte?
+   - A. 410 ms
+   - B. 260 ms
+   - C. 330 ms
 
 2. A client reaches an endpoint but rejects the certificate name. What should you compare?
    - A. The requested hostname and certificate names at that endpoint
@@ -122,7 +149,7 @@ At the first site, TCP succeeded but TLS verification failed. At the second, HTT
 <details>
 <summary>Answers and explanations</summary>
 
-1. **B** — NXDOMAIN means the resolver reported that the queried name does not exist.
+1. **B** — Subtract 150 from 410. This interval includes request travel and server work. A backend trace is needed to separate them.
 2. **A** — TLS verifies the endpoint for the name the client requested.
 3. **B** — The client has yet to establish the connection needed to send this HTTP request.
 
@@ -139,6 +166,7 @@ In 90 seconds, award one point each for tracing the layers, identifying missing 
 - [MDN on web requests](https://github.com/mdn/content/blob/main/files/en-us/learn_web_development/getting_started/web_standards/how_the_web_works/index.md) connects DNS resolution with HTTP.
 - [libcurl error reference](https://github.com/curl/curl/blob/master/docs/libcurl/libcurl-errors.md) distinguishes connection, timeout and verification errors.
 - [MDN on 503](https://github.com/mdn/content/blob/main/files/en-us/web/http/reference/status/503/index.md) explains temporary service unavailability.
+- [curl write-out timing variables](https://github.com/curl/curl/blob/master/docs/cmdline-opts/write-out.md) defines the start point for time_connect, time_appconnect and time_starttransfer.
 
 ---
 

@@ -6,13 +6,15 @@
 
 **Goal.** Separate a startup failure, a wrong port and a storage problem before choosing a repair.
 
-[Key idea](#key-idea) · [Worked example](#worked-example) · [Practice](#practice) · [Quiz](#quiz) · [Interview](#interview)
+[Key idea](#key-idea) · [Worked example](#worked-example) · [Field case](#field-case) · [Practice](#practice) · [Quiz](#quiz) · [Interview](#interview)
 
 ## Key idea
 
 A service needs a running program, a reachable entry point and working dependencies. A listener is a program waiting for connections on a particular address and port. The port number tells the system which service should receive a connection.
 
 A shop can have its lights on, its door open and a card reader that refuses every sale. Each observation answers a different question. A successful test purchase tells you more than the lights alone.
+
+Treat health as a sequence of increasingly strong claims. A supervisor can report a running process while the program is still starting. A listening socket can accept connections while a required database is unavailable. A representative read may work while writes fail on a full disk. Start with the failed customer action and narrow it to the first step whose result differs from a healthy instance.
 
 ## Scenario
 
@@ -70,6 +72,33 @@ check storage
 
 </details>
 
+## Field case
+
+### A print service fails after exactly 240 jobs
+
+A packing station runs a label service. Its process stays alive, CPU is low and there is free disk space. After a restart, printing works for about an hour. A worker log then reports `EMFILE` when opening a label template.
+
+On Linux, a **file descriptor** is a small number a process uses to refer to an open resource, including a file or socket. This service has a soft limit of 256 descriptors. Compare three samples from the same worker after each batch has finished.
+
+| Completed print jobs | Open descriptors | Open label templates |
+| --- | --- | --- |
+| 0 | 16 | 0 |
+| 100 | 116 | 100 |
+| 200 | 216 | 200 |
+
+Each completed job leaves one more template open. With no other activity, 240 jobs consume all 240 spare descriptors. A later open fails. Restarting frees the resources but also erases valuable evidence. Capture the counts and error first, then drain the affected worker according to the runbook.
+
+Inspect every exit from the template reader. In Python, scope the read with `with open(path, "rb") as template:` so exceptions also close the file.
+
+**Test the repair.** An engineer doubles the limit to 512. What would a 600-job rehearsal tell you?
+
+<details>
+<summary>Distinguish a delay from a fix</summary>
+
+With the leak intact, 496 jobs consume the new headroom. A repaired worker should settle close to its starting count after each batch, including a batch with unreadable templates. Keep load and connection counts comparable across the two runs.
+
+</details>
+
 ## Practice
 
 ### 1. Quick check
@@ -107,10 +136,10 @@ Both `df` commands use the current directory (the dot) to select a filesystem. T
    - B. The count of successful responses yesterday
    - C. The last startup error and exit status
 
-2. A process listens on port 7011 while the client uses 7010. What follows?
-   - A. The two configurations disagree about the endpoint
-   - B. The disk must be full
-   - C. The process must have crashed
+2. A process can hold 256 open descriptors. It starts with 40 and leaves two additional files open after each batch. With no other changes, how many batches fill the remaining slots?
+   - A. 128
+   - B. 216
+   - C. 108
 
 3. Free storage bytes remain, yet the service cannot create another file. What else could be exhausted?
    - A. The HTTP status code range
@@ -121,7 +150,7 @@ Both `df` commands use the current directory (the dot) to select a filesystem. T
 <summary>Answers and explanations</summary>
 
 1. **C** — A startup message can identify a missing setting before any network troubleshooting.
-2. **A** — A program can run normally on a port the client never contacts.
+2. **C** — 216 slots remain. Each batch consumes two, so 108 batches fill the available capacity. Confirm that closing the files stops the growth.
 3. **C** — A filesystem may run out of entries for new files before exhausting available data blocks.
 
 </details>

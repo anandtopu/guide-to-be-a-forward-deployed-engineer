@@ -6,7 +6,7 @@
 
 **Goal.** Turn a vague request into a measurable experiment and explain what a smaller effect would mean.
 
-[Key idea](#key-idea) · [Worked example](#worked-example) · [Practice](#practice) · [Quiz](#quiz) · [Interview](#interview)
+[Key idea](#key-idea) · [Worked example](#worked-example) · [Field case](#field-case) · [Practice](#practice) · [Quiz](#quiz) · [Interview](#interview)
 
 Know how to observe a workflow. Use paper for the interview and check arithmetic afterward. Use Python 3.10+ offline.
 
@@ -15,6 +15,8 @@ Know how to observe a workflow. Use paper for the interview and check arithmetic
 ## Key idea
 
 Picture a waiting room with 20 people. Six arrive and four leave. At closing time there are 22 people, even if the receptionist works faster. To shrink a queue you must remove more work than arrives. To explain who is suffering, you also need to ask how long each person has waited.
+
+Open a discovery interview by separating the **amount waiting** from the **rate of change**. The first is measured in requests at a particular moment. The second is measured in requests per day. With 80 requests waiting and a daily decrease of five, clearing the queue would take 16 working days if the rates held. If arrivals match completions each day, the queue never clears at that rate. Ask whether the customer wants a smaller queue, a shorter wait for urgent work or both before optimizing a rate.
 
 ## Scenario
 
@@ -67,6 +69,34 @@ assert forecast(0, 200) == 0
 
 </details>
 
+## Field case
+
+### The queue shrank. Why did complaints rise?
+
+The interviewer interrupts your forecast. “Our dashboard dropped from 200 open repairs to 190 yesterday. The director still got more complaints. How can that happen?”
+
+Ask whether the complaints concern customers with long waits and whether each record represents a different repair. For this follow-up, assume one repair per customer, no reopened records and a strict threshold of more than 48 hours. The interviewer hands you yesterday’s movements.
+
+| Movement | All open repairs | Open longer than 48 hours |
+| --- | ---: | ---: |
+| Start of day | 200 | 35 |
+| New arrivals | +90 | 0 |
+| Existing repairs cross the threshold | 0 | +18 |
+| Repairs completed | −100 | −8 |
+
+The older group ends at 35 + 18 − 8 = 45. Crossing the age threshold moves a record between groups without creating a repair. Older cases rose from 35/200 to 45/190, roughly 18% to 24%. That supports investigating long waits. It cannot tell you which customers complained.
+
+> **Candidate** “I’d review a sample of the 45 with dispatch. If missing parts explain the delay, a faster intake form won’t get those repairs finished.”
+
+**New fact.** Ten of the 45 are awaiting customers. The director wants them removed from the report. Write the two figures you would show.
+
+<details>
+<summary>Preserve the original measure</summary>
+
+Show 45 customers still waiting, with 10 awaiting customer action and 35 in other states. Assign follow-up separately. Recalculate yesterday’s baseline using the same rule before comparing a new measure of delays the team controls.
+
+</details>
+
 ## Practice
 
 ### 1. Estimate a break-even point
@@ -105,9 +135,9 @@ If your estimate is below 200, compare prevention with the original daily increa
    - B. Eight fewer items remain per day
    - C. The backlog stays flat
 
-3. Which measure directly checks the director’s concern about long waits?
-   - A. Number of logins
-   - B. Average time to type a reply
+3. The director wants fewer customers waiting over two days. Which daily measure tests that goal directly?
+   - A. Number of open repairs at closing time
+   - B. Average wait among repairs completed that day
    - C. Count of customers waiting over two days
 
 <details>
@@ -134,8 +164,9 @@ Have the site lead review exceptions daily and compare waiting times with a simi
 
 ## Sources
 
-- [Community decomposition rubric](https://github.com/pingananth/fde-decomp-interview-guide/blob/main/README.md) emphasizes clarifying before solving and comparing options.
-- [Vergadia’s interview notes](https://github.com/priyankavergadia/fde-cookbook/blob/main/04-interview-prep/README.md) suggest timed practice with ambiguous customer requests. This drill is original.
+- [U.S. Digital Services Playbook, Play 12](https://github.com/usds/playbook/blob/gh-pages/_plays/12.md#key-questions) asks how response times vary and what fraction of work reaches completion.
+- [Community decomposition rubric](https://github.com/pingananth/fde-decomp-interview-guide/blob/main/README.md#framework) emphasizes clarifying before solving and comparing options.
+- [Vergadia’s interview notes](https://github.com/priyankavergadia/fde-cookbook/blob/main/04-interview-prep/README.md#a-four-week-plan) suggest timed practice with ambiguous customer requests. This drill is original.
 
 ---
 

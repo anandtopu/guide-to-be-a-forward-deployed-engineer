@@ -6,7 +6,7 @@
 
 **Goal.** Explain how a model chooses the next piece of text and leave room for its reply.
 
-[Key idea](#key-idea) · [Worked example](#worked-example) · [Practice](#practice) · [Quiz](#quiz) · [Interview](#interview)
+[Key idea](#key-idea) · [Worked example](#worked-example) · [Field case](#field-case) · [Practice](#practice) · [Quiz](#quiz) · [Interview](#interview)
 
 Know simple averages and the purpose of a baseline. Use Python 3.10+ offline.
 
@@ -34,6 +34,10 @@ flowchart LR
 ```
 
 The loop grows the sequence. The relative importance of the earlier tokens can change at each step. Greedy decoding chooses a most likely token. Sampling can select a less likely token from that distribution, so repeated requests can diverge.
+
+A token ID is an address in a table. Consecutive IDs can represent unrelated pieces of text. Looking up a row gives the **embedding**, a list of learned numbers the model can calculate with.
+
+Inside one attention calculation, the current position supplies a **query** describing what it needs. Each visible position supplies a **key** for comparison and a **value** to contribute. Higher query–key matches receive more weight. A calculation called **softmax** turns the comparison scores into positive weights that sum to one over the visible positions. The model multiplies each value by its weight and adds the results. These weights refer to input positions. The probabilities used to generate a reply refer to possible next tokens and come from a later calculation.
 
 ## Worked example
 
@@ -78,6 +82,32 @@ example allowance 4
 
 </details>
 
+## Field case
+
+### The most likely first word leads to a weaker phrase
+
+A warehouse asks why a reply generator keeps printing “parcel delivered” when another completion looks more likely overall. **Greedy decoding** selects the highest probability at each step. To score a whole phrase, multiply the probability of its first token by the probability of its second *given the first*. Each first token changes the next prediction.
+
+Use this invented two-token generator. It always stops after the second token.
+
+| First token | Probability | Possible next tokens and probabilities |
+| --- | --- | --- |
+| parcel | 0.60 | delivered 0.51, delayed 0.49 |
+| shipment | 0.40 | delayed 0.95, delivered 0.05 |
+
+Greedy decoding takes “parcel” and then “delivered”. That path has probability 0.60 × 0.51 = 0.306. “Shipment delayed” scores 0.40 × 0.95 = 0.38. The remaining paths score 0.294 and 0.02. All four sum to one.
+
+Exploring more paths costs extra work and can find a more probable phrase. Neither score tells us where the package is. Fetch the carrier status before drafting a customer update.
+
+**A new output rule.** The carrier confirms a delay. If you can emit either phrase ending in “delayed”, which has the higher original score? Would starting with the greedy first token find it?
+
+<details>
+<summary>Compare the two permitted paths</summary>
+
+“Shipment delayed” wins at 0.38 against 0.294. Starting with “parcel” discards the better path before the second decision. Both allowed phrases now agree with the record.
+
+</details>
+
 ## Practice
 
 ### 1. Quick check
@@ -107,10 +137,10 @@ The last line should say `example allowance 2`. The two selected words stay the 
 
 ## Quiz
 
-1. What does an embedding supply in this example?
-   - A. The maximum length of the reply
-   - B. A numerical representation of a token
-   - C. The next random draw
+1. The first token has probability 0.7. Given that token, the second has probability 0.5. What probability does the model assign to the pair?
+   - A. 0.70
+   - B. 0.60
+   - C. 0.35
 
 2. The same prompt produces two different replies. Which observation is consistent with sampling?
    - A. Different draws can select different tokens from unchanged probabilities.
@@ -125,7 +155,7 @@ The last line should say `example allowance 2`. The two selected words stay the 
 <details>
 <summary>Answers and explanations</summary>
 
-1. **B** — The table turns each ID into a pair of numbers that the weighted average can combine.
+1. **C** — Multiply 0.7 by 0.5 because only half the paths starting with that first token continue with the specified second token.
 2. **A** — Giving several tokens positive probability permits several outcomes.
 3. **A** — The three commitments total 37, leaving three slots.
 
@@ -147,7 +177,8 @@ Ask the platform owner to measure real formatted prompt lengths and truncations.
 
 - [OpenAI tiktoken](https://github.com/openai/tiktoken/blob/main/README.md) documents model-specific encodings and byte-pair tokenization.
 - [Hugging Face course](https://github.com/huggingface/course/blob/main/chapters/en/chapter1/4.mdx) introduces attention layers and transformer architectures.
-- [Transformers generation strategies](https://github.com/huggingface/transformers/blob/main/docs/source/en/generation_strategies.md) describes greedy selection and sampling.
+- [Transformers generation strategies](https://github.com/huggingface/transformers/blob/main/docs/source/en/generation_strategies.md#greedy-search) describes greedy selection and sampling.
+- [PyTorch attention reference](https://github.com/pytorch/pytorch/blob/main/torch/nn/functional.py#L6527-L6551) shows the query and key comparison, softmax and weighted sum in order. Look at the final five lines with dropout disabled.
 
 ---
 

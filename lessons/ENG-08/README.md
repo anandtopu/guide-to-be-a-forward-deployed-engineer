@@ -6,7 +6,7 @@
 
 **Goal.** Evaluate a suggested code change against a written rule and supply a small test that exposes unintended changes.
 
-[Key idea](#key-idea) · [Worked example](#worked-example) · [Practice](#practice) · [Quiz](#quiz) · [Interview](#interview)
+[Key idea](#key-idea) · [Worked example](#worked-example) · [Field case](#field-case) · [Practice](#practice) · [Quiz](#quiz) · [Interview](#interview)
 
 Use Python 3.10+ and a local diff. Treat every suggested change as a hypothesis. The examples use fictional data.
 
@@ -15,6 +15,8 @@ Use Python 3.10+ and a local diff. Treat every suggested change as a hypothesis.
 A customer asks you to remove spaces at the edges of printed product labels. One proposed edit also removes internal spaces. That turns both “A B” and “AB” into “AB”. A tidy-looking label now identifies two different products.
 
 A reviewer can turn that risk into a **counterexample**, a specific input showing why a proposed rule fails. It is often more useful than a long debate about style.
+
+Write down which differences should disappear and which must survive. `" AB "` and `"AB"` should match after trimming. `"A B"` and `"AB"` must remain distinct. The first pair checks that the requested change works. The second guards behavior the customer already depends on. A test suite with only the first pair would approve both proposals.
 
 ## Scenario
 
@@ -36,6 +38,8 @@ Start with a testable agreement. Accept strings, strip surrounding whitespace an
 Review the input `" 007 "`. The suggested change strips the outer spaces and converts the remaining digits to an integer. Converting back to text yields `"7"`, making the original code indistinguishable from ticket 7.
 
 Keep the existing validation and return the trimmed text directly. The result is `"007"`. Test `" a B "` as well. Its expected value, `"a B"`, checks that the internal space and letter case survive. The resulting diff changes just the return line. Use only synthetic values when discussing this change with a tool.
+
+Before accepting a suggestion, find where the returned code goes next. A label displayed on a screen can look correct even when a dictionary lookup uses the wrong key. If `"007"` and `"7"` are separate entries, show which entry each version retrieves. If sorting is a separate requirement, define a display order independently and leave the stored identity intact.
 
 To try a variation, expand the example, save the Python block as `demo.py` in an empty scratch directory and run `python3 demo.py` there.
 
@@ -86,6 +90,30 @@ print("\n".join(unified_diff(before, after, "old", "new", lineterm="")))
 
 The printed diff is a proposal, so the script never calls `validate`. This short change assumes the existing `validate` already enforces the same type and blank checks as `checked`. Read that helper before approving. If whitespace passes validation, include the missing check in your patch.
 
+## Field case
+
+### The generated test agrees with the generated mistake
+
+A parts distributor says lookup should ignore spaces around a code. A coding assistant proposes trimming the code and converting it to uppercase. It generates tests that compute the expected answer with `raw.strip().upper()`. All pass. What evidence should a reviewer ask for before accepting the patch?
+
+Tests need an **independent expected result**. Deriving the answer from the same operations as the patch makes the test agree even when the assumption about case is wrong. Ask the distributor whether lowercase and uppercase codes can refer to different parts. Suppose they confirm these synthetic examples match their catalog rules.
+
+| Entered code | Expected part | Proposed lookup |
+| --- | --- | --- |
+| `" ab4 "` | ab4, short hose | AB4, long hose |
+| `"AB4"` | AB4, long hose | AB4, long hose |
+
+Freeze the expected codes in the tests as literal strings. Run the first example against the original parser to show the whitespace defect, then against the proposal to show the wrong part. A trim-only patch should pass both. Include the two results in the review so another engineer can reproduce the decision.
+
+**Change request.** Sales asks for case-insensitive search. Should the order form start uppercasing saved part IDs?
+
+<details>
+<summary>Design the ambiguous result</summary>
+
+Search can return both matching parts. Show each original code and description and require a selection. Save the exact chosen ID. Test that entering `Ab4` produces two choices and never silently orders either hose.
+
+</details>
+
 ## Practice
 
 ### 1. Quick check
@@ -114,10 +142,10 @@ The correct value is `"a B"`. The internal space and original case are part of t
 
 ## Quiz
 
-1. Which test most directly checks the danger of silently converting identifiers to integers?
-   - A. Use a code containing only letters
-   - B. Verify that a string with outer spaces loses them
-   - C. Compare two codes that differ only in leading zeros
+1. A generated test derives its answer with the exact same expression as the proposed parser. Which replacement gives independent evidence?
+   - A. Run that test on a larger random input set
+   - B. Use customer-confirmed pairs of synthetic inputs and literal expected outputs
+   - C. Copy the expression into a helper and call it from the test
 
 2. What must be checked before accepting the short diff?
    - A. How many lines the assistant generated
@@ -132,7 +160,7 @@ The correct value is `"a B"`. The internal space and original case are part of t
 <details>
 <summary>Answers and explanations</summary>
 
-1. **C** — Numeric conversion can collapse two distinct identifiers while passing simpler whitespace tests.
+1. **B** — A shared assumption can make an incorrect parser and its test agree. Independently chosen examples expose the disagreement with the contract.
 2. **C** — The patch delegates these checks to a helper. The behavior of that helper determines whether the contract holds.
 3. **B** — The leading-zero pattern alone reproduces the issue. The real records add exposure without improving this test.
 
@@ -148,7 +176,7 @@ Take three minutes. The assistant claims its patch passes all tests. Award one p
 
 ## Sources
 
-- [Google's code review guidance](https://github.com/google/eng-practices/blob/master/review/reviewer/looking-for.md) asks reviewers to inspect complexity and test coverage.
+- [Google's code review guidance](https://github.com/google/eng-practices/blob/master/review/reviewer/looking-for.md#L63-L81) asks reviewers to verify that tests really fail on broken code.
 - [Python unittest examples](https://github.com/python/cpython/blob/3.12/Doc/library/unittest.rst) demonstrate checking exact values and expected errors.
 
 ---

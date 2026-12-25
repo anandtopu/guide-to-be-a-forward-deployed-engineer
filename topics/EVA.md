@@ -14,11 +14,15 @@ Compare missed emergencies and false alarms before deciding whether a new router
 
 EVA-01 · 25 min · [Worked example](../lessons/EVA-01/README.md#worked-example) · [Practice](../lessons/EVA-01/README.md#practice) · [Quiz](../lessons/EVA-01/README.md#quiz)
 
+[Field case · What four perfect catches can hide](../lessons/EVA-01/README.md#field-case)
+
 ### 2. [Representative evaluation sets](../lessons/EVA-02/README.md)
 
 Create a small labeled test set that covers routine, rare and ambiguous requests and record how you settled disagreements.
 
 EVA-02 · 35 min · [Worked example](../lessons/EVA-02/README.md#worked-example) · [Practice](../lessons/EVA-02/README.md#practice) · [Quiz](../lessons/EVA-02/README.md#quiz)
+
+[Field case · When a tougher test makes error rates look worse](../lessons/EVA-02/README.md#field-case)
 
 ### 3. [Retrieval and answer evaluation](../lessons/EVA-03/README.md)
 
@@ -26,17 +30,23 @@ Find out whether a wrong answer arose from missing evidence or a mistake in usin
 
 EVA-03 · 35 min · [Worked example](../lessons/EVA-03/README.md#worked-example) · [Practice](../lessons/EVA-03/README.md#practice) · [Quiz](../lessons/EVA-03/README.md#quiz)
 
+[Field case · A perfectly supported answer omits a required warning](../lessons/EVA-03/README.md#field-case)
+
 ### 4. [Agent traces and model graders](../lessons/EVA-04/README.md)
 
 Use a record of actions to detect unsafe results a grader could miss by reading only the final message.
 
 EVA-04 · 30 min · [Worked example](../lessons/EVA-04/README.md#worked-example) · [Practice](../lessons/EVA-04/README.md#practice) · [Quiz](../lessons/EVA-04/README.md#quiz)
 
+[Field case · The approval arrived after the money moved](../lessons/EVA-04/README.md#field-case)
+
 ### 5. [Online experiments and drift](../lessons/EVA-05/README.md)
 
 Design a gradual rollout and distinguish a change in customer traffic from a safety failure.
 
 EVA-05 · 35 min · [Worked example](../lessons/EVA-05/README.md#worked-example) · [Practice](../lessons/EVA-05/README.md#practice) · [Quiz](../lessons/EVA-05/README.md#quiz)
+
+[Field case · One busy account reverses the trial result](../lessons/EVA-05/README.md#field-case)
 
 ## Try it without notes
 

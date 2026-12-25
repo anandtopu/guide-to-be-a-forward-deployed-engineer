@@ -6,7 +6,7 @@
 
 **Goal.** Decide where a model can help route requests and when to send the decision to a person.
 
-[Key idea](#key-idea) · [Worked example](#worked-example) · [Practice](#practice) · [Quiz](#quiz) · [Interview](#interview)
+[Key idea](#key-idea) · [Worked example](#worked-example) · [Field case](#field-case) · [Practice](#practice) · [Quiz](#quiz) · [Interview](#interview)
 
 Know structured model outputs and workflow diagrams. Use Python 3.10+ offline.
 
@@ -36,6 +36,10 @@ flowchart TD
 ```
 
 The fixed path sends every uncategorized request to staff. The alternative tries one classification for free text. Both preserve explicit categories. The simulation uses an invented score cutoff. Before using a score of 0.85 as a cutoff, have people check real outcomes at different score levels. This is one way to assess how well the score reflects accuracy.
+
+Separate the decision about **when to ask** from the decision about **when to act**. A valid choice on the customer’s form already supplies a route, so the application can skip a model call. Only the remaining messages need interpretation.
+
+For a proposed route, test the destination and the score independently. A high score cannot make an unsupported queue valid. A valid queue can still be a poor guess. When reviewing the pilot, count both the requests routed automatically and the mistakes among those requests. A system that sends nearly everything to staff can look accurate while saving very little work.
 
 ## Worked example
 
@@ -86,6 +90,33 @@ staff staff
 
 </details>
 
+## Field case
+
+### A high routing score hides a second request
+
+A broadband customer writes “My router is down and I was charged twice.” The model proposes network with a score of 0.96. The network team fixes the outage. Billing never sees the duplicate charge.
+
+The **unit of work** matters. One message can contain two requests, yet a single-choice router can express only one destination. Inspect this synthetic review of ten messages.
+
+| Message type | Messages | Requests | Requests correctly assigned |
+| --- | --- | --- | --- |
+| Billing only | 4 | 4 | 4 |
+| Network only | 4 | 4 | 4 |
+| Both | 2 | 4 | 2 |
+
+Every message reached a relevant team. Only 10 of 12 requests reached the right owner. Raising the cutoff might send uncertain messages to staff, but a confident single label still has no place to put the second request.
+
+Add a structured option called `multiple`. Ask a coordinator to review those cases and own the customer reply. Review some apparently simple cases too, or you will never learn how often the model misses a second request.
+
+**Different staffing.** Only one coordinator review is available. Both mixed messages are recognized. If the other goes only to network, what is the best request coverage?
+
+<details>
+<summary>Account for every request</summary>
+
+The eight simple requests, two from the reviewed message and one from the other give 11/12. Keep the unassigned billing request visible as pending. Reaching both teams requires another owner or a tested way to create linked tasks.
+
+</details>
+
 ## Practice
 
 ### 1. Quick check
@@ -120,10 +151,10 @@ Both uncategorized requests go to staff. Both explicitly categorized requests go
    - B. A free-text report with no selected category
    - C. Checking whether a queue name is allowed
 
-2. A suggestion of “refund” has a score of 0.99. What should happen?
-   - A. Send it to billing automatically.
-   - B. Create a refund queue dynamically.
-   - C. Ask staff to review it.
+2. A customer reports an outage and a duplicate charge. The router sends the entire message only to network. What would reveal the missed work?
+   - A. The fraction of messages assigned at least once
+   - B. The share of individual requests reaching the right team
+   - C. The average score of messages sent to network
 
 3. How could a team decide whether to trust a proposed 0.85 cutoff?
    - A. Count how often the model returns any answer.
@@ -134,7 +165,7 @@ Both uncategorized requests go to staff. Both explicitly categorized requests go
 <summary>Answers and explanations</summary>
 
 1. **B** — A model can interpret varied wording. Exact selections and membership checks already have defined rules.
-2. **C** — Refund is outside the two permitted queues regardless of the score.
+2. **B** — One assignment can satisfy the message-level metric while leaving the billing request without an owner.
 3. **C** — Scores need calibration on representative cases before they can guide consequential actions.
 
 </details>
@@ -154,7 +185,7 @@ Ask the queue manager to compare routing accuracy and staff workload in shadow m
 ## Sources
 
 - [Anthropic workflow examples](https://github.com/anthropics/anthropic-cookbook/blob/main/patterns/agents/basic_workflows.ipynb) illustrate routing, sequential extraction and parallel work.
-- [OpenAI Agents guide](https://github.com/openai/openai-agents-python/blob/main/docs/agents.md) describes model instructions, structured results and tools.
+- [OpenAI Agents guide](https://github.com/openai/openai-agents-python/blob/main/docs/agents.md#output-types) describes model instructions, structured results and tools.
 
 ---
 

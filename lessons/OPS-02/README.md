@@ -6,13 +6,15 @@
 
 **Goal.** Build a report container twice from the same base and verify that both copies serve the expected result.
 
-[Key idea](#key-idea) · [Worked example](#worked-example) · [Practice](#practice) · [Quiz](#quiz) · [Interview](#interview)
+[Key idea](#key-idea) · [Worked example](#worked-example) · [Field case](#field-case) · [Practice](#practice) · [Quiz](#quiz) · [Interview](#interview)
 
 ## Key idea
 
 An image packages a program and the files it needs. A container is a running instance of that image. An image tag can refer to newer contents over time. A digest identifies a specific image version, so recording it makes a later build easier to reproduce.
 
 Imagine two training rooms using the same workbook. Asking for “the latest edition” on separate days can give each room different exercises. Specifying an exact edition keeps the pages aligned while each room can still choose its own start time.
+
+A container has a writable layer above the image. Stopping and restarting that same container can preserve this layer. Removing the container and starting a replacement loses changes in the old layer. Put durable records on storage that survives replacement. Keep the image, startup command, configuration and attached storage in the reproduction notes. Two identical images can behave differently when any of the other inputs change.
 
 ## Scenario
 
@@ -56,6 +58,32 @@ print(pending(["open", "closed", "open"]))
 ```text
 open=2
 ```
+
+</details>
+
+## Field case
+
+### Both sites run the same image but print different labels
+
+A retailer rolls out a container that includes a revised returns address. A new warehouse prints the correct address. An older warehouse still prints the old one. Both report the same image digest. Rebuilding the image cannot explain this difference.
+
+The container loads `/app/templates/return.txt`. Compare the **runtime mounts**, the storage directories attached when a container starts.
+
+| Warehouse | Image file | Storage mounted at /app/templates | Effective file |
+| --- | --- | --- | --- |
+| New | Revision 7 | None | Revision 7 |
+| Existing | Revision 7 | Reused volume with revision 5 | Revision 5 |
+
+Mounting an existing nonempty volume over a directory hides the image's files there. Replacing the container can leave that volume untouched. In a disposable test, start one copy without the mount and another with a synthetic revision 5 volume. Compare the loaded template revision at startup and print one sample from each.
+
+If the template is part of each release, package it at a dedicated image path. Mount only writable job data elsewhere. Preserve the existing volume until its contents and owner are known.
+
+**Change the requirement.** Each branch now needs a locally approved address. What would you record alongside the image digest?
+
+<details>
+<summary>Plan a reproducible branch rollout</summary>
+
+Treat the address as versioned configuration. Record the approved branch configuration revision and expected sample output with the image digest. Test both the new pair and the rollback pair. Reverting the image alone could leave an incompatible address format.
 
 </details>
 
@@ -113,10 +141,10 @@ For the paper version, `USER 10001:10001` selects a non-root user and group. The
 
 ## Quiz
 
-1. Why does the Dockerfile give the script read permission for all users in this lab image?
-   - A. Docker requires every copied file to be executable
-   - B. The container runs with a different user ID from the file owner
-   - C. The server needs to modify the program
+1. Two sites use the same image digest. One mounts an older populated volume over the packaged template directory. Which template will the process see at that path?
+   - A. The mounted volume's template
+   - B. The newest template by modification date
+   - C. The image's template because its digest matches
 
 2. The server listens on 8094 inside the container. Which mapping exposes it only on the host’s loopback port 9000?
    - A. `127.0.0.1:8094:9000`
@@ -131,7 +159,7 @@ For the paper version, `USER 10001:10001` selects a non-root user and group. The
 <details>
 <summary>Answers and explanations</summary>
 
-1. **B** — A private file copied into an image can remain unreadable to an unprivileged process.
+1. **A** — The mount hides the image directory there. Check the actual files visible to the process before rebuilding.
 2. **C** — Docker takes host address, host port and container port in that order.
 3. **C** — An actual response checks the generated file, HTTP server and port mapping together.
 
@@ -148,6 +176,7 @@ In two minutes, give one point each for digest pinning, runtime configuration, a
 - [Docker build guidance](https://github.com/docker/docs/blob/main/content/manuals/build/building/best-practices.md) covers digests, clean builds and non-root users.
 - [Docker port publishing](https://github.com/docker/docs/blob/main/content/manuals/engine/network/port-publishing.md) describes host and container port mapping.
 - [CPython HTTP server](https://github.com/python/cpython/blob/3.12/Doc/library/http.server.rst) documents serving a directory and security limits.
+- [Docker volumes](https://github.com/docker/docs/blob/main/content/manuals/engine/storage/volumes.md) describes existing files hidden by a mount and the different behavior of a new empty volume.
 
 ---
 

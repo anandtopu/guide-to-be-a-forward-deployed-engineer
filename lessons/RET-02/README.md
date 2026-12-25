@@ -6,7 +6,7 @@
 
 **Goal.** Rank the same passages by word overlap and vector similarity, then explain when either ranking misleads.
 
-[Key idea](#key-idea) · [Worked example](#worked-example) · [Practice](#practice) · [Quiz](#quiz) · [Interview](#interview)
+[Key idea](#key-idea) · [Worked example](#worked-example) · [Field case](#field-case) · [Practice](#practice) · [Quiz](#quiz) · [Interview](#interview)
 
 Know lists, tokenization and basic arithmetic. Use Python 3.10+ offline.
 
@@ -22,7 +22,9 @@ An appliance service has five troubleshooting passages. Technicians search for e
 
 ### How it works
 
-Lexical search looks for shared terms. A vector represents each passage with numbers. Cosine similarity measures how closely two vectors point in the same direction. To find the dot product, multiply matching components and add the products. Divide by the two vector lengths multiplied together. For (1, 0) and (2, 1), the result is 2 divided by the square root of 5, about 0.89. A zero vector has no direction.
+Lexical search looks for shared terms. An **inverted index** maps each term to the passages containing it. Looking up X7 can go straight to a list of passage IDs. The small example below scans every passage to make the matching rule visible.
+
+Vector search represents each passage with numbers. Cosine similarity measures how closely two vectors point in the same direction. To find the dot product, multiply matching components and add the products. Divide by the two vector lengths multiplied together. A zero vector has no direction, so the program rejects it before division.
 
 ```mermaid
 flowchart LR
@@ -33,6 +35,10 @@ flowchart LR
 ```
 
 Both paths rank the same passages. Real embeddings learn patterns from data. Here the two coordinates are invented scores for cooling issues and administrative questions.
+
+The length of (2, 1) is √(2² + 1²) = √5. The length of (1, 0) is one. Their dot product is 1 × 2 + 0 × 1 = 2. Dividing by the lengths removes the advantage a vector would get simply from having larger numbers. The result is 2 / √5, about 0.89.
+
+An **embedding model** converts text to a vector. Use compatible encodings for the documents and the query so their coordinates have the same meaning. Some models specify different input formats for queries and passages. If you replace the model, re-encode the collection before switching queries to the new representation. Having the same number of coordinates alone cannot establish compatibility.
 
 ## Worked example
 
@@ -81,6 +87,29 @@ freezer warm ABCDE CDBEA best overlap 0
 
 </details>
 
+## Field case
+
+### Why a search for five manuals returns only two
+
+A fleet engineer is allowed to see manuals for model R. An approximate index speeds up search by examining a limited set of possible neighbors. In this fictional trace, the database visits ten candidates, then applies the model restriction before it returns any text.
+
+`Candidate models in order = S S R T S T R S S T`
+
+Only positions 3 and 7 survive. Setting the requested result count to five cannot recover manuals the index never visited. The sparse result could mean either that few manuals exist or that the search stopped early.
+
+Check the difference using an exact comparison over the authorized R manuals. It returns IDs A, B, C, D and E. The approximate result contains B and E. Its neighbor recall at five is 2/5. This measures agreement with exact vector search. A technician must still judge whether those manuals answer the question.
+
+For a small authorized collection, try filtering first and computing every distance. For a large one, test a wider candidate search. Keep the permission check inside the trusted service in both cases.
+
+**New measurements.** A wider search returns A, B, D, E and F in 95 ms. The target is at least 80% neighbor recall within 90 ms. Does it qualify?
+
+<details>
+<summary>Compare both requirements</summary>
+
+Four of five exact neighbors survive, so recall reaches 80%. The search exceeds the time limit by 5 ms. Benchmark a model-specific index next and repeat across representative queries.
+
+</details>
+
 ## Practice
 
 ### 1. Quick check
@@ -120,7 +149,7 @@ For example, if a fast search returns three of the five neighbors found by exact
    - B. The similarity stays at one.
    - C. It doubles the similarity.
 
-3. An approximate search is fast but drops two of five exact neighbors. What is its neighbor recall at five?
+3. An approximate search returns three passages, all among the five nearest authorized passages found by exact search. What is neighbor recall at five?
    - A. 60%
    - B. 40%
    - C. 100%
@@ -130,7 +159,7 @@ For example, if a fast search returns three of the five neighbors found by exact
 
 1. **B** — Changing a single character in an identifier can point to a different part.
 2. **B** — Both vectors point in the same direction. Length cancels in the ratio.
-3. **A** — It retained three of the five reference results.
+3. **A** — The reference set contains five neighbors. Recovering three earns 3/5 even though all three returned results match.
 
 </details>
 
@@ -149,7 +178,7 @@ Ask support to label a sample of codes and paraphrases. The toy vectors demonstr
 ## Sources
 
 - [scikit-learn feature extraction](https://github.com/scikit-learn/scikit-learn/blob/main/doc/modules/feature_extraction.rst) explains bag-of-words features and their limitations.
-- [pgvector search](https://github.com/pgvector/pgvector/blob/master/README.md) covers cosine distance and the speed versus recall tradeoff in approximate search.
+- [pgvector search](https://github.com/pgvector/pgvector/blob/master/README.md#filtering) covers cosine distance and the speed versus recall tradeoff in approximate search.
 
 ---
 

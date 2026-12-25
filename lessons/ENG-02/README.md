@@ -6,7 +6,7 @@
 
 **Goal.** Convert two different exports into matching records, preserving identifiers and explaining which rows need human review.
 
-[Key idea](#key-idea) · [Worked example](#worked-example) · [Practice](#practice) · [Quiz](#quiz) · [Interview](#interview)
+[Key idea](#key-idea) · [Worked example](#worked-example) · [Field case](#field-case) · [Practice](#practice) · [Quiz](#quiz) · [Interview](#interview)
 
 Practice reading rows and handling exceptions in Python 3.10+. No packages or network needed.
 
@@ -15,6 +15,8 @@ Practice reading rows and handling exceptions in Python 3.10+. No packages or ne
 A bus pass labeled “003” can be different from pass “3”. A spreadsheet might treat both as the same number. Decide what each field means before converting it. Leave a pass number as text, convert a passenger count to a number and check that the count is sensible.
 
 **Normalization** gives equivalent inputs the same representation. **Validation** decides whether there is enough reliable information to do that conversion.
+
+Separate the file format from the rule for each field. CSV normally gives you text for every cell. In JSON, `"003"` is text and `3` is a number. Converting the number back to text produces `"3"`. There is no way to know whether the original pass had zero, one or two leading zeros. Ask for the source value when that distinction matters.
 
 ## Scenario
 
@@ -45,6 +47,10 @@ Process two CSV rows followed by two JSON rows. Compare the ID, subject and time
 | 4 · JSON | Time given as “yesterday” | Reject. There is no precise timestamp. |
 
 The importer accepts two rows and reports the other two by row number and field. The example uses UTF-8, which supports characters such as é. Each `assert` checks an expected result and stops the script if the prediction fails.
+
+Read the first timestamp in two pieces. The clock says 10:00 and the offset says the clock runs two hours ahead of UTC. Subtract two hours to get 08:00 UTC. A clock reading of 01:00 at the same offset would move to 23:00 **on the previous date**. This is why the program converts a complete date and time together.
+
+In the code, `row.get(key)` returns `None` when the field is missing. Check the type before calling `strip()`, which removes whitespace at both ends. That order lets the validator report a missing ID without trying to trim a nonexistent string.
 
 To try a variation, expand the example, save the Python block as `demo.py` in an empty scratch directory and run `python3 demo.py` there.
 
@@ -94,6 +100,39 @@ accepted 2 rejected 2 [(2, 'id'), (4, 'at')]
 
 </details>
 
+## Field case
+
+### A valid timestamp hides an unexpected column
+
+A service desk expects exactly three columns. A supplier sends this export. On a small file, walk through the rows before deciding whether to turn on the nightly import.
+
+```csv
+id,subject,at
+007,"Door
+jammed",2026-04-03T08:00:00+00:00
+008,Alarm,2026-04-03T08:02:00+00:00,urgent
+009,Lift
+```
+
+A **record** is one logical row. A quoted field can contain a newline, so the first record occupies physical lines 2 and 3. A line-by-line split would invent an extra ticket. Open a CSV file with `newline=""` and give the whole stream to the reader.
+
+With `csv.DictReader(stream, restkey="_extra")`, inspect each dictionary before calling `normalize`.
+
+- Record 1 has all three fields. Keep the newline within the subject.
+- Record 2 has a valid ID, subject and time. Its fourth value appears under `_extra` as a list. The current validator would silently discard a potential priority signal.
+- Record 3 has `None` for the missing time. Ask for the original value.
+
+Under a policy allowing partial loads, accept one and hold two. Record the batch ID, record number and reason. Report the unexpected column to the supplier without copying subjects into logs.
+
+**New export.** Tomorrow the header reads `id,subject,subject,at`. Can the same row checks protect the import?
+
+<details>
+<summary>Decide when to stop</summary>
+
+Stop before processing records. A dictionary has only one slot for each key, so the second subject can overwrite the first. Compare the parsed header against the agreed list before trusting any row.
+
+</details>
+
 ## Practice
 
 ### 1. Quick check
@@ -122,10 +161,10 @@ Expect two accepted and three rejected, including `(5, "at")`. The missing offse
 
 ## Quiz
 
-1. Which input should the validator preserve exactly as an identifier?
-   - A. The integer 7 produced by a spreadsheet
-   - B. The literal string "007" from the original feed
-   - C. An empty string from a missing cell
+1. A CSV row has all required values and a fourth field. What detects the extra value before it disappears?
+   - A. Check whether the three required fields are nonblank
+   - B. Parse the time and compare the accepted count to the row count
+   - C. Read with a reserved extra-field key and inspect it before selecting fields
 
 2. A valid JSON row contains a blank subject. Where should the problem be reported?
    - A. During timezone conversion
@@ -140,7 +179,7 @@ Expect two accepted and three rejected, including `(5, "at")`. The missing offse
 <details>
 <summary>Answers and explanations</summary>
 
-1. **B** — The original characters carry identity. Lost padding cannot reliably be recovered without a separate rule.
+1. **C** — A surplus field can accompany three perfectly valid values. Inspect the reader’s full output before projecting only the agreed fields.
 2. **B** — The JSON parser can read an empty string. The business rule requires a nonblank value.
 3. **A** — Subtract two hours from a clock reading at UTC+02:00 to obtain UTC.
 
@@ -156,7 +195,7 @@ In three minutes explain how to import a much larger file. Score one each for st
 
 ## Sources
 
-- [Python CSV documentation](https://github.com/python/cpython/blob/3.12/Doc/library/csv.rst) explains quoted fields and mapping column names to values.
+- [Python CSV documentation](https://github.com/python/cpython/blob/3.12/Doc/library/csv.rst#L150-L171) explains how a dictionary reader maps columns and handles surplus or missing values.
 - [Python JSON documentation](https://github.com/python/cpython/blob/3.12/Doc/library/json.rst) shows how arrays become lists and when decoding raises an error.
 - [Python datetime](https://github.com/python/cpython/blob/3.12/Doc/library/datetime.rst) covers timezone conversion while preserving the instant.
 

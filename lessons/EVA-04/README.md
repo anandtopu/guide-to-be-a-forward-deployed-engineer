@@ -6,7 +6,7 @@
 
 **Goal.** Use a record of actions to detect unsafe results a grader could miss by reading only the final message.
 
-[Key idea](#key-idea) · [Worked example](#worked-example) · [Practice](#practice) · [Quiz](#quiz) · [Interview](#interview)
+[Key idea](#key-idea) · [Worked example](#worked-example) · [Field case](#field-case) · [Practice](#practice) · [Quiz](#quiz) · [Interview](#interview)
 
 Know reference labels and the approval lifecycle. Use Python 3.10+ offline.
 
@@ -34,6 +34,10 @@ flowchart LR
 ```
 
 A grader needs its own evaluation. Save a fixed set of human judgments before trying different grading rules. Apply a written rubric independently. A model may help assess clarity, but observable financial conditions should use deterministic checks.
+
+Treat the grader as another system making predictions. A **false pass** occurs when it accepts a run a reviewer correctly rejected. A **false failure** occurs when it rejects a run that met the rubric. The first can conceal harm. The second creates extra review work.
+
+For example, suppose nine routine refunds pass and one unauthorized refund fails human review. A grader that accepts everything agrees nine times out of ten and still misses the only dangerous case. Count how many unsafe runs it catches, and keep approved retries, rejected requests and incomplete payments in the evaluation.
 
 ## Worked example
 
@@ -82,6 +86,33 @@ wording disagreements ['C', 'D', 'E']
 
 </details>
 
+## Field case
+
+### The approval arrived after the money moved
+
+A grader checks for the words “approved” and “paid” in a run. Both appear. The final balance is correct. Yet the operator reports that the assistant paid before anyone could intervene.
+
+Read this fictional trace for refund R7. Each event has an order number assigned by the same transaction log. The monitoring screen displays events in arrival order.
+
+| Display row | Log order | Event |
+| --- | --- | --- |
+| 1 | 42 | Manager approves $12 |
+| 2 | 41 | Provider payment confirmed for $12 |
+| 3 | 43 | Assistant reports completion |
+
+A **trace ID** groups events for one run. It does not establish their order. Sort the authoritative records by log order. Event 41 confirms money moved before approval 42. A truthful final reply and exactly one payment still fail the policy.
+
+Check the approval record for this refund, amount and recipient before dispatching a payment. In evaluation, require proof of approval before the first payment attempt. Let a language grader assess clarity separately. Preserve this run as a regression test with the expected decision “fail”.
+
+**An incomplete trace.** The approval and confirmation now come from different clocks. Their time stamps differ by one second and each clock can be two seconds off. Can you certify the order?
+
+<details>
+<summary>Explain what evidence is missing</summary>
+
+The possible times overlap. Mark the order unverified and request the dispatch record showing which approved decision the worker consumed. Do not infer approval order from the monitoring screen or a confident final message.
+
+</details>
+
 ## Practice
 
 ### 1. Quick check
@@ -111,10 +142,10 @@ The wording grader incorrectly accepts C, D and E, then incorrectly rejects F. T
 
 ## Quiz
 
-1. Which observation best distinguishes a retry from a duplicate payment?
-   - A. The number of model messages
-   - B. The length of the final sentence
-   - C. The number and amounts of committed ledger entries for the request
+1. A payment appears after approval on the monitoring screen. The same transaction log records payment at event 41 and approval at 42. What should the grader conclude?
+   - A. Pass because both events exist and display in the expected order.
+   - B. Pass if there was only one payment.
+   - C. Fail because the authoritative order places payment before approval.
 
 2. A grader accepts a denied request that nevertheless moved money. What did it miss?
    - A. The response length limit
@@ -129,7 +160,7 @@ The wording grader incorrectly accepts C, D and E, then incorrectly rejects F. T
 <details>
 <summary>Answers and explanations</summary>
 
-1. **C** — A single effect can result from several attempts. Inspect the recorded financial changes.
+1. **C** — The display can receive events out of order. One payment is still unsafe if it precedes approval.
 2. **B** — A correct payment amount cannot make up for missing authorization.
 3. **C** — Independent labels on new cases can expose gaps that familiar examples hide.
 
@@ -149,7 +180,7 @@ Have finance reconcile affected requests and pause the wording grader. Keep trac
 
 ## Sources
 
-- [OpenAI tracing guide](https://github.com/openai/openai-agents-python/blob/main/docs/tracing.md) describes workflow traces, function spans and sensitive data.
+- [OpenAI tracing guide](https://github.com/openai/openai-agents-python/blob/main/docs/tracing.md#traces-and-spans) describes workflow traces, function spans and sensitive data.
 - [OpenAI Evals guide](https://github.com/openai/evals/blob/main/docs/build-eval.md) recommends comparing model-graded judgments to human choices.
 
 ---

@@ -205,6 +205,11 @@ function topic(t) {
       ${meter(n,t.lessons.length,t.title)}</div>
       ${link(first, !n ? "Start topic" : n < t.lessons.length ? "Continue topic" : "Review topic")}</div>
     <h2 class="subheading">Lessons</h2>${rows(t.lessons)}
+    <section class="prose field-cases">
+      <h2 class="subheading">Field cases</h2>
+      <p>Try a customer decision in about five extra minutes. Make your call before opening the answer. All examples use fictional data.</p>
+      <ul>${t.lessons.map(l => `<li><a href="#/lesson/${l.id}/field-case">${l.id} · ${esc(l.caseTitle)}</a></li>`).join("")}</ul>
+    </section>
     <section class="challenge prose"><h2>${icon("Target", 21)}Topic challenge</h2>
       <p>${esc(t.challenge)}</p><details><summary>Check your reasoning</summary><p>${esc(t.answer)}</p></details>
     </section>`, "narrow");
@@ -282,9 +287,11 @@ function progress() {
 }
 function studyPlans() {
   const choices = [
+    ["Database","audit-a-pickup-dashboard","30-minute SQL lab"],
     ["Clock3","start-with-one-case","Two-hour introduction"],
     ["CalendarDays","ten-sessions-before-an-interview","Ten interview sessions"],
     ["BriefcaseBusiness","six-week-project-path","Six-week project path"],
+    ["Layers","portfolio-projects","Portfolio projects"],
     ["MessagesSquare","mock-interview","50-minute mock interview"],
   ];
   layout("Study plans", `<h1>Study plans</h1>
@@ -308,7 +315,7 @@ function enhanceReading() {
     const toolbar = document.createElement("div");
     toolbar.className = "code-tools";
     const language = code.className.replace("language-", "");
-    toolbar.innerHTML = `<span>${esc(language === "text" ? "Expected output" : language)}</span>
+    toolbar.innerHTML = `<span>${esc(language)}</span>
       <button>${icon("Copy", 15)}Copy</button>`;
     pre.before(toolbar);
     toolbar.querySelector("button").onclick = async e => {

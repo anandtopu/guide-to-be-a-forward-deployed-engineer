@@ -6,13 +6,19 @@
 
 **Goal.** Deliver a small importer that a reviewer can rerun and explain what survives a restart.
 
-[Key idea](#key-idea) · [Worked example](#worked-example) · [Practice](#practice) · [Quiz](#quiz) · [Interview](#interview)
+[Key idea](#key-idea) · [Worked example](#worked-example) · [Field case](#field-case) · [Practice](#practice) · [Quiz](#quiz) · [Interview](#interview)
 
 **Timed attempt.** Keep the solution closed. Go from practice to the [interview](#interview) and take the [quiz](#quiz) after the timer stops.
 
 ## Key idea
 
 A useful take-home states a promise that another person can test. Suppose East submits replacement 7 twice. Both times the order says two units. The second delivery should leave the total at two. If a third delivery claims three units, show the disagreement and preserve the original.
+
+Decide which mistakes can be corrected automatically. Removing spaces around an event ID is safe only when the sender agrees those spaces carry no meaning. Converting `"007"` to the number `7` would merge two IDs if leading zeros matter. Put one line in the submission for each decision.
+
+> “I treat identifiers as text, trim outer whitespace and preserve leading zeros. I reject a blank identifier. Please confirm whether whitespace is significant before we import a real file.”
+
+This gives a reviewer a testable assumption and gives the customer a precise question to answer.
 
 ## Scenario
 
@@ -72,6 +78,33 @@ print(second)
 
 </details>
 
+## Field case
+
+### Defend the importer against a one-line change
+
+A reviewer points at your test suite. “These tests pass. How do you know they would catch the mistake we care about?”
+
+Use a **mutation test**. Deliberately make one plausible mistake in a disposable copy and show that a specific check fails. Here a tempting shortcut uses the event number as the entire key. Many single-customer samples still pass.
+
+| Input in a fresh store | Correct status | Status with event-only key |
+| --- | --- | --- |
+| East, 7, two units | New | New |
+| East, 7, two units | Repeat | Repeat |
+| West, 7, four units | New | Conflict |
+
+Only the third row distinguishes the versions. Check both stored quantities as well as the status. Otherwise a program could print “new” twice while silently replacing East’s record. Restore the original key and show the test passing again.
+
+**Submission note.** “I verified account isolation with overlapping event numbers. A deliberately shortened key failed the West case. The demo still loses its store when the process exits.”
+
+**The reviewer changes West’s quantity to two.** Predict the faulty status and decide whether your check still protects both accounts.
+
+<details>
+<summary>Compare the failure modes</summary>
+
+The faulty importer now calls West a repeat because both quantities match. It still holds only one key. Require a new status for West and two distinct stored account-event pairs. A test that only rules out conflicts would now pass the broken version.
+
+</details>
+
 ## Practice
 
 ### 1. Write the missing test
@@ -100,13 +133,13 @@ Try a fresh directory containing only your script. The first four rows produce o
 
 1. A known account and event arrive with a different positive quantity. What should this importer do?
    - A. Preserve the first value and report a conflict
-   - B. Silently replace the value
+   - B. Use the most recently received quantity as a correction
    - C. Treat it as an identical retry
 
 2. What best demonstrates repeat delivery handling?
    - A. Two imports with a brand new store each time
    - B. Two imports with the same store and a check of the retained rows
-   - C. Running once without an error
+   - C. Comparing two output files without examining retained records
 
 3. Which extra test exposes the in-memory implementation’s lifetime limit?
    - A. Add whitespace to an ID
@@ -130,8 +163,9 @@ Try a fresh directory containing only your script. The first four rows produce o
 
 ## Sources
 
-- [Tangible Markets assessment](https://github.com/tangiblemarkets/fde-assignment/blob/ebdbb6c7fbf880a0cc7ae8a2f355c670f764b570/fde-assignment-candidate.md) pairs validation with client communication and a tool-use note. The example here is a separate practice task.
-- [Google code review guide](https://github.com/google/eng-practices/blob/master/review/reviewer/looking-for.md) reviews intended behavior, complexity and test evidence.
+- [OWASP tenant isolation checks](https://github.com/OWASP/CheatSheetSeries/blob/master/cheatsheets/Multi_Tenant_Security_Cheat_Sheet.md#verify-tenant-isolation) test separate accounts through the same application path.
+- [Tangible Markets assessment](https://github.com/tangiblemarkets/fde-assignment/blob/ebdbb6c7fbf880a0cc7ae8a2f355c670f764b570/fde-assignment-candidate.md#L44-L67) pairs validation with client communication and a tool-use note. The example here is a separate practice task.
+- [Google code review guide](https://github.com/google/eng-practices/blob/master/review/reviewer/looking-for.md#tests) reviews intended behavior, complexity and test evidence.
 
 ---
 

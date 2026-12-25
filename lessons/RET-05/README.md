@@ -6,7 +6,7 @@
 
 **Goal.** Test whether a withdrawn page disappears from every copy on time and whether revoked users lose access immediately.
 
-[Key idea](#key-idea) · [Worked example](#worked-example) · [Practice](#practice) · [Quiz](#quiz) · [Interview](#interview)
+[Key idea](#key-idea) · [Worked example](#worked-example) · [Field case](#field-case) · [Practice](#practice) · [Quiz](#quiz) · [Interview](#interview)
 
 Know incremental ingestion and document authorization. Use Python 3.10+ offline.
 
@@ -35,6 +35,10 @@ flowchart LR
 ```
 
 Simulate one page with a versioned key per user. A production index often stores one shared copy with access filters. A permission change must still prevent every unauthorized read immediately.
+
+There are two clocks to measure. **Read safety** starts at the instant the authoritative record changes. **Cleanup time** measures how long obsolete entries remain in storage. A stale entry can still occupy disk while the service correctly refuses to display it.
+
+In this exercise the authoritative set lists every currently valid combination of reader, page version and price. A read succeeds only when a stored combination also belongs to that set. If the service cannot verify current permissions, withhold the protected result. A short cache lifetime alone would leave a window of exposure.
 
 ## Worked example
 
@@ -93,6 +97,31 @@ delete 60 seconds 0 keys
 
 </details>
 
+## Field case
+
+### A delayed update brings back a deleted fare
+
+A search team confirms that a deleted page disappeared. Fifteen seconds after deletion a support agent sees its title again. Reconstruct this fictional delivery log for one page. The source assigns a larger revision number to every change.
+
+| Seconds since deletion | Delivery | Search state with unconditional writes |
+| --- | --- | --- |
+| 0 | Delete revision 9 | Absent |
+| 12 | Delayed update revision 8 | Visible at $12 |
+| 22 | Duplicate delete revision 9 | Absent |
+
+Measuring only at second 60 misses ten seconds of exposure. A search refresh can make the latest write visible faster, including an incorrect one.
+
+Save a **tombstone**, a record that the page was deleted at revision 9. Compare revisions and apply changes in one indivisible operation. Ignore older deliveries and treat the repeated deletion as already applied. Remove the page content while retaining the minimal revision record according to the retention policy. Continue checking current source status when serving a result.
+
+**A longer outage.** The team proposes expiring tombstones after 24 hours to save space. A disconnected importer can replay events from the last 72 hours. Demonstrate the risk.
+
+<details>
+<summary>Replay a late event</summary>
+
+At hour 25, revision 8 could arrive after the tombstone expires. Keep revision evidence beyond the replay horizon when permitted, or require a fresh check against the authoritative source before indexing an old delivery. Test the interval between writes as well as the final state.
+
+</details>
+
 ## Practice
 
 ### 1. Quick check
@@ -127,10 +156,10 @@ The retry should report zero keys and restore the checks. It cannot undo the mis
    - B. Verify the current version before using the cached reply.
    - C. Read any copy with the right user ID.
 
-2. What does the simulation do when a change takes exactly 60 seconds?
-   - A. It accepts the change.
-   - B. It updates the cache only.
-   - C. It marks the change late.
+2. An index accepts a deletion at second 5. Search still returns the page at second 15. What does the acknowledgement establish?
+   - A. The index received the change, but readers may still see an older snapshot.
+   - B. The search deadline was missed because ten seconds elapsed.
+   - C. The cached answer and every citation have been cleared.
 
 3. Search and cache checks pass after deletion. Which test remains essential?
    - A. Recount only search records.
@@ -141,7 +170,7 @@ The retry should report zero keys and restore the checks. It cannot undo the mis
 <summary>Answers and explanations</summary>
 
 1. **B** — Access alone cannot prove that a price is current.
-2. **A** — The late condition is strictly greater than 60.
+2. **A** — A write can finish before a search refresh. Check visibility independently in each store against the 60-second deadline.
 3. **C** — An independent citation service could still serve a withdrawn page.
 
 </details>
@@ -160,7 +189,7 @@ Search operations should alert on the oldest pending change. Have support retest
 
 ## Sources
 
-- [Elasticsearch refresh guide](https://github.com/elastic/elasticsearch/blob/main/docs/reference/elasticsearch/rest-apis/refresh-parameter.md) explains when changes become searchable and the cost of immediate refresh.
+- [Elasticsearch refresh guide](https://github.com/elastic/elasticsearch/blob/main/docs/reference/elasticsearch/rest-apis/refresh-parameter.md#L10-L28) explains when changes become searchable and the cost of immediate refresh.
 - [Redis DEL reference](https://github.com/redis/docs/blob/main/content/commands/del.md) describes explicit key removal and repeated deletion of missing keys.
 
 ---

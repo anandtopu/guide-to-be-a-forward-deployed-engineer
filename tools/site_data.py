@@ -97,14 +97,17 @@ def collect(root):
                 raise ValueError(f"{lesson.file} needs an unpublished lesson {need}")
         body = (root / lesson.file).read_text(encoding="utf-8")
         roadmap.check_lesson(lesson, body)
-        parts = re.split(r"^## (Key idea|Scenario|Worked example|Practice|Quiz|Interview|"
+        parts = re.split(r"^## (Key idea|Scenario|Worked example|Field case|Practice|Quiz|Interview|"
                          r"Handoff(?: · .+)?|Sources)$", body, flags=re.M)
         minutes, level, goal, notes = lesson_header(lesson.file, parts[0])
+        sections = lesson_sections(lesson.file, parts, notes)
+        case = next(s for s in sections if s["id"] == "field-case")
         lessons.append({
             "id": lesson.id, "topic": code, "title": lesson.skill,
             "minutes": minutes, "level": level, "goal": goal, "needs": list(lesson.needs),
             "questions": entry["questions"],
-            "sections": lesson_sections(lesson.file, parts, notes),
+            "caseTitle": case["markdown"].splitlines()[0].removeprefix("### "),
+            "sections": sections,
         })
     if not lessons:
         raise ValueError("CATALOG.md has no published lessons")

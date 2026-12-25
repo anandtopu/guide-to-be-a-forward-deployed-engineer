@@ -6,13 +6,15 @@
 
 **Goal.** Restore a backup and a sequence of later changes, then test the data-loss and service-restoration targets separately.
 
-[Key idea](#key-idea) · [Worked example](#worked-example) · [Practice](#practice) · [Quiz](#quiz) · [Interview](#interview)
+[Key idea](#key-idea) · [Worked example](#worked-example) · [Field case](#field-case) · [Practice](#practice) · [Quiz](#quiz) · [Interview](#interview)
 
 ## Key idea
 
 A snapshot records a point in time. A change log records later updates. To rebuild a trustworthy state, start from the snapshot and apply the later changes in order. An independent list of expected entries, called a manifest here, lets you check for gaps and incorrect values.
 
 Suppose a ticket office saves a copy of its seating chart at noon. Seats 5 and 6 sell at 12:01 and 12:02. If the log contains only the second sale, the latest timestamp looks current, yet seat 5 could be sold twice.
+
+A replica can keep service running through a machine failure, but it may quickly copy an accidental deletion. A retained backup gives you an older state. To recover to a later point, keep the ordered changes needed to move forward from that state. A backup job marked successful proves that something was written. A timed restore into an isolated environment tests whether the team can get usable data back.
 
 ## Scenario
 
@@ -66,6 +68,31 @@ print(len(rows), "rows", "lost minutes", loss, "meets targets", loss <= 2 and ou
 
 </details>
 
+## Field case
+
+### A restored database can charge customers twice
+
+At 14:10 a booking service is taken offline after storage corruption. The team restores a clean snapshot and replays its log through 14:08. A payment provider stayed online. Three bookings are still marked pending in the restored database. The recovery checklist proposes resending them all.
+
+**Recovery crosses system boundaries.** Rolling back a local database cannot roll back work the provider already completed. Before enabling the payment worker, reconcile by the original payment reference.
+
+| Reference | Provider report | Next action |
+| --- | --- | --- |
+| B71 | Settled at 14:09 for the expected amount | Link the receipt and repair local status |
+| B72 | Explicitly declined | Record the decline and follow the normal customer flow |
+| B73 | Lookup unavailable | Hold for investigation with the original reference |
+
+Keep the restored worker isolated while checking the full affected interval, including transactions missing entirely from the snapshot. Compare amount, currency and account alongside the reference. Record the exception owner before opening any part of the service.
+
+**Time the rehearsal.** The store is available at 14:17. The agreed return to usable service requires reconciliation, completed at 14:24. The recovery time objective is ten minutes from 14:10. Did the team meet it?
+
+<details>
+<summary>Measure the service the customer recovered</summary>
+
+Recovery took 14 minutes and exceeded the objective by four. The database came back in seven. Pre-stage a restricted provider report or rehearse parallel checks to reduce the second interval. A fast restore alone leaves payment correctness unresolved.
+
+</details>
+
 ## Practice
 
 ### 1. Quick check
@@ -98,10 +125,10 @@ One edit is `log = log[:-2]` just before the restore. Use `range(13)` in the exp
 
 ## Quiz
 
-1. Why compare the restored rows with a separate manifest?
-   - A. The manifest makes the restore run faster
-   - B. It removes the need for a backup
-   - C. It reveals missing or changed records even if the final timestamp looks recent
+1. A database restored to 09:30 shows a payment pending. The provider reports it settled at 09:31. What should the team do before resuming payments?
+   - A. Resend every pending payment
+   - B. Reconcile reference, account and amount against the provider receipt
+   - C. Discard the provider report because it is newer than the backup
 
 2. A log skips sequence 6 and resumes at 7. What does this exercise require?
    - A. Accept 7 and report its timestamp
@@ -116,7 +143,7 @@ One edit is `log = log[:-2]` just before the restore. Use `range(13)` in the exp
 <details>
 <summary>Answers and explanations</summary>
 
-1. **C** — Independent expectations can detect gaps and incorrect values.
+1. **B** — External effects can survive a local restore. Verify the matching receipt and repair local state before enabling retries.
 2. **B** — Later entries cannot establish the state left by a missing write.
 3. **A** — The recovery target measures time until usable service returns.
 

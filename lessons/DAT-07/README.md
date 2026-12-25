@@ -6,7 +6,7 @@
 
 **Goal.** Replay historical shipments without undoing later corrections or bringing canceled shipments back.
 
-[Key idea](#key-idea) · [Worked example](#worked-example) · [Practice](#practice) · [Quiz](#quiz) · [Interview](#interview)
+[Key idea](#key-idea) · [Worked example](#worked-example) · [Field case](#field-case) · [Practice](#practice) · [Quiz](#quiz) · [Interview](#interview)
 
 Use Python 3.10+ and SQLite 3.24+. You should understand transactions and how source records can change.
 
@@ -15,6 +15,8 @@ Use Python 3.10+ and SQLite 3.24+. You should understand transactions and how so
 A school posts three versions of a bus route. A parent downloads version 3 today, then finds an older email with version 2 tomorrow. The later arrival is still an older instruction.
 
 A **revision** is the source’s ordering of changes for one record. Even a cancellation needs a revision. Saving that marker gives the next import enough information to recognize an outdated instruction.
+
+Ask whether the feed sends the **complete state** or only a change to apply. Suppose revision 2 moves a bus stop and revision 3 changes the pickup time. If revision 3 contains the whole timetable, it already includes the new stop. If it only says “change pickup to 08:15”, applying it while skipping revision 2 leaves the old stop in place. In that case, recover the missing change or fetch the complete route.
 
 ## Scenario
 
@@ -44,6 +46,8 @@ The first file puts shipment A at North and B at East, both at revision 1. Proce
 | A, revision 2, South | Ignore this late update because A is already at revision 3. |
 
 Replay both files. The only active shipment remains A at West. B’s revision 2 still protects against the original East row. Here `None` explicitly means canceled. Merely omitting a shipment from a file makes no claim about its status.
+
+Each row here describes the full current destination or a cancellation. For each ID the stored revision can only increase. For A, replaying revisions 1, 3 and 2 when revision 3 is already stored gives three comparisons, `1 > 3`, `3 > 3` and `2 > 3`. All are false. Equal revisions should carry identical facts. The example ignores equal revisions, so a real connector should separately flag any disagreement at the same revision.
 
 To try a variation, expand the example, save the Python block as `demo.py` in an empty scratch directory and run `python3 demo.py` there.
 
@@ -91,6 +95,32 @@ Retained deletion ('B', 2)
 
 The SQL **upsert** inserts an unknown shipment and conditionally updates an existing one. `excluded.rev` is the incoming revision. The update condition rejects revision 2 for A after revision 3 arrives. Commit each batch before recording its completion.
 
+## Field case
+
+### Restart an import without skipping a cancellation
+
+A vendor supplies a consistent snapshot at change position 800, followed by a single ordered feed. Each shipment also carries its own revision. The position tells the reader where to resume in the feed. The revision tells the writer which value should win for one shipment.
+
+| Feed position | Shipment | Revision | Value |
+| --- | --- | ---: | --- |
+| Snapshot at 800 | X | 12 | East |
+| 801 | X | 13 | West |
+| 802 | Y | 2 | Canceled |
+| 803 | X | 14 | South |
+
+A **checkpoint** records the last position fully applied. Start with the snapshot and read from 801. Suppose the changes through 802 commit but the process stops before advancing its checkpoint from 800. Replaying 801 and 802 is safe here because equal revisions leave the stored values untouched. Continue to 803 and verify X at South and the retained cancellation for Y.
+
+Reversing the writes is dangerous. If position 802 is saved before the data commits, a crash can skip Y entirely. Store changes and checkpoint in one transaction when possible. Otherwise make replay safe and advance only after durable writes.
+
+**Outage.** The saved position is 800 but the vendor now retains entries only from 803. Can the reader jump ahead?
+
+<details>
+<summary>Recover the missing history</summary>
+
+Entry 803 describes X alone. It reveals nothing about Y. Request a fresh consistent snapshot with its corresponding feed position, reconcile missing records under the vendor’s deletion rules, then resume from that boundary.
+
+</details>
+
 ## Practice
 
 ### 1. Quick check
@@ -119,10 +149,10 @@ Append `[("B", 3, "Dock")]` and then `second`. B remains active at Dock. A confl
 
 ## Quiz
 
-1. A newer correction has already been stored. Which field should decide whether to apply a late edit?
-   - A. Its source revision for that shipment
-   - B. The time the import job restarted
-   - C. Its position in the latest input file
+1. A batch contains feed positions 51–60. Position 57 failed and every other write succeeded. What is the latest safe checkpoint for a reader that resumes after it?
+   - A. 56
+   - B. 57
+   - C. 60
 
 2. What does comparing complete stored rows after replay reveal that comparing counts could miss?
    - A. The time needed to open the next connection
@@ -137,7 +167,7 @@ Append `[("B", 3, "Dock")]` and then `second`. B remains active at Dock. A confl
 <details>
 <summary>Answers and explanations</summary>
 
-1. **A** — The source’s ordering belongs to each shipment independently of transfer delays.
+1. **A** — Only changes through 56 are confirmed as a continuous sequence. Resume at 57 and tolerate replay of later successes.
 2. **C** — One row can replace another while leaving the total unchanged.
 3. **B** — An old backup or backfill can revive a deleted shipment while stale records can still arrive.
 
@@ -153,7 +183,7 @@ Take four minutes. Score one each for explaining stale deletes, comparing full s
 
 ## Sources
 
-- [Debezium PostgreSQL connector](https://github.com/debezium/debezium/blob/main/documentation/modules/ROOT/pages/connectors/postgresql.adoc) describes row changes and Kafka tombstone events. The retained SQL marker here is a local application choice.
+- [Debezium PostgreSQL connector](https://github.com/debezium/debezium/blob/main/documentation/modules/ROOT/pages/connectors/postgresql.adoc#L87-L100) describes how a snapshot connects to a change stream and why earlier history can disappear. The retained SQL marker here is a local application choice.
 - [SQLite UPSERT tests](https://github.com/sqlite/sqlite/blob/master/test/upsert1.test) demonstrate updating a row on a key conflict.
 
 ---

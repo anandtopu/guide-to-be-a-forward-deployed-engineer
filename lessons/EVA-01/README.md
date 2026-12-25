@@ -6,13 +6,13 @@
 
 **Goal.** Compare missed emergencies and false alarms before deciding whether a new router deserves a shadow trial.
 
-[Key idea](#key-idea) · [Worked example](#worked-example) · [Practice](#practice) · [Quiz](#quiz) · [Interview](#interview)
+[Key idea](#key-idea) · [Worked example](#worked-example) · [Field case](#field-case) · [Practice](#practice) · [Quiz](#quiz) · [Interview](#interview)
 
 You should be able to run a Python script and read a fraction. Everything runs offline with the standard library.
 
 ## Key idea
 
-An overall score gives every mistake equal weight. A customer may care much more about one kind of error. **Precision** asks how often an alarm is justified. **Recall** asks how many real emergencies triggered an alarm.
+Overall accuracy gives every mistake equal weight. A customer may care much more about one kind of error. **Precision** asks how often an alarm is justified. **Recall** asks how many real emergencies triggered an alarm.
 
 A fire detector sounds three times. Two alarms coincide with real fires, and a third fire goes undetected. Both precision and recall are 2/3 here. Removing just the false alarm brings precision to 2/2, while recall stays at 2/3 because one fire is still missed.
 
@@ -33,6 +33,15 @@ flowchart TD
     E -->|No| D
     E -->|Yes| F[Shadow test with live routing unchanged]
 ```
+
+Start with the human reference label and the predicted route for the same ticket. There are four possible outcomes. Arranging their counts in a table gives a **confusion matrix**.
+
+| Human decision | Router alerts | Router stays quiet |
+| --- | --- | --- |
+| Urgent | Correct alert | Miss |
+| Normal | False alarm | Correct quiet decision |
+
+To calculate precision, read down the alerts column. To calculate recall, read across the urgent row. The correct-alert count appears in both fractions. If the router raises no alerts, precision has no denominator. If the test includes no emergencies, the test cannot establish urgent recall. Report those gaps explicitly.
 
 ## Worked example
 
@@ -67,6 +76,33 @@ Both routers get three of four Spanish tickets right. They fail on different tic
 | Urgent recall | Urgent cases caught / all real urgent cases | 4/4 | 3/4 |
 
 Every urgent alert from the candidate was justified. It still missed one of four emergencies. **Hold the pilot.** If you see a missing-label error instead, check the CSV. The loader requires both kinds of ticket in each language so an empty group cannot silently pass.
+
+## Field case
+
+### What four perfect catches can hide
+
+A support lead proposes a separate, fictional trial. A revised router catches all four emergencies it sees. “Can we tell customers it almost never misses one?” Before deciding, ask how often an unreliable router could look this good.
+
+Suppose a router independently misses 10% of real emergencies. It catches any one with probability 0.90. To catch two in a row it must succeed twice, giving 0.90 × 0.90 = 0.81. Keep multiplying by 0.90 for each additional emergency.
+
+| Independent emergencies | Chance this router catches every one |
+| --- | --- |
+| 4 | About 66% |
+| 10 | About 35% |
+| 30 | About 4% |
+
+Even the router with a 10% miss rate would often pass a four-emergency check. This calculation assumes a miss rate to explore what you might observe. It cannot tell you the probability that your actual router has that miss rate.
+
+Continue shadow testing. Ask reviewers to sample the normal queue as well as alerts so missed emergencies can be discovered. Track counts by language because a larger English sample adds little evidence about Spanish messages.
+
+**An apparent shortcut.** A store sends 30 urgent alerts during one network outage. Can you use the 4% row?
+
+<details>
+<summary>Check the independence assumption</summary>
+
+No. The messages share a cause and may repeat the same wording. Group them under one incident for an outage-level check. Collect distinct incidents across stores, dates and language groups before making a reliability claim.
+
+</details>
 
 ## Practice
 
@@ -124,17 +160,17 @@ The Spanish group still has three correct routes out of four. Catching the urgen
    - B. A language with more examples always deserves a higher threshold.
    - C. Groups with one emergency provide precise long-term estimates.
 
-3. What does passing the exercise authorize?
-   - A. Replacing the live router immediately
-   - B. Collecting parallel predictions with the existing router still in control
-   - C. Skipping further testing for the smaller language group
+3. A router catches 90% of emergencies independently. What is its chance of catching both of the next two emergencies?
+   - A. 90%
+   - B. 81%
+   - C. 99%
 
 <details>
 <summary>Answers and explanations</summary>
 
 1. **B** — Six emergencies occurred. The router caught four.
 2. **A** — Reporting the counts separately exposes the missed outage while preserving the sample size.
-3. **B** — The agreed gate allows a shadow test. Actual customer impact still requires evaluation.
+3. **B** — Both must be caught. Multiplying 0.9 by 0.9 gives 0.81. The 99% figure describes catching at least one.
 
 </details>
 
@@ -153,9 +189,10 @@ Award one point per item. Aim for four.
 
 ## Sources
 
-- [scikit-learn model evaluation](https://github.com/scikit-learn/scikit-learn/blob/main/doc/modules/model_evaluation.rst) explains precision, recall and the tradeoff between them.
+- [scikit-learn model evaluation](https://github.com/scikit-learn/scikit-learn/blob/main/doc/modules/model_evaluation.rst#L938-L965) explains precision, recall and the tradeoff between them.
 - [OpenAI Evals guide](https://github.com/openai/evals/blob/main/docs/build-eval.md) covers matching predictions against reference answers and versioning evaluation sets.
 - [Azure sample evaluation guide](https://github.com/Azure-Samples/azure-search-openai-demo/blob/main/docs/evaluation.md) demonstrates reviewing synthetic examples for realism and comparing runs. Its worked task is question answering.
+- [Python’s binomial example](https://github.com/python/cpython/blob/3.12/Doc/library/random.rst#L264-L279) describes independent trials with a common probability of success. The field calculation works on paper.
 
 ---
 

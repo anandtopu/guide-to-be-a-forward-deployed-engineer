@@ -6,7 +6,7 @@
 
 **Goal.** Make an assignment and its audit entry succeed or fail together, then distinguish a busy database from a duplicate assignment.
 
-[Key idea](#key-idea) · [Worked example](#worked-example) · [Practice](#practice) · [Quiz](#quiz) · [Interview](#interview)
+[Key idea](#key-idea) · [Worked example](#worked-example) · [Field case](#field-case) · [Practice](#practice) · [Quiz](#quiz) · [Interview](#interview)
 
 Use Python 3.10+ with SQLite and a disposable local file. You should recognize a primary key and a query result.
 
@@ -15,6 +15,8 @@ Use Python 3.10+ with SQLite and a disposable local file. You should recognize a
 A ticket office has one seat left. A booking removes it from inventory and adds a passenger to the list. If the passenger record fails, the seat should become available again. That all-or-nothing rule is called **atomicity**.
 
 A **commit** makes the changes permanent. A **rollback** undoes unfinished changes. Group the steps that must stay consistent so the database can make that decision once.
+
+Now let two cashiers read “one seat left” before either has completed a sale. Both could follow the all-or-nothing rule and still sell the same seat if the database permits two bookings. Give each seat on each trip a unique booking key. Even if both screens show availability, only one booking can claim that key. A transaction protects the steps of a sale. The key protects a rule across sales.
 
 ## Scenario
 
@@ -40,6 +42,8 @@ Two database connections, A and B, try to assign ticket 42.
 3. A commits. B can now read the assignment and its matching audit entry.
 
 The stored result is one owner, Mei, with one reason, “shift start”. No partial record from Sam’s failed attempt remains.
+
+Watch where Python catches the error. The `with a` block manages a transaction on connection A. If the audit insert fails and the exception reaches the edge of the block, the connection rolls back the earlier assignment. Catching and suppressing that exception **inside** the block could let the assignment commit by itself. The surrounding `closing(...)` block has a different job. It closes the database connection when the exercise ends.
 
 To try a variation, expand the example, save the Python block as `demo.py` in an empty scratch directory and run `python3 demo.py` there.
 
@@ -98,6 +102,33 @@ Committed owner Mei
 
 Connection B sees the committed pair only after A exits the successful block. The primary key also prevents a second initial assignment later.
 
+## Field case
+
+### A dispatcher saves an old screen after the lock has cleared
+
+Two dispatchers load ticket 42 while Mei owns it. Both see revision 6. At 10:02, Dana transfers it to Inez and commits revision 7. At 10:04, Ali presses Save on the original form to assign Sam. No one holds a write lock now. A simple update by ticket number would overwrite Dana’s decision.
+
+Add a revision column that increases on every change. Send the revision originally read along with the new owner. For this extended schema, Ali would run the following statement.
+
+```sql
+UPDATE assignment
+SET owner = 'Sam', revision = revision + 1
+WHERE ticket = 42 AND revision = 6
+```
+
+Inspect the cursor’s `rowcount` inside the transaction. One changed row permits the matching audit insert. Zero means the row no longer matches. End the attempt without an audit entry claiming success, then reload the ticket. Here Ali sees Inez at revision 7 and must reconsider the transfer.
+
+This approach, called **optimistic concurrency control**, avoids holding a database lock while someone edits a form. It requires a clear path for resolving stale edits.
+
+**Surprise.** The ticket returns to Mei at revision 8 before Ali saves. Would checking only the original owner work?
+
+<details>
+<summary>Compare the two conditions</summary>
+
+An owner check would match Mei again and hide two intervening transfers. Revision 6 still fails to match 8. Show Ali the updated history and request a fresh decision.
+
+</details>
+
 ## Practice
 
 ### 1. Quick check
@@ -136,17 +167,17 @@ Expect a duplicate ticket error and one unchanged audit row. A busy writer might
    - B. The zero timeout prevents waiting for another writer
    - C. The supplied reason is invalid
 
-3. What does the primary key prevent once Mei’s assignment is committed?
-   - A. Adding a second audit message in every case
-   - B. Inserting another initial assignment for ticket 42
-   - C. Reading the ticket through another connection
+3. A form loaded revision 6. Its conditional update completes with zero changed rows. What should the dispatcher see?
+   - A. A successful transfer because no lock error occurred
+   - B. A prompt to reload and review the current state
+   - C. An automatic retry using the newest revision
 
 <details>
 <summary>Answers and explanations</summary>
 
 1. **A** — In this example the connection context manager rolls back when the block exits with an exception.
 2. **B** — A holds the write lock. B is configured to report contention immediately.
-3. **B** — The assignment table permits only one row per ticket. A transfer needs an intentional change to the existing state.
+3. **B** — The original condition did not match a row. Substituting a newer revision without reviewing it could overwrite someone else’s work.
 
 </details>
 
@@ -161,7 +192,7 @@ Take four minutes. A colleague wants to catch the audit exception inside the tra
 ## Sources
 
 - [Python SQLite guide](https://github.com/python/cpython/blob/3.12/Doc/library/sqlite3.rst) documents connection context commit and rollback and the lock timeout.
-- [SQLite lock tests](https://github.com/sqlite/sqlite/blob/master/test/lock.test) demonstrate readers and competing writes on separate connections.
+- [SQLite lock tests](https://github.com/sqlite/sqlite/blob/master/test/lock.test#L154-L199) demonstrate readers and competing writes on separate connections.
 
 ---
 

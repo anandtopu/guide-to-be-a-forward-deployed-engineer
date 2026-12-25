@@ -6,13 +6,15 @@
 
 **Goal.** Predict how long a queue takes to clear and protect urgent work when arrivals exceed capacity.
 
-[Key idea](#key-idea) · [Worked example](#worked-example) · [Practice](#practice) · [Quiz](#quiz) · [Interview](#interview)
+[Key idea](#key-idea) · [Worked example](#worked-example) · [Field case](#field-case) · [Practice](#practice) · [Quiz](#quiz) · [Interview](#interview)
 
 ## Key idea
 
 A queue stores work that has arrived but has yet to finish. The amount waiting is the backlog. Every new arrival uses some of the capacity you hoped to spend clearing it.
 
 A kitchen can finish six lunches per minute. With ten lunches already waiting and four new orders each minute, only two slots remain for old orders. It takes five minutes to clear the backlog even though the kitchen is working at full speed.
+
+Two clocks matter. **Queue wait** is the delay for one item before processing starts. **Drain time** is how long until the whole backlog disappears. In the kitchen above, with newcomers joining at the back, all ten original lunches can finish in under two minutes at a steady six per minute. Five minutes is the time until no backlog remains, including new arrivals. Decide which clock the customer's deadline refers to.
 
 ## Scenario
 
@@ -68,6 +70,25 @@ left after 60s 0
 
 </details>
 
+## Field case
+
+### A queue can drain and still miss a deadline
+
+A parcel hub has 600 routine address checks waiting when 30 express labels arrive together. The carrier closes its manifest in **20 seconds**. Workers complete 15 jobs per second in total. All jobs take equal effort and workers are ready. Nothing else arrives during this test.
+
+A single first-in, first-out queue seems fair. It takes 40 seconds to get through the routine checks and another 2 seconds to finish the labels. A graph showing a falling backlog would look healthy while every express parcel misses the truck.
+
+Reserve capacity for express work. Two completions per second clear 30 labels in 15 seconds. The remaining 13 per second complete 195 routine checks in that time. Let routine jobs use spare express capacity once those labels clear. This gives routine traffic a guaranteed share even when express traffic is sustained.
+
+**Run a tougher shift.** At the start of the next test, 90 express labels have the same deadline. The warehouse requires at least 10 routine completions per second. How would you divide capacity? What if there are 110 labels?
+
+<details>
+<summary>Check the two promises together</summary>
+
+Allocate five per second to express and ten to routine. The 90 labels finish in 18 seconds. At most 100 can finish in 20 seconds with this allocation. For 110, negotiate more capacity or a changed promise before accepting all the work. Retries add demand. Variable job times also require safety margin.
+
+</details>
+
 ## Practice
 
 ### 1. Quick check
@@ -100,10 +121,10 @@ For example, retry five deferred summaries per second alongside 30 new arrivals.
 
 ## Quiz
 
-1. Which rate determines how fast an existing queue shrinks?
-   - A. Completions minus new arrivals, when positive
-   - B. All completions regardless of new arrivals
-   - C. New arrivals plus completed jobs
+1. A worker group finishes 25 jobs per second. New jobs arrive at 15 per second. How long until a backlog of 300 disappears at these steady rates?
+   - A. 12 seconds
+   - B. 20 seconds
+   - C. 30 seconds
 
 2. A rate-limited client retries immediately on every refusal. What is the likely effect?
    - A. More worker capacity per second
@@ -118,7 +139,7 @@ For example, retry five deferred summaries per second alongside 30 new arrivals.
 <details>
 <summary>Answers and explanations</summary>
 
-1. **A** — New work consumes capacity before the total number waiting can fall.
+1. **C** — Only 25 − 15 = 10 completions per second reduce the total backlog. Dividing 300 by 25 ignores the new arrivals.
 2. **C** — Immediate retries add requests while the original bottleneck remains.
 3. **A** — Age reveals prolonged delay even when the server queue looks empty.
 
@@ -134,6 +155,7 @@ In two minutes, earn one point each for correct growth, recovery time, protected
 
 - [RabbitMQ flow control](https://github.com/rabbitmq/rabbitmq-website/blob/main/docs/flow-control.md) explains slowing publishers when queues fall behind.
 - [MDN on HTTP 429](https://github.com/mdn/content/blob/main/files/en-us/web/http/reference/status/429/index.md) illustrates signaling a retry delay to rate-limited clients.
+- [Kubernetes priority levels and queuing](https://github.com/kubernetes/website/blob/main/content/en/docs/concepts/cluster-administration/flow-control.md#priority-levels) illustrates workload isolation and lending spare capacity. The parcel rates are teaching assumptions.
 
 ---
 

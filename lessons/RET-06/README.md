@@ -6,7 +6,7 @@
 
 **Goal.** Turn a question into a bounded read-only report and ask for clarification when a metric is ambiguous.
 
-[Key idea](#key-idea) · [Worked example](#worked-example) · [Practice](#practice) · [Quiz](#quiz) · [Interview](#interview)
+[Key idea](#key-idea) · [Worked example](#worked-example) · [Field case](#field-case) · [Practice](#practice) · [Quiz](#quiz) · [Interview](#interview)
 
 Know SQL grouping, row limits and access control. Use Python 3.10+ offline.
 
@@ -33,6 +33,15 @@ flowchart LR
 ```
 
 The exercise uses an exact phrase map. A model could propose an intent, but the service still selects SQL. Never execute arbitrary proposed SQL with the database owner's privileges.
+
+Read the report query in the order that matters for the result.
+
+1. Start with the records visible through the clinic’s reporting view.
+2. Use `WHERE` to restrict the input rows when the question specifies a state.
+3. Use `GROUP BY` to put matching team names together. `COUNT(*)` counts the rows in each group. Without grouping it counts the entire filtered set.
+4. Sort the summaries, then use `LIMIT` to cap the output.
+
+A limit of two can still require scanning many rows. Set a time budget as well. The SQLite demo relies on the fixed query list to prevent reads from the underlying table. Read-only mode alone would still allow such a read.
 
 ## Worked example
 
@@ -89,6 +98,30 @@ our average which metric and period?
 
 </details>
 
+## Field case
+
+### Count cases when one case has many notes
+
+A clinic manager asks for open cases with their most recent note. The assistant joins the case table to the notes table and reports three open cases. Inspect this fictional data after applying the clinic’s access policy.
+
+| Open case | Matching notes in time order |
+| --- | --- |
+| A17 | N1, N2, N3 |
+| A18 | None |
+
+The **grain** of a table is what one row represents. Before the join, one row represents a case. An inner join emits one row for every matching pair, so A17 appears three times and A18 vanishes. Counting distinct case IDs after this join still gives only one.
+
+Start from the two visible open cases. Select the newest authorized note per case, using note ID to break timestamp ties. Then use a left join, which keeps every case even when a note is missing. Join on clinic and case ID together. The output is A17 with N3 and A18 with a missing note. If the request needs only a count, skip the notes table entirely.
+
+**Change the metric.** The manager wants the share of open cases with at least one visible note. What numerator and denominator should the report use?
+
+<details>
+<summary>Verify the report by hand</summary>
+
+One of two cases has a note, or 50%. After the left join to the latest note, count nonempty note IDs for the numerator and all case rows for the denominator. For zero open cases show “no cases” instead of dividing by zero.
+
+</details>
+
 ## Practice
 
 ### 1. Quick check
@@ -123,10 +156,10 @@ Use the same grouped query with `LIMIT 2 OFFSET 2` to see ward with one case. As
    - B. It prevents writes but may still allow reads across clinics.
    - C. It prevents sorting by clinic.
 
-2. The report returns at most two groups. What work can still be large?
-   - A. Counting records across all matching groups
-   - B. Formatting two output rows
-   - C. Reading the two group names aloud
+2. Two open cases have four and zero notes respectively. An inner join to notes returns four rows. How many distinct cases would that joined result count?
+   - A. One
+   - B. Two
+   - C. Four
 
 3. A user asks for “our average” without a metric. Which action is safest?
    - A. Choose average waiting time because it is common.
@@ -137,7 +170,7 @@ Use the same grouped query with `LIMIT 2 OFFSET 2` to see ward with one case. As
 <summary>Answers and explanations</summary>
 
 1. **B** — Write restrictions and row visibility address different risks.
-2. **A** — The database may scan and aggregate many records before applying the limit.
+2. **A** — Only the case with matches survives an inner join. Counting distinct IDs cannot recover a case removed by the join.
 3. **B** — A valid calculation needs a defined quantity and population.
 
 </details>
@@ -156,8 +189,9 @@ Reporting operations should enforce read-only roles and query deadlines. This de
 
 ## Sources
 
-- [Python SQLite guide](https://github.com/python/cpython/blob/3.12/Doc/library/sqlite3.rst) documents parameter binding and read-only database connections.
+- [Python SQLite guide](https://github.com/python/cpython/blob/3.12/Doc/library/sqlite3.rst#L2015-L2045) documents parameter binding and read-only database connections.
 - [PostgreSQL row security](https://github.com/postgres/postgres/blob/master/doc/src/sgml/ddl.sgml) explains how policies restrict which rows a role can see.
+- [PostgreSQL join semantics](https://github.com/postgres/postgres/blob/master/doc/src/sgml/queries.sgml#L289-L307) explains how a left join keeps rows without matching notes.
 
 ---
 

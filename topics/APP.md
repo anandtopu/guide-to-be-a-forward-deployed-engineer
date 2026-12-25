@@ -14,11 +14,15 @@ Prove that a newly started service can retrieve a record it previously acknowled
 
 APP-01 · 35 min · [Worked example](../lessons/APP-01/README.md#worked-example) · [Practice](../lessons/APP-01/README.md#practice) · [Quiz](../lessons/APP-01/README.md#quiz)
 
+[Field case · A repair saved twice after a kiosk lost Wi-Fi](../lessons/APP-01/README.md#field-case)
+
 ### 2. [Frontend state and accessible interaction](../lessons/APP-02/README.md)
 
 Test whether a keyboard user can recover from an error, complete an assignment and receive confirmation.
 
 APP-02 · 30 min · [Worked example](../lessons/APP-02/README.md#worked-example) · [Practice](../lessons/APP-02/README.md#practice) · [Quiz](../lessons/APP-02/README.md#quiz)
+
+[Field case · A failed pickup booking that looks like a bad address](../lessons/APP-02/README.md#field-case)
 
 ### 3. [Concurrent edits and optimistic UI](../lessons/APP-03/README.md)
 
@@ -26,11 +30,15 @@ Reject an edit based on an old version and let the operator recover their work.
 
 APP-03 · 35 min · [Worked example](../lessons/APP-03/README.md#worked-example) · [Practice](../lessons/APP-03/README.md#practice) · [Quiz](../lessons/APP-03/README.md#quiz)
 
+[Field case · Two harmless edits overbook a loading bay](../lessons/APP-03/README.md#field-case)
+
 ### 4. [Streaming and cancellation](../lessons/APP-04/README.md)
 
 Prevent late text and completion events from a cancelled request from changing the next answer.
 
 APP-04 · 30 min · [Worked example](../lessons/APP-04/README.md#worked-example) · [Practice](../lessons/APP-04/README.md#practice) · [Quiz](../lessons/APP-04/README.md#quiz)
+
+[Field case · A train status board reconnects halfway through an update](../lessons/APP-04/README.md#field-case)
 
 ## Try it without notes
 

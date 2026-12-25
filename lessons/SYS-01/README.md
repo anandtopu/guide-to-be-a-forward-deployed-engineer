@@ -6,13 +6,15 @@
 
 **Goal.** Estimate peak request rate and storage from a workload, then identify which promises need a load test.
 
-[Key idea](#key-idea) · [Worked example](#worked-example) · [Practice](#practice) · [Quiz](#quiz) · [Interview](#interview)
+[Key idea](#key-idea) · [Worked example](#worked-example) · [Field case](#field-case) · [Practice](#practice) · [Quiz](#quiz) · [Interview](#interview)
 
 ## Key idea
 
 Processing capacity depends on how quickly work arrives. Storage depends on how much data accumulates and how long it stays. Always put units beside your estimates.
 
 A school collects 600 forms in ten minutes. That averages one form per second. If 120 arrive in the last ten seconds, that burst averages twelve per second. The school still stores 600 forms. To check speed during the rush, measure even the slower responses, often called tail latency.
+
+A useful estimate has a numerator, a time window and a unit of work. One request carrying 100 events costs one connection but may still produce 100 database writes. Quote both rates. To describe slow requests, sort the observed durations. Under the nearest-rank convention, the 95th percentile of 100 requests is the 95th duration in that order. The average can look good even when those last few requests cause people to retry.
 
 ## Scenario
 
@@ -63,6 +65,27 @@ print(f"{rate:g} requests/s, {size / 1e9:.3f} GB")
 
 </details>
 
+## Field case
+
+### How many scanners can one depot bring online?
+
+A distribution company is opening 40 depots. Each has 30 handheld scanners that upload once every 10 seconds. A request occupies one connection to the inventory service for an average of 250 ms. The shared connection pool has 50 slots.
+
+**First estimate the work in progress.** If uploads are evenly spread, 1,200 scanners produce 120 requests per second. In a steady system, average work in progress equals throughput multiplied by average time in the system. Here a connection stays occupied for 0.25 seconds, so the expected number busy is `120 × 0.25 = 30`. That average appears comfortable.
+
+**Now observe a restart.** All scanners were set up with the same clock. They send within one second. Even if every call takes exactly 250 ms, the pool can finish only `50 × 4 = 200` requests in that second. At least 1,000 are unfinished. Averages conceal a queue long enough for clients to time out.
+
+Spread uploads across the interval with a stable per-device offset. Replay both schedules in a test and record connection wait separately from processing time.
+
+**Make the release decision.** The vendor now takes 500 ms on average. Is staggering enough?
+
+<details>
+<summary>Check the capacity limit</summary>
+
+At 120 requests per second, the steady workload needs 60 busy connections on average. With 50 slots, throughput at that service time is about 100 per second. The queue grows even with perfect spacing. Agree on a lower upload rate or more upstream capacity and retest before adding depots.
+
+</details>
+
 ## Practice
 
 ### 1. Quick check
@@ -93,10 +116,10 @@ Expect four requests per second at twenty events per second, assuming evenly fil
 
 ## Quiz
 
-1. A source sends 3,600 events evenly over an hour. What average rate belongs in the estimate?
-   - A. 60 events per second
-   - B. 3,600 events per second
-   - C. 1 event per second
+1. A batch of 100 scanners each sends one update every 5 seconds. If sends are evenly spaced and each occupies a connection for 0.2 seconds, how many connections are busy on average?
+   - A. 4
+   - B. 20
+   - C. 100
 
 2. What do you need to convert peak event rate into peak request rate?
    - A. How events are batched during the peak
@@ -111,7 +134,7 @@ Expect four requests per second at twenty events per second, assuming evenly fil
 <details>
 <summary>Answers and explanations</summary>
 
-1. **C** — An hour contains 3,600 seconds.
+1. **A** — The rate is 100 / 5 = 20 updates per second. Multiplying by 0.2 seconds gives four busy connections on average. A synchronized burst could require more.
 2. **A** — One request may carry several events, and the batch size may change during a rush.
 3. **C** — A timed replay tests behavior when requests compete for service.
 
@@ -127,6 +150,7 @@ In 90 seconds, answer “Will one server handle this?” Give one point each for
 
 - [System Design Primer](https://github.com/donnemartin/system-design-primer/blob/master/README.md) frames request rates and rough estimates in design interviews.
 - [Digital Services Playbook, Play 9](https://github.com/usds/playbook/blob/gh-pages/_plays/09.md) asks how hosting adapts to demand spikes.
+- [Kubernetes API Priority and Fairness](https://github.com/kubernetes/website/blob/main/content/en/docs/concepts/cluster-administration/flow-control.md#seats-occupied-by-a-request) illustrates how a real API accounts for occupied capacity. The scanner model assumes one slot per request.
 
 ---
 

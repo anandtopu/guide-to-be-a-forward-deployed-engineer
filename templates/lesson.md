@@ -6,7 +6,7 @@ TODO Link the guide home and topic page, then give the lesson number within the 
 
 **Goal.** TODO Describe one thing the learner will be able to do.
 
-[Key idea](#key-idea) · [Worked example](#worked-example) · [Practice](#practice) · [Quiz](#quiz) · [Interview](#interview)
+[Key idea](#key-idea) · [Worked example](#worked-example) · [Field case](#field-case) · [Practice](#practice) · [Quiz](#quiz) · [Interview](#interview)
 
 ## Key idea
 
@@ -43,6 +43,19 @@ From the repository root, run `python3 tools/example.py {{ID}}`.
 ```text
 TODO Exact printed output
 ```
+
+</details>
+
+## Field case
+
+### TODO Give a concrete customer problem a short plain-text title
+
+TODO Show a second situation with realistic synthetic inputs. Explain the mechanism, walk through the evidence and show the cost of a reasonable alternative. Change one constraint and ask for a decision the learner can justify in about five minutes.
+
+<details>
+<summary>TODO Name the decision to check</summary>
+
+TODO Show how the changed constraint affects the answer and how a customer could check the result.
 
 </details>
 

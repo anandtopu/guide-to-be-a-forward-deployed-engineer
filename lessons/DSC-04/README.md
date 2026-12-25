@@ -6,13 +6,15 @@
 
 **Goal.** Calculate monthly hours saved after review work and test whether a different assumption changes your recommendation.
 
-[Key idea](#key-idea) · [Worked example](#worked-example) · [Practice](#practice) · [Quiz](#quiz) · [Interview](#interview)
+[Key idea](#key-idea) · [Worked example](#worked-example) · [Field case](#field-case) · [Practice](#practice) · [Quiz](#quiz) · [Interview](#interview)
 
 ## Key idea
 
 **Adoption** is the share of eligible work that actually uses a change. If a shortcut saves two minutes and only 30 of 100 requests use it, you save one hour. Counting all 100 would predict more than three hours.
 
 Use this formula on paper. **Hours saved = cases using the change × minutes saved per case ÷ 60.** Include time spent checking or correcting the new output.
+
+Check the units before comparing proposals. A tool that saves four minutes on each of 100 eligible cases at 25% adoption releases 100 minutes. A smaller improvement of two minutes at 75% adoption releases 150 minutes. The second proposal wins on time. Ask why people might skip the first tool. If only easy cases can use it, measure the time saved on those easy cases before multiplying. A saving measured on difficult cases may never materialize.
 
 ## Scenario
 
@@ -70,6 +72,32 @@ model 15.0 45.0
 
 </details>
 
+## Field case
+
+### The monthly saving disappears on the night shift
+
+A fulfillment lead wants to shorten a returns form at two warehouses. Both save two minutes whenever someone uses it. If the item code is missing, the next shift spends eight minutes calling the sender. The following estimates come from a fictional rehearsal.
+
+| Warehouse | Eligible returns | Use shorter form | Need a callback among users |
+| --- | ---: | ---: | ---: |
+| Day | 800 | 75% | 5% |
+| Night | 400 | 50% | 35% |
+
+Calculate each site separately. At Day, 600 uses save 1,200 minutes. Thirty callbacks consume 240 minutes, leaving 960 minutes or **16 hours**. At Night, 200 uses save 400 minutes. Seventy callbacks consume 560 minutes. Night takes **160 extra minutes**.
+
+The combined gain of 800 minutes hides a loss for the team with fewer staff. Ask the night supervisor where the code comes from. Making the field mandatory could prevent repeat calls while slowing every submission.
+
+**Decision note.** “Trial the shorter form at Day. Measure callbacks through the following shift. Keep the existing form at Night until we test code capture.”
+
+**The night lead offers a scanner.** It reduces callbacks to 10% but adds 30 seconds per shortened form. Recalculate Night’s gain for 200 uses.
+
+<details>
+<summary>Account for every scanner use</summary>
+
+The 200 scans cost 100 minutes. Twenty callbacks cost 160 minutes. Subtract both from 400 to get 140 minutes saved. Check equipment cost and scanner availability before treating those minutes as a purchase recommendation.
+
+</details>
+
 ## Practice
 
 ### 1. Find the break-even point
@@ -110,17 +138,17 @@ The model saves one minute per adopted case, giving five or fifteen hours. Try t
    - B. Zero
    - C. Twelve
 
-3. A form saves two minutes up front but triggers three extra minutes of follow-up per use. What changed?
-   - A. There is no change in total work
-   - B. The team still saves two minutes
-   - C. Each use adds one minute of work
+3. A team uses a new form 120 times. Each use saves two staff minutes. Thirty cases need six extra minutes of follow-up each. How much staff time does the change release in total?
+   - A. Four hours
+   - B. Three hours
+   - C. One hour
 
 <details>
 <summary>Answers and explanations</summary>
 
 1. **C** — 300 uses times two minutes is 600 minutes, or ten hours.
 2. **B** — Customer waiting and active labor have different clocks. Measure each separately.
-3. **C** — Three extra minutes more than consume the two saved. Include the downstream cost.
+3. **C** — Initial savings are 120 × 2 = 240 minutes. Follow-up consumes 30 × 6 = 180 minutes. The difference is 60 minutes across the team.
 
 </details>
 
@@ -132,8 +160,8 @@ Take 90 seconds to defend the estimate. Award one point each for a fixed workloa
 
 ## Sources
 
-- [Vergadia’s readout](https://github.com/priyankavergadia/fde-cookbook/blob/main/03-soft-skills/templates/readout.md) connects a measured change to a business decision.
-- [Digital Services Playbook, Play 12](https://github.com/usds/playbook/blob/gh-pages/_plays/12.md) explains why usage and service performance both matter.
+- [Vergadia’s readout](https://github.com/priyankavergadia/fde-cookbook/blob/main/03-soft-skills/templates/readout.md#L5-L10) connects a measured change to a business decision.
+- [Digital Services Playbook, Play 12](https://github.com/usds/playbook/blob/gh-pages/_plays/12.md#key-questions) explains why usage and service performance both matter.
 
 ---
 

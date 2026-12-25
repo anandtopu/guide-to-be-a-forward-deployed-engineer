@@ -6,13 +6,15 @@
 
 **Goal.** Locate an overloaded database partition and explain which updates could be missing after switching to a replica.
 
-[Key idea](#key-idea) · [Worked example](#worked-example) · [Practice](#practice) · [Quiz](#quiz) · [Interview](#interview)
+[Key idea](#key-idea) · [Worked example](#worked-example) · [Field case](#field-case) · [Practice](#practice) · [Quiz](#quiz) · [Interview](#interview)
 
 ## Key idea
 
 Partitioning divides records between storage locations. Replication makes additional copies. These solve different problems. One spreads work across locations, while the other gives you another place to read or recover data.
 
 Imagine two service counters divided by surname. When most visitors have names starting with A, the second counter can sit idle. Printing a second copy of the first counter’s register helps recover it if damaged. It does nothing by itself to redistribute visitors.
+
+A **partition key** chooses which group of records a request will reach. Grouping by customer makes it cheap to list one customer's orders. A single very busy customer can then saturate one partition. Distributing by order ID spreads that load but a customer-wide report may need to query multiple partitions and combine the results. Draw the most frequent read and the largest write burst before choosing a key.
 
 ## Scenario
 
@@ -70,6 +72,31 @@ version gap 1
 
 </details>
 
+## Field case
+
+### A reservation vanishes after the confirmation screen
+
+A travel desk writes seat reservations to a primary database. A nearby replica serves the booking history. A **replication position** identifies how far through the ordered change log a server has progressed. Receiving a change and applying it to the readable state are distinct steps.
+
+| Time | Primary committed through | Replica received through | Replica applied through |
+| --- | --- | --- | --- |
+| 09:10:00 | 810 | 810 | 810 |
+| 09:10:01 | 811, seat 14B | 811 | 810 |
+| 09:10:03 | 811 | 811 | 811 |
+
+At 09:10:01 a fresh query on the replica can still report no booking. A customer may click Reserve again. A **read-your-writes** guarantee means that after a successful save the same customer can see that change on their next read.
+
+A simple implementation routes the confirmation lookup to the primary. A more selective one carries a position from the write and reads from a replica only after it has replayed that position on the same history. Set a short wait limit and fall back to the primary if necessary.
+
+**Policy review.** The database now waits for a standby to store each log record durably. Does that alone fix the screen?
+
+<details>
+<summary>Separate durability from visibility</summary>
+
+No. Stored log entries can still be waiting for replay. Waiting for application on a designated synchronous standby can make a fresh read there work, at the cost of slower writes. An unrelated asynchronous replica could still lag. Test the actual routing path.
+
+</details>
+
 ## Practice
 
 ### 1. Quick check
@@ -107,10 +134,10 @@ A safe move also needs an ownership handoff. Keep the old routing until copied r
    - B. One writer may exceed its own limit
    - C. The peak rate must equal the average
 
-2. Which change helps a buyer see an order immediately after submitting it?
-   - A. Read from the writer that committed it while it remains healthy
-   - B. Read from any replica chosen at random
-   - C. Add another asynchronous replica and always read from it
+2. The primary has committed position 42. A standby has stored position 42 but applied only through 41. Which route guarantees the new order is visible now, assuming a fresh transaction and no subsequent writes?
+   - A. Read from the primary
+   - B. Read from the standby because it stored 42
+   - C. Choose either server at random
 
 3. What is risky about promoting a lagging replica?
    - A. Every account automatically moves to it
@@ -121,7 +148,7 @@ A safe move also needs an ownership handoff. Keep the old routing until copied r
 <summary>Answers and explanations</summary>
 
 1. **B** — The placement of writes determines each writer’s load.
-2. **A** — An asynchronous copy might still be missing the committed order.
+2. **A** — Durable storage of the change log and visibility in a query occur at different stages. The primary already exposes the committed change.
 3. **B** — An update confirmed by the old writer may never have reached the promoted copy.
 
 </details>
@@ -136,6 +163,7 @@ In two minutes, score one point each for locating the overloaded shard, explaini
 
 - [System Design Primer on sharding](https://github.com/donnemartin/system-design-primer/blob/master/README.md#sharding) describes placement across databases.
 - [PostgreSQL high availability](https://github.com/postgres/postgres/blob/master/doc/src/sgml/high-availability.sgml) explains standby reads and asynchronous replication trade-offs.
+- [PostgreSQL synchronous_commit settings](https://github.com/postgres/postgres/blob/master/doc/src/sgml/config.sgml) distinguish durable receipt from remote_apply on configured synchronous standbys.
 
 ---
 

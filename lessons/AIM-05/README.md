@@ -6,7 +6,7 @@
 
 **Goal.** Keep a customer's latest correction in a short prompt and ask for clarification when trusted evidence is missing.
 
-[Key idea](#key-idea) · [Worked example](#worked-example) · [Practice](#practice) · [Quiz](#quiz) · [Interview](#interview)
+[Key idea](#key-idea) · [Worked example](#worked-example) · [Field case](#field-case) · [Practice](#practice) · [Quiz](#quiz) · [Interview](#interview)
 
 Know extraction contracts and conversation turns. Use Python 3.10+ offline.
 
@@ -33,6 +33,10 @@ flowchart LR
 ```
 
 The answer uses only a verified timetable. Labels help distinguish sources, but the program enforces which record may supply the time. Pasted content never sets the active route.
+
+Separate **intent** from **evidence** when two messages disagree. A dispatcher can change which city they want. Only the timetable can establish a departure time. Updating the city therefore invalidates any departure time chosen for the previous city.
+
+Build the request from the required pieces first. If a correction names Leeds, use Leeds as the lookup key even if York appears ten times in the history. If a required piece is missing, use a fallback. If all required pieces fit, consider optional notes one at a time and keep each whole so a cut cannot remove a qualifier like “except Sundays”.
 
 ## Worked example
 
@@ -82,6 +86,35 @@ confirm schedule
 
 </details>
 
+## Field case
+
+### A short history can split a tool exchange
+
+A timetable assistant runs a lookup and stores its result separately. A **turn** here starts with a user message and includes the calls, results and final answer that follow it. A call ID connects one request to its result.
+
+Inspect this fictional session in storage order.
+
+| Item | Content |
+| --- | --- |
+| 1 | User requests York |
+| 2 | Assistant calls timetable, ID 41, York |
+| 3 | Tool returns 08:10 for ID 41 |
+| 4 | Assistant answers York 08:10 |
+| 5 | User changes destination to Leeds |
+
+A limit of three items retrieves 3, 4 and 5. The call that explains item 3 is missing. Some APIs reject incomplete exchanges. Even if accepted, an isolated time could be mistaken for evidence about Leeds.
+
+Keep item 5, drop the incomplete older turn and look up Leeds under a fresh ID. Preserve the rule requiring a verified timetable outside this history limit. A new lookup costs time, but links the answer to the corrected destination.
+
+**Change item 5.** The user now writes “How about one hour later?” The timetable requires a city and a reference time. Can the same trimming rule safely answer?
+
+<details>
+<summary>Recover the missing reference</summary>
+
+Item 5 alone has neither field. Recover the complete previous turn from this user’s session if authorized and within budget. Confirm that York 08:10 was the reference, then check departures from 09:10. Otherwise ask the user to supply the missing details.
+
+</details>
+
 ## Practice
 
 ### 1. Quick check
@@ -111,10 +144,10 @@ The oldest message omits the Leeds correction. Without a verified Leeds time, `p
 
 ## Quiz
 
-1. A prompt is too long. What should you trim first?
-   - A. The latest user correction
-   - B. The verified departure time
-   - C. An unrelated historical exchange
+1. A history limit leaves a timetable result without the call that identified its city. The user has since changed the destination. What should you do?
+   - A. Associate the result with the latest city.
+   - B. Drop the partial exchange and look up the corrected destination.
+   - C. Trust the old result because it came from a verified tool.
 
 2. The note states a departure time but the verified schedule is empty. What should the assistant do?
    - A. Ask for a verified schedule.
@@ -129,7 +162,7 @@ The oldest message omits the Leeds correction. Without a verified Leeds time, `p
 <details>
 <summary>Answers and explanations</summary>
 
-1. **C** — The latest correction fixes the destination. The verified time supports the reply. Old unrelated text can go.
+1. **B** — An authoritative time can still belong to a different journey. The new lookup ties the result to the current request.
 2. **A** — A spare token budget cannot make a note authoritative.
 3. **A** — Even without optional content the request needs eleven units.
 
@@ -149,7 +182,7 @@ Dispatch should verify timetable freshness and unresolved destinations. Engineer
 
 ## Sources
 
-- [OpenAI Agents sessions](https://github.com/openai/openai-agents-python/blob/main/docs/sessions/index.md) describes which conversation history survives across turns.
+- [OpenAI Agents sessions](https://github.com/openai/openai-agents-python/blob/main/docs/sessions/index.md#limiting-retrieved-history) shows how an item limit can split a turn and how to skip a partial turn.
 - [OpenAI tiktoken](https://github.com/openai/tiktoken/blob/main/README.md) demonstrates choosing the correct encoding for token counts.
 
 ---

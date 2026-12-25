@@ -6,7 +6,7 @@
 
 **Goal.** Convert records from two vendor formats, hold uncertain data for review and reconcile the outcome with the input count.
 
-[Key idea](#key-idea) · [Worked example](#worked-example) · [Practice](#practice) · [Quiz](#quiz) · [Interview](#interview)
+[Key idea](#key-idea) · [Worked example](#worked-example) · [Field case](#field-case) · [Practice](#practice) · [Quiz](#quiz) · [Interview](#interview)
 
 Use Python 3.10+ dictionaries, exceptions and counters. All vendor records are synthetic.
 
@@ -15,6 +15,8 @@ Use Python 3.10+ dictionaries, exceptions and counters. All vendor records are s
 A grocery supplier formerly reported each price in cents. Its new file says “price 300” and omits the currency unit. The same digits could represent three dollars or three hundred. A guess can create a costly billing error.
 
 A **schema** describes what fields mean and which values they accept. A version identifies a specific agreement. Preserve ambiguous records in a separate review area, often called **quarantine**, so someone can correct and replay them.
+
+When a file changes, check **compatibility** by asking whether the old reader would still reach the right decision. Adding an optional delivery note might be safe if the reader ignores unfamiliar fields. Changing the meaning of an existing number can be dangerous even when the file parses perfectly. Ask the producer to label the version explicitly, then translate each supported version into one internal format before applying billing rules.
 
 ## Scenario
 
@@ -46,6 +48,8 @@ Profile a seven-row shipment file before adding anything to billing. Each reject
 | F | No weight | Hold for a measurement. |
 
 Two accepted plus five held accounts for all seven rows. The sample assumes IDs and versions exist and requires positive integer amounts. A real review queue should also retain a restricted reference to each original row.
+
+The example makes two passes. First it counts occurrences of each ID across the entire file. Only then does it decide which rows can load. Imagine accepting the first C immediately. The next C would reveal a conflict after an invoice might already exist. With two passes both rows encounter a count of two and go to review. For a file too large to hold in memory, stage the rows in a table and group by ID there.
 
 To try a variation, expand the example, save the Python block as `demo.py` in an empty scratch directory and run `python3 demo.py` there.
 
@@ -102,6 +106,31 @@ print(len(accepted), "accepted", dict(held))
 
 </details>
 
+## Field case
+
+### A supplier migration passes every row check and still bills too much
+
+Before switching the billing feed, ask the supplier to export the same three shipments in both versions. Process the new version in **shadow mode**. It produces comparison results while the existing feed remains the only one allowed to issue invoices.
+
+| Shipment | Old grams | New weight and unit | New grams |
+| --- | ---: | --- | ---: |
+| S1 | 500 | 500 g | 500 |
+| S2 | 2000 | 2 kg | 2000 |
+| S3 | 750 | 750 kg | 750000 |
+
+All identifiers match. Every new amount is a positive integer and every unit belongs to the allowed list. Yet the original total is 3,250 grams and the new total is 752,500 grams. Subtracting gives 749,250 extra grams, all attributable to S3.
+
+Keep the old feed active while the supplier checks S3 against the scale record. Dividing every kilogram amount by a thousand to compensate would also corrupt S2. Save the corrected pair as a regression case and repeat the comparison before switching feeds.
+
+**A subtler failure.** The next file reports S1 as 750 g and S3 as 500 g, leaving S2 correct. Does matching the total authorize rollout?
+
+<details>
+<summary>Reconcile at invoice level</summary>
+
+The total is 3,250 grams again, yet S1 gained 250 grams and S3 lost 250. Compare normalized weights per shipment and check for missing or extra IDs. The two errors may affect different customers.
+
+</details>
+
 ## Practice
 
 ### 1. Quick check
@@ -137,10 +166,10 @@ For H, catch `(KeyError, TypeError, ValueError)` around `datetime.fromisoformat(
    - B. All new files look like version 2
    - C. Earlier shipments were heavy
 
-2. Why count rejected rows by one primary reason in this exercise?
-   - A. It eliminates the need to log a source row position
-   - B. It proves rows cannot contain more than one error
-   - C. It lets accepted and held totals add up to exactly the number received
+2. Both versions contain the same IDs, row count and total weight. Which check detects weights exchanged between two shipments?
+   - A. Count rows with missing units
+   - B. Compare normalized grams for each shipment ID
+   - C. Compare the average weight across the batch
 
 3. A timestamp is valid except for a missing offset. What should this importer do?
    - A. Remove the time and keep the date
@@ -151,7 +180,7 @@ For H, catch `(KeyError, TypeError, ValueError)` around `datetime.fromisoformat(
 <summary>Answers and explanations</summary>
 
 1. **A** — The format must establish what the number measures before conversion.
-2. **C** — Counting one outcome per input makes missing or double-counted records easier to detect.
+2. **B** — Two opposite changes cancel out in a total and average. A comparison keyed by shipment reveals both differences.
 3. **C** — A local clock reading without the source offset cannot identify the correct UTC instant under this contract.
 
 </details>
@@ -166,7 +195,7 @@ Take three minutes. Score one each for avoiding guessed units, holding both dupl
 
 ## Sources
 
-- [JSON Schema validation vocabulary](https://github.com/json-schema-org/json-schema-spec/blob/main/specs/jsonschema-validation.md) defines required properties for versioned contracts.
+- [JSON Schema validation vocabulary](https://github.com/json-schema-org/json-schema-spec/blob/main/specs/jsonschema-validation.md#L284-L305) defines required properties for versioned contracts.
 - [Python datetime](https://github.com/python/cpython/blob/3.12/Doc/library/datetime.rst) explains how offset-aware timestamps convert to UTC.
 
 ---

@@ -6,7 +6,7 @@
 
 **Goal.** Choose between updating the evidence, improving examples and training a model, then test for regressions.
 
-[Key idea](#key-idea) · [Worked example](#worked-example) · [Practice](#practice) · [Quiz](#quiz) · [Interview](#interview)
+[Key idea](#key-idea) · [Worked example](#worked-example) · [Field case](#field-case) · [Practice](#practice) · [Quiz](#quiz) · [Interview](#interview)
 
 Know extraction contracts and held-out evaluation. Use Python 3.10+ offline.
 
@@ -15,6 +15,8 @@ Know extraction contracts and held-out evaluation. Use Python 3.10+ offline.
 Model adaptation changes how a model responds. Before spending money on training, separate a missing fact from a recurring mistake in applying a known rule. A **regression** is a case that used to pass and now fails.
 
 A library assistant gives last month's closing time. Supply the current calendar first. If the time is correct but users need it in a 24-hour format, show a conversion example and validate the result. Those two errors call for different fixes.
+
+**Fine-tuning** updates model parameters from examples of desired behavior. A common approach called LoRA freezes the existing weights and learns a smaller adjustment in selected layers, reducing the number of trainable parameters. Both approaches encode patterns from a particular training set. For a changing policy, retrieving the approved version at request time lets the team update a document and verify its date without retraining.
 
 ## Scenario
 
@@ -76,6 +78,32 @@ setup dollars 92
 
 </details>
 
+## Field case
+
+### Which labeling mistakes are worth training on?
+
+A facilities team routes maintenance notes into trades. In a development sample, “water under the electrical panel” goes to plumbing. The handbook reserves this combination for urgent electrical review. Two labelers disagree because one follows the symptom and the other follows the risk.
+
+A **supervised example** pairs the text available at decision time with the desired response. Agree on the rule with the duty engineer before creating examples. Keep the same work order and its follow-up messages in one data split. Otherwise a model could see a near copy of the test case during training.
+
+Compare two frozen candidates on 200 separate, previously unseen jobs. Twenty require urgent review.
+
+| Candidate | Correct routes | Urgent jobs missed |
+| --- | --- | --- |
+| Prompt with worked examples | 180 | 1 |
+| Fine-tuned model | 189 | 3 |
+
+Overall accuracy improves from 90% to 94.5%. Urgent recall, the fraction of true emergencies caught, falls from 19/20 to 17/20. The team requires no increase in urgent misses on this set. Keep manual review and examine the disagreements before expanding.
+
+**Investigate a suspicious score.** A proposed training export includes a field named `final_trade`, filled in after the technician closes the job. Where can you use it?
+
+<details>
+<summary>Identify the information available at prediction time</summary>
+
+Use it as evidence when preparing reviewed target labels, subject to the agreed urgency rule. Exclude it from the input. Evaluate with exactly the fields that exist when a new job arrives. Reserve fresh cases for the next release decision after tuning on these errors.
+
+</details>
+
 ## Practice
 
 ### 1. Quick check
@@ -105,10 +133,10 @@ Total estimated spend is $112. The original hold decision stands because a previ
 
 ## Quiz
 
-1. A warranty rule changes every day. Which intervention most directly improves freshness?
-   - A. Retraining on last quarter's examples
-   - B. Compressing model weights
-   - C. Retrieving the current approved revision
+1. A model learns from work orders that include the trade assigned after each job closed. Which evaluation most closely resembles routing a new order?
+   - A. Include the final trade in the input because it is accurate
+   - B. Test on unseen jobs with only intake fields and use reviewed outcomes as labels
+   - C. Test on an earlier message from each training order
 
 2. Why reserve entire product families for evaluation?
    - A. It tests whether the behavior transfers beyond families seen during training.
@@ -123,7 +151,7 @@ Total estimated spend is $112. The original hold decision stands because a previ
 <details>
 <summary>Answers and explanations</summary>
 
-1. **C** — The source can change independently of model training. Verify which revision reached the model.
+1. **B** — Only intake fields are available at prediction time. Keeping related messages together also reduces leakage between training and evaluation.
 2. **A** — Similar examples from one family can otherwise make memorization look like generalization.
 3. **A** — The policy protects individual correct facts as well as the total.
 

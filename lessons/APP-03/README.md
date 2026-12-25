@@ -6,13 +6,15 @@
 
 **Goal.** Reject an edit based on an old version and let the operator recover their work.
 
-[Key idea](#key-idea) · [Worked example](#worked-example) · [Practice](#practice) · [Quiz](#quiz) · [Interview](#interview)
+[Key idea](#key-idea) · [Worked example](#worked-example) · [Field case](#field-case) · [Practice](#practice) · [Quiz](#quiz) · [Interview](#interview)
 
 ## Key idea
 
 When two people read the same record, the second person to save may be unaware of the first edit. A version check lets the service spot this conflict before it writes.
 
 Two planners open a rota at revision 6. One changes Tuesday and saves revision 7. The second edits Friday. Saving the entire old rota would undo Tuesday. Reapplying the Friday change after reviewing revision 7 can preserve both decisions.
+
+A **lost update** is a successful change erased by a later save based on stale data. In an optimistic design you let people edit in parallel and settle conflicts at save time. A database lock instead makes competing writes wait while a short transaction finishes. Holding a lock while a person considers a form can block everyone else for minutes. Prefer a short check at submission when collisions are uncommon and users can resolve them.
 
 ## Scenario
 
@@ -87,6 +89,32 @@ db.close()
 
 </details>
 
+## Field case
+
+### Two harmless edits overbook a loading bay
+
+A bay can take 12 pallets. Both planners open booking B8 at revision 9. One changes the number of trucks. The other edits pallets per truck. The controls are different, so the product manager suggests merging the changes automatically.
+
+| Version | Trucks | Pallets per truck | Space required |
+| --- | --- | --- | --- |
+| Original | 2 | 4 | 8 |
+| First planner's save | 3 | 4 | 12 |
+| Second planner's draft | 2 | 5 | 10 |
+| Proposed merge | 3 | 5 | 15 |
+
+A **business invariant** is a rule that must hold after every accepted change. Here it is `trucks × pallets_per_truck ≤ 12`. Version checks catch a stale starting point. Only checking the proposed combined state catches the capacity breach.
+
+After the first save, reject the second planner's revision 9 edit. Load revision 10 and show “3 trucks confirmed. Applying your change to those three trucks would require 15 spaces. Only 12 are available.” Preserve the draft. When the user revises it, check capacity and expected version together on the server.
+
+**Try a different boundary.** The bay now has two separate bookings. Each planner increases a different booking from 5 to 7 pallets. Is a version per booking enough?
+
+<details>
+<summary>Trace the competing writes</summary>
+
+Each sees 7 + 5 = 12. Both can save their own unchanged version while the combined load reaches 14. Coordinate writes through one shared bay and time-slot record. For example, lock it inside a transaction, recompute the total, and commit only if it fits. Every writer must follow that rule.
+
+</details>
+
 ## Practice
 
 ### 1. Quick check
@@ -117,10 +145,10 @@ Sam saves Refunds at version 2. Mei sees 412, confirmed Refunds and draft Shippi
 
 ## Quiz
 
-1. What must a tab send with its proposed edit?
-   - A. The number of times Save was pressed
-   - B. The version it originally read
-   - C. The newest version it can fetch without showing the user
+1. A booking allows at most 20 boxes. One edit raises shipments from 2 to 4. Another changes boxes per shipment from 4 to 6. What should happen when combining the drafts?
+   - A. Apply both because they edit different fields
+   - B. Save the combined row and increment its version twice
+   - C. Recheck capacity and block the combined change
 
 2. Why put the version check inside the SQL update?
    - A. It removes the need to read the updated record
@@ -135,7 +163,7 @@ Sam saves Refunds at version 2. Mei sees 412, confirmed Refunds and draft Shippi
 <details>
 <summary>Answers and explanations</summary>
 
-1. **B** — The server needs to know which confirmed state the operator used when drafting the edit.
+1. **C** — Each edit alone fits, but 4 × 6 gives 24 boxes. A new version number cannot make an invalid combination safe.
 2. **C** — One conditional write succeeds only if the stored version still matches.
 3. **A** — Reviewing one revision cannot confirm a later change the operator never saw.
 
@@ -151,6 +179,7 @@ In two minutes, defend retaining a stale draft. Score one point each for the ato
 
 - [MDN on ETag](https://github.com/mdn/content/blob/main/files/en-us/web/http/reference/headers/etag/index.md) explains resource version identifiers.
 - [MDN on If-Match](https://github.com/mdn/content/blob/main/files/en-us/web/http/reference/headers/if-match/index.md) describes strong comparisons and failed preconditions.
+- [PostgreSQL UPDATE](https://github.com/postgres/postgres/blob/master/doc/src/sgml/ref/update.sgml) explains row conditions, affected row counts and RETURNING for conditional writes.
 
 ---
 

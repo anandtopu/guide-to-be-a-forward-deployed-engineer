@@ -6,7 +6,7 @@
 
 **Goal.** Specify the request and response for creating a ticket, and test how two client versions behave on invalid input.
 
-[Key idea](#key-idea) · [Worked example](#worked-example) · [Practice](#practice) · [Quiz](#quiz) · [Interview](#interview)
+[Key idea](#key-idea) · [Worked example](#worked-example) · [Field case](#field-case) · [Practice](#practice) · [Quiz](#quiz) · [Interview](#interview)
 
 Use Python 3.10+ strings, dictionaries and JSON. Simulate a service boundary without opening a port.
 
@@ -15,6 +15,10 @@ Use Python 3.10+ strings, dictionaries and JSON. Simulate a service boundary wit
 At a parcel counter, the correct form plus a destination earns a receipt number. An incomplete form earns a request to fix a specific box. Moving that box on tomorrow’s form could confuse anyone still using yesterday’s instructions.
 
 An **API** is an agreed way for programs to communicate. In a REST-style API, a path identifies a resource or collection and an HTTP method expresses the action. The contract also tells the caller how to recognize success and what to fix after a failure.
+
+HTTP organizes an exchange into a **request** from the client and a **response** from the server. In `POST /parcels`, the method `POST` asks the server to process information sent to the parcel collection. In this contract, that means creating a parcel. A later `GET /parcels/17` asks to read the parcel with ID 17.
+
+**Headers** describe the message. For example, `Content-Type` tells the recipient how to interpret the **body**, the data carried by the message. The same JSON body can have different meanings on different routes.
 
 ## Scenario
 
@@ -44,6 +48,8 @@ Try creating “Gate stuck” with the document `{"title":"Gate stuck"}`. The sa
 | Send `{"subject":"Lift jam"}` to `/v2/tickets` | `subject` | 201, ticket 2 created |
 
 Only the two valid requests add records. The gateway has already checked that each request uses POST and carries JSON.
+
+Follow a failed request through the checks in order. Sending `{` to the known route fails during JSON parsing, so the app gets `invalid_json`. Sending `{}` succeeds at parsing but supplies no title. The app gets `required_text` with the field `title`. Both failures have status 400, yet the first calls for fixing how the client encodes requests and the second can be addressed by filling in a form.
 
 To try a variation, expand the example, save the Python block as `demo.py` in an empty scratch directory and run `python3 demo.py` there.
 
@@ -94,6 +100,33 @@ assert tickets == ["Gate stuck", "Lift jam"]
 
 The printed pairs show the HTTP status and the response object before conversion to JSON text. In these Python examples, `None` becomes JSON `null`. This temporary list forgets records on exit.
 
+## Field case
+
+### A phone promises a ticket that the server has only queued
+
+A maintenance company adds photo inspection before issuing a ticket. The check can take a minute. Phones disconnect after ten seconds. The existing app displays “Ticket created” for every successful HTTP status. That shortcut now risks promising a ticket that might never exist.
+
+Separate the inspection request from its eventual result. Agree on the following exchange with the mobile team.
+
+| Step | Response | What the user can safely see |
+| --- | --- | --- |
+| Phone submits a photo | 202 with a status URL `/jobs/J8` | Submitted for review |
+| Phone reads `/jobs/J8` | 200 with state `pending` | Still checking |
+| Phone reads the job later | 200 with state `rejected` and code `photo_blurred` | Retake the photo |
+
+A 200 on the last read means the app fetched a status successfully. The status itself reports a business failure. For an approved job, return a ticket link in the job result. Save the status URL across app restarts so the phone can resume checking.
+
+Introduce the new behavior on an endpoint understood by updated phones. Existing clients expect an immediate ticket ID.
+
+**Policy change.** Every submission now creates a ticket immediately. Photo inspection only affects its priority. Which response fits?
+
+<details>
+<summary>Identify the resource that already exists</summary>
+
+Return 201 with the new ID and a `Location` header such as `/tickets/92`. Show the ticket number with priority pending. The later inspection changes an existing ticket.
+
+</details>
+
 ## Practice
 
 ### 1. Quick check
@@ -122,10 +155,10 @@ Expect 400 with `required_text` and 404 with `unknown_route`. Neither call shoul
 
 ## Quiz
 
-1. When should this API return 201?
-   - A. When the service has created the ticket and assigned its ID
-   - B. When JSON parsing succeeds, before validation
-   - C. When the path exists but input is missing
+1. A server accepts a submission for inspection. A ticket exists only if inspection passes later. What can the phone show after a 202 response?
+   - A. The ticket has been created
+   - B. The request is pending and can be checked at the supplied status URL
+   - C. The photo was rejected and should be replaced
 
 2. Which response field should determine the client’s behavior when the English wording changes?
    - A. The length of the message
@@ -140,7 +173,7 @@ Expect 400 with `required_text` and 404 with `unknown_route`. Neither call shoul
 <details>
 <summary>Answers and explanations</summary>
 
-1. **A** — A creation response promises that the resource now exists. Parsing alone cannot establish that.
+1. **B** — Acceptance confirms submission for processing. The status resource reports the eventual outcome.
 2. **C** — Stable codes let clients respond predictably across wording changes and translations.
 3. **B** — Keeping the existing contract available gives older clients a working migration path.
 
@@ -156,7 +189,7 @@ Take three minutes. Score one each for specifying field types, separating client
 
 ## Sources
 
-- [HTTP semantics](https://github.com/httpwg/http-core/blob/main/rfc9110.xml) defines creation and client-error status codes.
+- [HTTP semantics](https://github.com/httpwg/http-core/blob/main/rfc9110.xml#L8558-L8599) distinguishes a resource that has been created from a request accepted for processing.
 - [OpenAPI 3.1.1](https://github.com/OAI/OpenAPI-Specification/blob/main/versions/3.1.1.md) maps response codes to expected success and error descriptions.
 
 ---

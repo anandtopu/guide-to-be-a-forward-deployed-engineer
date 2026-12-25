@@ -6,13 +6,15 @@
 
 **Goal.** Show when a cached answer becomes stale and refresh one customer’s data without disturbing another’s.
 
-[Key idea](#key-idea) · [Worked example](#worked-example) · [Practice](#practice) · [Quiz](#quiz) · [Interview](#interview)
+[Key idea](#key-idea) · [Worked example](#worked-example) · [Field case](#field-case) · [Practice](#practice) · [Quiz](#quiz) · [Interview](#interview)
 
 ## Key idea
 
 A cache is a fast place to keep a copy of information. A copy becomes stale when the original changes. You can set a deadline for rechecking it, or remove the copy when a change happens. Removing a saved entry so it must be fetched again is called invalidation.
 
 A cinema saves a seating map for a minute. If someone books the last seat ten seconds later, the map could still show it for another fifty seconds. Before confirming payment, check the actual booking record.
+
+Start by writing a **freshness requirement** for each read. “Menus may be a minute old” allows a saved copy with an expiry. “Charge the price just confirmed” needs a current check during the transaction. Also estimate the benefit. If 900 of 1,000 reads hit the cache and each miss causes one database lookup, 100 lookups remain. Track their timing too. Many keys expiring together can send those misses to storage at once.
 
 ## Scenario
 
@@ -77,6 +79,32 @@ at expiry Jo
 
 The cached owner can lag for up to five seconds here. That bound assumes a fresh source, immediate reads, no concurrent refills and no stale fallback during failure.
 
+## Field case
+
+### How a late reader puts an old price back
+
+A parts distributor changes a filter from $18 to $21. The price service uses **cache-aside**. On a miss it reads the database, stores a copy for 60 seconds and returns the value. A writer removes the cached copy immediately after committing a change. Look at the order in which two requests finish.
+
+| Time | Catalog reader | Price editor |
+| --- | --- | --- |
+| 10:00:00 | Cache miss, reads $18 at version 7 | |
+| 10:00:01 | Paused before filling cache | Commits $21 at version 8 |
+| 10:00:02 | | Invalidates the price key |
+| 10:00:03 | Writes version 7 into the empty cache | |
+
+The invalidation happened exactly as designed. It removed nothing that could stop the delayed fill. A later reader could see $18 until 10:01:03. Expiry starts when the copy is **written**.
+
+For a browsing page, agree on acceptable staleness. For checkout, revalidate the price against the authoritative version and ask the buyer to confirm a change. Log the two versions to reproduce the race.
+
+**Test a proposed fix.** Keep the highest committed version separately. The writer records 8 before the delayed reader attempts to publish 7. What must the cache operation do?
+
+<details>
+<summary>Check the race in the fix</summary>
+
+Check the recorded version and install the value atomically, rejecting 7. Separate check and write operations leave the same gap. If the version record disappears, reload from the authoritative store before accepting a delayed fill. Keep checkout validation even when this optimization works.
+
+</details>
+
 ## Practice
 
 ### 1. Quick check
@@ -114,10 +142,10 @@ The reload at second 2 sets a new deadline at second 7. The previous `at expiry`
    - B. A ticket number and the operator’s job title
    - C. A longer expiry time
 
-2. A read at second 2 reloads the entry with a five-second lifetime. When does it expire?
-   - A. Second 7
-   - B. Second 10
-   - C. Second 5
+2. A read fetched version 3 at second 1. An editor saves version 4 and clears the cache at second 2. The reader fills the cache at second 3 with a five-second lifetime. With no more changes, when can that stale entry expire?
+   - A. Second 6
+   - B. Second 7
+   - C. Second 8
 
 3. What could break the five-second bound even when the cache expires on time?
    - A. Checking permissions on every request
@@ -128,7 +156,7 @@ The reload at second 2 sets a new deadline at second 7. The previous `at expiry`
 <summary>Answers and explanations</summary>
 
 1. **A** — The same number identifies different tickets across stores.
-2. **A** — The new deadline starts at the reload.
+2. **C** — The delayed fill starts the five-second lifetime at second 3. Clearing the key at second 2 could not remove a future write.
 3. **C** — A stale source can refill the cache with an already outdated answer.
 
 </details>
@@ -143,6 +171,7 @@ In two minutes, score one point each for key choice, authorization, visibility d
 
 - [Redis EXPIRE](https://github.com/redis/docs/blob/main/content/commands/expire.md) documents key lifetimes and refreshing deadlines.
 - [OWASP tenant isolation](https://github.com/OWASP/CheatSheetSeries/blob/master/cheatsheets/Multi_Tenant_Security_Cheat_Sheet.md) separates access checks from cache namespacing.
+- [System Design Primer on cache-aside](https://github.com/donnemartin/system-design-primer/blob/master/README.md#cache-aside) walks through the read and fill sequence. The interleaving above is a constructed failure.
 
 ---
 

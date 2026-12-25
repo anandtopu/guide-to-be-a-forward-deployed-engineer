@@ -6,7 +6,7 @@
 
 **Goal.** Reproduce a disappearing count with three records, then explain the fix and its limits.
 
-[Key idea](#key-idea) · [Worked example](#worked-example) · [Practice](#practice) · [Quiz](#quiz) · [Interview](#interview)
+[Key idea](#key-idea) · [Worked example](#worked-example) · [Field case](#field-case) · [Practice](#practice) · [Quiz](#quiz) · [Interview](#interview)
 
 Know how to reduce a bug to a small test and read Python functions. Use Python 3.10+ offline.
 
@@ -15,6 +15,8 @@ Know how to reduce a bug to a small test and read Python functions. Use Python 3
 ## Key idea
 
 A **run** is an uninterrupted stretch of equal values. Think of passing red, red, blue, red houses on a street. You see three red houses in two separate runs. An operation that reports one count per run can give you two different counts for red.
+
+A fast way to investigate a report is to find something that must stay true as records move through it. If every delivery belongs to exactly one depot, the sum of depot counts must equal the number of input rows. Check that equality after parsing, after grouping and after writing the final output. The first failed check narrows the search. Then reorder the same inputs without changing their contents. A correct total for each depot should survive the shuffle.
 
 ## Scenario
 
@@ -80,6 +82,36 @@ fixed {'North': 2, 'South': 1}
 
 </details>
 
+## Field case
+
+### The debug print made the rows disappear
+
+You fix the overwritten counts. During review another engineer says, “My diagnostic prints two North deliveries. The very next line counts zero.” Ask to see the exact order of operations.
+
+An **iterator** is a reader that advances as you ask for items. Reading a group to print it spends those items. To reproduce the surprise, trace this short fragment in a fresh Python session.
+
+```python
+from itertools import groupby
+
+groups = groupby(["North", "North", "South"])
+name, members = next(groups)
+print(name, list(members))
+print(sum(1 for _ in members))
+```
+
+The first print shows `North ['North', 'North']`. The list consumed both North entries. The second print shows `0` because no North items remain. The source file still has all three rows. This failure also occurs with sorted input, so sorting again will leave the symptom unchanged.
+
+For a tiny diagnostic, save `batch = list(members)` immediately after `next` and use that list for both the print and the count. Explain why you changed the observation itself before changing production logic.
+
+**The largest group contains ten million rows.** You only need a count and the depot name. Replace the two print calls without storing the entire group.
+
+<details>
+<summary>Count once and log the result</summary>
+
+Use `count = sum(1 for _ in members)` followed by `print(name, count)`. Complete this before advancing the outer iterator. The result is two for North and needs just a running count. Separate North runs still need their counts combined.
+
+</details>
+
 ## Practice
 
 ### 1. Catch the overwrite
@@ -108,8 +140,8 @@ The runs are (East, 2), (West, 1), (East, 1). The last East count replaces the f
 
 1. What does Python’s itertools.groupby collect together?
    - A. Adjacent values with the same key
-   - B. Every value with the same key across all files
-   - C. All values after sorting internally
+   - B. Every value with the same key in the input, even across gaps
+   - C. Equal values after automatically sorting the input
 
 2. Which input exposes the bug in a dictionary built from run lengths?
    - A. North, North, South
@@ -145,8 +177,8 @@ Tell reporting operations to reconcile source counts with prior totals and regen
 
 ## Sources
 
-- [Python itertools documentation](https://github.com/python/cpython/blob/3.12/Doc/library/itertools.rst) explains consecutive keys and the underlying shared iterator.
-- [CPython iterator tests](https://github.com/python/cpython/blob/3.12/Lib/test/test_itertools.py) demonstrate empty inputs, grouping by keys and advancing past groups.
+- [Python itertools documentation](https://github.com/python/cpython/blob/3.12/Doc/library/itertools.rst#L398-L422) explains consecutive keys and the underlying shared iterator.
+- [CPython iterator tests](https://github.com/python/cpython/blob/3.12/Lib/test/test_itertools.py#L844-L870) demonstrate empty inputs, grouping by keys and advancing past groups.
 
 ---
 

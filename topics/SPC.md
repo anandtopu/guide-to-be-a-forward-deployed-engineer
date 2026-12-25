@@ -14,11 +14,15 @@ Estimate whether a model fits on a GPU and decide which settings merit a real pe
 
 SPC-01 · 40 min · [Worked example](../lessons/SPC-01/README.md#worked-example) · [Practice](../lessons/SPC-01/README.md#practice) · [Quiz](../lessons/SPC-01/README.md#quiz)
 
+[Field case · Long contracts change how many users fit on a GPU](../lessons/SPC-01/README.md#field-case)
+
 ### 2. [Model adaptation and fine-tuning](../lessons/SPC-02/README.md)
 
 Choose between updating the evidence, improving examples and training a model, then test for regressions.
 
 SPC-02 · 40 min · [Worked example](../lessons/SPC-02/README.md#worked-example) · [Practice](../lessons/SPC-02/README.md#practice) · [Quiz](../lessons/SPC-02/README.md#quiz)
+
+[Field case · Which labeling mistakes are worth training on?](../lessons/SPC-02/README.md#field-case)
 
 ### 3. [Voice and real-time interaction](../lessons/SPC-03/README.md)
 
@@ -26,17 +30,23 @@ Budget time to first audio and recover safely when a caller interrupts a reply.
 
 SPC-03 · 35 min · [Worked example](../lessons/SPC-03/README.md#worked-example) · [Practice](../lessons/SPC-03/README.md#practice) · [Quiz](../lessons/SPC-03/README.md#quiz)
 
+[Field case · A caller interrupts before hearing the cancellation fee](../lessons/SPC-03/README.md#field-case)
+
 ### 4. [Multimodal document processing](../lessons/SPC-04/README.md)
 
 Check whether extracted invoice amounts, quantities and units support a reviewable draft.
 
 SPC-04 · 35 min · [Worked example](../lessons/SPC-04/README.md#worked-example) · [Practice](../lessons/SPC-04/README.md#practice) · [Quiz](../lessons/SPC-04/README.md#quiz)
 
+[Field case · The invoice balances even though the wrong store will pay](../lessons/SPC-04/README.md#field-case)
+
 ### 5. [Edge deployments and disconnected sites](../lessons/SPC-05/README.md)
 
 Estimate offline storage, replay readings safely and tell operators when the data is current again.
 
 SPC-05 · 40 min · [Worked example](../lessons/SPC-05/README.md#worked-example) · [Practice](../lessons/SPC-05/README.md#practice) · [Quiz](../lessons/SPC-05/README.md#quiz)
+
+[Field case · A tunnel reconnects before the upload queue empties](../lessons/SPC-05/README.md#field-case)
 
 ## Try it without notes
 

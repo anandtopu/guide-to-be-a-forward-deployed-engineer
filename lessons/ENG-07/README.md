@@ -6,7 +6,7 @@
 
 **Goal.** Limit simultaneous requests, recover permits after a timeout and show which depot failed without hiding successful readings.
 
-[Key idea](#key-idea) · [Worked example](#worked-example) · [Practice](#practice) · [Quiz](#quiz) · [Interview](#interview)
+[Key idea](#key-idea) · [Worked example](#worked-example) · [Field case](#field-case) · [Practice](#practice) · [Quiz](#quiz) · [Interview](#interview)
 
 Use Python 3.10+ with `asyncio`. All eight endpoints are simulated locally.
 
@@ -15,6 +15,8 @@ Use Python 3.10+ with `asyncio`. All eight endpoints are simulated locally.
 Five callers share two phone lines. Two can be speaking while the others wait. If one call stalls, a deadline frees the line for the next person. The total number of callers and the number of active conversations are different quantities.
 
 **Concurrency** lets several tasks make progress during overlapping periods. A cap on active work protects a shared resource. It does not automatically limit how many people can join the waiting line.
+
+A network request spends much of its time waiting for a reply. Python’s **event loop** runs one task until it pauses, then gives another ready task a turn. With two lines, call A can wait for an answer while call B starts. This only works when the waiting operation yields control. A long calculation or a blocking call on the same loop delays everyone, even with permits to spare.
 
 ## Scenario
 
@@ -32,13 +34,15 @@ flowchart LR
     Timeout --> Release
 ```
 
-A **semaphore** hands out a limited number of permits. A task holds one while awaiting its response. In Python, `await` lets other tasks run while this one waits. A timeout ends that attempt and leaving the context returns the permit. Keep the timeout inside the permit scope so waiting in line and servicing a request remain separate budgets.
+A **semaphore** hands out a limited number of permits. A task holds one while awaiting its response. In Python, `await` lets other tasks run while this one waits. When an attempt finishes or times out, leaving the context returns the permit. Keep the timeout inside the permit scope so waiting in line and servicing a request remain separate budgets.
 
 ## Worked example
 
 Start polls for depots 0 through 7. At most three can hold permits at a time. Depot 0 never responds, so its request occupies one permit until the deadline. The other two permits let healthy calls finish and pass their slots to waiting requests.
 
 The peak reaches three active requests. The final list is `["timeout", 10, 20, 30, 40, 50, 60, 70]`. Each healthy depot returns its number times ten. Python’s `gather` keeps results in input order, so the missing reading stays in depot 0’s position even if other calls finish first.
+
+Trace what happens to a permit when depot 0 stalls. `wait_for` requests cancellation of the waiting operation when its time runs out. The timeout handler supplies the missing-reading marker. Even though that handler returns a result, Python runs `finally` to reduce the active count and exits `async with gate` to release the permit. A real operation may take time to cancel, and a remote service may still be working after the caller gives up.
 
 To try a variation, expand the example, save the Python block as `demo.py` in an empty scratch directory and run `python3 demo.py` there.
 
@@ -95,6 +99,31 @@ peak 3 readings ['timeout', 10, 20, 30, 40, 50, 60, 70]
 
 Acquiring all three permits again checks for a leak. The short deadline on the stuck endpoint keeps the demonstration fast. A production deadline needs measurements.
 
+## Field case
+
+### A refresh runs out of time while requests wait in line
+
+Nine depots must be polled for a screen that refreshes every five seconds. Measurements in a rehearsal show each request takes exactly two seconds. The gateway allows three active requests. Ignore scheduling overhead for this estimate.
+
+| Elapsed time | Depots being polled | Completed by the end |
+| --- | --- | ---: |
+| 0–2 seconds | 1 to 3 | 3 |
+| 2–4 seconds | 4 to 6 | 6 |
+| 4–6 seconds | 7 to 9 | 9 |
+
+The last group waits four seconds for a permit. Each request can pass a three-second individual timeout while the dashboard still misses its deadline. At second four only one second remains. Tell dispatch which six readings are current and label any older values with their age. Agree on how to rotate the polling order so the same three depots do not always miss out.
+
+For a continuous feed, give three workers a bounded queue. When it fills, an awaited insert pauses the producer. This keeps pending work visible and limited. Creating a new waiting task per depot can simply move the backlog into memory.
+
+**Revised target.** All nine readings must arrive by second five. The provider offers four permits. Is that enough?
+
+<details>
+<summary>Size the cap from complete rounds</summary>
+
+Only two full two-second rounds fit. Four permits finish eight calls. Five permits can finish nine in four seconds under these assumptions. Confirm provider approval and measure slower requests before promising a deadline.
+
+</details>
+
 ## Practice
 
 ### 1. Quick check
@@ -133,17 +162,17 @@ Expect peak 2 and seven successes. If verification times out, check for an attem
    - B. To measure actual remote service latency
    - C. To retry every missing depot
 
-3. A million jobs are created while the cap remains three. Which resource could still run out?
-   - A. Permits because a semaphore permits more than its limit
-   - B. Memory for waiting tasks
-   - C. Storage for the three active connection IDs alone
+3. Eight two-second requests start as permits become available. With three permits and no overhead, when does the last request finish?
+   - A. After two seconds
+   - B. After four seconds
+   - C. After six seconds
 
 <details>
 <summary>Answers and explanations</summary>
 
 1. **B** — The timeout begins inside the semaphore context, after a permit is available.
 2. **A** — A leaked permit can leave a smaller effective capacity even if all tasks have finished.
-3. **B** — The cap limits active work. A bounded input queue and a fixed worker pool also limit waiting tasks.
+3. **C** — Three calls finish at second two and another three at second four. The last pair needs a third round.
 
 </details>
 
@@ -157,7 +186,8 @@ Take four minutes. The fleet grows to a million depots. Score one each for disti
 
 ## Sources
 
-- [Python synchronization primitives](https://github.com/python/cpython/blob/3.12/Doc/library/asyncio-sync.rst) explain permit counting and automatic release.
+- [Python’s asyncio queue guide](https://github.com/python/cpython/blob/3.12/Doc/library/asyncio-queue.rst#L26-L46) explains why awaiting a put on a full bounded queue pauses the producer.
+- [Python synchronization primitives](https://github.com/python/cpython/blob/3.12/Doc/library/asyncio-sync.rst#L278-L333) explain permit counting and automatic release.
 - [Python task documentation](https://github.com/python/cpython/blob/3.12/Doc/library/asyncio-task.rst) describes gathering results and cancellation on timeout.
 
 ---

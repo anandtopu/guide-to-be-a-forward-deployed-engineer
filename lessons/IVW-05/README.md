@@ -6,13 +6,23 @@
 
 **Goal.** Defend the access checks, speed target and launch scope of a repair assistant.
 
-[Key idea](#key-idea) · [Worked example](#worked-example) · [Practice](#practice) · [Quiz](#quiz) · [Interview](#interview)
+[Key idea](#key-idea) · [Worked example](#worked-example) · [Field case](#field-case) · [Practice](#practice) · [Quiz](#quiz) · [Interview](#interview)
 
 **Timed attempt.** Keep the solution closed. Go from practice to the [interview](#interview) and take the [quiz](#quiz) after the timer stops.
 
 ## Key idea
 
 A **latency budget** divides a response deadline among the steps that produce an answer. If a two-second request spends 1.5 seconds writing the answer, only half a second remains for access checks, search and verification. An improvement to search can make the whole product slower.
+
+Draw three checks alongside the time budget.
+
+| Check | Question | Response if it fails |
+| --- | --- | --- |
+| Access | May this technician see this document now? | Exclude it before search results reach the model. |
+| Relevance | Is this the manual for the installed equipment and revision? | Ask for the model number or find the right edition. |
+| Support | Does the cited passage justify each instruction? | Withhold unsupported steps and offer an expert review. |
+
+An answer can pass any two and still be wrong. Time the entire path, including the final access check, with the same inputs used to evaluate answer quality.
 
 ## Scenario
 
@@ -61,6 +71,31 @@ ask supervisor
 
 </details>
 
+## Field case
+
+### A fast assistant that gets slower when it matters
+
+The interviewer offers this fictional timing sample. Each of 100 technicians asks one question. Times include access checks, retrieval, generation and citation verification. Each answer in this sample has a valid citation. The service must finish within two seconds on at least 95% of requests.
+
+| Request type | Count | Time for each complete answer |
+| --- | ---: | ---: |
+| Common parts | 90 | 1.2 seconds |
+| Older equipment | 5 | 1.9 seconds |
+| Rare equipment | 5 | 3.5 seconds |
+
+Read the table from fastest to slowest. The first 95 answers meet the deadline, so the sample just passes. Every rare-equipment request misses it. Ask how costly a delay is for the technician who has travelled farthest.
+
+A second ranking step adds 0.2 seconds to **every** request. Five older-equipment answers now take 2.1 seconds. Only 90 finish on time. Before adopting it, compare whether extra ranking actually helps identify the correct manual.
+
+**Design change.** The interviewer proposes streaming the first sentence while the permissions check runs. It would make the assistant feel faster. What can the interface safely display?
+
+<details>
+<summary>Distinguish waiting feedback from the answer</summary>
+
+Show a neutral progress message such as “Checking available manuals.” Hold back text, titles and citations until access is verified. A later denial cannot retract streamed content. Measure time to first feedback separately from time to a complete authorized answer. Recheck the slow equipment group after every change.
+
+</details>
+
 ## Practice
 
 ### 1. Mark a mid-request permission change
@@ -94,8 +129,8 @@ The trace now takes 2,080 ms. A single observation cannot establish p95. Compare
 
 2. Which test covers a permission change while an answer is being prepared?
    - A. Revoke access after retrieval and check that display is blocked
-   - B. Search for a missing term
-   - C. Repeat a permitted read
+   - B. Deny access before the search starts and verify that no page is returned
+   - C. Revoke access after the full response and test only the next request
 
 3. A manual recommends a part. What must authorize a future purchase?
    - A. The manual’s latest version
@@ -119,8 +154,8 @@ The trace now takes 2,080 ms. A single observation cannot establish p95. Compare
 
 ## Sources
 
-- [Azure document access](https://github.com/Azure-Samples/azure-search-openai-demo/blob/main/docs/login_and_acl.md) illustrates document-level controls.
-- [OpenAI Agents SDK guardrails](https://github.com/openai/openai-agents-python/blob/main/docs/guardrails.md) explains why parallel input checks alone cannot prevent an early action.
+- [Azure document access](https://github.com/Azure-Samples/azure-search-openai-demo/blob/main/docs/login_and_acl.md#verifying-acl-filtering) illustrates document-level controls.
+- [OpenAI Agents SDK guardrails](https://github.com/openai/openai-agents-python/blob/main/docs/guardrails.md#execution-modes) explains why parallel input checks alone cannot prevent an early action.
 
 ---
 

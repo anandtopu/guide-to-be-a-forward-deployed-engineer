@@ -4,7 +4,7 @@
 
 Start with the role description. Underline the verbs. “Integrate our platform with customer systems” calls for a different demonstration from “optimize GPU inference.” If you don’t have a listing, use the support integration project.
 
-Each lesson has two practice exercises and a three-question quiz. After each session, close your notes and explain a missed question in your own words. You can retry the quiz [offline](README.md#offline-quiz). For a timed interview, save the quiz for after the timer.
+Each lesson has two practice exercises and a three-question quiz. Allow about five extra minutes for the optional **Field case** in each lesson. Use it to try the same skill under a different constraint. You can retry the quiz [offline](README.md#offline-quiz). For a timed interview, save the field case and quiz for after the timer.
 
 ## Start with one case
 
@@ -18,6 +18,137 @@ A retailer wants faster help for stores. The help desk retries requests, differe
 | 25 min | [EVA-01 · Evaluate routing](lessons/EVA-01/README.md) | A decision with counts of urgent misses and false alarms. |
 
 The estimates total **two hours** if you already know basic Python and SQL. New to code? Start with the two paper exercises and the table in [EVA-01](lessons/EVA-01/README.md). Use [ENG-01](lessons/ENG-01/README.md), [ENG-02](lessons/ENG-02/README.md), [DAT-02](lessons/DAT-02/README.md) and [DAT-03](lessons/DAT-03/README.md) in the [catalog](CATALOG.md) to build up to [INT-03](lessons/INT-03/README.md).
+
+## Audit a pickup dashboard
+
+**30-minute lab** · Paper or Python 3.10+ with SQLite · Practice [discovery](lessons/DSC-03/README.md), [SQL joins](lessons/DAT-02/README.md), [retries](lessons/INT-03/README.md) and [pilot decisions](lessons/FLD-02/README.md) on the same fictional shift.
+
+> “The dashboard says 83% of pickups get a driver within five minutes. Our pilot gate is 80%. Can I roll this out to the other depots on Monday?”
+
+Leave the meeting with a corrected result, the IDs to investigate and a recommendation the operations lead can act on.
+
+### 1. Establish what counts · 5 minutes
+
+The lead defines success as **a driver accepting a pickup within five minutes of the request**, including exactly five. At 09:15 every request below has passed its deadline. A request without evidence of acceptance counts as a miss in this snapshot. The gate applies across both depots combined.
+
+The dispatcher supplies a request register. A second feed carries acceptance messages. The dashboard team has placed all matching messages beside each request for you. Times below are minutes after 09:00.
+
+| Depot | Request | Requested | Acceptance messages |
+| --- | --- | --- | --- |
+| North | 17 | 0 | a at 3, a at 3 again |
+| North | 18 | 2 | b at 8 |
+| North | 19 | 4 | c at 8 |
+| South | 17 | 1 | None received |
+| South | 20 | 3 | d at 8 |
+| South | 21 | 4 | e at 8 |
+
+The mobile app sends the same event again if it loses the receipt. Each depot issues its own request numbers. Circle the columns that identify one pickup and write the question the current dashboard actually answers if it counts every received message.
+
+<details>
+<summary>Check the unit of work</summary>
+
+The pair of depot and request number identifies a pickup. The dashboard is asking what fraction of received messages carry an on-time acceptance. It counts event a twice and never sees South 17. Six messages and six requests happen to give the same denominator. Comparing counts alone cannot detect this bug.
+
+</details>
+
+### 2. Rebuild the report · 10 minutes
+
+Write a delay beside each request. Keep missing evidence distinct from a late acceptance. Compute the rate by depot and overall. Then rerun the calculation after removing the second copy of a. Which number should stay fixed?
+
+<details>
+<summary>Compare your calculation with a runnable query</summary>
+
+North has delays of 3, 6 and 4 minutes. South has one missing response and delays of 5 and 4. Each depot passes 2 of 3. The combined result is **4 of 6, or 66.7%**. The old report gets 5 of 6 by counting a twice. Removing the duplicate alone still gives 4 of 5 on that report, just enough to pass incorrectly.
+
+Save the following block as `pickups.py` and run `python3 pickups.py`. It uses a temporary in-memory database. The query starts from all requests, uses both key columns, and keeps the earliest acceptance. This works because the customer cares about the first acceptance. It would not tell us who ultimately drove the route.
+
+<!-- run-example -->
+```python
+import sqlite3
+
+requests = [("North", 17, 0), ("North", 18, 2), ("North", 19, 4),
+            ("South", 17, 1), ("South", 20, 3), ("South", 21, 4)]
+messages = [("North", 17, 3), ("North", 17, 3), ("North", 18, 8),
+            ("North", 19, 8), ("South", 20, 8), ("South", 21, 8)]
+
+def report(events):
+    db = sqlite3.connect(":memory:")
+    try:
+        db.execute("""CREATE TABLE requests(
+            depot TEXT, ref INTEGER, opened INTEGER, PRIMARY KEY(depot, ref))""")
+        db.execute("CREATE TABLE messages(depot TEXT, ref INTEGER, accepted INTEGER)")
+        db.executemany("INSERT INTO requests VALUES (?, ?, ?)", requests)
+        db.executemany("INSERT INTO messages VALUES (?, ?, ?)", events)
+        return db.execute("""
+            SELECT r.depot, r.ref, MIN(m.accepted) - r.opened AS delay
+            FROM requests AS r
+            LEFT JOIN messages AS m ON m.depot = r.depot AND m.ref = r.ref
+            GROUP BY r.depot, r.ref, r.opened
+            ORDER BY r.depot, r.ref
+        """).fetchall()
+    finally:
+        db.close()
+
+def on_time(rows):
+    return sum(delay is not None and 0 <= delay <= 5 for _, _, delay in rows)
+
+rows = report(messages)
+assert report(messages[1:]) == rows
+assert len(rows) == 6 and ("South", 17, None) in rows
+assert on_time(rows) == 4
+for depot, ref, delay in rows:
+    print(depot, ref, "missing" if delay is None else delay)
+print(f"On time {on_time(rows)}/{len(rows)}")
+```
+
+```text
+North 17 3
+North 18 6
+North 19 4
+South 17 missing
+South 20 5
+South 21 4
+On time 4/6
+```
+
+For a diagnostic test, change `LEFT JOIN` to `JOIN`. The row-count check should fail because South 17 disappears. Restore the left join and remove the depot comparison. The two requests numbered 17 now share evidence, and the missing-row check should fail. Restore both conditions.
+
+</details>
+
+### 3. Handle new evidence · 10 minutes
+
+At 09:20 a delayed mobile upload reports that South 17 was accepted at **09:06**. The driver was offline. The business wants to know both when someone accepted the work and whether a dispatcher knew by the deadline. Recalculate each answer. Assume every other message was visible immediately and this event's device clock was verified.
+
+<details>
+<summary>Test the change without rewriting the old observation</summary>
+
+Add these lines after the original program.
+
+<!-- pickup-replay -->
+```python
+later = report(messages + [("South", 17, 6)])
+assert ("South", 17, 5) in later
+assert on_time(later) == 5
+```
+
+The driver took 6 − 1 = 5 minutes. The dispatcher waited 20 − 1 = 19 minutes for evidence. The eventual acceptance metric passes at 5 of 6. Timely visibility remains 4 of 6. Store both the event time and the time it became available to dispatch. Keep the earlier report with its observation time so an incident reviewer can reproduce the original decision.
+
+</details>
+
+### 4. Give the customer a decision · 5 minutes
+
+Write three sentences. Name which target passed, what remains unsafe and what you would test next. The customer has only approved an expansion review, so distinguish a recommendation from permission to launch.
+
+<details>
+<summary>Compare a possible customer update</summary>
+
+“Drivers accepted five of six pickups on time after we accounted for the delayed upload. Dispatch could see only four of six acceptances by the deadline, so I recommend keeping the pilot at two depots. Before Monday, the dispatch lead and I will compare both clocks over a full shift, test an offline phone and agree on a fallback for unconfirmed pickups.”
+
+The sample is small enough that one request moves the rate by almost 17 percentage points. It exposes a measurement problem. It cannot establish lasting performance across the fleet.
+
+</details>
+
+For the underlying rules, see [the SQLite developers’ example of preserving unmatched rows](https://github.com/sqlite/sqlite/blob/master/src/select.c#L426-L442) and [the source notes for SQL joins](lessons/DAT-02/README.md#sources). The numbers and rollout gate are exercise assumptions.
 
 ## Ten sessions before an interview
 

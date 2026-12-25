@@ -6,7 +6,7 @@
 
 **Goal.** Reproduce a type mismatch with a simulated service and prove that uncertain requests go to review.
 
-[Key idea](#key-idea) · [Worked example](#worked-example) · [Practice](#practice) · [Quiz](#quiz) · [Interview](#interview)
+[Key idea](#key-idea) · [Worked example](#worked-example) · [Field case](#field-case) · [Practice](#practice) · [Quiz](#quiz) · [Interview](#interview)
 
 Use Python 3.10+ and its built-in test tools. No connection to a vendor is needed.
 
@@ -15,6 +15,8 @@ Use Python 3.10+ and its built-in test tools. No connection to a vendor is neede
 A clinic accepts a yes-or-no consent field. A person can read “no” on a form. Software that checks only whether the box contains text could interpret the same answer as yes.
 
 A **contract** states how each value is represented and what it means. A useful test supplies two similar-looking values with different meanings and checks the decision made for each.
+
+Write the expected decision before implementing the rule. For example, the JSON value `false` is a **Boolean**, a value with exactly two possibilities, true and false. The value `"false"` is five characters of text. If the contract permits only Booleans, decide how people should handle unexpected text. Converting every unfamiliar value to false would make a broken data feed look like a stream of valid negative answers.
 
 ## Scenario
 
@@ -43,6 +45,8 @@ Send three responses through the priority rule. The first and last are genuine B
 | `false` | Normal | Normal |
 
 The first test intentionally reproduces the false alarm. A `try` block catches the failed assertion and prints the old result. The remaining tests verify the corrected queue order of page, review and normal.
+
+A test that passes on both the broken and corrected versions gives little evidence about this defect. First show that the old function violates the expected decision for the string. Keep the input and expected result fixed when testing the repair. Then keep the valid examples too. A function that returns “review” for every ticket would pass the single failure case and break both normal routes.
 
 To try a variation, expand the example, save the Python block as `demo.py` in an empty scratch directory and run `python3 demo.py` there.
 
@@ -91,6 +95,33 @@ Old rule failed: page
 
 The tests show how this consumer handles known examples. A live provider might send a different document shape. Confirm sample responses with its owner before deployment.
 
+## Field case
+
+### The review queue looks right but the pager still rings
+
+A new implementation sends an alert whenever the priority value is truthy. Both Boolean true and the nonempty string “false” pass that test. It then runs the corrected validator and records the result. The queue still reads page, review, normal for three tickets. The night team reports two alerts.
+
+The missing test concerns a **side effect**, an action outside the returned value. A later decision cannot take back a page. Replace the sending function with a recording mock during this test. Feed the three tickets through the same entry point that would normally send alerts.
+
+| Ticket | Priority | Returned route | Allowed pager calls |
+| --- | --- | --- | --- |
+| T1 | Boolean true | page | One for T1 |
+| T2 | Text “false” | review | None |
+| T3 | Boolean false | normal | None |
+
+Check both the queue contents and `pager.assert_called_once_with("T1")`. Checking only the number of pages would let a single page for T2 pass. Move the actual send behind the validated route decision and show that this test fails before the edit and passes afterward.
+
+The mock can establish which call the program attempted. Delivery still needs a separate check against a test destination.
+
+**Changed contract.** T3 is now urgent too. How would you catch a duplicate T1 that replaces the missing T3?
+
+<details>
+<summary>Check recipients as well as volume</summary>
+
+For this ordered loop, compare `pager.call_args_list` with `[call("T1"), call("T3")]` using `call` from `unittest.mock`. Two calls for T1 have the right count and the wrong recipients.
+
+</details>
+
 ## Practice
 
 ### 1. Quick check
@@ -119,10 +150,10 @@ The fourth item belongs in review. Python compares 0 equal to False and 1 equal 
 
 ## Quiz
 
-1. Which test examines the routing decision without exercising the queue?
-   - A. Call `route` directly with a known Boolean
-   - B. Run the full fetch-and-append loop
-   - C. Send one ticket through a live vendor
+1. Only T1 should page. Which test catches a single alert sent for T2 even when every returned route is correct?
+   - A. Check that the sender was called exactly once with T1
+   - B. Check that the sender was called once
+   - C. Compare the queue with the expected routes
 
 2. What does a passing test against a stub establish?
    - A. The provider still sends that exact shape
@@ -137,7 +168,7 @@ The fourth item belongs in review. Python compares 0 equal to False and 1 equal 
 <details>
 <summary>Answers and explanations</summary>
 
-1. **A** — A direct call isolates the decision from transport and queue behavior.
+1. **A** — The queue records decisions. Verifying the exact outbound call also catches an alert directed to the wrong ticket.
 2. **C** — A stub supplies predefined data. Independent provider evidence is needed to verify current behavior.
 3. **C** — In Python, 1 compares equal to True even though the two values have different types.
 
@@ -153,7 +184,7 @@ Take three minutes. Score one point each for reproducing the false page, separat
 
 ## Sources
 
-- [Python mock examples](https://github.com/python/cpython/blob/3.12/Doc/library/unittest.mock.rst) show scripted return values and side effects.
+- [Python mock examples](https://github.com/python/cpython/blob/3.12/Doc/library/unittest.mock.rst#L329-L391) show how to check exactly which calls a mock received.
 - [Python unittest](https://github.com/python/cpython/blob/3.12/Doc/library/unittest.rst) illustrates how to check expected results and failure cases.
 - [Python JSON decoder](https://github.com/python/cpython/blob/3.12/Doc/library/json.rst) shows Boolean and string values decode to distinct types.
 

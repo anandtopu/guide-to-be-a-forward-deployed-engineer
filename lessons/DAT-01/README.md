@@ -6,7 +6,7 @@
 
 **Goal.** Sketch a small database that keeps separate customers’ tickets distinct and tells you who should act next.
 
-[Key idea](#key-idea) · [Worked example](#worked-example) · [Practice](#practice) · [Quiz](#quiz) · [Interview](#interview)
+[Key idea](#key-idea) · [Worked example](#worked-example) · [Field case](#field-case) · [Practice](#practice) · [Quiz](#quiz) · [Interview](#interview)
 
 Use paper and a pen. An optional Python check runs offline.
 
@@ -15,6 +15,8 @@ Use paper and a pen. An optional Python check runs offline.
 Imagine a hotel key marked 203. Two hotels can each have a room 203. The hotel name plus room number identifies the room, while each stay has its own check-in record. A new guest changes who is in the room without creating another room.
 
 Before drawing tables, complete the sentence “One row means one …” for every list you keep. This makes it easier to tell which changes deserve their own rows.
+
+In a table, each **column** answers one question and each **row** supplies the answers for one item. For a room you might ask which hotel it belongs to and how many beds it has. For a stay you need different answers, including when the guest arrived and left. Keeping those facts separate lets you list rooms that have never been booked and count visits without counting the same room twice.
 
 ## Scenario
 
@@ -34,7 +36,7 @@ erDiagram
     TICKET ||--o{ ASSIGNMENT : records
 ```
 
-An account can have zero or many tickets. Each ticket belongs to one account. A ticket can have zero or many assignment events. Each event belongs to one ticket.
+Read the symbols at the ends of each line. Two bars mean exactly one. A circle followed by a fork means zero or more. An account can have zero or many tickets. Each ticket belongs to one account. A ticket can have zero or many assignment events. Each event belongs to one ticket.
 
 | Table | One row represents | Primary key |
 | --- | --- | --- |
@@ -47,6 +49,35 @@ A **primary key** identifies one row. A key with several parts is called a **com
 Use the fictional account names as stable IDs here. Real customers can rename their businesses, so ask for permanent IDs. Assume the help desk numbers each ticket's handoffs in order.
 
 Trace one example before the exercise. Cedar opens request 8. Add one ticket for Cedar 8. Nina accepts it at step 1, then Kai takes over at step 2. You still have one ticket. You have two assignment rows and Kai is the current owner because step 2 comes last.
+
+Why leave the owner out of Tickets? If someone updated the assignment history but forgot the owner column, two screens could give different answers. Deriving the owner from the latest step gives the team one rule to check. A system that also stores the current owner for faster lookup must keep those two records in sync.
+
+## Field case
+
+### Let several people follow a ticket without giving it several owners
+
+A dispatcher wants technicians to receive updates. Alder ticket 42 belongs to Mei. Jo and Rui follow it. Jo also follows Alder 43. A follower receives notifications but cannot accept a callback on behalf of the owner.
+
+One column called `follower` would force a choice between Jo and Rui. Copying the entire ticket once per follower makes two copies of the owner and creates two places to update on transfer.
+
+Use a **link table**. One row says one person follows one ticket. This relationship is **many-to-many** because each side can connect to several records on the other.
+
+| Account | Ticket | Person ID |
+| --- | --- | --- |
+| Alder | 42 | P7 (Jo) |
+| Alder | 42 | P9 (Rui) |
+| Alder | 43 | P7 (Jo) |
+
+Use the three ID fields together as the key. A second request for P7 to follow Alder 42 cannot create a duplicate. Check both the ticket and the account’s list of authorized people before adding a link. Transferring 42 to Inez still requires just one new assignment event.
+
+**Changed rule.** Jo stops following 42. Then an auditor asks who was subscribed at yesterday’s handoff. Can you delete Jo’s row?
+
+<details>
+<summary>Choose what history to retain</summary>
+
+Deleting it loses evidence. Keep subscription start and end times. Give each new subscription period its own identity and prevent overlapping periods for the same person and ticket. Jo’s link to 43 stays active.
+
+</details>
 
 ## Practice
 
@@ -107,10 +138,10 @@ Birch #42 -> Sam
    - B. To make every ticket number globally unique
    - C. To force a ticket to have at least one owner
 
-2. A ticket gets a new owner. Which action keeps a history of the handoff?
-   - A. Append an assignment with the next step for that ticket
-   - B. Replace the previous owner in the existing assignment
-   - C. Add another ticket row with the same account and number
+2. Two technicians follow one ticket. A third person takes over its callback. Which records should change?
+   - A. Replace both follower links with the new owner
+   - B. Add a second ticket for the new owner
+   - C. Add one assignment event and leave both follower links in place
 
 3. An assignment references Birch 43, but only Alder 43 exists. What prevents the mistake?
    - A. Uniqueness of the step number alone
@@ -121,7 +152,7 @@ Birch #42 -> Sam
 <summary>Answers and explanations</summary>
 
 1. **A** — Neither account nor number alone identifies a ticket across this service.
-2. **A** — A new step captures the transfer and leaves earlier assignments available for review.
+2. **C** — Following updates and owning a callback are separate relationships. A transfer changes only the assignment history.
 3. **C** — The assignment needs an exact match on the account and number together.
 
 </details>
@@ -138,6 +169,7 @@ Birch #42 -> Sam
 
 ## Sources
 
+- [PostgreSQL’s link table example](https://github.com/postgres/postgres/blob/master/doc/src/sgml/ddl.sgml#L1193-L1224) shows a row that references both sides of a many-to-many relationship.
 - [PostgreSQL's primary and foreign key examples](https://github.com/postgres/postgres/blob/master/doc/src/sgml/ddl.sgml#L1003-L1166) show how several columns can identify a row together and how another table can reference them.
 - [SQLite's composite foreign key tests](https://github.com/sqlite/sqlite/blob/master/test/e_fkey.test#L1132-L1225) use an artist and album name together to link songs to albums. Try matching those fields to account and ticket number.
 

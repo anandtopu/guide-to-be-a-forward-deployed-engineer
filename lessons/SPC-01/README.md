@@ -6,13 +6,15 @@
 
 **Goal.** Estimate whether a model fits on a GPU and decide which settings merit a real performance test.
 
-[Key idea](#key-idea) · [Worked example](#worked-example) · [Practice](#practice) · [Quiz](#quiz) · [Interview](#interview)
+[Key idea](#key-idea) · [Worked example](#worked-example) · [Field case](#field-case) · [Practice](#practice) · [Quiz](#quiz) · [Interview](#interview)
 
 ## Key idea
 
 A graphics processing unit (GPU) holds the model's learned numbers, called **weights**, and temporary data for active requests. The server must leave enough memory for both. **Throughput** counts completed requests per second. **Latency** measures how long a request waits for a result.
 
 Imagine a device with 10 GiB of memory. Model weights and runtime overhead occupy 8 GiB. If each active request uses half a GiB, four simultaneous requests fill the remaining space. A fifth would require waiting or reducing memory usage.
+
+Split generation into two phases. During **prefill**, the model processes the prompt before it can produce a first answer token. During **decoding**, it generates more tokens while reusing stored information about earlier ones. Longer inputs can increase the initial delay. Longer outputs keep requests active and occupy memory for longer. Test both prompt and answer lengths from real workflows using representative synthetic text.
 
 ## Scenario
 
@@ -66,6 +68,30 @@ for r in runs:
 
 </details>
 
+## Field case
+
+### Long contracts change how many users fit on a GPU
+
+An insurer tests a model with short support chats and plans to use the same hardware for contracts. A test server reports **65,536 usable cache tokens** after loading weights. During generation the server retains intermediate attention data for earlier tokens, called the **key and value cache**. Long prompts can occupy much of it before the first answer token appears.
+
+Estimate worst-case occupancy for one replica. Assume each sequence grows to the stated limit, there is no shared prefix and the service keeps the full context.
+
+| Workload | Prompt tokens | Reserved answer | Total per active sequence |
+| --- | --- | --- | --- |
+| Support chat | 1,536 | 512 | 2,048 |
+| Contract review | 15,360 | 1,024 | 16,384 |
+
+The cache budget fits 32 chats or four contract reviews on paper. With three contracts active, `65,536 − 3 × 16,384 = 16,384` tokens remain for eight chats. Eleven users can consume the budget that appeared to support 32. Real allocations may round up in blocks.
+
+**Set a policy.** Support needs room for twelve simultaneous chats. How many contract reviews can begin together? What measurement could still stop rollout?
+
+<details>
+<summary>Check memory and waiting time separately</summary>
+
+Reserve 24,576 tokens. Two whole contracts fit in the remaining 40,960. Queue a third or route it elsewhere. Replay mixed arrivals and check time to first token for each group. Processing the long inputs can delay short chats even when memory is available.
+
+</details>
+
 ## Practice
 
 ### 1. Quick check
@@ -105,17 +131,17 @@ If you change the function inside the full example, the old printed memory value
    - B. The fixed runtime reserve
    - C. The number of stored model weights
 
-3. The observed first-token delay at the 95th percentile is exactly 600 ms. How does it compare to the stated target?
-   - A. It passes whenever throughput exceeds 50 requests per second.
-   - B. It passes at the boundary.
-   - C. It fails because the requirement is below 600 ms.
+3. A server has 48,000 cache tokens available. Two long requests need 16,000 each. With no sharing or overhead, how many additional 4,000-token requests fit at once?
+   - A. 4
+   - B. 8
+   - C. 12
 
 <details>
 <summary>Answers and explanations</summary>
 
 1. **A** — The first token is already present at 300 ms. Twenty more take 200 ms.
 2. **A** — Each concurrent request retains its own data for earlier tokens.
-3. **C** — The target is a strict upper bound. All requirements apply together.
+3. **A** — 32,000 tokens are reserved, leaving 16,000. Four requests fit in memory. This calculation cannot establish their response time.
 
 </details>
 

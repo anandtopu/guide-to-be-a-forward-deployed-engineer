@@ -6,7 +6,7 @@
 
 **Goal.** Resume a job after an uncertain response and compensate a confirmed refusal without duplicating an earlier reservation.
 
-[Key idea](#key-idea) · [Worked example](#worked-example) · [Practice](#practice) · [Quiz](#quiz) · [Interview](#interview)
+[Key idea](#key-idea) · [Worked example](#worked-example) · [Field case](#field-case) · [Practice](#practice) · [Quiz](#quiz) · [Interview](#interview)
 
 Use Python 3.10+ and dictionaries to simulate two independent systems. You should understand retry safety and durable receipt.
 
@@ -15,6 +15,8 @@ Use Python 3.10+ and dictionaries to simulate two independent systems. You shoul
 A conference organizer reserves a room and then requests a projector. The equipment office can decline, confirm or fail to reply. A refusal may justify releasing the room. Silence warrants a lookup first because the projector might already be on its way.
 
 A workflow needs a separate state for work that has started but whose outcome remains uncertain. Save enough information to ask the right follow-up question when another worker resumes the job.
+
+A **workflow** coordinates several actions toward one result. Separate services can commit those actions independently. Once a room booking is confirmed, rolling back a change in the organizer’s local database leaves the booking in place. The organizer must ask the venue to cancel using the booking reference. That request can itself fail or carry a cancellation fee. Agree on which steps can be reversed and at what cost before promising customers a full reversal.
 
 ## Scenario
 
@@ -40,6 +42,8 @@ Trace two visits, each with a stable job ID.
 2. **Job B.** Reserve a different part. Scheduling explicitly refuses. Release that part and record `released`. Replaying the refusal has no further effect.
 
 The final stock and appointment records both contain only A. A dictionary stores each job’s last confirmed state, and two sets represent stock reservations and appointments. They survive repeated calls within this process.
+
+Read the history `["held", "booked", "booked"]` as three observations of one visit. On the second call, the saved `held` state bypasses the reservation step and lets the worker resolve scheduling. On the third call, neither the `new` nor the `held` branch applies. This matters because adding the same job to a Python set twice still leaves one entry. Checking `reserve_calls` separately proves the worker made exactly one reservation attempt.
 
 To try a variation, expand the example, save the Python block as `demo.py` in an empty scratch directory and run `python3 demo.py` there.
 
@@ -91,6 +95,31 @@ print(states)
 
 Real workers need persistent checkpoints and recovery for a crash between a remote call and saving its result. This simulation assumes one worker per job.
 
+## Field case
+
+### The release succeeds but its receipt disappears
+
+A parts depot has five filters available. Repair R8 reserves one under reservation H17, leaving four. Scheduling definitively declines the visit. The worker asks stock control to release H17 and loses the connection. What should the next worker tell the dispatcher?
+
+A compensation is another remote operation. It can succeed without returning a receipt. Store a pending release with the reservation reference and a stable action ID such as `R8-release-H17` before making the call. On restart, inspect that exact reservation.
+
+| Stock service evidence | Recovery |
+| --- | --- |
+| H17 released | Record completion and close the job |
+| H17 still held | Retry the same release under the provider’s duplicate protection |
+| Lookup unavailable | Keep release pending and escalate after the agreed deadline |
+
+A blind instruction to “add one filter” could raise the count to six. A release tied to H17 can change the reservation from held to released only once. Agree on that behavior with the provider. Until confirmed, tell the dispatcher that the appointment was declined and inventory recovery is still being checked.
+
+**Concurrent booking.** Another visit reserves one filter during recovery. The dashboard now shows four available. Can the count prove H17 is still held?
+
+<details>
+<summary>Trace both reservations</summary>
+
+Five minus the original hold, plus a successful release, minus the new hold also gives four. Inventory totals mix unrelated jobs. Inspect H17 or its release receipt before taking another action.
+
+</details>
+
 ## Practice
 
 ### 1. Quick check
@@ -119,10 +148,10 @@ Both attempts leave C held with one reservation call. After the second timeout, 
 
 ## Quiz
 
-1. Which action is a compensation in the modeled repair workflow?
-   - A. Recording the original request time
-   - B. Releasing the reserved part after a definite refusal
-   - C. Repeating a booking lookup
+1. A confirmed appointment refusal triggered a release. Its response was lost. Which action best prevents adding stock twice?
+   - A. Increase available stock by one on restart
+   - B. Check the original reservation and retry the keyed release only if still held under the provider’s duplicate protection
+   - C. Mark it released because the appointment was declined
 
 2. The appointment service saved a booking but the response was lost. Which recovery protects against duplicates?
    - A. Start a separate job using a new ID
@@ -137,7 +166,7 @@ Both attempts leave C held with one reservation call. After the second timeout, 
 <details>
 <summary>Answers and explanations</summary>
 
-1. **B** — A compensation offsets a business effect that was already completed.
+1. **B** — The refusal authorizes release but cannot prove the release succeeded. A reservation-specific lookup and repeat-safe action protect inventory.
 2. **B** — A stable reference lets the worker discover an existing booking before making another request.
 3. **A** — Persistent state, a provider-supported key and reconciliation help close the gap between systems.
 
@@ -153,7 +182,7 @@ Take four minutes. Score one each for naming the uncertain state, preventing dup
 
 ## Sources
 
-- [Temporal booking example](https://github.com/temporalio/samples-java/blob/main/core/src/main/java/io/temporal/samples/bookingsaga/TripBookingWorkflowImpl.java) shows registration of compensating actions around service calls.
+- [Temporal booking example](https://github.com/temporalio/samples-java/blob/main/core/src/main/java/io/temporal/samples/bookingsaga/TripBookingWorkflowImpl.java#L18-L41) shows registration of compensating actions around service calls.
 - [AWS Lambda Powertools](https://github.com/aws-powertools/powertools-lambda-python/blob/develop/docs/utilities/idempotency.md) documents saved results and validation for repeated request keys.
 
 ---

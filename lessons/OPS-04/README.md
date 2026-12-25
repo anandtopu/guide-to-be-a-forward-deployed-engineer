@@ -6,13 +6,15 @@
 
 **Goal.** Limit a release to one account and verify that turning it off leaves both older reads and writes working.
 
-[Key idea](#key-idea) · [Worked example](#worked-example) · [Practice](#practice) · [Quiz](#quiz) · [Interview](#interview)
+[Key idea](#key-idea) · [Worked example](#worked-example) · [Field case](#field-case) · [Practice](#practice) · [Quiz](#quiz) · [Interview](#interview)
 
 ## Key idea
 
 A delivery pipeline is a repeatable sequence of checks and release steps. A rollback returns the service to a known working behavior. The database may already contain changes from the new release.
 
 A school adds an optional emergency phone field. If an older form still submits a student’s name and class, the database must know which fields those values belong to. Testing only the new form could leave the school unable to switch back.
+
+Separate deploying code from enabling behavior. A **feature flag** can send only one account through the new path while everyone runs the same binary. A **canary** is the small group exposed first so you can compare outcomes before expanding. Pick a meaningful group, an observation window and a stop rule beforehand. Zero errors from a pilot account that received zero relevant requests tells you little.
 
 ## Scenario
 
@@ -75,6 +77,33 @@ after rollback: on-call
 
 </details>
 
+## Field case
+
+### The app rolls back but the reports still break
+
+A subscription company is moving from whole-dollar invoices to cents. The release adds an `amount_cents` column. Old workers read `amount_dollars` as an integer. A small rollout succeeds until a discounted invoice for $12.75 reaches the old reporting worker.
+
+| Invoice | Whole dollars | Cents | Old reader sees |
+| --- | --- | --- | --- |
+| Before migration | 20 | Missing | $20 |
+| Both writers compatible | 20 | 2,000 | $20 |
+| Discount enabled | 12 | 1,275 | $12, short by $0.75 |
+
+The last row illustrates a **lossy conversion**. Two columns alone cannot make an older program understand fractions. A rollback of application code would expose the same incompatible value again.
+
+1. Add the new column. Upgrade every writer to save both values in one transaction for whole amounts. Once older writers have drained, backfill missing cents by multiplying whole dollars by 100. Reconcile sums and missing rows before switching readers.
+2. Upgrade readers, including reports and exports, while keeping fractional invoices disabled.
+3. Compare totals from a rehearsal including $12.75. Enable fractional writes only once the supported recovery version can read cents. Retire the old column separately.
+
+**Decide at the incident desk.** A fractional invoice has already been issued. Should you immediately restore the whole-dollar reader?
+
+<details>
+<summary>Protect the invoice history</summary>
+
+Pause further fractional issuance. Keep the exact cent value and locate all affected reports. Route reads to a verified cents-capable version, reconcile totals with finance and reissue incorrect reports through the approved process. Rounding historical invoices to make the rollback work would change money owed.
+
+</details>
+
 ## Practice
 
 ### 1. Quick check
@@ -112,10 +141,10 @@ After the named insert, `db.execute("SELECT suggestion FROM tickets WHERE id=2")
    - B. It avoids changing the program between verification and use
    - C. It guarantees business rules are correct
 
-2. Which check distinguishes these two versions immediately after rollout?
-   - A. An urgent synthetic ticket reaches the on-call queue
-   - B. The database accepts read requests
-   - C. The service process exists
+2. A release starts writing fractional invoices. The last version can read only whole dollars. Which recovery step protects amounts already issued?
+   - A. Switch all readers back immediately
+   - B. Pause new fractional writes and use a verified cents-capable reader
+   - C. Round past invoices to match the old schema
 
 3. What should happen after the flag is disabled?
    - A. Erase deployment records
@@ -126,7 +155,7 @@ After the named insert, `db.execute("SELECT suggestion FROM tickets WHERE id=2")
 <summary>Answers and explanations</summary>
 
 1. **B** — Rebuilding between stages can introduce differences from the tested artifact.
-2. **A** — The specific failure changes routing while the process and database are still working.
+2. **B** — Restoring an older binary would misread existing records. Preserve the original amounts and reconcile affected reports.
 3. **C** — Restoring the previous behavior cannot undo actions already taken.
 
 </details>

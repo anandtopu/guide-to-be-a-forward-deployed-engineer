@@ -6,7 +6,7 @@
 
 **Goal.** Test whether a keyboard user can recover from an error, complete an assignment and receive confirmation.
 
-[Key idea](#key-idea) · [Worked example](#worked-example) · [Practice](#practice) · [Quiz](#quiz) · [Interview](#interview)
+[Key idea](#key-idea) · [Worked example](#worked-example) · [Field case](#field-case) · [Practice](#practice) · [Quiz](#quiz) · [Interview](#interview)
 
 Use Python 3.10+ and a browser. This exercise simulates the service locally. No internet or browser packages are required.
 
@@ -15,6 +15,8 @@ Use Python 3.10+ and a browser. This exercise simulates the service locally. No 
 An interface communicates through text, available controls and keyboard focus. Focus identifies which control will receive the next keystroke. A live region is a part of the page whose changes assistive software can announce without moving focus.
 
 Consider a search for a library book. “No copies available” can make a reader choose another title. “Catalog unavailable” gives them a reason to retry. An empty list alone leaves them guessing.
+
+Design the screen as a set of **states** and transitions. On initial load you have no evidence about the number of items. Only a successful response containing zero items establishes an empty list. If a refresh fails after a previous success, you can retain the old results with their last update time. Disable actions that require current information until you have rechecked it. Write the visible message and the keyboard user's next move for each state before styling the page.
 
 ## Scenario
 
@@ -92,6 +94,37 @@ Open queue.html
 
 </details>
 
+## Field case
+
+### A failed pickup booking that looks like a bad address
+
+A courier dispatcher enters a building, pickup time and access note. The form always says “Try again.” Watch what happens when the dispatcher submits using Tab and Enter. One message hides three different paths.
+
+| Evidence | What remains on screen | Where attention belongs |
+| --- | --- | --- |
+| Validation finds a missing building number | Preserve all fields and explain the missing number | Focus the first invalid field |
+| The slot was taken while editing | Keep the address and offer the remaining slots | Move to the replacement choices |
+| The booking request timed out | Keep the draft and show “Checking booking status” | Announce the update without moving focus |
+
+The first failure is local. Mark the field invalid **after** validation and associate the explanation with the control so someone returning to it can hear the reason again.
+
+```html
+<label for="building">Building number</label>
+<input id="building" aria-invalid="true" aria-describedby="building-error">
+<p id="building-error">Enter the number on the entrance, such as 24.</p>
+```
+
+Remove the error association and invalid state once corrected. For the timeout, the courier might already be booked. Look up the original request before offering another booking.
+
+**Keyboard rehearsal.** While the dispatcher corrects the building, available slots refresh twice. Which updates should move focus?
+
+<details>
+<summary>Check the interaction</summary>
+
+Neither background refresh should interrupt typing. Keep the current input and announce a relevant change once through an existing status region. If the chosen slot disappears, explain that it needs replacement. Verify that Tab reaches the replacement control and the corrected address survives.
+
+</details>
+
 ## Practice
 
 ### 1. Quick check
@@ -123,10 +156,10 @@ The same button becomes “Assign to me.” Space completes one assignment and r
 
 ## Quiz
 
-1. What does the keyboard focus indicator identify?
-   - A. The control that will receive the next keypress
-   - B. The last request that completed
-   - C. The message a screen reader most recently announced
+1. A dispatcher is typing a note when the queue refresh fails. The previous five tickets are still visible. Which update preserves the work and describes the evidence?
+   - A. Keep the draft and focus, label the list as last known and announce the failed refresh
+   - B. Clear the list and announce zero waiting tickets
+   - C. Focus the first ticket and mark all five current
 
 2. The expected text appears, but a screen reader stays silent. What should you inspect first?
    - A. Whether a longer loading delay changes the HTTP status
@@ -141,7 +174,7 @@ The same button becomes “Assign to me.” Space completes one assignment and r
 <details>
 <summary>Answers and explanations</summary>
 
-1. **A** — A visual focus indicator lets keyboard users predict which action they will activate.
+1. **A** — A failed refresh gives no new count. Retain the last known state and the user's place, and recheck before acting on old data.
 2. **C** — Assistive software needs to observe updates to a region it can already recognize.
 3. **A** — The Python checks exercise a state table. Browser behavior and persistence require separate tests.
 
@@ -159,6 +192,7 @@ Take three minutes. Score one each for separating empty from failed, demonstrati
 
 - [W3C button pattern](https://github.com/w3c/aria-practices/blob/main/content/patterns/button/button-pattern.html) describes activation keys and focus expectations.
 - [W3C ARIA22](https://github.com/w3c/wcag/blob/main/techniques/aria/ARIA22.html) explains announcing updates through an existing status region.
+- [W3C technique ARIA21](https://github.com/w3c/wcag/blob/main/techniques/aria/ARIA21.html) shows when to mark invalid fields and how to associate an error description.
 
 ---
 

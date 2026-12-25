@@ -6,7 +6,7 @@
 
 **Goal.** Identify the first owner of each ticket, resolve tied event times and calculate wait time for the day a request opened.
 
-[Key idea](#key-idea) · [Worked example](#worked-example) · [Practice](#practice) · [Quiz](#quiz) · [Interview](#interview)
+[Key idea](#key-idea) · [Worked example](#worked-example) · [Field case](#field-case) · [Practice](#practice) · [Quiz](#quiz) · [Interview](#interview)
 
 Use Python 3.10+ with SQLite 3.25+ for window functions. You should know how a left join keeps unmatched rows.
 
@@ -15,6 +15,8 @@ Use Python 3.10+ with SQLite 3.25+ for window functions. You should know how a l
 A hospital tracks how long patients wait after check-in. A patient arrives just before midnight and sees a doctor a few minutes later. When comparing arrival days, include that patient with the earlier day. The date of the consultation answers a different question.
 
 A **cohort** is a group with a shared starting condition. A **time series** puts measurements for successive periods in order. Record whose wait is still unknown alongside each period’s average.
+
+Suppose three patients arrive on Monday. Two have been seen after waits of 4 and 12 minutes. One is still waiting. Report an average of 8 minutes **among the two completed waits**, alongside one pending patient. Recording the pending wait as zero gives about 5.3 minutes and makes a slower clinic look faster. Revisit Monday’s cohort when the last wait is known.
 
 ## Scenario
 
@@ -44,6 +46,8 @@ Count minutes from March 1 at 00:00 UTC. Each day has 1,440 minutes, so `opened 
 | 3 | Minute 1500 | Jo at 1510 | 10 minutes |
 
 Ticket 1 opens at 23:59 and gets an owner at 00:02 the next day. It stays with the group that opened on March 1. The query ranks events within each ticket, keeps the first and preserves tickets lacking a match.
+
+Why use a window here? Grouping by ticket and taking `MIN(minute)` would recover 1442 for ticket 1. Matching the result back to events by ticket and minute would find **two** owners. Ordering the two events by `(minute, seq)` gives Kim rank 1 and Lee rank 2. Filter to rank 1 in the join condition so the ticket with no event still appears with an unknown wait.
 
 To try a variation, expand the example, save the Python block as `demo.py` in an empty scratch directory and run `python3 demo.py` there.
 
@@ -93,6 +97,38 @@ db.close()
 
 Day zero has one three-minute wait and one unassigned ticket. Treating the missing wait as zero falsely rewards an unanswered ticket.
 
+## Field case
+
+### A running backlog skips the busiest moment
+
+At the start of a shift the backlog is zero. During minute 60 a ticket opens, then another opens, then one closes. The service records that order in a sequence number. A staffing rule calls for backup whenever two tickets are waiting at once.
+
+A **window frame** is the set of rows included in a calculation for the current row. Run this query in SQLite and compare the two running totals.
+
+```sql
+WITH changes(minute, seq, delta) AS (
+  VALUES (60, 1, 1), (60, 2, 1), (60, 3, -1)
+)
+SELECT seq,
+       SUM(delta) OVER (ORDER BY minute) AS by_minute,
+       SUM(delta) OVER (
+         ORDER BY minute, seq
+         ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW
+       ) AS by_event
+FROM changes ORDER BY seq
+```
+
+The first sum includes all events tied at minute 60 in its default frame. It reports `1, 1, 1`. The second starts at the first row and stops at each event in order. It reports `1, 2, 1`. Only the event view exposes the staffing trigger. Use the minute view for an end-of-minute balance.
+
+**Less data.** The vendor drops the sequence. Could a different order change the decision?
+
+<details>
+<summary>Identify the missing evidence</summary>
+
+Opening, closing and opening gives balances of 1, 0 and 1. Both histories end at one ticket. Ask for an authoritative order or finer timestamps before claiming the threshold was crossed. Sorting by ticket ID would merely invent an order.
+
+</details>
+
 ## Practice
 
 ### 1. Quick check
@@ -121,10 +157,10 @@ Ticket 2 waited 60 minutes. Both tickets remain in day zero. Their mean is 31.5 
 
 ## Quiz
 
-1. How does `PARTITION BY ticket` affect row numbers?
-   - A. The count restarts at midnight
-   - B. It removes all events except the first
-   - C. The count restarts for each ticket
+1. A ticket opens Monday at 23:58 UTC and gets its first owner Tuesday at 00:05 UTC. Which opening cohort and wait belong in the report?
+   - A. Monday and seven minutes
+   - B. Tuesday and five minutes
+   - C. Tuesday and seven minutes
 
 2. A request opens at 23:59 and gets an owner at 00:02. Which result fits this report?
    - A. One minute in the opening day and two in the next day
@@ -139,7 +175,7 @@ Ticket 2 waited 60 minutes. Both tickets remain in day zero. Their mean is 31.5 
 <details>
 <summary>Answers and explanations</summary>
 
-1. **C** — The window defines separate groups. Filtering later keeps the first assignment from each.
+1. **A** — The opening date defines membership. Count two minutes to midnight and five more to the first assignment.
 2. **C** — The entire wait belongs to the cohort defined by the opening date.
 3. **C** — A tie rule makes the result reproducible. It cannot replace evidence about the event sequence.
 
@@ -155,7 +191,7 @@ In three minutes explain what happens if two event times tie and no sequence exi
 
 ## Sources
 
-- [PostgreSQL window tutorial](https://github.com/postgres/postgres/blob/master/doc/src/sgml/advanced.sgml) shows row numbering within ordered partitions.
+- [PostgreSQL window tutorial](https://github.com/postgres/postgres/blob/master/doc/src/sgml/advanced.sgml#L451-L506) explains how a running sum treats tied values in the default window frame.
 - [SQLite window tests](https://github.com/sqlite/sqlite/blob/master/test/window1.test) illustrate partitioned calculations and row-number syntax.
 
 ---

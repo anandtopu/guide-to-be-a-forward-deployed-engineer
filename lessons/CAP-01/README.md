@@ -6,11 +6,15 @@
 
 **Goal.** Build and demonstrate a ticket importer that survives a lost reply and reports every rejected row.
 
-[Key idea](#key-idea) · [Worked example](#worked-example) · [Practice](#practice) · [Quiz](#quiz) · [Interview](#interview)
+[Key idea](#key-idea) · [Worked example](#worked-example) · [Field case](#field-case) · [Practice](#practice) · [Quiz](#quiz) · [Interview](#interview)
 
 ## Key idea
 
 Separate **delivery attempts** from **business events**. If a store sends one incident three times, the delivery log should explain three attempts while the help desk still sees one incident. The pair (account, event ID) tells you which attempts belong together. Keep the customer's first report intact if a later attempt disagrees.
+
+A **retry** repeats a delivery because the sender lacks a reliable outcome. A **correction** changes what the sender means. Treating both as updates destroys the evidence needed to tell them apart.
+
+Write the rules beside your database design. A new key creates one record. An existing key with matching fields returns that record’s number. An existing key with different fields needs review. Enforce the key in the database so two requests arriving together cannot both decide the key is free. Keep a separate process for approved corrections that records the change and its author.
 
 ## Scenario
 
@@ -100,6 +104,34 @@ Stored 2 Review [4, 5]
 
 </details>
 
+## Field case
+
+### Reconcile a timeout with a five-row report
+
+Your reviewer says, “I counted six calls to the importer. Why does the report have five rows?” Reconstruct the run before changing the counter.
+
+The demonstration separates a deliberately lost reply from the five rows in the batch. A **reconciliation** accounts for each attempt and checks its effects against an independent record. The sender can record a timeout even when it has no ticket number yet.
+
+| Attempt | Batch row | Sender sees | What the receiver stores |
+| --- | --- | --- | --- |
+| 1 | Before batch | Unknown outcome | Alder 7 as ticket 1 |
+| 2 | 1 | Repeat | Existing ticket 1 |
+| 3 | 2 | Created | Birch 7 as ticket 2 |
+| 4 | 3 | Repeat | Existing ticket 1 |
+| 5 | 4 | Invalid | No write |
+| 6 | 5 | Conflict | Original Alder subject preserved |
+
+Add this table to your project evidence. The batch has only one “created” response, yet the database holds two tickets. The first write committed before its reply vanished. Use distinct attempt numbers for investigation and keep the business key stable across retries. A dashboard counting successful responses alone would misstate the number of incidents.
+
+**Change the failure point.** Simulate losing the connection before the first insert. Which batch row changes, and which checks should remain identical?
+
+<details>
+<summary>Trace the earlier failure</summary>
+
+Row 1 now creates ticket 1. Row 2 still creates ticket 2. The rejected row numbers, stored keys and original subjects remain unchanged. To try this locally, raise the simulated timeout before calling `accept` in the initial `try` block and update the first expected batch status.
+
+</details>
+
 ## Practice
 
 ### 1. Plan the assertions
@@ -138,12 +170,12 @@ If your first retry creates a new row, verify that the transaction committed bef
 
 1. An importer commits a ticket and the reply is lost. Which retry is safe under this contract?
    - A. Resend the same account, event ID and content
-   - B. Clear the ticket table before retrying
-   - C. Generate a new event ID
+   - B. Search for the subject alone and reuse the first matching ticket
+   - C. Generate a fresh event ID to distinguish the second delivery
 
 2. The same event key arrives with a different subject. What should the importer do?
    - A. Create a second incident using the same key
-   - B. Replace the original silently
+   - B. Treat arrival order as proof of a newer subject
    - C. Flag a conflict and keep the original
 
 3. A replay preserves every ticket but the router misses an urgent case. Which conclusion follows?
@@ -168,8 +200,8 @@ Use five minutes to defend the project. Award two points each for a repeatable r
 
 ## Sources
 
-- [GitHub webhook delivery guidance](https://github.com/github/docs/blob/main/content/webhooks/using-webhooks/best-practices-for-using-webhooks.md) illustrates an identifier preserved on redelivery.
-- [SQLite conflict tests](https://github.com/sqlite/sqlite/blob/master/test/upsert1.test) demonstrate targeted uniqueness handling.
+- [GitHub webhook delivery guidance](https://github.com/github/docs/blob/main/content/webhooks/using-webhooks/best-practices-for-using-webhooks.md#L51-L60) illustrates an identifier preserved on redelivery.
+- [SQLite conflict tests](https://github.com/sqlite/sqlite/blob/master/test/upsert1.test#L18-L35) demonstrate targeted uniqueness handling.
 - [Scikit-learn evaluation reference](https://github.com/scikit-learn/scikit-learn/blob/main/doc/modules/model_evaluation.rst) defines precision and recall for the separate routing check.
 
 ---

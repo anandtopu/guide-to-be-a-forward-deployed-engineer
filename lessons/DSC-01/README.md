@@ -6,7 +6,7 @@
 
 **Goal.** Turn a broad request into a small experiment with a measurable result and a clear stop rule.
 
-[Key idea](#key-idea) · [Worked example](#worked-example) · [Practice](#practice) · [Quiz](#quiz) · [Interview](#interview)
+[Key idea](#key-idea) · [Worked example](#worked-example) · [Field case](#field-case) · [Practice](#practice) · [Quiz](#quiz) · [Interview](#interview)
 
 All numbers are fictional.
 
@@ -15,6 +15,16 @@ All numbers are fictional.
 A **pilot** is a limited trial that helps someone decide what to do next. A **baseline** is the number you measure before trying the change.
 
 Imagine five of ten customers currently reach a human within a minute. Moving to seven of ten on the same mix of calls would give the team a useful comparison. “We installed a chatbot” tells you what changed, but says nothing about how long customers waited.
+
+A useful first draft fits on a card.
+
+| Question | Example agreement |
+| --- | --- |
+| Whose decision changes? | The shift lead decides whether to test a new call queue. |
+| What would count as progress? | More callers reach a person within a minute under similar staffing. |
+| What could make the trial unsafe? | Emergency calls wait longer. |
+
+Ask the customer which result would make them abandon the idea. If every possible result leads to buying the same tool, the team still needs to identify a decision the trial can inform.
 
 ## Scenario
 
@@ -80,6 +90,38 @@ PY
 
 Expected output is `3/6 within target`. Change 10 to 11 in the **list**. The answer should fall to `2/6`.
 
+## Field case
+
+### The dashboard says eight minutes. The store says twenty.
+
+At a fictional grocery chain, the support lead asks for a faster inbox. Ask a cashier to show you the last payment failure before proposing a change.
+
+> **Cashier** “I called when the till froze. The agent opened a ticket after we tried restarting it.”
+>
+> **Support lead** “Our clock starts when the ticket exists.”
+
+Put both accounts on one timeline. Use elapsed minutes so the whole team can follow the arithmetic.
+
+| Event | Minute | Evidence |
+| --- | --- | --- |
+| Call connects | 0 | Phone log |
+| Agent begins troubleshooting | 3 | Agent notes |
+| Ticket created | 12 | Queue record |
+| First owner assigned | 20 | Assignment history |
+
+Both speakers are right. The dashboard measures 20 − 12 = 8 minutes. The store spent another 12 minutes getting into that queue. Even instant assignment after ticket creation leaves the store waiting longer than ten minutes.
+
+**Pilot note.** “At one store, rehearse creating a short incident record when the call connects. Keep troubleshooting in parallel. Record total wait and how often an early record needs correction.” Early entry could help dispatch but creates work for calls that resolve during troubleshooting.
+
+**The phone log is unavailable.** Can Friday’s demo establish the store’s full wait? Write one claim you can defend.
+
+<details>
+<summary>Compare a claim with its evidence</summary>
+
+“The queue assigned this ticket in eight minutes. We cannot time the earlier call from the export.” Have an observer record the call start during the next approved rehearsal. Keep the two clocks separate in the report.
+
+</details>
+
 ## Practice
 
 ### 1. Check the denominator
@@ -115,8 +157,8 @@ A queue change targets the observed wait and can be reversed immediately. Automa
 ## Quiz
 
 1. Which question best reveals where a store is waiting?
-   - A. Which model should we buy?
-   - B. Would a chatbot be popular?
+   - A. What is the average resolution time across all stores?
+   - B. How many operators worked yesterday’s shift?
    - C. Can you walk me through the last outage from report to first response?
 
 2. A ticket arrives at 14:00, gets an owner at 14:10 and a reply at 14:17. Did it meet the ten-minute first-owner target?
@@ -132,7 +174,7 @@ A queue change targets the observed wait and can be reversed immediately. Automa
 <details>
 <summary>Answers and explanations</summary>
 
-1. **C** — Following an actual case shows where time passes and who can affect it.
+1. **C** — A timeline locates the wait. A daily average or staffing count can help explain it once you know where it occurs.
 2. **A** — The agreed clock stops at assignment and includes the tenth minute.
 3. **B** — The safety condition applies even if the headline time target is met.
 
@@ -153,8 +195,8 @@ Repeat until you can score four without reading. Finish with a customer-facing s
 
 ## Sources
 
-- [U.S. Digital Services Playbook, Play 1](https://github.com/usds/playbook/blob/gh-pages/_plays/01.md) recommends observing users and testing prototypes with them.
-- [Play 12](https://github.com/usds/playbook/blob/gh-pages/_plays/12.md) connects service measurements with user behavior and feedback.
+- [U.S. Digital Services Playbook, Play 1](https://github.com/usds/playbook/blob/gh-pages/_plays/01.md#key-questions) recommends observing users and testing prototypes with them.
+- [Play 12](https://github.com/usds/playbook/blob/gh-pages/_plays/12.md#key-questions) connects service measurements with user behavior and feedback.
 - [Priyanka Vergadia’s field templates](https://github.com/priyankavergadia/fde-cookbook/blob/main/03-soft-skills/README.md) distinguish the problem, stakeholder map, agreed scope and readout.
 
 ---

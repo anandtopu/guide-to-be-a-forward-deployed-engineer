@@ -6,13 +6,15 @@
 
 **Goal.** Deliver a one-minute outage update that tells the customer how to operate safely while the team investigates.
 
-[Key idea](#key-idea) · [Worked example](#worked-example) · [Practice](#practice) · [Quiz](#quiz) · [Interview](#interview)
+[Key idea](#key-idea) · [Worked example](#worked-example) · [Field case](#field-case) · [Practice](#practice) · [Quiz](#quiz) · [Interview](#interview)
 
 ## Key idea
 
 Separate **what you observed**, **what you suspect** and **what happens next**. Customers can act on a verified symptom and a workaround even before you know its cause.
 
 If order receipts are arriving late, say “Check the order history before submitting again.” Saying “The email provider is down” could send the team in the wrong direction when all you have observed is a delay.
+
+A workaround is a temporary way to keep working while reducing a specific risk. Test it against the person’s next decision. A clerk who needs to promise stock can call the store, but a clerk handling hundreds of online orders cannot call for each one. For that queue, the safer temporary action might be to pause pickup promises. Ask the shift lead whether the alternative is practical and what evidence will let staff return to the usual process.
 
 ## Scenario
 
@@ -60,6 +62,37 @@ print(f"{18 / 60:.0%} affected, next update on day {due(start)}")
 
 </details>
 
+## Field case
+
+### The incident owner changes during the outage
+
+The inventory incident crosses a shift boundary. At 14:12 UTC the engineer who has been talking to stores must leave. The next public update is due at 14:15. Two engineers are reading the incident channel. Neither has agreed to send it.
+
+A handoff is complete when a specific person accepts responsibility. Leave a short record that someone joining late can act on.
+
+| Item | Shift record at 14:12 UTC |
+| --- | --- |
+| Verified | 18 of 60 stores last reported stale stock. Checkout works. |
+| Open question | Are new stock changes reaching the central queue? |
+| Technical owner | Ren is comparing one store’s send time with its arrival time. |
+| Customer action | Confirm physical stock by phone before promising pickup. |
+| Communication | Pat owns the 14:15 update until another person accepts. |
+
+> **Pat** “Kai, can you take store updates through 15:00? The next one is due in three minutes.”
+>
+> **Kai** “Accepted. I’ll send the current count at 14:15 and keep the phone check in place.”
+
+Record the acceptance time. This takes a few seconds and prevents conflicting promises from two senders.
+
+**Kai stays silent instead.** At 14:14 no new count is available. Draft Pat’s update.
+
+<details>
+<summary>Check the time and ownership</summary>
+
+“At our last check, 18 of 60 stores showed delayed stock. We’re verifying the current count. Keep confirming pickup stock by phone. Next update by 14:30 UTC.” Pat sends it on time and escalates the coverage gap to the incident lead.
+
+</details>
+
 ## Practice
 
 ### 1. Edit an unreliable update
@@ -102,8 +135,8 @@ At 14:15 give the new count and retain the workaround at affected stores. Commit
 
 3. Five stores still have stale inventory. What should the update include?
    - A. The remaining impact and a workaround for those stores
-   - B. A new restoration time based only on the last five minutes
-   - C. An all-clear based on the majority
+   - B. An estimated recovery time extrapolated from the number of stores already restored
+   - C. A return to normal procedures for all stores because checkout still works
 
 <details>
 <summary>Answers and explanations</summary>
@@ -122,8 +155,8 @@ In 60 seconds respond to “Was it the vendor?” Award one point each for separ
 
 ## Sources
 
-- [Vergadia’s customer skills](https://github.com/priyankavergadia/fde-cookbook/blob/main/03-soft-skills/five-skills.md) adapts explanations to the listener and emphasizes follow-through.
-- [Play 12](https://github.com/usds/playbook/blob/gh-pages/_plays/12.md) connects system performance and user behavior to service improvements.
+- [Vergadia’s customer skills](https://github.com/priyankavergadia/fde-cookbook/blob/main/03-soft-skills/five-skills.md#L5-L12) adapts explanations to the listener and emphasizes follow-through.
+- [Play 12](https://github.com/usds/playbook/blob/gh-pages/_plays/12.md#key-questions) connects system performance and user behavior to service improvements.
 
 ---
 

@@ -6,7 +6,7 @@
 
 **Goal.** Resume an approved action after a restart and check that retries create only one local record.
 
-[Key idea](#key-idea) · [Worked example](#worked-example) · [Practice](#practice) · [Quiz](#quiz) · [Interview](#interview)
+[Key idea](#key-idea) · [Worked example](#worked-example) · [Field case](#field-case) · [Practice](#practice) · [Quiz](#quiz) · [Interview](#interview)
 
 Know approval boundaries, SQL and safe retries. Use Python 3.10+ offline.
 
@@ -33,6 +33,10 @@ flowchart LR
 ```
 
 Rejection ends the workflow. Approval allows one ledger entry, even if delivery of the completion message fails. The example simulates the decision service with SQLite and uses temporary storage. It never moves money.
+
+Think of a refund as a small **state machine**. The stored state determines which changes are legal. The decision starts pending and may become approved or rejected. A decision arriving late can change only a still-pending row. The database checks the old state as part of the update, closing the gap between checking and saving.
+
+A second rule protects the ledger. The request ID is its unique key. Inserting the same approved request twice leaves one entry. This property is called **idempotency**. The update rule stops a reviewer from changing a settled decision. The unique key stops a worker from repeating a completed action in this ledger.
 
 ## Worked example
 
@@ -88,6 +92,34 @@ B [('B', 1200)]
 
 </details>
 
+## Field case
+
+### A payment succeeds just before the worker crashes
+
+The local ledger tracks approved refunds. The payment provider maintains a separate record of money actually sent. **Reconciliation** means comparing the records to resolve disagreements. Replaying the local workflow alone cannot reveal what the provider did.
+
+Follow this fictional sequence for approved refund B.
+
+| Elapsed time | Event |
+| --- | --- |
+| 0 seconds | Worker saves intent B for 1,200 cents |
+| 1 second | Provider accepts request with key refund-B |
+| 2 seconds | Worker crashes before recording the receipt |
+| 8 seconds | Replacement worker sees no receipt |
+
+The provider promises that repeating the same key with identical payment details for 24 hours returns the original result without paying twice. At second eight, reuse `refund-B` with the original amount and destination. Save the returned receipt against B. Creating a new key for each attempt could send 2,400 cents for one approval.
+
+Show support “payment unconfirmed” while the outcome is unknown. This delays a definite answer but avoids promising a failure or a success you cannot substantiate.
+
+**A weekend interruption.** The replacement starts 30 hours later. A recent-payments screen shows no refund. Can the worker send B again?
+
+<details>
+<summary>Decide whether a retry is safe</summary>
+
+Pause automatic payment. The key guarantee has expired and the screen may lag. Have payments operations confirm whether the provider already paid or can still settle the old request. Retry only after authoritative confirmation that neither is possible and the approval is still valid.
+
+</details>
+
 ## Practice
 
 ### 1. Quick check
@@ -117,10 +149,10 @@ The update counts should be 1, 1 and 0. If A appears in the ledger, check the co
 
 ## Quiz
 
-1. Which fact lets a restarted worker continue safely?
-   - A. The worker's old process ID
-   - B. A saved decision linked to the original request and amount
-   - C. The last message displayed to the customer
+1. A payment worker restarts after a lost response. The provider still honors the original key and payment details. Which action preserves that protection?
+   - A. Generate a new key for this attempt.
+   - B. Repeat the original key with identical payment details.
+   - C. Reuse the key after changing the amount to the latest request.
 
 2. The customer changes the amount after approval. Which response preserves the approval boundary?
    - A. Keep the ID and update the amount in place.
@@ -135,7 +167,7 @@ The update counts should be 1, 1 and 0. If A appears in the ledger, check the co
 <details>
 <summary>Answers and explanations</summary>
 
-1. **B** — A persisted request preserves both what was approved and the identity used for replay.
+1. **B** — The provider can identify the original logical action while its protection is valid. A different key or amount can defeat that guarantee.
 2. **C** — The old decision covered the original terms. Changed terms need a new decision.
 3. **A** — A local uniqueness constraint governs that database. Reconcile the provider's receipt separately.
 
@@ -155,7 +187,7 @@ Finance should reconcile B against a provider receipt before marking it paid. Th
 
 ## Sources
 
-- [OpenAI approval flow](https://github.com/openai/openai-agents-python/blob/main/docs/human_in_the_loop.md) shows how to pause and restore execution after review.
+- [OpenAI approval flow](https://github.com/openai/openai-agents-python/blob/main/docs/human_in_the_loop.md#recovering-after-a-crash) explains why a restored approval can repeat an external payment and when to reconcile.
 - [OpenAI testing guide](https://github.com/openai/openai-agents-python/blob/main/docs/testing.md) demonstrates checking approval and rejection with a simulated refund tool.
 
 ---

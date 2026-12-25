@@ -6,13 +6,15 @@
 
 **Goal.** Rotate an application credential without missing a scheduled job, then verify that the retired version is denied.
 
-[Key idea](#key-idea) · [Worked example](#worked-example) · [Practice](#practice) · [Quiz](#quiz) · [Interview](#interview)
+[Key idea](#key-idea) · [Worked example](#worked-example) · [Field case](#field-case) · [Practice](#practice) · [Quiz](#quiz) · [Interview](#interview)
 
 ## Key idea
 
 A service identity tells another system which program is calling. A credential proves that identity. Rotation replaces the proof. Least privilege means giving the program only the permissions required for its job.
 
 A campus printer can read incoming print jobs. Replacing its access card should leave that role unchanged. If an older printer still uses the previous card, both printers might appear healthy until the old card is cancelled. Check which card each printer actually used.
+
+Work backward from the smallest successful job. If a worker reads a daily report from one folder, list only the operations it actually uses on that folder. Check whether it needs to list the folder or already knows the filename. Separate service identities make it possible to revoke one worker's access and attribute failures without disrupting unrelated jobs. Prefer managed, short-lived credentials when the services support them.
 
 ## Scenario
 
@@ -71,6 +73,31 @@ retired version accepted False
 
 </details>
 
+## Field case
+
+### A nightly importer missed a credential change
+
+A logistics company rotates a vendor credential during a planned maintenance window. New and old credentials may overlap until 23:00. At 22:15 the secret store shows version 8 and the online dashboard is green. Can the operator retire version 7?
+
+| Consumer | How it reads credentials | Last successful version |
+| --- | --- | --- |
+| Dashboard | Reloads a mounted file | 8 at 22:14 |
+| Importer | Reads configuration at startup | 7 at 22:10 |
+| Nightly reconciliation | Starts at midnight | 7 yesterday |
+
+Updating a stored value, delivering it to a process and using it successfully are three separate events. Kubernetes can eventually update a mounted Secret, but a process that read it only at startup may still have the old value in memory. A file mounted via `subPath` also misses automatic Secret updates.
+
+Restart the importer through its normal rollout. Exercise the scheduled job's identity and configuration with a read-only vendor check in an approved rehearsal. Record the version label and result for each consumer. Keep credential values out of tickets and logs.
+
+**Make the call at 22:50.** The nightly check reads the permitted folder but now also has permission to delete reports. Is the change ready?
+
+<details>
+<summary>Review both continuity and privilege</summary>
+
+Pause the change and have the owner narrow the grant. Verify the allowed read and review the denied delete permission through the vendor's policy simulator or a disposable test fixture. Escalate the overlap deadline before it expires. A successful read cannot establish least privilege.
+
+</details>
+
 ## Practice
 
 ### 1. Quick check
@@ -113,17 +140,17 @@ After `workers[2] = 2` the report should show three ready workers and `False` fo
    - B. Pause migration and restore the worker’s previous configuration
    - C. Move all other workers before checking the error
 
-3. Which observation verifies retirement?
-   - A. The old version is denied and all migrated workers can complete their jobs
-   - B. The new version exists
-   - C. One report has finished
+3. A worker reads its credential only at startup. The mounted file now has version 2 while the successful request log still shows version 1. What should the team do before retiring version 1?
+   - A. Rely on the file timestamp
+   - B. Restart the worker through a controlled rollout and verify a version 2 request
+   - C. Retire version 1 because requests are succeeding
 
 <details>
 <summary>Answers and explanations</summary>
 
 1. **A** — The worker needs enough access to finish its own report without administering other accounts.
 2. **B** — A bounded overlap provides a recovery point while the issue is diagnosed.
-3. **A** — Both the removal of old access and continuity of service matter.
+3. **B** — The running process still uses the old value. Confirm that each consumer actually makes an authorized call using the replacement.
 
 </details>
 
@@ -137,6 +164,7 @@ In two minutes, earn one point each for minimum permissions, migration evidence,
 
 - [OWASP secrets management](https://github.com/OWASP/CheatSheetSeries/blob/master/cheatsheets/Secrets_Management_Cheat_Sheet.md) covers phased rotation with overlapping credentials.
 - [Kubernetes Secrets guidance](https://github.com/kubernetes/website/blob/main/content/en/docs/concepts/security/secrets-good-practices.md) explains how broad read or list permissions expose unrelated data.
+- [Kubernetes Secrets](https://github.com/kubernetes/website/blob/main/content/en/docs/concepts/configuration/secret.md) explains mounted file propagation and the subPath exception.
 
 ---
 

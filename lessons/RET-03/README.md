@@ -6,7 +6,7 @@
 
 **Goal.** Calculate how many required pages reach the screen after combining and reordering search results.
 
-[Key idea](#key-idea) · [Worked example](#worked-example) · [Practice](#practice) · [Quiz](#quiz) · [Interview](#interview)
+[Key idea](#key-idea) · [Worked example](#worked-example) · [Field case](#field-case) · [Practice](#practice) · [Quiz](#quiz) · [Interview](#interview)
 
 Know how term search and vector similarity produce ranked lists. Use Python 3.10+ offline.
 
@@ -34,6 +34,10 @@ flowchart LR
 ```
 
 The second scorer reads a question and passage together. It can improve ordering within its shortlist. Pages absent from that shortlist cannot be recovered. Recall at three is the fraction of all required pages found in the first three results.
+
+A missing page earns zero from that list. With `k = 2`, first place earns 1/3 and second place earns 1/4. A page ranked second by both engines therefore earns 1/2 and beats a page that appears first in only one list. This rewards agreement, which can bury a rare but exact match.
+
+A **cross-encoder** is one way to rerank. It processes the query and each candidate together so the meaning of a passage can depend on the question. Every additional candidate requires another comparison. The exercise substitutes a fixed preference order so you can inspect what the second stage can change without running a model.
 
 ## Worked example
 
@@ -81,6 +85,31 @@ mean recall [0.5, 0.5, 0.5, 1.0]
 
 </details>
 
+## Field case
+
+### Two copies of a page crowd out the fix
+
+A technician needs a wiring diagram and the reset sequence. The manual was indexed twice, once from a PDF and once from a web export. Here are fictional ranked lists from the two search engines.
+
+| Rank | Term search | Vector search |
+| --- | --- | --- |
+| 1 | PDF wiring | Web wiring |
+| 2 | Web wiring | PDF wiring |
+| 3 | Reset | Reset |
+
+With a fusion constant of two, each wiring copy earns 1/3 + 1/4 = 7/12. Reset earns 1/5 + 1/5 = 2/5. If the next scorer sees two results, it receives two renderings of one diagram. It cannot select the missing reset instructions.
+
+Introduce a **canonical ID**, a stable name for the underlying page. Check that both copies share the same revision, permissions and content. Within each list, keep the best occurrence of each ID and renumber the ranks. Wiring now earns 2/3 and Reset earns 1/2. Both fit, and the operator can still follow a link to the original page.
+
+**Look again.** The web export is for revision 4 and the PDF is revision 3. The technician’s machine requires revision 3. Should you merge them?
+
+<details>
+<summary>Trace the revised selection</summary>
+
+Keep separate versioned IDs. Restrict results to compatible material before fusion. Use the PDF and check that Reset also applies to revision 3. Similar wording cannot establish that the wiring is interchangeable.
+
+</details>
+
 ## Practice
 
 ### 1. Quick check
@@ -110,10 +139,10 @@ The first assertion should now require `totals[-1] == 1`. The four mean scores a
 
 ## Quiz
 
-1. Why combine ranks when search engines report scores on different scales?
-   - A. Rank one always means a perfect match.
-   - B. Ranks encode equal probability differences.
-   - C. Positions can be combined without treating the raw scores as comparable.
+1. With a fusion constant of two, a page ranks second in one list and third in another. What score does it earn?
+   - A. 1/7
+   - B. 9/20
+   - C. 2/5
 
 2. The question needs four documents. Three fit on the screen and two of those are required. What is recall at three?
    - A. 2/3
@@ -128,7 +157,7 @@ The first assertion should now require `totals[-1] == 1`. The four mean scores a
 <details>
 <summary>Answers and explanations</summary>
 
-1. **C** — A rank describes order even when one engine reports a distance and another reports a term score.
+1. **B** — The page earns 1/4 plus 1/5, which equals 9/20. Add rank contributions separately for each list.
 2. **B** — Recall divides the recovered required documents by all required documents.
 3. **C** — The page needs to enter the candidate set before any final reordering can help.
 
@@ -148,7 +177,7 @@ Ask search operations to time both phases. These simulated preferences favor the
 
 ## Sources
 
-- [pgvector fusion example](https://github.com/pgvector/pgvector-python/blob/master/examples/hybrid_search/rrf.py) combines lexical and semantic rank contributions in SQL.
+- [pgvector fusion example](https://github.com/pgvector/pgvector-python/blob/master/examples/hybrid_search/rrf.py#L24-L45) combines lexical and semantic rank contributions in SQL.
 - [pgvector cross-encoder example](https://github.com/pgvector/pgvector-python/blob/master/examples/hybrid_search/cross_encoder.py) scores query and document pairs before sorting.
 
 ---

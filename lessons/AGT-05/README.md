@@ -6,7 +6,7 @@
 
 **Goal.** Explain how a connector advertises tools, then demonstrate why a listed tool can still reject a call.
 
-[Key idea](#key-idea) · [Worked example](#worked-example) · [Practice](#practice) · [Quiz](#quiz) · [Interview](#interview)
+[Key idea](#key-idea) · [Worked example](#worked-example) · [Field case](#field-case) · [Practice](#practice) · [Quiz](#quiz) · [Interview](#interview)
 
 Know authenticated API calls and validated tool inputs. Use Python 3.10+ offline.
 
@@ -22,7 +22,7 @@ A library wants several assistants to check book availability. One application a
 
 ### How it works
 
-With a direct API, the application knows a service's routes and payloads. With MCP, a host uses a client to discover tools on a server and invoke one by name. The server adapts the request to a backing system. The catalog still needs its own access rules.
+A direct integration can be simplest for one app that knows the catalog’s routes and request format. A shared MCP connector gives several assistants a common interface. The team can maintain the translation to the catalog API in one place, but now it must also operate and monitor the connector. The catalog still needs its own access rules.
 
 ```mermaid
 flowchart LR
@@ -33,6 +33,10 @@ flowchart LR
 ```
 
 A scope names permission to perform an operation. The audience field (`aud`) identifies the intended recipient of a credential. The server checks that the token is intended for it, then checks scope and the requested resource. Use separate downstream credentials. Do not forward the incoming bearer token to the catalog.
+
+Trace the roles in a book lookup. The **host** is the library assistant the member uses. Its **client** manages a connection to the MCP server. The **server** translates a named request into the operation the library catalog understands.
+
+During discovery, `tools/list` can return a description and an input schema telling the client which fields are required. During invocation, `tools/call` carries the chosen name and arguments. The Python example reduces descriptions to names and represents a verified credential with a dictionary. A real server must verify the credential before trusting its fields. The client cannot establish membership by constructing that dictionary.
 
 ## Worked example
 
@@ -83,6 +87,31 @@ available available
 
 </details>
 
+## Field case
+
+### The catalog tool disappears after an upgrade
+
+A library assistant suddenly reports that availability lookup is unsupported. The server still offers it. Inspect the fictional discovery trace before changing anyone’s permissions.
+
+| Exchange | Result |
+| --- | --- |
+| First `tools/list` | `search` and `nextCursor = c9` |
+| Second `tools/list` with `cursor = c9` | `availability` and no next cursor |
+| Current client log | Stopped after the first response |
+
+A **cursor** is a value the service gives the client to request another page. Pass it back unchanged. Stopping on page one confuses an incomplete inventory with a missing tool.
+
+Collect the full list within the same authorized session. Validate the tool’s current input description before building the request. If the server advertises list changes and sends `notifications/tools/list_changed`, refresh the cached descriptions. The server still checks permission for every call. Caching saves discovery time, but an old description may require different arguments.
+
+**A second failure.** Page two returns `nextCursor = c9` again. How can you avoid both a runaway loop and a misleading “tool missing” message?
+
+<details>
+<summary>Bound the discovery walk</summary>
+
+Remember cursors used in this walk. Stop when one repeats and mark discovery incomplete. Set a page or time limit for a stream of always-changing cursors too. Report a connector problem, keep the direct approved lookup available if supported, and avoid guessing a call signature.
+
+</details>
+
 ## Practice
 
 ### 1. Quick check
@@ -112,10 +141,10 @@ Use `wrong = dict(member, aud="billing")`. Both `server("tools/list", wrong)` an
 
 ## Quiz
 
-1. Which operation asks an MCP server what it offers?
-   - A. `tools/call`
-   - B. A direct call to the catalog database
-   - C. `tools/list`
+1. The first tools/list response omits availability and includes a next cursor. What should the client do?
+   - A. Continue listing with the returned cursor in the same session.
+   - B. Declare the feature unsupported by this server.
+   - C. Invoke the remembered tool name using last month’s inputs.
 
 2. A valid member has read scope but B8 is outside their allowed books. What should happen?
    - A. Read B8 and hide its title afterward.
@@ -130,7 +159,7 @@ Use `wrong = dict(member, aud="billing")`. Both `server("tools/list", wrong)` an
 <details>
 <summary>Answers and explanations</summary>
 
-1. **C** — The list operation requests tool descriptions. Invocation is a separate step.
+1. **A** — The response is one page of descriptions. The next page may contain the current tool and its required arguments.
 2. **C** — A general operation permission still needs an object-level check.
 3. **B** — A credential for another service may contain a similarly named permission without being valid here.
 
@@ -150,7 +179,7 @@ Ask platform operations to verify identity boundaries and denied requests before
 
 ## Sources
 
-- [MCP tools, November 2025](https://github.com/modelcontextprotocol/modelcontextprotocol/blob/main/docs/specification/2025-11-25/server/tools.mdx) specifies discovery and invocation messages.
+- [MCP tools, November 2025](https://github.com/modelcontextprotocol/modelcontextprotocol/blob/main/docs/specification/2025-11-25/server/tools.mdx#listing-tools) specifies discovery and invocation messages.
 - [MCP authorization, November 2025](https://github.com/modelcontextprotocol/modelcontextprotocol/blob/main/docs/specification/2025-11-25/basic/authorization.mdx) requires audience validation and forbids token passthrough.
 
 ---

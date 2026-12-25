@@ -6,7 +6,7 @@
 
 **Goal.** Split a policy into searchable passages without losing the meaning, source or access rules.
 
-[Key idea](#key-idea) · [Worked example](#worked-example) · [Practice](#practice) · [Quiz](#quiz) · [Interview](#interview)
+[Key idea](#key-idea) · [Worked example](#worked-example) · [Field case](#field-case) · [Practice](#practice) · [Quiz](#quiz) · [Interview](#interview)
 
 Know how to check imported records and document permissions. Use Python 3.10+ offline.
 
@@ -22,7 +22,7 @@ A benefits team needs searchable leave rules. Page one contains a table of allow
 
 ### How it works
 
-**Ingestion** converts source files into searchable records. A parser can read structured text. Optical character recognition (OCR) estimates words from pixels and can confuse letters with digits. Capture the page and access rules before dividing the content.
+**Ingestion** converts source files into searchable records. A parser can recover headings, table rows and text directly from a structured file. Optical character recognition (OCR) estimates words from pixels and can confuse letters with digits. An OCR confidence score estimates how reliable a reading is. Use it to prioritize review and check the proposed cutoff against representative scans. Capture the page and access rules before dividing the content.
 
 ```mermaid
 flowchart LR
@@ -34,6 +34,16 @@ flowchart LR
 ```
 
 A passage, or chunk, must make sense on its own. Carry the heading and unit into each row. Keep an exception together and preserve its visibility. Mixed permissions require separate chunks.
+
+Imagine retrieving just one row of a leave policy. The words a reader sees and the fields a search service uses serve different purposes.
+
+| Part of a searchable record | Why keep it |
+| --- | --- |
+| Passage text with the team, amount and unit | Lets a reader interpret a match |
+| Document ID, version, page and section | Lets a reviewer find the exact source |
+| Allowed reader group | Lets the service exclude restricted matches |
+
+Short passages can isolate a useful fact. Longer passages can keep a condition beside it but may bring unrelated rules into a search result. Test a proposed boundary by reading the passage with the rest of the file covered.
 
 ## Worked example
 
@@ -78,6 +88,33 @@ Exception 2 v3 supervisors Approve 10 extra days
 
 </details>
 
+## Field case
+
+### Keep the footnote attached to the fare
+
+A transit agency supplies a fictional PDF. Its search assistant gives the correct price to the wrong passengers. Review what the parser extracted.
+
+| Page | Element | Extracted text |
+| --- | --- | --- |
+| 6 | Heading | Weekend passes, effective June |
+| 6 | Table columns | Passenger, one day, three days |
+| 6 | Row | Adult, $8, $17 |
+| 7 | Continued row | Child*, $3, $7 |
+| 7 | Footnote | * Ages 6–12 with a paying adult |
+
+A **chunk** is the unit that search can return alone. Reading the child row alone leaves two unexplained prices. Returning all of page 7 still loses the ticket durations. Check the page image for matching column positions and a continued table before carrying the headings forward.
+
+For a three-day child pass, save a passage that includes June, the weekend restriction, $7, the age range and the accompanying adult. Cite pages 6–7 of this version. Preserve the star in the extracted row so reviewers can trace the exception. Repeating the conditions costs storage but lets each fare stand on its own.
+
+**A rescan changes the evidence.** The star vanishes from the child row and the parser reports 99% confidence. Can you publish the price?
+
+<details>
+<summary>Decide which records to hold</summary>
+
+Hold the child passage until someone checks the marker against the scan. High confidence in recognized characters cannot establish that a symbol was never omitted. Other independently verified rows can proceed.
+
+</details>
+
 ## Practice
 
 ### 1. Quick check
@@ -117,17 +154,17 @@ The new row should read `Leave 1 v3 staff Temporary receives 5 days`. The except
    - B. Store the general rule and exception separately with their own permissions.
    - C. Put both into one staff passage and hide the exception in the interface.
 
-3. OCR confidently reads a number that conflicts with the source table. What is the safest next step?
-   - A. Index the higher-confidence value.
-   - B. Average the competing numbers.
-   - C. Review the image and table before publishing the passage.
+3. The scan reads “10 days” with high confidence, but the footnote marker is absent. Which check determines whether an exception applies?
+   - A. Repeat the same OCR and compare only the digits.
+   - B. Use the confidence attached to the number as the score for the row.
+   - C. Inspect the source image for a marker and read any linked footnote.
 
 <details>
 <summary>Answers and explanations</summary>
 
 1. **A** — Headers identify the measure and its unit. The page change requires checking that the columns have the same meaning.
 2. **B** — Each searchable copy needs the access rules for its content.
-3. **C** — Confidence estimates recognition quality. A conflicting figure needs source verification.
+3. **C** — A correct number can still be conditional. A score for the recognized characters cannot establish that every symbol survived.
 
 </details>
 
@@ -145,7 +182,7 @@ Ask benefits operations to compare extracted allowances with both original pages
 
 ## Sources
 
-- [Azure document ingestion](https://github.com/Azure-Samples/azure-search-openai-demo/blob/main/docs/data_ingestion.md) illustrates structure-preserving table extraction, splitting and page metadata.
+- [Azure document ingestion](https://github.com/Azure-Samples/azure-search-openai-demo/blob/main/docs/data_ingestion.md#document-extraction) illustrates structure-preserving table extraction, splitting and page metadata.
 - [Tesseract OCR](https://github.com/tesseract-ocr/tesseract/blob/main/README.md) lists supported image inputs, text outputs and image-quality considerations.
 
 ---

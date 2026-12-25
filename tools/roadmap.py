@@ -60,13 +60,16 @@ def check_lesson(topic, body):
         raise ValueError(f"{topic.file} has unfinished template text")
     if not re.search(r"^\*\*Goal\.\*\* \S", body, re.M):
         raise ValueError(f"{topic.file} needs a goal")
-    sections = ("Key idea", "Scenario", "Worked example", "Practice", "Quiz", "Interview", "Sources")
+    sections = ("Key idea", "Scenario", "Worked example", "Field case", "Practice", "Quiz", "Interview", "Sources")
     headings = re.findall(r"^## (.+)$", body, re.M)
     if tuple(h for h in headings if h in sections) != sections:
         raise ValueError(f"{topic.file} expected one section each in this order: {', '.join(sections)}")
     practice = body.split("\n## Practice\n", 1)[1].split("\n## Quiz\n", 1)[0]
     parts = re.split(r"^### (\d+)\. ", practice, flags=re.M)
     answer = re.compile(r"<details>\s*<summary>.+?</summary>.+?</details>", re.S)
+    case = body.split("\n## Field case\n", 1)[1].split("\n## Practice\n", 1)[0].strip()
+    if not re.match(r"^### \S.+\n", case) or not answer.search(case):
+        raise ValueError(f"{topic.file} needs a titled field case with a hidden answer")
     if parts[1::2] != ["1", "2"] or not all(answer.search(ex) for ex in parts[2::2]):
         raise ValueError(f"{topic.file} needs two numbered exercises with answers")
     diagram = re.search(r"^```mermaid\s*\n(.*?)^```", body, re.M | re.S)

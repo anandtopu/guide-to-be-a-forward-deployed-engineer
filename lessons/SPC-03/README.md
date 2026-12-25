@@ -6,13 +6,15 @@
 
 **Goal.** Budget time to first audio and recover safely when a caller interrupts a reply.
 
-[Key idea](#key-idea) · [Worked example](#worked-example) · [Practice](#practice) · [Quiz](#quiz) · [Interview](#interview)
+[Key idea](#key-idea) · [Worked example](#worked-example) · [Field case](#field-case) · [Practice](#practice) · [Quiz](#quiz) · [Interview](#interview)
 
 ## Key idea
 
 A voice system can finish preparing a sentence before a caller hears it. A **playback cursor** records how much audio has actually played. On interruption, use the cursor to decide which part of the reply belongs in the conversation history.
 
 An assistant begins “Your code is seven four two”. The caller interrupts just after “seven”. Saving all three digits as spoken could cause the assistant to skip essential information. Stop the old audio and repeat the code when appropriate.
+
+Trace the path from speech to action. The microphone captures samples, recognition proposes words, a decision step chooses a response, and speech synthesis turns it into sound. Each step can buffer material. A partial transcript can change as the caller finishes a sentence. You can use an early guess to prepare a lookup, but wait for a confirmed intent before committing an irreversible change.
 
 ## Scenario
 
@@ -67,6 +69,31 @@ Retain Delivery Friday
 
 </details>
 
+## Field case
+
+### A caller interrupts before hearing the cancellation fee
+
+A rental assistant starts saying “Cancellation costs thirty dollars. Shall I continue?” The caller says “yes” while the voice is playing. The transcript alone looks like consent. The customer requires the fee to be disclosed before asking for approval.
+
+Measure the caller's actual playback position. Assume mono audio at 24,000 samples per second and a client that counts **played samples for this response**. The client has received 72,000 samples, but the output device has played 19,200.
+
+```text
+Received audio     72,000 / 24,000 = 3.0 seconds
+Played audio       19,200 / 24,000 = 0.8 seconds
+Fee fully spoken   1.6 seconds into the recording
+```
+
+The device has not played the full fee yet. Stop playback, clear queued sound for this response and align the server's conversation state to 800 ms of played audio. Confirm the interruption was processed. Keep the booking unchanged, repeat the fee and ask for fresh confirmation. Even a complete playback record cannot prove that a listener understood.
+
+**Check a device change.** A new client reports 38,400 played **bytes** of uncompressed 16-bit mono audio at the same rate. What timestamp should it report?
+
+<details>
+<summary>Convert the units before acting</summary>
+
+Each sample uses two bytes. Divide by two to get 19,200 samples, then divide by 24,000 and multiply by 1,000. The result is still 800 ms. Treating bytes as samples would incorrectly place playback at the end of the fee.
+
+</details>
+
 ## Practice
 
 ### 1. Quick check
@@ -96,10 +123,10 @@ Clear the old playback queue and discard any delayed packets belonging to that t
 
 ## Quiz
 
-1. A voice server has transmitted an entire sentence. Which signal should determine how much history to retain?
-   - A. The total text length
-   - B. The number of audio packets generated
-   - C. The playback position reported by the client
+1. The client receives three seconds of audio but plays only 12,000 samples at 24,000 mono samples per second before interruption. How much audio should count as played?
+   - A. 3 seconds
+   - B. 1 second
+   - C. 0.5 seconds
 
 2. Why might a late packet need to be discarded after an interruption?
    - A. Every old turn must be erased from all records.
@@ -114,7 +141,7 @@ Clear the old playback queue and discard any delayed packets belonging to that t
 <details>
 <summary>Answers and explanations</summary>
 
-1. **C** — Audio can wait in a buffer after transmission. Playback estimates how far the output device got.
+1. **C** — 12,000 / 24,000 is half a second. Buffered samples were never played and cannot establish that a disclosure was heard.
 2. **C** — A turn identifier lets the player avoid restarting canceled audio.
 3. **B** — The next stage waits for the last prerequisite. Overlapping work contributes only the longer shared interval.
 

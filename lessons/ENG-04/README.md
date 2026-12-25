@@ -6,7 +6,7 @@
 
 **Goal.** Schedule work that can finish, identify a circular dependency and explain which other tasks must wait.
 
-[Key idea](#key-idea) · [Worked example](#worked-example) · [Practice](#practice) · [Quiz](#quiz) · [Interview](#interview)
+[Key idea](#key-idea) · [Worked example](#worked-example) · [Field case](#field-case) · [Practice](#practice) · [Quiz](#quiz) · [Interview](#interview)
 
 Use dictionaries and sets with Python 3.10+. The import scheduler runs entirely in memory.
 
@@ -15,6 +15,10 @@ Use dictionaries and sets with Python 3.10+. The import scheduler runs entirely 
 A baker can weigh flour while the oven heats. Mixing waits for the flour. Baking waits for both the mixed batter and a hot oven. The order of these tasks comes from prerequisites.
 
 A **graph** represents each job as a point and each requirement as an arrow. A job moves from waiting to ready when all its prerequisites finish. Even if tasks can overlap in time, they may still compete for the same oven.
+
+To decide what can start, give each job a count of unfinished prerequisites. Baking starts with two. When mixing finishes, the count falls to one. Only when the oven also finishes heating does it reach zero. This method works regardless of which finishes first.
+
+Keep **ready**, **running** and **finished** separate. If the mixer fails, the job has stopped running, yet the batter still needs work. Releasing the baking job at that point would treat a failure as success.
 
 ## Scenario
 
@@ -43,6 +47,8 @@ Accounts and stock can start immediately. The report requires stock. Tickets req
 | 3 | Blocked on tickets and assignments | Assignments |
 
 Each wave contains jobs ready together. Here they all finish successfully. The original cycle blocks two imports but leaves the stock report available. The repaired order lets a ticket exist before its first assignment.
+
+Read the entry `"report": ["stock"]` from right to left when drawing its arrow. Stock must finish before report can begin. Python’s `get_ready()` hands out jobs whose prerequisites are satisfied. Taking a job off that list says work may start. Calling `done()` tells the scheduler it can now release dependent jobs. The simulation combines those steps because each ready job always succeeds.
 
 To try a variation, expand the example, save the Python block as `demo.py` in an empty scratch directory and run `python3 demo.py` there.
 
@@ -94,6 +100,30 @@ Repaired [['accounts', 'stock'], ['report', 'tickets'], ['assignments']]
 
 `prepare` identifies the cycle. Catch that specific error so `get_ready` can still return independent jobs. A valid order with each prerequisite first is a **topological order**. Only mark a real import done after its success is confirmed.
 
+## Field case
+
+### Two imports share a scanner during a maintenance window
+
+An installation starts at 09:00. One scanner reads the parts list in four minutes and the badge list in three. A six-minute parts check can run on a separate computer once the parts scan finishes. The handover requires the check and both scans to finish by 09:11.
+
+Draw the scanner bookings as **half-open intervals**. A booking includes its start and releases the device at its end. A four-minute booking from 09:00 ends at 09:04, so another job can start at 09:04 without overlap.
+
+| First scan | Scanner bookings | Parts check | Handover |
+| --- | --- | --- | --- |
+| Badges | 09:00–09:03, 09:03–09:07 | 09:07–09:13 | Late |
+| Parts | 09:00–09:04, 09:04–09:07 | 09:04–09:10 | On time |
+
+Both orders satisfy the dependency graph. Choose parts first because it releases six minutes of work that can overlap the second scan. An implementation that waits for the entire first wave before starting checks would throw away that overlap. Record completion after each verified scan and ask which jobs are ready again.
+
+**Delay.** The parts scan actually finishes at 09:06. Would adding a second scanner at 09:04 rescue the deadline?
+
+<details>
+<summary>Find the earliest possible handover</summary>
+
+The second scanner can finish badges by 09:07. The check still needs the completed parts scan and runs until 09:12. Raise the one-minute miss as soon as the delay is known. Marking parts done early risks checking incomplete data.
+
+</details>
+
 ## Practice
 
 ### 1. Quick check
@@ -132,17 +162,17 @@ Billing waits behind the cycle without belonging to it. After repair it runs bes
    - B. As finished because it is outside the loop
    - C. As blocked by the loop
 
-3. Two independent imports each need the only scanner from 09:00 to 09:10. What changes?
-   - A. A resource check must prevent the overlap
-   - B. Mark both done when they request the scanner
-   - C. Add a dependency in each direction
+3. One scanner takes four minutes on parts and three on badges. A separate six-minute check follows parts. What is the earliest finish if either scan can start first?
+   - A. Seven minutes
+   - B. Ten minutes
+   - C. Thirteen minutes
 
 <details>
 <summary>Answers and explanations</summary>
 
 1. **B** — The dictionary lists prerequisites on the right of each job name.
 2. **C** — A downstream job can be unable to start even though no path leads back to it.
-3. **A** — Readiness expresses dependency order. Scheduling also has to respect limited resources.
+3. **B** — Scan parts first and run the check alongside the badge scan. The parts and check dependency alone requires ten minutes.
 
 </details>
 
@@ -156,7 +186,7 @@ In four minutes explain what changes if stock fails. Award one point each for ho
 
 ## Sources
 
-- [Python graphlib](https://github.com/python/cpython/blob/3.12/Doc/library/graphlib.rst) documents how ready jobs can still be read after cycle detection.
+- [Python graphlib](https://github.com/python/cpython/blob/3.12/Doc/library/graphlib.rst#L100-L155) documents how ready jobs can still be read after cycle detection.
 - [CPython scheduler source](https://github.com/python/cpython/blob/3.12/Lib/graphlib.py) shows when completed nodes release successors.
 
 ---

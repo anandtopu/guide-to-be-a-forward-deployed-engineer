@@ -6,7 +6,7 @@
 
 **Goal.** Connect a capacity estimate to a drawing that shows exactly when a customer can trust a receipt.
 
-[Key idea](#key-idea) · [Worked example](#worked-example) · [Practice](#practice) · [Quiz](#quiz) · [Interview](#interview)
+[Key idea](#key-idea) · [Worked example](#worked-example) · [Field case](#field-case) · [Practice](#practice) · [Quiz](#quiz) · [Interview](#interview)
 
 Know tenant access, capacity estimates and tracing. Use Python 3.10+ offline.
 
@@ -15,6 +15,8 @@ Know tenant access, capacity estimates and tracing. Use Python 3.10+ offline.
 ## Key idea
 
 An **acknowledgment** is a promise. If you tell a customer “saved” while their ticket exists only in one worker’s memory, a restart can break that promise. Draw where a ticket must survive before you send the receipt. Work out processing speed separately.
+
+On a whiteboard, label each arrow with what can fail and what remains afterward. A request interrupted before storage may need a retry. A reply interrupted after storage may leave the caller uncertain about a completed write. Ask the caller to keep the same request identifier in both cases. Have the service look it up within the verified customer account and return the saved receipt on a matching retry. Then ask which failure the receipt must survive, from a single process restart to loss of an entire region.
 
 ## Scenario
 
@@ -70,6 +72,33 @@ seconds to recover 105
 
 </details>
 
+## Field case
+
+### A receipt arrives before the status page catches up
+
+During the whiteboard exercise the interviewer draws a second database beside the first. “Let customers read status from this copy. Why waste capacity on the writer?”
+
+A replica can hold a durable copy of a change before its query engine makes that change visible. Ask which event the receipt guarantees. For this design both regions must store the change durably before the service replies. Applying the change to the readable copy can happen later.
+
+| Elapsed time | Observed event |
+| --- | --- |
+| 40 ms | Writer commits ticket 51 for account Pine locally |
+| 95 ms | Required remote log confirms durable storage |
+| 100 ms | Pine receives its receipt |
+| 120 ms | Remote status lookup cannot yet find ticket 51 |
+| 300 ms | Remote query engine applies the change |
+
+An immediate “ticket missing” can cause the clerk to submit a second request. For a short period after creation, send authorized status reads to the writer. This costs extra traffic but gives Pine a consistent view. Carry the verified account into every lookup, including fallback reads.
+
+**The writer becomes unreachable at 110 ms.** A client asks again at 120 ms. Draft the response and show what prevents a duplicate.
+
+<details>
+<summary>Defend a temporary unknown state</summary>
+
+If the service can verify the receipt and the caller’s rights, show “Accepted. Status is catching up.” Otherwise report temporary unavailability without disclosing a ticket. Preserve the account-scoped request key on retries. Reconcile the replicated log before promoting another writer.
+
+</details>
+
 ## Practice
 
 ### 1. Calculate recovery headroom
@@ -101,21 +130,21 @@ Without the required durability confirmation, pause acknowledgments and tell cli
    - B. 1,500 per second
    - C. 400 per second
 
-2. Processing pauses for 30 seconds at 400 arrivals per second. How many tickets accumulate?
+2. After 30 seconds with no processing, a pool serves 300 per second for another 90 seconds. Arrivals stay at 400 per second. How many tickets are waiting if the queue started empty?
    - A. 9,000
-   - B. 21,000
-   - C. 12,000
+   - B. 12,000
+   - C. 21,000
 
 3. A required replica is offline. When can intake promise the agreed durability?
    - A. After the required durable writes succeed
-   - B. As soon as the request reaches memory
-   - C. After a worker reads the ticket
+   - B. After a local commit while the required copy is still pending
+   - C. After queuing a replication request without waiting for its result
 
 <details>
 <summary>Answers and explanations</summary>
 
 1. **C** — Multiply by four and divide by 60 to convert a minute to seconds.
-2. **C** — The pause adds 12,000 tickets. A later period of reduced capacity adds more.
+2. **C** — The pause adds 400 × 30 = 12,000. The remaining 90 seconds add (400 − 300) × 90 = 9,000.
 3. **A** — Wait or return a retryable failure if the storage policy cannot be met. A processing queue alone cannot establish that promise.
 
 </details>
@@ -135,8 +164,8 @@ The incident lead should publish intake and processing status separately. Test f
 
 ## Sources
 
-- [OWASP multi-tenant guidance](https://github.com/OWASP/CheatSheetSeries/blob/master/cheatsheets/Multi_Tenant_Security_Cheat_Sheet.md) follows verified tenant context across components.
-- [PostgreSQL high availability](https://github.com/postgres/postgres/blob/master/doc/src/sgml/high-availability.sgml) describes failover and the data-loss window with asynchronous replication.
+- [OWASP multi-tenant guidance](https://github.com/OWASP/CheatSheetSeries/blob/master/cheatsheets/Multi_Tenant_Security_Cheat_Sheet.md#tenant-aware-asynchronous-work) follows verified tenant context across components.
+- [PostgreSQL high availability](https://github.com/postgres/postgres/blob/master/doc/src/sgml/high-availability.sgml#L49-L75) describes failover and the data-loss window with asynchronous replication.
 
 ---
 

@@ -6,7 +6,7 @@
 
 **Goal.** Extract a supported number from a message and route uncertain cases to a person.
 
-[Key idea](#key-idea) · [Worked example](#worked-example) · [Practice](#practice) · [Quiz](#quiz) · [Interview](#interview)
+[Key idea](#key-idea) · [Worked example](#worked-example) · [Field case](#field-case) · [Practice](#practice) · [Quiz](#quiz) · [Interview](#interview)
 
 Know JSON objects and API contracts. Use Python 3.10+ offline.
 
@@ -36,6 +36,17 @@ flowchart LR
 ```
 
 Parsing checks syntax. A schema checks shape. Evidence checks connect the proposed value to the source. Treat proposed output as untrusted at every stage.
+
+Read the two examples as an agreement between the model and the application. JSON stores named fields inside braces. The number `2`, the string `"2"` and the missing-value marker `null` have different types. A missing field is different again. Requiring both keys lets a reviewer distinguish an explicit “unknown” from an incomplete response.
+
+Trace the first failed check for each proposed answer.
+
+| Proposed answer | First decision |
+| --- | --- |
+| An opening brace alone | Reject incomplete JSON |
+| A count with no quote field | Reject the missing field |
+| Both fields present and null | Ask for review |
+| Integer count and text quote | Compare with the original message |
 
 ## Worked example
 
@@ -89,6 +100,33 @@ review
 
 </details>
 
+## Field case
+
+### Two counts pass through one field
+
+A shop shows you a surprising synthetic model response to “12 screens cracked”.
+
+`{"count":2,"count":12,"quote":"12 screens"}`
+
+Which count will the worked example check? A JSON object is a collection of named values. Python’s default decoder keeps the **last** value for a repeated name. By the time `set(row)` checks the field names, the first count is gone. The quote matches 12, so the checker accepts the reply. A reviewer looking at the first count might order only two replacements.
+
+Put a check at the point where the decoder still has the ordered pairs. Python’s `object_pairs_hook` lets a function see those pairs before they become a dictionary.
+
+1. Start with an empty dictionary for each object.
+2. For each name and value, reject the object if the name is already present. Otherwise store the pair.
+3. Send a duplicate to review with a reason code. Run the usual type and evidence checks on successful objects.
+
+This costs a little extra review work, but makes the outcome independent of which repeated field another consumer would choose.
+
+**Change the input.** Both counts now say 12. Under the proposed contract, should you accept this reply? What would you expect from the original checker?
+
+<details>
+<summary>Compare the decoders</summary>
+
+Reject the duplicate even when its value agrees. The contract requires unique names. The original checker accepts it because only one name survives decoding. Preserve this as a test alongside a valid single-count reply.
+
+</details>
+
 ## Practice
 
 ### 1. Quick check
@@ -118,10 +156,10 @@ For instance, `if source.startswith("No damage"): return "review"` at the start 
 
 ## Quiz
 
-1. Why distinguish an unknown count from zero?
-   - A. Unknown always means the source is unreadable.
-   - B. Zero is never valid JSON.
-   - C. Zero asserts a quantity while unknown marks missing evidence.
+1. A parser accepts two conflicting counts and retains the second. Where should a validator detect the duplicate?
+   - A. When checking the retained number against its quote
+   - B. When comparing the final dictionary keys with the schema
+   - C. While decoding the ordered name and value pairs
 
 2. The response parses and contains a count but no quote key. Which check fails first?
    - A. Shape
@@ -136,7 +174,7 @@ For instance, `if source.startswith("No damage"): return "review"` at the start 
 <details>
 <summary>Answers and explanations</summary>
 
-1. **C** — The source can be readable yet omit a quantity.
+1. **C** — Decoding into a dictionary discards the earlier value. The later checks may see a perfectly valid single count.
 2. **A** — Parsing succeeded, but the required two-field object is incomplete.
 3. **A** — A correct substring can support a different claim once the full sentence is considered.
 
@@ -156,7 +194,7 @@ Ask the shop lead to review unknowns and contradictory text. The prototype check
 
 ## Sources
 
-- [Python JSON guide](https://github.com/python/cpython/blob/3.12/Doc/library/json.rst) explains decoding errors and Python value types.
+- [Python JSON guide](https://github.com/python/cpython/blob/3.12/Doc/library/json.rst#L666-L678) shows how repeated names are decoded and where to inspect the original pairs.
 - [JSON Schema validation specification](https://github.com/json-schema-org/json-schema-spec/blob/main/specs/jsonschema-validation.md) defines assertions for required fields and types.
 
 ---

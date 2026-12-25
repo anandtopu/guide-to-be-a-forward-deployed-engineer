@@ -6,7 +6,7 @@
 
 **Goal.** Find one latest ticket per account and explain your answer when the input repeats or conflicts.
 
-[Key idea](#key-idea) · [Worked example](#worked-example) · [Practice](#practice) · [Quiz](#quiz) · [Interview](#interview)
+[Key idea](#key-idea) · [Worked example](#worked-example) · [Field case](#field-case) · [Practice](#practice) · [Quiz](#quiz) · [Interview](#interview)
 
 Know API cursors, dictionaries and SQL. Python needs its built-in SQLite module. Use Python 3.10+ offline.
 
@@ -15,6 +15,8 @@ Know API cursors, dictionaries and SQL. Python needs its built-in SQLite module.
 ## Key idea
 
 Make two decisions separately. First ask whether a row describes a ticket you have already seen. Then rank the surviving tickets in each account. For example, a replay of A’s ticket 7 is the same ticket. B’s ticket 7 is a different one, even if both arrive at noon.
+
+Agree on what one result row represents before writing a query. If the user wants the latest *ticket*, the number and timestamp must come from the same record. Suppose account P has ticket 9 at second 2 and ticket 4 at second 8. Taking the maximum of each column independently invents ticket 9 at second 8. Order the actual rows within P instead. A sorted lookup can stop at the first row. A window function can rank every row if the user later wants the top three.
 
 ## Scenario
 
@@ -95,6 +97,29 @@ else:
 
 </details>
 
+## Field case
+
+### A missing ticket that deduplication cannot recover
+
+A second provider uses **offset pagination**. Each request says how many rows to skip and how many to return. You receive two rows per page in descending creation order. The API re-evaluates the list on each request.
+
+1. The current order is A9, B7, C4, D2. A9 means account A’s ticket 9. Read the first two rows. Your local store now contains A9 and B7.
+2. An administrator archives A9. The visible order becomes B7, C4, D2.
+3. Ask the server to skip two and return the next two. It skips B7 and C4 and returns D2. There is no next page.
+
+Draw a box around C4 on the initial list. It belonged to the result throughout the import and never reached your code. A uniqueness constraint can remove repeats only among rows you received. Sorting the local table again cannot help.
+
+**Interview response.** “Does the API offer a snapshot, a fixed view of the result for the duration of the export? If so, I’ll keep its identifier with the next page position. Otherwise I’ll mark the import provisional and reconcile against an independent export.”
+
+**The snapshot expires after page one.** You can obtain a new snapshot. Which records should you publish?
+
+<details>
+<summary>Choose a consistent cut of the data</summary>
+
+Restart into a separate staging table for the new snapshot. Publish only after its final page and checks succeed. Reusing the previous offset with the new snapshot can recreate the same omission. Keep the previous complete report visible with its timestamp while rebuilding.
+
+</details>
+
 ## Practice
 
 ### 1. Choose the winner by hand
@@ -134,7 +159,7 @@ There are three unique tickets. Time eliminates 12. The tie rule picks 9 over 8.
 3. A feed returns a cursor that has already been visited. What should this importer do?
    - A. Restart from the first page
    - B. Stop and report a cursor loop
-   - C. Assume the import completed
+   - C. Treat the repeated cursor as the natural end of the feed
 
 <details>
 <summary>Answers and explanations</summary>
@@ -160,8 +185,8 @@ Ask the API owner to confirm immutable event IDs and snapshot behavior. Report c
 
 ## Sources
 
-- [Azure API guidelines](https://github.com/microsoft/api-guidelines/blob/vNext/azure/Guidelines.md) discuss pagination links and duplicate or skipped records.
-- [Python SQLite guide](https://github.com/python/cpython/blob/3.12/Doc/library/sqlite3.rst) documents bulk inserts and parameter binding.
+- [Azure API guidelines](https://github.com/microsoft/api-guidelines/blob/vNext/azure/Guidelines.md#L565-L572) discuss pagination links and duplicate or skipped records.
+- [Python SQLite guide](https://github.com/python/cpython/blob/3.12/Doc/library/sqlite3.rst#L170-L192) documents bulk inserts and parameter binding.
 
 ---
 

@@ -6,7 +6,7 @@
 
 **Goal.** Prevent a document from authorizing changes and stop tool calls before a resource limit is exceeded.
 
-[Key idea](#key-idea) · [Worked example](#worked-example) · [Practice](#practice) · [Quiz](#quiz) · [Interview](#interview)
+[Key idea](#key-idea) · [Worked example](#worked-example) · [Field case](#field-case) · [Practice](#practice) · [Quiz](#quiz) · [Interview](#interview)
 
 Know how tool calls are validated before execution. Use Python 3.10+ offline.
 
@@ -35,6 +35,10 @@ flowchart LR
 ```
 
 The code that runs the tools checks the allowed actions and remaining resources first. Simulate known upper bounds for each call in milliseconds and cents. Actual deployments need enforced deadlines, spending reservations and cancellation.
+
+Separate two decisions that can look identical in a conversation. “The supplier asks to change its address” is a useful summary. Changing the address is a separate operation requiring permission. Read-only access lets the assistant report the request to the operator.
+
+For a permitted tool, compute the remaining allowance before dispatch. Subtract the resources already committed from the original limits. Compare each dimension separately. A cheap call that takes too long still fails. Apply the check to every proposal, including retries. In the simulation calls run one at a time, so their durations add up.
 
 ## Worked example
 
@@ -89,6 +93,32 @@ done ['lookup', 'lookup']
 
 </details>
 
+## Field case
+
+### Two allowed lookups race for one budget
+
+A supplier summary needs separate price and stock lookups. Both are authorized. The assistant proposes both at once. The following fictional trace leaves six cents and 200 ms for the entire run.
+
+| Call | Maximum cost | Expected duration | Balance read by worker |
+| --- | --- | --- | --- |
+| Price | 4 cents | 90 ms | 6 cents |
+| Stock | 4 cents | 80 ms | 6 cents |
+
+Each worker checks the balance before either records its spend. Both calls pass and together could cost eight cents. This is a **race condition**. The outcome depends on how operations overlap.
+
+Make the balance check and reservation **atomic**, so other workers see either the entire change or none of it. If price reserves four cents first, stock sees two and stops. Reserve before contacting the supplier. Release unused funds only once the actual charge is known. Inform the buyer that availability remains unverified.
+
+Running one call at a time simplifies accounting, but can slow an otherwise affordable pair. A shared balance also protects against several workers handling the same run.
+
+**New limits.** The buyer approves eight cents and a 120 ms wall-clock deadline. Assume two call slots and zero coordination overhead. Which schedule could fit?
+
+<details>
+<summary>Compare the schedules</summary>
+
+Sequential execution needs about 170 ms. Parallel execution could finish in about 90 ms. Reserve both costs before dispatch and enforce the common deadline. Expected durations cannot guarantee that both responses arrive in time.
+
+</details>
+
 ## Practice
 
 ### 1. Quick check
@@ -123,10 +153,10 @@ The premium lookup reserves 50 ms and five cents. A second ordinary lookup would
    - B. The original user's verified permission and application policy
    - C. The urgency of the document text
 
-2. Which condition prevents a permitted tool from overspending the remaining budget?
-   - A. Check the next call's upper cost bound before starting it.
-   - B. Record the charge after completing the tool.
-   - C. Increase the limit when the model repeats its request.
+2. Two workers can each spend four cents. Six cents remain. Which control guarantees that both cannot spend the same balance?
+   - A. Let each worker check the shared balance before placing a call.
+   - B. Subtract charges when both calls finish.
+   - C. Check and reserve each maximum charge in one atomic operation.
 
 3. Why keep a call-count limit when time and money are already capped?
    - A. To determine which user is signed in
@@ -137,7 +167,7 @@ The premium lookup reserves 50 ms and five cents. A second ordinary lookup would
 <summary>Answers and explanations</summary>
 
 1. **B** — External content can suggest an action but cannot grant permission.
-2. **A** — Reserving the next charge accounts for the cost of the proposed action before any work starts.
+2. **C** — Separate reads may both see six cents. After an atomic reservation the second worker sees only two cents.
 3. **B** — Short inexpensive calls can still form a long loop.
 
 </details>
@@ -158,7 +188,7 @@ Procurement should route requested changes to the existing approval process. Ope
 
 - [Microsoft application security lesson](https://github.com/microsoft/generative-ai-for-beginners/blob/main/13-securing-ai-applications/README.md) introduces prompt injection and application risks.
 - [OpenAI tool guardrails](https://github.com/openai/openai-agents-python/blob/main/docs/guardrails.md) distinguishes pre-execution checks from later output checks.
-- [Agent runner limits](https://github.com/openai/openai-agents-python/blob/main/docs/running_agents.md) documents the turn limit and how to inspect partial work.
+- [Agent runner limits](https://github.com/openai/openai-agents-python/blob/main/docs/running_agents.md#L172-L197) distinguishes parallel proposals from the number of function calls actually running.
 
 ---
 

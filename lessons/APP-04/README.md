@@ -6,13 +6,15 @@
 
 **Goal.** Prevent late text and completion events from a cancelled request from changing the next answer.
 
-[Key idea](#key-idea) · [Worked example](#worked-example) · [Practice](#practice) · [Quiz](#quiz) · [Interview](#interview)
+[Key idea](#key-idea) · [Worked example](#worked-example) · [Field case](#field-case) · [Practice](#practice) · [Quiz](#quiz) · [Interview](#interview)
 
 ## Key idea
 
 Streaming lets a user see the first pieces of a response while the rest is still being produced. A callback is code that runs when a piece, error or completion signal arrives.
 
 Suppose you switch live captions from a French channel to a Spanish one. A French caption already queued for display can still arrive. Labeling each caption with its channel lets the viewer ignore the old caption even if switching takes time.
+
+Think of a stream as three separate lifetimes. A server produces work, a connection carries bytes and a view displays updates. Closing a view can prevent more text appearing while the server keeps generating. Even a single message can cross several network chunks. For structured data, keep a buffer until a complete message arrives, validate it, and apply it only if the view still owns the request.
 
 ## Scenario
 
@@ -73,6 +75,32 @@ Refund pending
 
 </details>
 
+## Field case
+
+### A train status board reconnects halfway through an update
+
+A station streams updates for train R7. The app shows “Platform 4” when the connection drops. On reconnect the service replays its recent events. Repeating an announcement can send passengers to the wrong platform. Losing an event can be worse.
+
+For this feed the server guarantees **consecutive sequence numbers per train**. A sequence number orders changes. The app records the last number it has actually applied. It starts at 30.
+
+| Incoming event | Decision | Display |
+| --- | --- | --- |
+| R7, 31, Platform 4 | Apply and remember 31 | Platform 4 |
+| R7, 31, Platform 4 | Already applied, skip | Platform 4 |
+| R7, 33, Boarding | Missing 32, suspend updates | Checking platform |
+| Authoritative snapshot at 33 | Replace the whole view and resume after 33 | Platform 6, boarding |
+
+Event 32 changed the platform. Applying 33 immediately would have attached “Boarding” to platform 4. An event ID can support resuming a stream, but the server must define replay and how long it retains history.
+
+**Change the contract.** IDs now increase across the entire railway. R7 jumps from 31 to 33. Does that prove data loss?
+
+<details>
+<summary>Choose a safe recovery signal</summary>
+
+No. Event 32 might belong to another train. Use a per-train sequence or an explicit server signal that the resume point expired. If continuity cannot be verified, refresh the snapshot and keep the uncertainty visible until it arrives.
+
+</details>
+
 ## Practice
 
 ### 1. Quick check
@@ -110,10 +138,10 @@ One final check is `assert (active, status, answer) == (None, "done", "Refund pe
    - B. The browser may already have queued a callback
    - C. The second response must reuse the first request
 
-2. Which events need the run check?
-   - A. Only the last text chunk
-   - B. Only chunks containing customer information
-   - C. Text, errors and completion events
+2. A per-order stream guarantees consecutive updates. After event 20 a reconnect delivers 20 and then 22. What should the client do?
+   - A. Apply both because reconnects start a new sequence
+   - B. Skip 20 and recover the missing state before applying 22
+   - C. Show 22 immediately because its number is largest
 
 3. What evidence shows whether cancelling the browser request saves server costs?
    - A. The next answer displayed correctly
@@ -124,7 +152,7 @@ One final check is `assert (active, status, answer) == (None, "done", "Refund pe
 <summary>Answers and explanations</summary>
 
 1. **B** — Stopping the transport cannot guarantee every pending handler has disappeared.
-2. **C** — Any event that changes visible state can accidentally affect the next run.
+2. **B** — Event 20 was already applied. Event 21 could change how to interpret 22. Recover the gap or load a current snapshot.
 3. **B** — Local display behavior cannot measure remote work or its billing.
 
 </details>
@@ -139,6 +167,7 @@ In two minutes, explain why Stop and retry need separate checks. Give one point 
 
 - [MDN readable streams](https://github.com/mdn/content/blob/main/files/en-us/web/api/streams_api/using_readable_streams/index.md) demonstrates incremental consumption and cancellation.
 - [MDN AbortController](https://github.com/mdn/content/blob/main/files/en-us/web/api/abortcontroller/abort/index.md) explains what aborting a fetch can interrupt.
+- [MDN on server-sent event fields](https://github.com/mdn/content/blob/main/files/en-us/web/api/server-sent_events/using_server-sent_events/index.md#fields) explains event IDs and reconnect delays. The railway defines its own ordering contract.
 
 ---
 

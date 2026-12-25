@@ -6,7 +6,7 @@
 
 **Goal.** Leave a meeting knowing who can approve each step, what you can do today and what must wait.
 
-[Key idea](#key-idea) · [Worked example](#worked-example) · [Practice](#practice) · [Quiz](#quiz) · [Interview](#interview)
+[Key idea](#key-idea) · [Worked example](#worked-example) · [Field case](#field-case) · [Practice](#practice) · [Quiz](#quiz) · [Interview](#interview)
 
 ## Key idea
 
@@ -15,6 +15,8 @@ A **stakeholder** is someone who does the work, depends on it, pays for it or co
 Imagine your manager says, “The budget is approved. Show us a demo on Friday.” Does that include permission to copy customer records into the demo? You have a decision about money. You still need a decision about data.
 
 **A useful question for your next meeting** is “Who can say yes to this step, and what will they need to see?” Ask it separately for funding, data access and changing a live system.
+
+Try replacing the word “approved” with a full sentence. “The data owner permits the trainer to use fictional records for Tuesday’s rehearsal” identifies a person, action, resource and limit. You can now test a proposed change against the sentence. Adding another trainer changes the person. Using yesterday’s export changes the resource. Bring just the changed condition back to the approver. The rest of the rehearsal can usually continue within the original agreement.
 
 ## Scenario
 
@@ -85,6 +87,35 @@ print(missing({"funding", "routing"}))
 
 </details>
 
+## Field case
+
+### When an approval has an expiry date
+
+Lee sends a signed note for the fictional support pilot.
+
+> “Jo may review 20 redacted tickets in the training room on Tuesday. Keep the files there. Delete the working copy before leaving.”
+
+Redaction removes sensitive details from a copy. Kim asks you to send the team a screenshot for Friday’s meeting. It would save another trip to the training room. Jo can hide the customer names, but the image still includes ticket subjects and store numbers.
+
+Write a **decision log**, a short record of the permission, its limits and the next unresolved question. Read the note as a set of conditions that must all hold together.
+
+| Proposed use | Decision | Reason |
+| --- | --- | --- |
+| Jo reviews the redacted set on Tuesday in the room | Proceed | Matches the named user, place and date |
+| Engineer downloads the same rows | Hold | Another person and location |
+| Kim shares the screenshot on Friday | Hold | The screenshot carries ticket data beyond the approved session |
+
+You can still show the layout using invented values. Ask Lee separately whether a summary with no ticket details can leave the room. Record the answer and the deletion check alongside the decision.
+
+**A delegate replies** “A count is fine.” The slide lists one outage in a named two-person store. What would you send?
+
+<details>
+<summary>Check the proposed slide</summary>
+
+Keep the slide back. A tiny group can make a person identifiable from context. Confirm the delegate’s authority and ask whether a combined count across stores is allowed. Use invented counts with a clear label until the scope is settled.
+
+</details>
+
 ## Practice
 
 ### 1. Match a request to its owner
@@ -132,8 +163,8 @@ Check that your message gives a next step, keeps human confirmation and names th
    - C. Lee approves the routing logic
 
 3. Your data owner is on leave. Which plan keeps the project moving within its permissions?
-   - A. Assume no objection means approval
-   - B. Use a small sample of live tickets without asking
+   - A. Ask the project sponsor to approve live data as part of the existing budget
+   - B. Limit the live export to five records while waiting for permission
    - C. Rehearse with approved fictional cases and locate the delegated approver
 
 <details>
@@ -153,8 +184,8 @@ In 90 seconds, answer “Why can’t we go live today?” Score one point each f
 
 ## Sources
 
-- [Vergadia’s stakeholder map](https://github.com/priyankavergadia/fde-cookbook/blob/main/03-soft-skills/templates/stakeholder-map.md) prompts questions about incentives and who can block progress.
-- [U.S. Digital Services Playbook, Play 6](https://github.com/usds/playbook/blob/gh-pages/_plays/06.md) explains the authority needed by an accountable product owner.
+- [Vergadia’s stakeholder map](https://github.com/priyankavergadia/fde-cookbook/blob/main/03-soft-skills/templates/stakeholder-map.md#L3-L12) prompts questions about incentives and who can block progress.
+- [U.S. Digital Services Playbook, Play 6](https://github.com/usds/playbook/blob/gh-pages/_plays/06.md#key-questions) explains the authority needed by an accountable product owner.
 
 ---
 

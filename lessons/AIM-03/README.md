@@ -6,7 +6,7 @@
 
 **Goal.** Select a hosting option that meets every customer requirement and explain why a cheaper option can fail.
 
-[Key idea](#key-idea) · [Worked example](#worked-example) · [Practice](#practice) · [Quiz](#quiz) · [Interview](#interview)
+[Key idea](#key-idea) · [Worked example](#worked-example) · [Field case](#field-case) · [Practice](#practice) · [Quiz](#quiz) · [Interview](#interview)
 
 Know token budgets and customer data boundaries. Use Python 3.10+ offline.
 
@@ -22,7 +22,7 @@ An insurer wants to sort incoming claims. Policy text must stay on approved infr
 
 ### How it works
 
-**Open weights** describe access to model parameters. **Local** describes where computation runs. A model can be both. Check the actual license for commercial use and review retention, logging and network paths separately.
+**Weights** are the numbers learned during training. An **open-weight** model makes those numbers available for download under its license. **Local** describes where computation runs. A model can be both. Check the actual license for commercial use and review retention, logging and network paths separately.
 
 ```mermaid
 flowchart LR
@@ -33,6 +33,10 @@ flowchart LR
 ```
 
 All entries below are simulated. The managed option lacks residency approval, meaning the customer has yet to approve where its data would be processed or stored. The other two have hypothetical local approvals. Only the laptop and managed licenses have cleared review. Dollar costs include an assumed share of hosting and staff time for ten requests. No benchmark or vendor quote is implied.
+
+Running a trained model on a new claim is called **inference**. Trace one inference from the adjuster’s screen to the answer. The application sends claim text to a server, waits for capacity, runs the model and returns a prediction. A logging service might keep another copy of the text. Include that service when checking where data travels.
+
+Record the exact model version, input format and generation settings for each trial. If the laptop uses a smaller model, a quality difference could come from the model itself. To isolate the effect of hosting, run the same model and settings on each eligible host.
 
 ## Worked example
 
@@ -81,6 +85,31 @@ private 10 False 0.31
 
 </details>
 
+## Field case
+
+### A fast laptop meets the morning queue
+
+An insurer gives you a fictional arrival log. Three claims arrive at the same instant when a branch opens. Each takes 320 ms of compute on a warm laptop. A **worker** here is an independent slot that handles one request at a time. Every reply must arrive within 800 ms of submission.
+
+With one slot and no other overhead, draw the queue.
+
+| Claim | Waiting time | Processing time | Reply after submission |
+| --- | --- | --- | --- |
+| A | 0 ms | 320 ms | 320 ms |
+| B | 320 ms | 320 ms | 640 ms |
+| C | 640 ms | 320 ms | 960 ms |
+
+The third claim fails even though the model itself never takes more than 320 ms. Two independent slots could finish A and B together, then C at 640 ms. Two processes sharing one processor may slow each other down. Replay the burst on approved hardware and measure from the branch client before pricing a second device.
+
+**A new network path.** An approved remote host has two independent slots at the same speed. Each request also spends 100 ms traveling each way, outside the worker. Does the burst fit? Find the largest round-trip delay that would work.
+
+<details>
+<summary>Trace the final reply</summary>
+
+C arrives at the host at 100 ms, starts at 420 ms, finishes at 740 ms and reaches the branch at 840 ms. The round trip can consume at most 800 − 640 = 160 ms.
+
+</details>
+
 ## Practice
 
 ### 1. Quick check
@@ -120,17 +149,17 @@ The laptop assertion should now check `not assess(*options["laptop"])[1]`. The p
    - B. Sorting predictions by label removes duplicate cases.
    - C. Each comparison must pair the prediction with its own case.
 
-3. An eligible device just meets the delay requirement in ten runs. What is the most useful next measurement?
-   - A. The mean delay after dropping slow responses
-   - B. Tail latency under expected simultaneous traffic
-   - C. License text length
+3. Three claims arrive together. Two independent workers each take 300 ms per claim. Ignoring other overhead, when does the last claim finish?
+   - A. 300 ms
+   - B. 600 ms
+   - C. 900 ms
 
 <details>
 <summary>Answers and explanations</summary>
 
 1. **A** — The customer made data location a condition of use.
 2. **C** — Misaligned rows can reward incorrect answers and punish correct ones.
-3. **B** — Long delays often arise under load. Removing them would hide the risk.
+3. **B** — The first two requests finish together after 300 ms. The third then needs another 300 ms.
 
 </details>
 
@@ -148,8 +177,9 @@ Recommend a controlled laptop pilot under the original assumptions. Have procure
 
 ## Sources
 
-- [Microsoft model comparison](https://github.com/microsoft/generative-ai-for-beginners/blob/main/02-exploring-and-comparing-different-llms/README.md) distinguishes provider terms, artifact availability and deployment control.
+- [Microsoft model comparison](https://github.com/microsoft/generative-ai-for-beginners/blob/main/02-exploring-and-comparing-different-llms/README.md#L64-L70) distinguishes provider terms, artifact availability and deployment control.
 - [llama.cpp](https://github.com/ggml-org/llama.cpp/blob/master/README.md) illustrates how a single inference runtime can support local and cloud hardware.
+- [Azure load testing](https://github.com/Azure-Samples/azure-search-openai-demo/blob/main/docs/productionizing.md#load-testing) shows how to test a running application under concurrent demand.
 
 ---
 

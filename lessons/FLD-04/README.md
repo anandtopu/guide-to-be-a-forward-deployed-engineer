@@ -6,13 +6,17 @@
 
 **Goal.** Write recovery instructions another operator can follow without asking the author for help.
 
-[Key idea](#key-idea) · [Worked example](#worked-example) · [Practice](#practice) · [Quiz](#quiz) · [Interview](#interview)
+[Key idea](#key-idea) · [Worked example](#worked-example) · [Field case](#field-case) · [Practice](#practice) · [Quiz](#quiz) · [Interview](#interview)
 
 ## Key idea
 
 A **runbook** gives someone an action, the result to expect and a choice if the result is wrong. Include how to return to the last working state.
 
 Compare “Check the printer” with “Print one test label. If the barcode is blank, switch to the backup printer and scan the replacement label before sending an order.” The second instruction gives the operator a way to know when to stop.
+
+Start a recovery procedure with the information a new operator lacks. Which site is affected? Who may change the setting? What is the last known working value? How can the operator test without affecting a customer?
+
+A **fixture** is a known input with an agreed result. Choose an input you can run on both systems. Write down the expected result for each version. Reusing an input whose price, address or stock level changes every hour makes it hard to tell whether the service or the test has changed.
 
 ## Scenario
 
@@ -63,6 +67,31 @@ New estimate, enabled, final estimate (120, False, 15)
 
 </details>
 
+## Field case
+
+### The fallback works in the console but the kiosk still says 120
+
+The shift lead disables version two at the test store. A direct check of the classic service returns 15 minutes for the three-item order. The kiosk still displays 120. A newly opened browser at the same store shows 15.
+
+This is a useful split in the evidence. A direct check tests the calculator. A customer also depends on which version the kiosk selected and whether it shows an older result. The observations narrow the fault without proving that caching caused it.
+
+Add a verification step to the runbook.
+
+1. Record the store, device, order size, time and displayed result. Preserve the original observation before refreshing.
+2. On the affected kiosk, start a new estimate for the same three-item order without dispatching it. Expect 15. Compare the displayed version with the setting for that store.
+3. If it still shows 120, keep the kiosk out of customer use and direct staff to the verified counter process. Escalate the conflicting results to the application owner.
+
+Closing the incident after the direct check would leave the wrong promise on the sales floor. A blanket restart might also interrupt working stores.
+
+**A second store reports 120 after a fresh request.** Which line in your handoff changes first?
+
+<details>
+<summary>Widen the investigation</summary>
+
+Update the affected locations and stop further rollout. Verify each store’s effective setting and the shared service path. Ask the incident lead to coordinate a wider fallback. Keep the customer-facing test as the recovery condition at each affected location.
+
+</details>
+
 ## Practice
 
 ### 1. Write one missing branch
@@ -97,9 +126,9 @@ The good rate leaves version two enabled. Zero and 120 both trigger fallback to 
    - C. Wait for a server error
 
 2. What is the best evidence a new operator can recover the service?
-   - A. The author read the steps aloud
+   - A. The author restored service during a recorded walkthrough
    - B. A peer restored the expected estimate using only the runbook
-   - C. The release log contains no warnings
+   - C. A peer located every control during a review of the checklist
 
 3. The fallback also fails its known-order check. What should you do?
    - A. Report success because the flag was disabled
@@ -124,7 +153,7 @@ In 90 seconds explain why a written procedure might still fail. Score one point 
 ## Sources
 
 - [Play 10](https://github.com/usds/playbook/blob/gh-pages/_plays/10.md) links repeatable deployments to functional testing.
-- [Play 3](https://github.com/usds/playbook/blob/gh-pages/_plays/03.md) asks whether users can finish unaided and understand their current step.
+- [Play 3](https://github.com/usds/playbook/blob/gh-pages/_plays/03.md#checklist) asks whether users can finish unaided and understand their current step.
 
 ---
 

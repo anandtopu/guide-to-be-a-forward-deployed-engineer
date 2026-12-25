@@ -6,11 +6,15 @@
 
 **Goal.** Simulate a depot outage, calculate catch-up time and show dispatch when the readings can be trusted.
 
-[Key idea](#key-idea) · [Worked example](#worked-example) · [Practice](#practice) · [Quiz](#quiz) · [Interview](#interview)
+[Key idea](#key-idea) · [Worked example](#worked-example) · [Field case](#field-case) · [Practice](#practice) · [Quiz](#quiz) · [Interview](#interview)
 
 ## Key idea
 
 **Freshness** measures the age of the newest reading. **Completeness** asks whether all expected readings arrived. At second 5, a depot has reported readings 1, 2, 4 and 5. The latest reading is current, but the gap at 3 may hide the highest temperature of the day. Your display needs both signals.
+
+Record three details alongside each temperature measurement. The **site** identifies the source, the **sequence** shows the order within that source, and the **capture time** says when the measurement happened. Keep the arrival time at the receiver separately. A reading taken at 09:00 and uploaded at 09:12 is twelve minutes old when it arrives, even if the transfer took a fraction of a second.
+
+The exercise makes sequence and capture second coincide. In the field, a device may reboot, skip a scheduled measurement or have a drifting clock. Keep both fields so you can investigate each failure.
 
 ## Scenario
 
@@ -32,7 +36,7 @@ flowchart TD
 
 1. **15 minutes.** Draw the link failure and choose a freshness threshold. Assume synchronized clocks and one reading at every integer second starting at 1. At 1,000 bytes per event, East needs at least 1,800,000 bytes during the outage, plus storage overhead and headroom. A twofold allowance gives 3.6 MB of payload space.
 2. **40 minutes.** Hold East’s events through second 1,800. West remains current. From second 1,801 send up to four distinct East readings per second, oldest first. Inject one repeated receipt attempt as extra test traffic outside that capacity budget.
-3. **25 minutes.** Store by site and sequence. Compare expected keys against received keys, including both accounts at the same sequence. Measure age against capture time, not receipt time.
+3. **25 minutes.** Store by site and sequence. Compare expected keys against received keys, including both depots at the same sequence. Measure age against capture time, not receipt time.
 4. **20 minutes.** Challenge the system by delaying, dropping or duplicating a reading. Give your partner only the runbook below and note which recovery step they find unclear.
 
 The example uses memory so every run starts clean. It deliberately omits crash persistence. For a deployment, test a disk-backed outbox and a restart before trusting the queue.
@@ -98,6 +102,31 @@ print(len(received), "stored", duplicates, "duplicate")
 
 </details>
 
+## Field case
+
+### Recover after the device loses power during replay
+
+The in-memory demo tests a link failure. A depot manager asks whether unplugging the recorder halfway through recovery is equally safe. Draw a second drill for a recorder with persistent storage. A **durable write** here means the next process can still read the record after a crash.
+
+Take three readings from East, numbered 71, 72 and 73. The receiver has already confirmed everything through 70. Use this restart checklist as a project artifact.
+
+| Stop the recorder at this point | What should survive | First action after restart |
+| --- | --- | --- |
+| Before sending 71 | Local entries 71–73 | Send 71 |
+| After remote storage of 71 but before its receipt | Local 71–73 and remote 71 | Retry 71 with the same value |
+| After receipt and local removal of 71 | Local 72–73 and remote 71 | Send 72 |
+
+Run each row as a separate trial. In the middle trial, an extra transmission costs bandwidth but preserves the reading even when the sender cannot know whether the first write succeeded. Verify exactly three new remote keys and compare all three values. A row count cannot detect a changed measurement.
+
+**The device also resets its sequence counter to 1.** A previous East reading already uses 1. How will the receiver recognize a new reading without accepting old retries as new?
+
+<details>
+<summary>Extend the identity rule</summary>
+
+Persist the next sequence across restarts or issue a unique device generation when the counter resets. Store that generation with every captured reading. Replay old pending entries under their original generation. Check continuity within each generation and record the reset time for dispatch.
+
+</details>
+
 ## Practice
 
 ### 1. Size a shorter recovery
@@ -143,8 +172,8 @@ Try `del received["East", 12]` and `assert state(2400) == "catching up"`. The ne
    - C. 1,800 seconds
 
 3. A current reading arrives but a sequence number is missing. What should dispatch see?
-   - A. An all-clear because the newest reading is fresh
-   - B. An empty feed
+   - A. An all-clear once the latest capture passes the age check
+   - B. A confirmed sensor outage because a reading is missing
    - C. An incomplete history until the gap is reconciled
 
 <details>
@@ -164,9 +193,9 @@ Use five minutes to present the outage. Score two points each for storage math, 
 
 ## Sources
 
-- [RabbitMQ reliability guide](https://github.com/rabbitmq/rabbitmq-website/blob/main/docs/reliability.md) describes retries and duplicate deliveries.
+- [RabbitMQ reliability guide](https://github.com/rabbitmq/rabbitmq-website/blob/main/docs/reliability.md#L87-L121) describes retries and duplicate deliveries.
 - [Spartan Maritime public field exercise](https://github.com/spartan-maritime-hiring/forward-deployed-engineer-assessment/blob/df7d1618377f522917ad2df85b5c209c5a933cf3/README.md) illustrates offline recovery and acceptance evidence. The fictional depot exercise uses its own conditions.
-- [Prometheus alerting rules](https://github.com/prometheus/prometheus/blob/main/docs/configuration/alerting_rules.md) describe the fields for an actionable operator alert.
+- [Prometheus alerting rules](https://github.com/prometheus/prometheus/blob/main/docs/configuration/alerting_rules.md#defining-alerting-rules) describe the fields for an actionable operator alert.
 
 ---
 

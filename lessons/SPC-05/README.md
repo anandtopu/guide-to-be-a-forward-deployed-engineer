@@ -6,13 +6,15 @@
 
 **Goal.** Estimate offline storage, replay readings safely and tell operators when the data is current again.
 
-[Key idea](#key-idea) · [Worked example](#worked-example) · [Practice](#practice) · [Quiz](#quiz) · [Interview](#interview)
+[Key idea](#key-idea) · [Worked example](#worked-example) · [Field case](#field-case) · [Practice](#practice) · [Quiz](#quiz) · [Interview](#interview)
 
 ## Key idea
 
 A disconnected device can save readings locally and upload them later. A receipt confirms that the receiver has stored a reading. The **capture time** tells you when the measurement happened. These two facts answer different operational questions.
 
 A truck records its location at noon and uploads it at 12:20. The upload succeeded just now, but the position is twenty minutes old. A dispatcher needs the age of the measurement before treating that location as current.
+
+Decide what the device promises before sizing its local storage. A dashboard showing only current position may replace old unsent locations with the newest one. A temperature audit needs every reading, including a brief excursion that later returns to normal. That second use case needs durable local writes, stable event identities across restarts and an explicit alert before storage runs out. Both use cases need a reliable capture clock.
 
 ## Scenario
 
@@ -83,6 +85,29 @@ Alarm after instant replay False
 
 </details>
 
+## Field case
+
+### A tunnel reconnects before the upload queue empties
+
+A rail inspection van sends four vibration summaries per second. Each stored event takes 2,000 bytes before database overhead. The route includes a 45-minute tunnel, ten minutes of coverage, then another 15-minute tunnel. In coverage the receiver confirms ten unique events per second. Sensors continue sampling during upload.
+
+| Interval | Change in queued events | Pending at end |
+| --- | --- | --- |
+| First tunnel | 4 × 2,700 = 10,800 added | 10,800 |
+| In coverage | (10 − 4) × 600 = 3,600 cleared | 7,200 |
+| Second tunnel | 4 × 900 = 3,600 added | 10,800 |
+
+In ten minutes the receiver confirms 6,000 events while 2,400 new ones arrive. The total queue length falls by only a third. Peak raw storage is 21.6 MB in decimal units. Budget extra space for indexes, logs and unexpected delays. At six net events per second the final queue needs 30 uninterrupted minutes to drain.
+
+**Review the installer’s proposal.** A 24 MB partition is available. On disk, each event actually uses 2,400 bytes including overhead. Does it fit? What warning should the operator receive?
+
+<details>
+<summary>Convert free space into remaining recording time</summary>
+
+The partition holds 10,000 events, short by 800. Starting empty with no connection, it fills after 2,500 seconds, or 41 minutes 40 seconds. Warn well before that point using remaining bytes and current recording rate. Increase capacity before the trip. If preservation is mandatory, never silently discard unacknowledged history.
+
+</details>
+
 ## Practice
 
 ### 1. Quick check
@@ -122,17 +147,17 @@ At exactly 90 seconds the example still reports fresh, and at 91 it reports stal
    - B. Five readings per second
    - C. Three readings per second
 
-3. A reading arrives now but was captured three minutes ago. What is the correct freshness status here?
-   - A. Stale because its capture age exceeds the threshold
-   - B. Fresh because transport is working
-   - C. Fresh whenever the sequence is unique
+3. A sensor records four events per second during a 15-minute outage. On reconnect it sends ten per second while recording continues. How long after reconnecting until the entire queue, including new arrivals, first empties?
+   - A. 10 minutes
+   - B. 6 minutes
+   - C. 15 minutes
 
 <details>
 <summary>Answers and explanations</summary>
 
 1. **A** — Reusing the same identity lets the receiver recognize a reading it may already have stored.
 2. **C** — Two of the five available deliveries keep up with new readings, leaving three for older records.
-3. **A** — Delivery and uniqueness provide no guarantee that a measurement is recent.
+3. **A** — The outage creates 4 × 900 = 3,600 events. The net drain is 10 − 4 = 6 per second. Clearing the backlog takes 600 seconds.
 
 </details>
 
@@ -146,6 +171,7 @@ In 90 seconds explain when to delete a local row. Score for a durable acknowledg
 
 - [RabbitMQ reliability guide](https://github.com/rabbitmq/rabbitmq-website/blob/main/docs/reliability.md) explains redelivery and idempotent consumption.
 - [Acknowledgments and confirms](https://github.com/rabbitmq/rabbitmq-website/blob/main/docs/confirms.md) distinguishes producer and consumer confirmations. The example uses an application-level receipt.
+- [Azure IoT Edge environment settings](https://github.com/Azure/iotedge/blob/main/doc/EnvironmentVariables.md) shows how message expiry and storage cleanup can affect a disconnected deployment.
 
 ---
 

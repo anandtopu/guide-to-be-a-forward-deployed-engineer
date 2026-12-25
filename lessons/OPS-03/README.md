@@ -6,13 +6,15 @@
 
 **Goal.** Review a proposed network change for both unintended exposure and lost access to required services.
 
-[Key idea](#key-idea) · [Worked example](#worked-example) · [Practice](#practice) · [Quiz](#quiz) · [Interview](#interview)
+[Key idea](#key-idea) · [Worked example](#worked-example) · [Field case](#field-case) · [Practice](#practice) · [Quiz](#quiz) · [Interview](#interview)
 
 ## Key idea
 
 A network rule describes who may connect to which destination and on which port. A plan previews proposed infrastructure changes. To review it, ask which paths it opens and which working paths it removes.
 
 An office visitor needs directions to reception. Unlocking the records room gives them more access than requested. Closing the staff entrance at the same time would interrupt an existing workflow. A review must catch both mistakes.
+
+Keep three things distinct when reading infrastructure code. **Configuration** describes what the team wants. **State** maps those declarations to resources the tool manages. The **live environment** is what actually exists now. A plan uses those inputs to predict changes. Inspect replacements and deletions as carefully as additions. A private service can become unavailable even when every new access rule is correctly restricted.
 
 ## Scenario
 
@@ -64,6 +66,31 @@ reject internet database 5432
 
 </details>
 
+## Field case
+
+### The approved infrastructure plan is a day old
+
+A payment operations team wants to resize a private reporting worker before month end. The engineer shows a plan from yesterday that changes only CPU capacity. Overnight, the network team moved the worker to a replacement private subnet during an incident. The reporting application now depends on that change.
+
+**Drift** occurs when deployed infrastructure differs from what the versioned configuration describes. Compare all three records before deciding whether to proceed.
+
+| Setting | Configuration | Current environment | Customer needs |
+| --- | --- | --- | --- |
+| Worker CPU units | 4 | 2 | 4 |
+| Subnet | Private A | Private B | Private B |
+| Database route | Via A | Via B | Via B |
+
+An updated plan could undo the network repair or replace the worker. Ask the network owner to confirm that B should persist. Bring the desired configuration into agreement, then generate a fresh plan against current state. Review replacement actions, route dependencies and downtime before applying the approved artifact. Keep plan files in restricted storage because they can contain sensitive values.
+
+**Review a shortcut.** A colleague suggests skipping the refresh to make the change appear smaller. Which question would remain unanswered?
+
+<details>
+<summary>Compare the intended and actual paths</summary>
+
+You would lose evidence that the plan accounted for the overnight change. Require an updated preview and a test from a representative reporting worker to the approved endpoint. Confirm that the existing payment service keeps its route too. No cloud deployment is needed for this paper review.
+
+</details>
+
 ## Practice
 
 ### 1. Quick check
@@ -96,10 +123,10 @@ If `revised = corrected - {("api", "database", 5432)}`, then `(revised - before)
 
 ## Quiz
 
-1. Which network connection does the authorized reporting worker need?
-   - A. Report worker to database on 5432
-   - B. Report worker to the totals API on 8443
-   - C. Report worker to the public browser on 443
+1. An approved plan changes CPU. The live subnet changed overnight during an incident. What evidence is needed before proceeding?
+   - A. Yesterday's CPU diff alone
+   - B. A plan that skips reading remote changes
+   - C. A fresh comparison with the intended subnet and current resources
 
 2. The plan contains no unexpected additions. Which failure could remain?
    - A. Every declared path works in production
@@ -114,7 +141,7 @@ If `revised = corrected - {("api", "database", 5432)}`, then `(revised - before)
 <details>
 <summary>Answers and explanations</summary>
 
-1. **B** — The API supplies the totals under the worker’s approved identity.
+1. **C** — The desired configuration may undo the emergency repair. Confirm the intended state and review changes to connectivity and replacement actions.
 2. **C** — The original check compares only newly introduced connections.
 3. **C** — Reachability does not authorize access to protected snapshots.
 

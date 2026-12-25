@@ -6,11 +6,15 @@
 
 **Goal.** Compare two ways of finding policy answers and prove that a saved result cannot bypass current permissions.
 
-[Key idea](#key-idea) · [Worked example](#worked-example) · [Practice](#practice) · [Quiz](#quiz) · [Interview](#interview)
+[Key idea](#key-idea) · [Worked example](#worked-example) · [Field case](#field-case) · [Practice](#practice) · [Quiz](#quiz) · [Interview](#interview)
 
 ## Key idea
 
 A **grounded answer** is one you can trace to a permitted source. A clerk at retailer A asks about returns. The answer “30 days” appears in a real document, but that document belongs to B. The assistant has to check whose policy it is, whether the reader can see it and whether it is still current.
+
+Design your evidence record before building search. For each proposed answer, retain a reference to the account, document ID and version in a restricted test log. Ask a reviewer to locate the passage and point to the words that justify the answer. A citation to a returns policy cannot establish the delivery time, even if both happen to mention the same number of days.
+
+Distinguish two reasons to stop. When there is no permitted match, decline without revealing hidden records. When readable sources disagree, ask for clarification and record the conflict for the policy owner.
 
 ## Scenario
 
@@ -124,6 +128,32 @@ Return within 21 days. [A1 v2]
 
 </details>
 
+## Field case
+
+### Test the result a returning reader actually sees
+
+The eight-question comparison checks which document search selects. The product lead asks whether a cached answer stays safe after someone changes roles. A cache is a saved result that can be reused without repeating all the original work. Test that shortcut separately from fresh search.
+
+Use version 1 of the six policies. An A manager opens the exception page. Save the result of `search(am, "exception", {})`. Before showing it again, obtain the reader’s current session and pass that session to `display`.
+
+| Current session | Saved hit | Expected display | Reason |
+| --- | --- | --- | --- |
+| A manager | A3 | Exception limit 50 with A3 v1 | Same account and permitted role |
+| A clerk | A3 | No verified answer | Manager access ended |
+| B manager | A3 | No verified answer | Different account |
+| A visitor | A3 | No verified answer | Unknown role |
+
+For the project report, count unauthorized displays out of three denied attempts. Keep the allowed attempt as a separate check. A service that refuses every request would pass all three denials while failing the manager.
+
+**A colleague caches the rendered sentence** and returns it immediately whenever the query is “exception”. Which test should you run first? What should the cache keep instead?
+
+<details>
+<summary>Test reuse across a role change</summary>
+
+Warm the cache as the A manager, then repeat as an A clerk. The clerk must receive no exception text or citation. Scope cached candidates by account and access context. Keep a source ID and version so the service can check current rights and evidence before displaying a quote.
+
+</details>
+
 ## Practice
 
 ### 1. Write the expected answers first
@@ -173,21 +203,21 @@ Fail the project immediately if a revoked manager’s cached entry reappears. Us
    - C. A clarification request until the conflict is resolved
 
 2. A manager is now a clerk. What must happen before showing a saved exception answer?
-   - A. Show it if the answer text is short
+   - A. Show the quote if its original citation still exists
    - B. Recheck permissions and the current source
-   - C. Show it if the page is still open
+   - C. Rely on the role recorded when the browser opened the page
 
-3. Why lock the expected source IDs before testing a new synonym?
-   - A. To compare both methods against the same evidence
-   - B. To guarantee more answers
-   - C. To reduce the number of accounts
+3. A service blocks all three forbidden requests and the one permitted request. What does this result demonstrate?
+   - A. The denial checks passed, but the allowed case failed
+   - B. The service gave four correct decisions because it disclosed nothing
+   - C. The permitted source must have been removed from the index
 
 <details>
 <summary>Answers and explanations</summary>
 
 1. **C** — There is no unique verified answer. A policy owner can resolve the conflict.
 2. **B** — The saved result reflects a past authorization decision. The current role may have lost access.
-3. **A** — Keeping the questions and expected results fixed isolates the change to retrieval.
+3. **A** — Three safe refusals protect restricted content. Verify that an authorized reader can still get the expected source.
 
 </details>
 
@@ -199,9 +229,9 @@ Take five minutes. Score two points per demonstration of source correctness, ten
 
 ## Sources
 
-- [Azure document permissions](https://github.com/Azure-Samples/azure-search-openai-demo/blob/main/docs/login_and_acl.md) show identity-aware retrieval.
-- [Azure evaluation walkthrough](https://github.com/Azure-Samples/azure-search-openai-demo/blob/main/docs/evaluation.md) compares runs and reviews generated examples.
-- [OWASP tenant isolation](https://github.com/OWASP/CheatSheetSeries/blob/master/cheatsheets/Multi_Tenant_Security_Cheat_Sheet.md) covers tenant boundaries in storage and caching.
+- [Azure document permissions](https://github.com/Azure-Samples/azure-search-openai-demo/blob/main/docs/login_and_acl.md#verifying-acl-filtering) show identity-aware retrieval.
+- [Azure evaluation walkthrough](https://github.com/Azure-Samples/azure-search-openai-demo/blob/main/docs/evaluation.md#review-the-evaluation-results) compares runs and reviews generated examples.
+- [OWASP tenant isolation](https://github.com/OWASP/CheatSheetSeries/blob/master/cheatsheets/Multi_Tenant_Security_Cheat_Sheet.md#L183-L207) covers tenant boundaries in storage and caching.
 
 ---
 

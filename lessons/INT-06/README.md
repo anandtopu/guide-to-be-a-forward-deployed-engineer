@@ -6,7 +6,7 @@
 
 **Goal.** Validate an offline file before accepting it, recognize a repeated delivery and flag a changed batch for investigation.
 
-[Key idea](#key-idea) · [Worked example](#worked-example) · [Practice](#practice) · [Quiz](#quiz) · [Interview](#interview)
+[Key idea](#key-idea) · [Worked example](#worked-example) · [Field case](#field-case) · [Practice](#practice) · [Quiz](#quiz) · [Interview](#interview)
 
 Use Python 3.10+, local files and SQLite. All files live in a temporary directory. No transfer service or customer data is needed.
 
@@ -15,6 +15,16 @@ Use Python 3.10+, local files and SQLite. All files live in a temporary director
 A bookshop expects two invoices totaling 800 cents. A replacement file also contains two invoices but changes one line by 100 cents. A row count alone cannot tell whether the agreed file arrived.
 
 A **digest** is a value computed from the file’s bytes. Comparing it with a trusted expected value helps detect a changed or truncated file. A receipt records which version the importer already processed, so it can distinguish a repeat from a replacement.
+
+Several independent checks answer different questions about a transfer.
+
+| Check | What it can establish | What still needs checking |
+| --- | --- | --- |
+| Batch ID | Which delivery the sender intends | Whether these are the agreed bytes |
+| Digest against a trusted manifest | Whether the bytes match the expected file | Whether those rows make business sense |
+| Record count and amount checks | Whether the parsed rows satisfy selected rules | Whether the ledger already includes them |
+
+Suppose a transfer utility changes line endings. A spreadsheet may display identical rows while the digest changes. Agree on the file encoding and transfer the original bytes so the parties can reproduce the same check.
 
 ## Scenario
 
@@ -41,6 +51,8 @@ Batch `night-7` contains invoice A for 300 cents and B for 500 cents. The sender
 3. Submit the file again. The receipt matches both the batch ID and digest, so the importer returns `repeat`.
 
 The invoice total stays at 800 cents. Here `incomplete` signals any digest mismatch. Truncation is only one possible cause.
+
+Order matters even for a familiar batch ID. Verify the received bytes against the supplied manifest first. A copy that stops halfway must fail even when a previous delivery of the same batch succeeded. Then compare the verified digest with the receipt. A different digest at that point means the sender supplied a different verified file under a previously accepted ID. Escalate that conflict before touching the ledger.
 
 To try a variation, expand the example, save the Python block as `demo.py` in an empty scratch directory and run `python3 demo.py` there.
 
@@ -98,6 +110,34 @@ db.close()
 
 </details>
 
+## Field case
+
+### Verify a large delivery on a small branch computer
+
+A clinic receives a 3 GiB file on a device with 512 MiB of available memory. One GiB is 1,024 MiB. Reading the entire file at once requires at least 3,072 MiB even before decoding the text or building invoice rows. The sample loader is unsuitable at this size.
+
+Copy the file into a private staging area in 4 MiB chunks. Feed each chunk to the same digest object in order. The file needs 768 chunks. The receiver can reuse memory as each chunk is written, although it still needs enough disk space for the full copy.
+
+Try the same principle with the tiny example. After the `payload` assignment, add these lines and rerun.
+
+```python
+check = sha256()
+for offset in range(0, len(payload), 4):
+    check.update(payload[offset:offset + 4])
+assert check.hexdigest() == sha256(payload).hexdigest()
+```
+
+Compare the final digest with the trusted manifest. Parse the verified staged copy as a stream, checking record counts and invoice rules before publishing. A chunk can split a quoted field or a character. Let a single CSV reader handle the continuous text stream.
+
+**Space constraint.** Only 2 GiB of staging space remains. Would smaller chunks fix this?
+
+<details>
+<summary>Identify the limiting resource</summary>
+
+No. The staged copy still requires 3 GiB plus room for processing. Obtain approved storage or agree on smaller independently verifiable batches. Keep incomplete invoices out of the live ledger.
+
+</details>
+
 ## Practice
 
 ### 1. Quick check
@@ -126,10 +166,10 @@ Expect `conflict` with the new digest, `incomplete` with the old digest and 800 
 
 ## Quiz
 
-1. What distinguishes a harmless repeat in this example?
-   - A. A verified file matching the existing batch ID and digest
-   - B. The same filename and directory
-   - C. The same row count and date
+1. A file exceeds available memory. Which approach can still reproduce the sender’s whole-file digest?
+   - A. Hash each chunk independently and concatenate the printed hashes
+   - B. Feed all original chunks in order into one digest object
+   - C. Decode each row and hash the reformatted CSV
 
 2. Why put the receipt and invoice writes in one transaction?
    - A. To prevent a success receipt from persisting without its invoices
@@ -144,7 +184,7 @@ Expect `conflict` with the new digest, `incomplete` with the old digest and 800 
 <details>
 <summary>Answers and explanations</summary>
 
-1. **A** — Two different exports can have the same filename and number of rows.
+1. **B** — Successive updates process the original sequence of bytes. Independent digests or reformatted text represent different inputs.
 2. **A** — The transaction groups the ledger entries and their completion record into a single commit.
 3. **C** — A comparison is useful only if the expected value itself is trustworthy.
 
@@ -160,7 +200,7 @@ Take three minutes. Score one each for verifying before parsing, distinguishing 
 
 ## Sources
 
-- [Python hashlib](https://github.com/python/cpython/blob/3.12/Doc/library/hashlib.rst) shows how to compute a digest over bytes.
+- [Python hashlib](https://github.com/python/cpython/blob/3.12/Doc/library/hashlib.rst#L204-L218) explains how repeated updates combine bytes before producing the digest.
 - [Python SQLite guide](https://github.com/python/cpython/blob/3.12/Doc/library/sqlite3.rst) documents transactional writes on one connection.
 
 ---

@@ -6,13 +6,15 @@
 
 **Goal.** Trace sensitive data into every copy and choose the smallest set of fields each recipient needs.
 
-[Key idea](#key-idea) · [Worked example](#worked-example) · [Practice](#practice) · [Quiz](#quiz) · [Interview](#interview)
+[Key idea](#key-idea) · [Worked example](#worked-example) · [Field case](#field-case) · [Practice](#practice) · [Quiz](#quiz) · [Interview](#interview)
 
 ## Key idea
 
 Data classification means deciding how carefully to handle information based on what it reveals. Two destinations can legitimately need different details about the same transaction.
 
 A courier needs a street address to deliver a parcel. The team measuring daily delivery volume needs a count. If one household is the only delivery on a small street, even a count by street can reveal who received a parcel. Combining streets into a larger area can reduce that risk.
+
+A **trust boundary** is a point where who controls or can see information changes. Draw one arrow for each transfer, including copies made for debugging, analytics and backups. Label it with the minimum fields needed, the recipient and when that copy should disappear. A log vendor and a support tool may run in the same region yet expose different data to different people. Geography alone cannot settle access.
 
 ## Scenario
 
@@ -71,6 +73,33 @@ print(unexpected(["request_ref", "email", "notes", "status"]))
 
 </details>
 
+## Field case
+
+### A harmless count reveals a private destination
+
+A shuttle operator sells a monthly punctuality dashboard to employers. A trip record includes the employee name, pickup minute, stop, destination, driver note and seconds late. The employer wants to know whether to change the timetable. The dashboard team proposes dropping names and showing the remaining fields.
+
+Consider a fictional Tuesday. The employer knows only one person finished work at 22:00. The row for a 22:05 pickup at Gate B shows a destination and a note about an appointment. A timestamp and a stop act as **indirect identifiers** when somebody can combine them with a shift roster.
+
+Start with the decisions each recipient needs to make.
+
+| Recipient | Task | Narrower input |
+| --- | --- | --- |
+| Active driver | Find the next rider | Current pickup details in the dispatch app |
+| Reliability team | Diagnose late service | Restricted trip reference, route and delay |
+| Employer | Change timetable | Reviewed weekly totals by route and broad time band |
+
+Limit access and retention separately for each copy. Even coarse totals need a check for small groups and overlapping reports.
+
+**Review a proposed export.** Policy hides groups below five rides. The total shows 26 rides, including 25 daytime rides. The night row is blank. What could the reader infer?
+
+<details>
+<summary>Try subtracting the visible cells</summary>
+
+There was one night ride. Hiding only the small cell leaves the count recoverable. Combine time bands or suppress another related total, then check other reports for the same subtraction. Five is a fictional reporting rule, never a guarantee of anonymity.
+
+</details>
+
 ## Practice
 
 ### 1. Quick check
@@ -103,10 +132,10 @@ For example, test `event.get("status") in {"OK", "FAILED"}` for these strings. T
 
 ## Quiz
 
-1. Which question best decides whether to collect free-text notes?
-   - A. What approved task needs their contents?
-   - B. How much space is available?
-   - C. Can the field be made optional?
+1. A report hides groups below five deliveries. It shows 43 deliveries overall and 41 daytime deliveries. There are only day and night shifts. What should a reviewer flag?
+   - A. The hidden night count can be recovered by subtraction
+   - B. The hidden row is safe because it has no names
+   - C. The total must count 41 unique recipients
 
 2. Which change crosses a trust boundary even if the application stays in one region?
    - A. Changing the color of an internal status indicator
@@ -121,7 +150,7 @@ For example, test `event.get("status") in {"OK", "FAILED"}` for these strings. T
 <details>
 <summary>Answers and explanations</summary>
 
-1. **A** — Defining a use first helps avoid collecting sensitive information by default.
+1. **A** — 43 − 41 reveals two night deliveries. Other visible totals can defeat a small-group suppression rule. The counts also tell us nothing about unique recipients.
 2. **C** — The external provider gains control over a copy of the data.
 3. **A** — Backup expiry and restoration procedures affect how long old information can reappear.
 

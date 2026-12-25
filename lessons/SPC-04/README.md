@@ -6,13 +6,15 @@
 
 **Goal.** Check whether extracted invoice amounts, quantities and units support a reviewable draft.
 
-[Key idea](#key-idea) · [Worked example](#worked-example) · [Practice](#practice) · [Quiz](#quiz) · [Interview](#interview)
+[Key idea](#key-idea) · [Worked example](#worked-example) · [Field case](#field-case) · [Practice](#practice) · [Quiz](#quiz) · [Interview](#interview)
 
 ## Key idea
 
 Reading a document involves more than identifying numbers. The layout tells you which label or row a number belongs to. The **price basis** is the unit covered by a quoted price. Multiply quantity by price only when the units agree or a verified conversion is available.
 
 A supplier lists two cartons at $30 per carton. The invoice total is $60. If a reader mistakes the quantity for two individual bottles, the arithmetic still produces $60. Checking the label beside each number catches the mismatch.
+
+Separate three possible failures. **Recognition** might read 8 as 3. **Association** might put a correctly read 8 in the price column. **Interpretation** might treat eight packs as eight items. Check the first against the image, the second against the row and column labels, and the third against the order's unit definition. Track these errors separately to learn whether rescanning, layout changes or better business rules would help.
 
 ## Scenario
 
@@ -66,6 +68,30 @@ hold unreadable
 
 </details>
 
+## Field case
+
+### The invoice balances even though the wrong store will pay
+
+A supplier sends two lines for the same part. The scan has a fold through the store column. A model recognizes every quantity and price with high confidence, but connects each amount to the neighboring store.
+
+| Source row | Store | Quantity | Unit price | Line amount |
+| --- | --- | --- | --- | --- |
+| Page 2, row 6 | West | 3 | $40 | $120 |
+| Page 2, row 7 | East | 8 | $40 | $320 |
+
+Swapping the store labels preserves both multiplications and the $440 invoice total. West would be charged $200 too much. A **bounding polygon** records where an extracted value appears on the page. Keep the page, table, row and polygon with each value so a reviewer can see the evidence behind the association.
+
+Compare each proposed store and quantity with the corresponding purchase order line. If the order expects West 3 and East 8, flag both discrepancies together. Present the two source rows side by side and hold posting until someone confirms the allocation. A confidence score for reading characters cannot verify the pairing.
+
+**Change the source.** Both rows now say quantity 3, but each belongs to a different project. Can matching the store totals establish that the projects were booked correctly?
+
+<details>
+<summary>Find an independent check</summary>
+
+No. Both allocations give $120 per store. Match an independent order line reference and project code to the source row, or request a clearer document. Record the reviewer's correction and add the folded layout to the evaluation set.
+
+</details>
+
 ## Practice
 
 ### 1. Quick check
@@ -95,10 +121,10 @@ B returns `hold units or value`. A returns `hold total` and is short by 200 cent
 
 ## Quiz
 
-1. What does a layout-aware extractor help identify?
-   - A. Which quantity and price belong to the same row
-   - B. Whether the vendor is entitled to immediate payment
-   - C. Whether taxes were legally calculated
+1. The extracted invoice total and both line amounts match, but two department codes may have been swapped. What would test the allocation?
+   - A. Recalculate the same invoice total
+   - B. Match each source row to its order line and department
+   - C. Increase the minimum confidence for reading digits
 
 2. Three boxes are priced per individual item. What evidence is needed before multiplying?
    - A. The invoice's page count
@@ -113,7 +139,7 @@ B returns `hold units or value`. A returns `hold total` and is short by 200 cent
 <details>
 <summary>Answers and explanations</summary>
 
-1. **A** — Spatial relationships connect labels, numbers and rows on a page.
+1. **B** — A swap leaves the sum unchanged. Independent row evidence is needed to check which department owes each amount.
 2. **B** — You need a conversion from boxes to individual items before applying the unit price.
 3. **C** — Integer multiplication and addition avoid fractional binary rounding for these values.
 
@@ -129,6 +155,7 @@ In two minutes name three distinct errors and one control per error. Give a bonu
 
 - [Azure invoice sample](https://github.com/Azure/azure-sdk-for-python/blob/main/sdk/documentintelligence/azure-ai-documentintelligence/samples/sample_analyze_invoices.py) shows invoice items and extracted fields.
 - [Azure ingestion walkthrough](https://github.com/Azure-Samples/azure-search-openai-demo/blob/main/docs/data_ingestion.md) covers page ranges and layout-aware text and table extraction.
+- [Azure document layout sample](https://github.com/Azure/azure-sdk-for-python/blob/main/sdk/documentintelligence/azure-ai-documentintelligence/samples/sample_analyze_layout.py) exposes page regions, polygons and table cell positions for evidence review.
 
 ---
 

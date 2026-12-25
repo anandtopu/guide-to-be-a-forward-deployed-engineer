@@ -6,7 +6,7 @@
 
 **Goal.** Rank the busiest queues for each account and prove the result stays the same when the order of events changes.
 
-[Key idea](#key-idea) · [Worked example](#worked-example) · [Practice](#practice) · [Quiz](#quiz) · [Interview](#interview)
+[Key idea](#key-idea) · [Worked example](#worked-example) · [Field case](#field-case) · [Practice](#practice) · [Quiz](#quiz) · [Interview](#interview)
 
 Use Python 3.10+ lists and dictionaries offline. The input has already passed validation.
 
@@ -15,6 +15,8 @@ Use Python 3.10+ lists and dictionaries offline. The input has already passed va
 A library wants the two most borrowed books. Blue has nine loans, Amber seven and Green seven. Counting tells us Blue wins. It leaves two candidates for the second place. If the library agrees to sort ties alphabetically, Amber wins even when Green was scanned first.
 
 The choice of what to count and how to break ties belongs in the report specification. The choice of how to compute it can change as data grows.
+
+A **list** keeps one item per loan in order. A **dictionary** looks up a value by a key, such as a title. A **counter** is a dictionary designed for counting. Start with an empty counter and read Blue, Amber, Blue. The first Blue creates a count of one. The second Blue updates that same entry to two. Three events now occupy two entries. You can answer “how many?” from those counts, but you have lost the order of the loans.
 
 ## Scenario
 
@@ -41,6 +43,8 @@ Account A sends five events in order, for lift, gate, lift, desk and mail. Accou
 3. Repeat with the events reversed. A still gets lift, desk and gate. B still gets mail.
 
 The first implementation sorts all counts. The second uses a **heap**, a structure that can keep just the best few entries during selection. Both must produce those same shortlists.
+
+Write out two of A’s ranking keys. Lift gets `(-2, "lift")` and desk gets `(-1, "desk")`. The first number decides this comparison because −2 is smaller than −1. Comparing desk and gate reaches the second part of the key because both have −1. Here desk wins alphabetically. Reversing an ordinary sort on `(count, name)` would reverse the names too.
 
 To try a variation, expand the example, save the Python block as `demo.py` in an empty scratch directory and run `python3 demo.py` there.
 
@@ -91,6 +95,33 @@ print(report(events, 3, True))
 
 For one account with `n` events and `q` queues, counting costs expected O(n) time and O(q) memory. Sorting takes O(q log q) time. A heap with small fixed `k` uses O(q log k) selection time for `k ≥ 2` and O(k) extra entries. Both retain the counters.
 
+## Field case
+
+### Combining two shifts changes the winner
+
+A team wants the single busiest queue across the day. Both shifts count events independently for the same customer. Sending only each shift’s winner would cut the size of the handoff. Will it give the right answer?
+
+| Queue | Morning | Evening | Daily count |
+| --- | ---: | ---: | ---: |
+| Gate | 11 | 1 | 12 |
+| Lift | 10 | 10 | 20 |
+| Desk | 1 | 12 | 13 |
+
+The morning winner is Gate and the evening winner is Desk. Lift never appears in either shortlist, yet it accounts for 20 of 45 events. No tie rule can recover an omitted candidate.
+
+Ask the two shifts to send a count for each queue. Sum matching keys across shifts before ranking. Check that the morning total of 22 plus the evening total of 23 equals the sum of the merged counts. This check can catch a missing batch, though it cannot prove every event went to the correct queue.
+
+For a million events spread across 50 queues, sending 50 counts per shift still saves substantial transfer. A heap helps select winners after all contributions arrive.
+
+**Change the workload.** Each queue now belongs to exactly one shift for the entire day. Is one winner per shift sufficient?
+
+<details>
+<summary>Test the new assumption</summary>
+
+Yes, for one daily winner using the same tie rule everywhere. Each local count is now a complete daily count. A queue beaten within its shift already has a competitor ahead of it in the daily ranking.
+
+</details>
+
 ## Practice
 
 ### 1. Quick check
@@ -119,10 +150,10 @@ A gets lift 2, mail 2, desk 1. B stays unchanged. Without a tie rule, first appe
 
 ## Quiz
 
-1. Why group by account before ranking?
-   - A. To make all queue names globally unique
-   - B. To remove duplicate names from the input before counting
-   - C. To count each customer’s workload independently
+1. North reports gate 9 and lift 8. South reports desk 10 and lift 8 for the same account. Which daily winner should dispatch see?
+   - A. Desk with 10, the largest single report
+   - B. Gate with 9, the first local winner
+   - C. Lift with 16, after grouping matching queue names
 
 2. Why can `nsmallest` find the busiest queues here?
    - A. It uses the last field of the ranking key first
@@ -137,7 +168,7 @@ A gets lift 2, mail 2, desk 1. B stays unchanged. Without a tie rule, first appe
 <details>
 <summary>Answers and explanations</summary>
 
-1. **C** — The same queue name can have different workloads under different customers.
+1. **C** — Both shifts contribute to Lift. Choosing a winner before adding the contributions drops the busiest queue.
 2. **B** — A count of 8 maps to −8, which sorts before −3.
 3. **C** — The heap limits selection space, while the exact counts here are built first for every queue.
 
@@ -154,7 +185,7 @@ Take three minutes. Score one point each for explaining account separation, nami
 ## Sources
 
 - [Python collections](https://github.com/python/cpython/blob/3.12/Doc/library/collections.rst) shows how Counter counts repeated values.
-- [Python heapq](https://github.com/python/cpython/blob/3.12/Doc/library/heapq.rst) compares small selections with full sorting.
+- [Python heapq](https://github.com/python/cpython/blob/3.12/Doc/library/heapq.rst#L122-L143) compares small selections with full sorting.
 
 ---
 

@@ -6,13 +6,15 @@
 
 **Goal.** Create a useful diagnostic record with approved fields and explain which data copies still need follow-up.
 
-[Key idea](#key-idea) · [Worked example](#worked-example) · [Practice](#practice) · [Quiz](#quiz) · [Interview](#interview)
+[Key idea](#key-idea) · [Worked example](#worked-example) · [Field case](#field-case) · [Practice](#practice) · [Quiz](#quiz) · [Interview](#interview)
 
 ## Key idea
 
 A privacy review asks what information someone could infer from a record and whether they have permission to receive it. Auditability means another reviewer can later verify what the team did and why.
 
 A partner investigating a slow appointment system may need an error code and duration. A patient name adds no diagnostic value. Even a precise time and a rare appointment type together could identify the visitor, so the reviewer may choose a time range instead.
+
+A diagnostic log and an audit record serve different readers. The engineer investigating a failure may need a duration, software version and reason code. An authorized reviewer checking an export needs the actor, decision, scope, policy version and outcome. Connect the two with a restricted reference if necessary. Decide separately who can read each record, how long to retain it and how to detect unapproved changes.
 
 ## Scenario
 
@@ -75,6 +77,32 @@ profile update rejected
 
 </details>
 
+## Field case
+
+### A backup restores a customer who left last week
+
+A software provider deletes a former customer's active workspace on Monday. Its approved retention policy keeps restricted recovery snapshots for 30 days. On Wednesday a storage failure forces the team to rebuild from Sunday's snapshot. A successful database restore would bring back both the workspace and its old administrator.
+
+The recovery team needs a **deletion register** outside the restored snapshot. In this exercise it holds an opaque workspace ID, effective time, decision reference and verification state under a separate access and retention policy. Treat the register as sensitive too.
+
+| Step | Evidence to record |
+| --- | --- |
+| Restore in isolation with outbound jobs disabled | Snapshot ID, operator and approved recovery scope |
+| Apply decisions newer than Sunday | Former workspace excluded, old access revoked |
+| Rebuild derived copies | No corresponding search entries, queued exports or cached records |
+| Verify unaffected workspaces | Control workspace still readable by an authorized user |
+
+Distinguish removing active records from expiry of retained backups in the customer update. Use the agreed retention schedule and document outstanding copies.
+
+**Decide whether to reopen.** The primary data checks pass. The search index finishes rebuilding, but the export scheduler still has a queued task for the closed account. What should the incident lead do?
+
+<details>
+<summary>Check the remaining side effect</summary>
+
+Keep exports disabled, cancel or quarantine that task, verify the destination received nothing and record the result. Reopen verified functions separately if the recovery plan allows it. Releasing the scheduler could recreate a copy outside the recovered store.
+
+</details>
+
 ## Practice
 
 ### 1. Quick check
@@ -112,10 +140,10 @@ The first projection contains three approved fields. The second returns `None`. 
    - B. A full set of request headers
    - C. An unfiltered copy of the customer’s note
 
-2. All diagnostic values pass the code checks. What should happen before sharing?
-   - A. Assume the recipient has permission for every region
-   - B. Send the original trace so the partner can compare
-   - C. Check the destination and purpose with the authorized reviewer
+2. A former customer is absent from the restored database, but an export for that account is queued. What should recovery staff do before restarting delivery?
+   - A. Hold the task and verify that no new copy can be delivered
+   - B. Restart delivery because database checks passed
+   - C. Allow one delivery and mark it expired
 
 3. An earlier backup is restored. What preserves an approved deletion?
    - A. Reapplying recorded deletions before restored data becomes available
@@ -126,7 +154,7 @@ The first projection contains three approved fields. The second returns `None`. 
 <summary>Answers and explanations</summary>
 
 1. **A** — An internal reference can support accountability while limiting unrelated information.
-2. **C** — Checking data format cannot grant permission to transfer it.
+2. **A** — Queued work can recreate deleted data outside the recovered store. Inspect and resolve that side effect before resuming.
 3. **A** — A restored copy could bring back information removed from the live system.
 
 </details>
@@ -141,6 +169,7 @@ In two minutes, score one point each for field minimization, destination approva
 
 - [OWASP logging guidance](https://github.com/OWASP/CheatSheetSeries/blob/master/cheatsheets/Logging_Cheat_Sheet.md) distinguishes events worth recording from data to exclude.
 - [OWASP tenant management](https://github.com/OWASP/CheatSheetSeries/blob/master/cheatsheets/Multi_Tenant_Security_Cheat_Sheet.md) covers deletion across versions, replicas and backups.
+- [OWASP on tenant backup restore](https://github.com/OWASP/CheatSheetSeries/blob/master/cheatsheets/Multi_Tenant_Security_Cheat_Sheet.md#tenant-backup-restore) calls for restoring into a separate resource and reapplying current access and retention rules.
 
 ---
 

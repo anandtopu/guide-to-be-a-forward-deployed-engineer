@@ -6,7 +6,7 @@
 
 **Goal.** Compare routing strategies using the full cost of a resolved case, including retries and staff time.
 
-[Key idea](#key-idea) · [Worked example](#worked-example) · [Practice](#practice) · [Quiz](#quiz) · [Interview](#interview)
+[Key idea](#key-idea) · [Worked example](#worked-example) · [Field case](#field-case) · [Practice](#practice) · [Quiz](#quiz) · [Interview](#interview)
 
 Know cost per request and workload estimates. Use Python 3.10+ offline.
 
@@ -34,6 +34,10 @@ flowchart LR
 ```
 
 Use fictional prices in dollars per thousand tokens. Each small attempt uses 500 input and 100 output tokens at $0.02 and $0.05 respectively. The second model uses 800 input and 200 output at $0.10 and $0.20. Each human review costs $2.
+
+Decide what counts as a resolution before comparing prices. For example, a support lead could count a case only if it stays closed for seven days. Compare two batches after both have had that long to reopen. Keep the cost of failed attempts in the numerator even when the associated cases never qualify as resolved.
+
+Separate **shared costs** from the costs that change with routing. Both options here run the small model on the same batch. When deciding whether to add a second model, compare its total bill with the human work it saves. Include the small model again when reporting the full cost.
 
 ## Worked example
 
@@ -73,6 +77,33 @@ batch $14.215, per resolution $0.14215
 
 </details>
 
+## Field case
+
+### Find the hidden multiplier on the provider bill
+
+A supervisor expects at most three model requests per customer case. Their application makes an initial attempt and two retries. The client library inside each attempt also retries twice on certain temporary failures. A **retry budget** caps the total extra attempts allowed for one operation.
+
+Read this fictional trace of a single case. Each number is a distinct provider request. The provider finished processing, but the client lost each response and timed out.
+
+| Application attempt | Provider request IDs |
+| --- | --- |
+| 1 | 101, 102, 103 |
+| 2 | 104, 105, 106 |
+| 3 | 107, 108, 109 |
+
+Three attempts at each layer multiply to nine. Assume finance verifies that each completed request costs $0.04. That unresolved case consumed $0.36 before staff stepped in. A timeout alone cannot establish whether a request was billed. Reconcile provider usage against request IDs.
+
+Let one layer own retries, with three total attempts and a case deadline. After that, route to staff. Shortening the wait can increase manual reviews, so measure both charges together.
+
+**Finance changes the limit.** The library stays at two retries. The application may spend at most $0.20 per case on model requests. How many complete application attempts can it allow in the worst case?
+
+<details>
+<summary>Check both levels of the budget</summary>
+
+One. A fully retried application attempt costs 3 × $0.04 = $0.12. Two could consume $0.24. To use the remaining $0.08 safely, the application would need control over the individual provider attempts.
+
+</details>
+
 ## Practice
 
 ### 1. Quick check
@@ -102,10 +133,10 @@ A single small attempt costs $0.015. Counting only the original 100 attempts wou
 
 ## Quiz
 
-1. Which event is an escalation in this example?
-   - A. A customer sends a new unrelated request.
-   - B. A failed call repeats on the same model.
-   - C. A difficult request goes to the second model.
+1. A service permits one retry. Each service attempt calls a client that permits two retries. What is the maximum number of provider requests for one case?
+   - A. Three
+   - B. Five
+   - C. Six
 
 2. An additional model costs $5 per batch. Each avoided review saves $2. What is the minimum number of reviews it must prevent for a strict saving?
    - A. Five
@@ -120,7 +151,7 @@ A single small attempt costs $0.015. Counting only the original 100 attempts wou
 <details>
 <summary>Answers and explanations</summary>
 
-1. **C** — Escalation changes the handling path because the case is difficult.
+1. **C** — The service can run twice. Each run may issue an initial request plus two more, giving 2 × 3 = 6.
 2. **C** — Two save $4. Three save $6, which covers the extra $5 with $1 left.
 3. **B** — Extra attempts and staff time can outweigh the lower unit price.
 
@@ -140,7 +171,7 @@ Ask finance to verify billable usage. Support should track reopens and handling 
 
 ## Sources
 
-- [OpenAI Python client](https://github.com/openai/openai-python/blob/main/README.md) documents automatic retry behavior that can increase attempt counts.
+- [OpenAI Python client](https://github.com/openai/openai-python/blob/main/README.md#retries) documents automatic retry behavior that can increase attempt counts.
 - [Azure production guidance](https://github.com/Azure-Samples/azure-search-openai-demo/blob/main/docs/productionizing.md) relates capacity to token demand and discusses handling short bursts.
 
 ---

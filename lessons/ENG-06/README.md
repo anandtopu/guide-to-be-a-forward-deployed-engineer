@@ -6,7 +6,7 @@
 
 **Goal.** Trace a calendar-day error to the first wrong transformation and keep boundary cases as regression tests.
 
-[Key idea](#key-idea) · [Worked example](#worked-example) · [Practice](#practice) · [Quiz](#quiz) · [Interview](#interview)
+[Key idea](#key-idea) · [Worked example](#worked-example) · [Field case](#field-case) · [Practice](#practice) · [Quiz](#quiz) · [Interview](#interview)
 
 Use Python 3.10+ to trace a tiny offline reporting pipeline. Keep a copy of each failing input.
 
@@ -15,6 +15,10 @@ Use Python 3.10+ to trace a tiny offline reporting pipeline. Keep a copy of each
 Imagine a receipt stamped 01:00 Wednesday in London in January. In a city five hours behind London, it was still 20:00 Tuesday. Both clocks describe the same purchase. Removing the time before converting the clock makes it impossible to recover the right sales day.
 
 When investigating an unfamiliar program, write down the expected value at each step. The earliest mismatch narrows the search for the defect.
+
+Start from something the user can point to, such as the heading “Sales by day”. Search the project for that label. If the display reads a field named `sales_day`, search for the code that **writes** that field. Follow its inputs until you reach the original timestamp. If several functions write that field, use the report name or a failing test to identify which one runs here.
+
+Keep one record that fails and another that succeeds. Compare the same intermediate values for both before deciding which function to change.
 
 ## Scenario
 
@@ -39,6 +43,8 @@ Compare two events on March 3 UTC. Subtract five hours to read each timestamp on
 | 05:01 | March 3 at 00:01 | March 3 | March 3 |
 
 The adjusted report counts one ticket per day. The script prints these four columns in order. A **regression test** keeps both examples so a later change that breaks either case raises an error.
+
+Use the example to rule out competing explanations. If the raw timestamp already says the wrong hour, investigate the source. If the local clock is right but the report date is wrong, inspect which value feeds the date calculation. The assertion `local == stamp` checks that the two timezone-aware values still describe the same instant. It can pass even when their calendar dates differ.
 
 To try a variation, expand the example, save the Python block as `demo.py` in an empty scratch directory and run `python3 demo.py` there.
 
@@ -84,6 +90,30 @@ assert totals == {"2026-03-02": 1, "2026-03-03": 1}
 
 The old code extracted the UTC date too early. The second record appears correct by coincidence. Keeping both cases catches a tempting fix that moves every record back a day.
 
+## Field case
+
+### A missing hour turns out to be two readings with the same label
+
+An electricity customer reports 5 kWh missing from a Los Angeles meter on November 1, 2020. The importer accepted both readings. Operations suspects a network loss. Follow the values through the report before asking the vendor to resend anything.
+
+| Input time in UTC | Local clock | Energy | Report key |
+| --- | --- | ---: | --- |
+| 08:15 | 01:15 at UTC−07:00 | 5 kWh | M4, 01:15 |
+| 09:15 | 01:15 at UTC−08:00 | 7 kWh | M4, 01:15 |
+
+Clocks moved back an hour. Both conversions are correct. A **key** is what the program uses to distinguish entries. Here the report keeps a dictionary per day and assigns each value to the meter and displayed time. The second write replaces the first, leaving 7 kWh where the source sums to 12.
+
+Put a check just before and after building the dictionary. Expect two distinct intervals and 12 kWh. Keep the meter and UTC instant as identity, then display local labels with their offsets. Verify both readings with `ZoneInfo("America/Los_Angeles")` using a timezone database.
+
+**New requirement.** Operations wants a single 01:00 row grouping both repeated hours. Should the report keep the latest reading?
+
+<details>
+<summary>Separate identity from display</summary>
+
+Keep both source intervals. Group them for display and sum their energy to 12 kWh, labeling the repeated hour explicitly. This works because each reading measures energy for its own interval. A cumulative meter register would need a different calculation.
+
+</details>
+
 ## Practice
 
 ### 1. Quick check
@@ -117,10 +147,10 @@ Midnight starts March 3. The totals become one on March 2 and two on March 3. A 
    - B. Two otherwise similar events just before and after local midnight
    - C. Two unrelated events at noon in different cities
 
-2. What information disappears if the program extracts only the UTC date first?
-   - A. The order of dictionary keys
-   - B. The site's preferred display format
-   - C. The hour needed to determine the local date
+2. Two distinct UTC readings map to the same local clock time with different offsets. Conversion is correct but a dictionary retains only one. Where should you inspect first?
+   - A. The key used to store each reading
+   - B. The order in which the report sorts its final rows
+   - C. The number of decimal places used to display energy
 
 3. A new office observes daylight saving time. What would make the test representative?
    - A. Reuse today’s offset throughout the year
@@ -131,7 +161,7 @@ Midnight starts March 3. The totals become one on March 2 and two on March 3. A 
 <summary>Answers and explanations</summary>
 
 1. **B** — Keeping other details fixed helps isolate the effect of the date boundary.
-2. **C** — A UTC date spans parts of two different local dates in this example.
+2. **A** — A key using only the local clock can repeat when clocks move back. A per-meter UTC instant keeps these two readings distinct.
 3. **B** — A named timezone can apply different offsets at different instants. A fixed offset cannot express seasonal changes.
 
 </details>
@@ -147,7 +177,7 @@ Take three minutes. A second office follows daylight saving time. Award one poin
 ## Sources
 
 - [Python datetime](https://github.com/python/cpython/blob/3.12/Doc/library/datetime.rst) explains how timezone conversion preserves an instant.
-- [Python zoneinfo](https://github.com/python/cpython/blob/3.12/Doc/library/zoneinfo.rst) shows regional rules and the timezone database dependency for changing offsets.
+- [Python zoneinfo](https://github.com/python/cpython/blob/3.12/Doc/library/zoneinfo.rst#L63-L89) shows two UTC instants mapping to one local clock reading with different offsets.
 
 ---
 

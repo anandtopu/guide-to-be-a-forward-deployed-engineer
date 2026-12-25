@@ -6,7 +6,7 @@
 
 **Goal.** Compare two ways to flag urgent messages and spot a test that gives one an unfair advantage.
 
-[Key idea](#key-idea) · [Worked example](#worked-example) · [Practice](#practice) · [Quiz](#quiz) · [Interview](#interview)
+[Key idea](#key-idea) · [Worked example](#worked-example) · [Field case](#field-case) · [Practice](#practice) · [Quiz](#quiz) · [Interview](#interview)
 
 Know how to read a list of records and define a customer goal. Use Python 3.10+ offline.
 
@@ -34,6 +34,10 @@ flowchart LR
 ```
 
 Keep Oak out of training and every choice made during development, including how you prepare inputs and which score counts as urgent. Reserve entire accounts because a new customer is the target. A future-week forecast would call for a time split instead. Within a split, count each incident once.
+
+How does a classifier learn? A **feature** is an input the model can use, such as whether a message contains “cannot ship”. During training, the model predicts a label for each example. A **loss function** gives larger penalties to worse predictions. A training algorithm adjusts the model’s internal numbers to reduce that penalty across the examples.
+
+Keep three jobs separate. Use training data to learn those numbers, validation data to choose a cutoff, and an untouched test set to estimate how the chosen system performs. The small comparison below skips training and validation and starts with recorded predictions.
 
 ## Worked example
 
@@ -76,6 +80,33 @@ model correct 2
 
 </details>
 
+## Field case
+
+### A better score that overwhelms dispatch
+
+A **threshold** turns a model score into a decision. Dispatch flags scores at or above the threshold. A larger score indicates a higher rank for urgent review. You would need separate evidence to interpret 0.8 as an 80% chance of urgency.
+
+A dispatcher can investigate four alerts per shift. On a fictional development shift, people reviewed all 40 distinct incidents afterward, including ones that never raised an alert. They found five urgent incidents.
+
+| Score band | Urgent | Routine |
+| --- | --- | --- |
+| 0.8 and above | 3 | 1 |
+| At least 0.5 and below 0.8 | 2 | 3 |
+| Below 0.5 | 0 | 31 |
+
+At 0.8 you send four alerts and miss two emergencies. At 0.5 you catch all five but send nine alerts. A promise to catch every emergency would depend on someone actually handling those five extra alerts. Quietly dropping the overflow defeats that promise.
+
+Run both settings alongside normal dispatch with no change to the live queue. Ask dispatch to measure time to review and compare each setting with the current rule on untouched branches.
+
+**Shift change.** A second dispatcher doubles capacity. Does either threshold now meet a zero-miss requirement within capacity?
+
+<details>
+<summary>Check the staffing decision</summary>
+
+No. Eight reviews still leave one of nine alerts waiting. The table cannot tell you whether that last alert is urgent. Keep normal dispatch while testing another threshold against individual scores.
+
+</details>
+
 ## Practice
 
 ### 1. Quick check
@@ -110,10 +141,10 @@ For a new failure, try “nothing prints”. This rule misses it. Keep that exam
    - B. Reserve an entire unseen branch.
    - C. Reserve the last hour of a familiar branch.
 
-2. A rule misses one incident that appears six times. You care about distinct incidents. How many misses should you record?
-   - A. One
-   - B. Five
-   - C. Six
+2. One branch contributed 80 of 100 incidents. What would show whether performance transfers across branches?
+   - A. Report each held-out branch separately with its incident count.
+   - B. Give every message equal weight and pool the results.
+   - C. Repeat the test on the largest branch to reduce noise.
 
 3. You change a rule after seeing every test error. What evidence should you seek next?
    - A. A random reordering of those errors
@@ -124,7 +155,7 @@ For a new failure, try “nothing prints”. This rule misses it. Keep that exam
 <summary>Answers and explanations</summary>
 
 1. **B** — A new branch may have its own language and practices. A group split tests that change.
-2. **A** — Group by the account and incident identifiers before counting.
+2. **A** — A pooled result can hide failures at smaller branches. Counts also show which estimates have little evidence.
 3. **C** — The old test influenced the rule, so the new score on those cases can be optimistic.
 
 </details>
@@ -144,7 +175,8 @@ Tell dispatch that the original rule caught fewer cases correctly here. Have the
 ## Sources
 
 - [scikit-learn pitfalls](https://github.com/scikit-learn/scikit-learn/blob/main/doc/common_pitfalls.rst) explains how unavailable features and preprocessing can leak test information.
-- [Group cross-validation](https://github.com/scikit-learn/scikit-learn/blob/main/doc/modules/cross_validation.rst) shows how to reserve all records of a group together.
+- [Group cross-validation](https://github.com/scikit-learn/scikit-learn/blob/main/doc/modules/cross_validation.rst#L658-L666) shows how to reserve all records of a group together.
+- [scikit-learn decision thresholds](https://github.com/scikit-learn/scikit-learn/blob/main/doc/modules/classification_threshold.rst#L9-L29) separates a model’s prediction score from the decision to take action.
 
 ---
 

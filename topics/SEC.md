@@ -14,11 +14,15 @@ Trace sensitive data into every copy and choose the smallest set of fields each 
 
 SEC-01 · 25 min · [Worked example](../lessons/SEC-01/README.md#worked-example) · [Practice](../lessons/SEC-01/README.md#practice) · [Quiz](../lessons/SEC-01/README.md#quiz)
 
+[Field case · A harmless count reveals a private destination](../lessons/SEC-01/README.md#field-case)
+
 ### 2. [Authentication, SSO and delegation](../lessons/SEC-02/README.md)
 
 Distinguish a sign-in problem from an access problem by checking who issued a token, who should accept it and what it permits.
 
 SEC-02 · 35 min · [Worked example](../lessons/SEC-02/README.md#worked-example) · [Practice](../lessons/SEC-02/README.md#practice) · [Quiz](../lessons/SEC-02/README.md#quiz)
+
+[Field case · Payroll sign-in works but delegated access expires](../lessons/SEC-02/README.md#field-case)
 
 ### 3. [Authorization and tenant isolation](../lessons/SEC-03/README.md)
 
@@ -26,17 +30,23 @@ Build a permission matrix and test that account boundaries hold across database 
 
 SEC-03 · 30 min · [Worked example](../lessons/SEC-03/README.md#worked-example) · [Practice](../lessons/SEC-03/README.md#practice) · [Quiz](../lessons/SEC-03/README.md#quiz)
 
+[Field case · A manager changes teams while an export waits](../lessons/SEC-03/README.md#field-case)
+
 ### 4. [Service permissions and secret rotation](../lessons/SEC-04/README.md)
 
 Rotate an application credential without missing a scheduled job, then verify that the retired version is denied.
 
 SEC-04 · 30 min · [Worked example](../lessons/SEC-04/README.md#worked-example) · [Practice](../lessons/SEC-04/README.md#practice) · [Quiz](../lessons/SEC-04/README.md#quiz)
 
+[Field case · A nightly importer missed a credential change](../lessons/SEC-04/README.md#field-case)
+
 ### 5. [Privacy review and auditability](../lessons/SEC-05/README.md)
 
 Create a useful diagnostic record with approved fields and explain which data copies still need follow-up.
 
 SEC-05 · 30 min · [Worked example](../lessons/SEC-05/README.md#worked-example) · [Practice](../lessons/SEC-05/README.md#practice) · [Quiz](../lessons/SEC-05/README.md#quiz)
+
+[Field case · A backup restores a customer who left last week](../lessons/SEC-05/README.md#field-case)
 
 ## Try it without notes
 

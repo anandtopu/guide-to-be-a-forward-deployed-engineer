@@ -6,13 +6,15 @@
 
 **Goal.** Diagnose repeated restarts during startup and calculate how much healthy capacity a queue needs.
 
-[Key idea](#key-idea) · [Worked example](#worked-example) · [Practice](#practice) · [Quiz](#quiz) · [Interview](#interview)
+[Key idea](#key-idea) · [Worked example](#worked-example) · [Field case](#field-case) · [Practice](#practice) · [Quiz](#quiz) · [Interview](#interview)
 
 ## Key idea
 
 Kubernetes runs containers in units called pods. A probe is a repeated health check. Its purpose determines what happens when the check fails. A replica is another copy of a workload, useful only once it can process work.
 
 A kitchen oven takes twenty minutes to warm up. Resetting it for being cold at minute five means it will never be ready. Let it finish heating, keep orders away until then and separately watch for faults once it is running.
+
+A **Deployment** describes the version and desired number of copies of an application. Its controller works to make the actual pods match. A **Service** gives clients a stable destination and normally sends traffic to ready backends. An autoscaler can change the desired count faster than new pods become useful. Compare desired, running and ready counts separately when diagnosing a capacity shortage.
 
 ## Scenario
 
@@ -61,6 +63,29 @@ print(warmup(75, 3), warmup(75, 12))
 
 </details>
 
+## Field case
+
+### More search pods can overload the database
+
+A product search service runs six ready pods. Each requests one CPU core. Average use is 0.8 cores per pod, or 80% of the request. The Horizontal Pod Autoscaler targets 60%. With all metrics present and no limiting policies, estimate the recommendation using the ratio of measured to desired utilization.
+
+```text
+ceil(6 × 80 / 60) = 8 pods
+```
+
+The autoscaler rounds up. It has no direct evidence here about database connections. Each pod can open 15. The database reserves 120 connections for search. Eight pods can use all 120, leaving no room for overlap.
+
+During an update, the deployment may run two extra pods while replacements become ready. Ten active pools could demand 150 connections. A slow database can then make the new pods fail readiness checks and prolong the rollout. Terminating pods can also retain connections temporarily.
+
+**Plan a rehearsal.** Reserve 20 of the 120 connections for recovery operations. If ten pools can be active at once, propose a maximum per pool. What would you measure before choosing that setting?
+
+<details>
+<summary>Balance the two queues</summary>
+
+At most `(120 − 20) / 10 = 10` per pool under this assumption. A smaller pool can move waiting into the application. Measure pool wait, active database connections, tail latency and drain time during a rollout. If more than ten pools overlap, revise the limit or reduce overlap before proceeding.
+
+</details>
+
 ## Practice
 
 ### 1. Quick check
@@ -93,10 +118,10 @@ For instance, `warmup(130, 15)` reports `('ready', 130)` with a 150-second allow
 
 ## Quiz
 
-1. With a check every ten seconds starting at second 10, when is a 75-second warmup first observed as complete?
-   - A. Second 70
-   - B. Second 80
-   - C. Second 75
+1. A rollout can have eight active connection pools including overlap. A database offers 100 connections and reserves 20 of them for recovery. What is the largest equal pool limit that fits?
+   - A. 12
+   - B. 8
+   - C. 10
 
 2. What makes a slow shared dependency a poor liveness signal?
    - A. It proves that initialization has finished
@@ -111,7 +136,7 @@ For instance, `warmup(130, 15)` reports `('ready', 130)` with a 150-second allow
 <details>
 <summary>Answers and explanations</summary>
 
-1. **B** — The first check at or after 75 seconds is the eighth one.
+1. **C** — The workload has 80 usable connections. Eight pools of ten fit. Measure wait time and check how many terminating pods retain connections.
 2. **C** — Restarting all workers can remove available capacity without repairing the dependency.
 3. **A** — Six can cover only 300 at that target. Round the required count up.
 

@@ -14,11 +14,15 @@ Decide where a model can help route requests and when to send the decision to a 
 
 AGT-01 · 25 min · [Worked example](../lessons/AGT-01/README.md#worked-example) · [Practice](../lessons/AGT-01/README.md#practice) · [Quiz](../lessons/AGT-01/README.md#quiz)
 
+[Field case · A high routing score hides a second request](../lessons/AGT-01/README.md#field-case)
+
 ### 2. [Function calling and validation](../lessons/AGT-02/README.md)
 
 Allow a model to propose an order lookup while the application validates the input and enforces account access.
 
 AGT-02 · 25 min · [Worked example](../lessons/AGT-02/README.md#worked-example) · [Practice](../lessons/AGT-02/README.md#practice) · [Quiz](../lessons/AGT-02/README.md#quiz)
+
+[Field case · Validate what comes back from a tool](../lessons/AGT-02/README.md#field-case)
 
 ### 3. [State, durable execution and approvals](../lessons/AGT-03/README.md)
 
@@ -26,11 +30,15 @@ Resume an approved action after a restart and check that retries create only one
 
 AGT-03 · 35 min · [Worked example](../lessons/AGT-03/README.md#worked-example) · [Practice](../lessons/AGT-03/README.md#practice) · [Quiz](../lessons/AGT-03/README.md#quiz)
 
+[Field case · A payment succeeds just before the worker crashes](../lessons/AGT-03/README.md#field-case)
+
 ### 4. [Prompt injection defenses and tool limits](../lessons/AGT-04/README.md)
 
 Prevent a document from authorizing changes and stop tool calls before a resource limit is exceeded.
 
 AGT-04 · 30 min · [Worked example](../lessons/AGT-04/README.md#worked-example) · [Practice](../lessons/AGT-04/README.md#practice) · [Quiz](../lessons/AGT-04/README.md#quiz)
+
+[Field case · Two allowed lookups race for one budget](../lessons/AGT-04/README.md#field-case)
 
 ### 5. [Model Context Protocol and connectors](../lessons/AGT-05/README.md)
 
@@ -38,11 +46,15 @@ Explain how a connector advertises tools, then demonstrate why a listed tool can
 
 AGT-05 · 30 min · [Worked example](../lessons/AGT-05/README.md#worked-example) · [Practice](../lessons/AGT-05/README.md#practice) · [Quiz](../lessons/AGT-05/README.md#quiz)
 
+[Field case · The catalog tool disappears after an upgrade](../lessons/AGT-05/README.md#field-case)
+
 ### 6. [Memory, delegation and handoffs](../lessons/AGT-06/README.md)
 
 Hand a specialist the minimum useful information and stop transfers when time or the case budget runs out.
 
 AGT-06 · 30 min · [Worked example](../lessons/AGT-06/README.md#worked-example) · [Practice](../lessons/AGT-06/README.md#practice) · [Quiz](../lessons/AGT-06/README.md#quiz)
+
+[Field case · A filtered handoff still carries the old chat](../lessons/AGT-06/README.md#field-case)
 
 ## Try it without notes
 

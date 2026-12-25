@@ -32,6 +32,7 @@ In [Stakeholders and decision rights](lessons/DSC-02/README.md#worked-example), 
 | If you want to… | Start with |
 | --- | --- |
 | Understand the role without writing code | [Scope a pilot on paper](lessons/DSC-01/README.md) · 25 min |
+| Investigate a misleading customer dashboard | [Audit a pickup report on paper or with Python and SQL](PLAN.md#audit-a-pickup-dashboard) · 30 min |
 | Build technical skills | [Reproduce a bug with Git](lessons/ENG-01/README.md) · 30 min |
 | Follow one customer problem end to end | [Four lessons in two hours](PLAN.md#start-with-one-case) |
 | Get ready for an interview | [Ten practice sessions](PLAN.md#ten-sessions-before-an-interview) or [a 50-minute mock interview](PLAN.md#mock-interview) |
@@ -39,7 +40,9 @@ In [Stakeholders and decision rights](lessons/DSC-02/README.md#worked-example), 
 
 ## Learn by topic
 
-Each topic guide links to the lessons, worked examples, exercises and quizzes. Pick a question you want to answer. Follow the **Builds on** links in a lesson if you need a refresher.
+Each topic guide links to the lessons, worked examples, field cases, exercises and quizzes. Pick a question you want to answer. Follow the **Builds on** links in a lesson if you need a refresher.
+
+For a quick **field case**, try [two planners overbooking a loading bay](lessons/APP-03/README.md#field-case), [a refund interrupted between systems](lessons/SYS-02/README.md#field-case) or [a caller interrupting a voice assistant](lessons/SPC-03/README.md#field-case). Each case uses fictional data. Choose a response before opening the solution, then explain which piece of evidence changed your mind.
 
 ### 1. Understand the customer and build the first version
 
@@ -87,7 +90,7 @@ For a compact list of prerequisites and pass criteria, use the [full catalog](CA
 4. Take the **three-question quiz**. Reveal the explanations, revisit a missed idea and try again.
 5. Answer the **interview prompt** aloud. Use its scoring guide to identify one thing to improve.
 
-For a timed interview drill, keep the quiz and solutions closed until the timer stops. Lesson times are estimates. Allow extra time for setup, retries and review.
+For a timed interview drill, keep the quiz and solutions closed until the timer stops. Lesson times are estimates. Allow about five extra minutes for each optional **Field case** and extra time for setup, retries and review.
 
 ## Offline quiz
 

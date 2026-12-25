@@ -6,7 +6,7 @@
 
 **Goal.** Create a small labeled test set that covers routine, rare and ambiguous requests and record how you settled disagreements.
 
-[Key idea](#key-idea) · [Worked example](#worked-example) · [Practice](#practice) · [Quiz](#quiz) · [Interview](#interview)
+[Key idea](#key-idea) · [Worked example](#worked-example) · [Field case](#field-case) · [Practice](#practice) · [Quiz](#quiz) · [Interview](#interview)
 
 Know confusion counts and why test cases must stay separate. Use Python 3.10+ offline.
 
@@ -34,6 +34,10 @@ flowchart LR
 ```
 
 Use N for routine requests, U for an explicit immediate safety or medical impact and Q for missing information that could change urgency. An urgent keyword alone is insufficient. The ten synthetic cases deliberately include extra rare examples. Their proportions do not estimate live traffic.
+
+Start by defining one case. Several replies about the same parcel may describe a single incident. Keep them together when dividing examples between development and testing. Give reviewers only the information available when a decision would have been made.
+
+**Agreement** measures how often the reviewers initially choose the same label. Two disagreements in ten cases mean eight matches, or 80% agreement. Preserve both original labels before resolving the differences. If the disagreements cluster around missing deadlines, revise the rule for that boundary and have reviewers apply it independently to fresh examples. A unanimous decision after discussion cannot measure how clear the original guide was.
 
 ## Worked example
 
@@ -84,6 +88,36 @@ test v1 [(2, 'N'), (7, 'U'), (10, 'Q')]
 
 </details>
 
+## Field case
+
+### When a tougher test makes error rates look worse
+
+The parcel team wants to find dangerous mistakes and estimate how much work the live queue will create. One test set can support both discussions only if you keep track of how the examples were chosen.
+
+Consider this fictional audit. The team deliberately included extra medicine requests. Reviewers sampled randomly within each category.
+
+| Request type | Test cases | Errors | Typical requests per 1,000 |
+| --- | --- | --- | --- |
+| Routine parcels | 50 | 2 | 980 |
+| Medicine | 50 | 10 | 20 |
+
+The raw test error rate is 12/100, or 12%. Medicine accounts for half the test but just 2% of typical traffic. **Weighting** gives each group the influence it has in the population you care about.
+
+1. Routine error rate is 2/50 = 4%. Expect roughly 980 × 0.04 = 39.2 routine errors.
+2. Medicine error rate is 10/50 = 20%. Expect 20 × 0.20 = 4 medicine errors.
+3. Together that is about 43 errors per 1,000 if those group rates carry over.
+
+Report the 20% medicine error separately. The overall estimate can obscure a serious safety issue and the small sample makes both rates uncertain.
+
+**A winter shift.** Medicine requests rise to 100 per 1,000. Holding the group rates fixed, how many errors would you plan for?
+
+<details>
+<summary>Recalculate using the new mix</summary>
+
+Expect 900 × 0.04 + 100 × 0.20 = 56 errors per 1,000. Recheck the rates on winter examples before committing staff. The requests themselves may have changed too.
+
+</details>
+
 ## Practice
 
 ### 1. Quick check
@@ -113,10 +147,10 @@ One valid revision is `{2, 7, 8}`. The two sets still share no cases, and all th
 
 ## Quiz
 
-1. The team uses its final test examples to rewrite a prompt every week. What is at risk?
-   - A. The ability to measure performance on unseen material
-   - B. The ability to count how many prompts were written
-   - C. The ability to store examples together
+1. A team revises a prompt each week using the same 100 test cases. Which result best estimates performance on new requests?
+   - A. The best score observed on those 100 cases
+   - B. The final score after shuffling those cases
+   - C. A score on fresh independent cases collected under the same labeling rules
 
 2. Why include extra rare cases in a safety check?
    - A. To increase the number of times reviewers agree
@@ -131,7 +165,7 @@ One valid revision is `{2, 7, 8}`. The two sets still share no cases, and all th
 <details>
 <summary>Answers and explanations</summary>
 
-1. **A** — Repeated tuning against a test set turns it into development feedback.
+1. **C** — Repeated test feedback influences the prompt. A fresh evaluation must also exclude duplicates of the development cases.
 2. **B** — Extra coverage helps find failures. Estimating live rates requires a representative sample or suitable weighting.
 3. **B** — Reviewers should use the guide independently of the system they are grading.
 
@@ -152,7 +186,7 @@ The support lead should approve the ambiguity rule. Keep version one untouched d
 ## Sources
 
 - [OpenAI Evals guide](https://github.com/openai/evals/blob/main/docs/build-eval.md) explains reference answers, versioned splits and evaluation criteria.
-- [scikit-learn evaluation guide](https://github.com/scikit-learn/scikit-learn/blob/main/doc/modules/model_evaluation.rst) discusses agreement between labelers, including chance-corrected measures.
+- [scikit-learn evaluation guide](https://github.com/scikit-learn/scikit-learn/blob/main/doc/modules/model_evaluation.rst#L464-L476) explains how to give examples different weights in classification metrics.
 
 ---
 

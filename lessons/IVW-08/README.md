@@ -6,13 +6,21 @@
 
 **Goal.** Deliver a recommendation that acknowledges a real benefit and a reason to delay expansion.
 
-[Key idea](#key-idea) · [Worked example](#worked-example) · [Practice](#practice) · [Quiz](#quiz) · [Interview](#interview)
+[Key idea](#key-idea) · [Worked example](#worked-example) · [Field case](#field-case) · [Practice](#practice) · [Quiz](#quiz) · [Interview](#interview)
 
 **Timed attempt.** Keep the solution closed. Go from practice to the [interview](#interview) and take the [quiz](#quiz) after the timer stops.
 
 ## Key idea
 
 A **comparison store** helps you ask how much improvement might have happened anyway. If a pilot saves four minutes and a similar store saves three without the pilot, the extra gain is about one minute. This estimate depends on the stores having comparable trends.
+
+Treat the first slide as a decision someone could repeat after the meeting. Use three short lines.
+
+1. **Request.** Say which action needs a decision and by when.
+2. **Evidence.** Show what changed, over what period and for whom. Separate the observed result from a projection to more sites.
+3. **Condition.** State the unresolved risk and the test that would change your recommendation.
+
+When the sponsor challenges a number, reproduce it from the original counts. When the sponsor challenges the decision, return to the agreed condition. Those are different conversations.
 
 ## Scenario
 
@@ -58,6 +66,35 @@ print(hours, "hours per month across pilot stores", recommend(gain, 1))
 
 </details>
 
+## Field case
+
+### The sponsor asks you to skip the failed demo
+
+You have five minutes. An executive asks, “Could we just show the improvement today and handle the missed discrepancy with operations later?” Support staff in the room still need to know which screen they can trust tomorrow.
+
+Prepare a two-panel paper backup from this fictional replay.
+
+| Inventory row | Standard view | Filtered view |
+| --- | --- | --- |
+| 41, ordinary adjustment | Visible | Visible |
+| 42, urgent discrepancy with no category | Visible | Hidden |
+| 43, ordinary adjustment | Visible | Visible |
+
+First show row 41 to explain why the shorter list is attractive. Then ask a volunteer to locate row 42 on the right. Restore the standard view and point to the uncategorized item. The replay demonstrates how a failure can occur. Confirm the live incident separately before claiming the same cause.
+
+> **Opening line** “I recommend keeping the standard view tomorrow. We measured faster handling, but the filtered queue can hide urgent work. I’m asking for a supervised retest.”
+
+Write the decision and the name of the operations lead on the last slide. Leave a blank for the date of the retest.
+
+**The sponsor offers a compromise.** Enable the filter at one store and tell staff to check both lists every hour. The agreement still blocks expansion after any urgent miss. Respond in two sentences.
+
+<details>
+<summary>Keep the decision actionable</summary>
+
+“An hourly check leaves urgent work hidden between reviews, and the stop rule still applies. Let’s replay uncategorized cases with that store’s team on Thursday while its standard view stays live.”
+
+</details>
+
 ## Practice
 
 ### 1. Check the sponsor’s arithmetic
@@ -90,8 +127,8 @@ The 1,200-hour estimate multiplies ten hours by 120 stores. It assumes identical
    - C. Three minutes
 
 2. The agreement blocks expansion after any urgent miss. The pilot missed one. What should you recommend?
-   - A. Expand to half the stores
-   - B. Expand after presenting the savings
+   - A. Enable the feature only at low-volume stores
+   - B. Enable one more store with an extra manual check
    - C. Pause expansion and retest the failure
 
 3. How should you describe 1,200 hours across 120 stores?
@@ -116,8 +153,9 @@ The 1,200-hour estimate multiplies ten hours by 120 stores. It assumes identical
 
 ## Sources
 
-- [Vergadia’s readout](https://github.com/priyankavergadia/fde-cookbook/blob/main/03-soft-skills/templates/readout.md) connects an observed change to its business meaning and a decision.
-- [Pilot scope template](https://github.com/priyankavergadia/fde-cookbook/blob/main/03-soft-skills/templates/one-page-scope.md) prompts agreement on the baseline, target, timeframe and owner.
+- [U.S. Digital Services Playbook, Play 4](https://github.com/usds/playbook/blob/gh-pages/_plays/04.md#key-questions) asks which gaps appeared at each usability test and how the team addressed them.
+- [Vergadia’s readout](https://github.com/priyankavergadia/fde-cookbook/blob/main/03-soft-skills/templates/readout.md#L5-L10) connects an observed change to its business meaning and a decision.
+- [Pilot scope template](https://github.com/priyankavergadia/fde-cookbook/blob/main/03-soft-skills/templates/one-page-scope.md#L5-L13) prompts agreement on the baseline, target, timeframe and owner.
 
 ---
 
