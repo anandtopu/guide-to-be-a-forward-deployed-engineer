@@ -20,8 +20,8 @@ For a focused list, run `python3 tools/roadmap.py path CAP-01` from the reposito
 | DSC-01 | [Turn a vague request into a pilot](lessons/DSC-01/README.md) | — | Map one ticket from arrival to owner. Compute a baseline and propose a reversible pilot with a stop rule. |
 | DSC-02 | [Stakeholders and decision rights](lessons/DSC-02/README.md) | DSC-01 | Name the operator, sponsor, data owner and approver. Resolve a conflict between a faster queue and mandatory review. |
 | DSC-03 | [Workflow observation and decomposition](lessons/DSC-03/README.md) | DSC-01 | Trace an ordinary case and an exception. Split time spent waiting from time spent working and identify the bottleneck. |
-| DSC-04 | Value, feasibility and uncertainty | DSC-03 | Compare a rule, a process change and a model on the same workload. Compute hours saved after review costs at two adoption rates. |
-| DSC-05 | Scope, constraints and acceptance | DSC-02, DSC-04 | Write a one-page agreement with access dependencies, exclusions, owner, sample size and go/no-go tests. Cut scope when access slips a week. |
+| DSC-04 | [Value, feasibility and uncertainty](lessons/DSC-04/README.md) | DSC-03 | Compare a rule, a process change and a model on the same workload. Compute hours saved after review costs at two adoption rates. |
+| DSC-05 | [Scope, constraints and acceptance](lessons/DSC-05/README.md) | DSC-02, DSC-04 | Write a one-page agreement with access dependencies, exclusions, owner, sample size and go/no-go tests. Cut scope when access slips a week. |
 
 ## ENG Software engineering
 
@@ -30,13 +30,13 @@ For a focused list, run `python3 tools/roadmap.py path CAP-01` from the reposito
 | ID | Skill | Needs | Practice and pass check |
 | --- | --- | --- | --- |
 | ENG-01 | [Terminal, Git and reproducible setup](lessons/ENG-01/README.md) | — | In a scratch project, run a script from a fresh clone, inspect a diff and revert a bad commit without losing a second change. |
-| ENG-02 | Python, files and data validation | ENG-01 | Normalize CSV and JSON tickets. Test blank IDs, a comma inside quotes, Unicode and a bad timestamp. Report accepted and rejected row counts. |
-| ENG-03 | Collections, algorithms and complexity | ENG-02 | Group events by account and find the top three queues. Compare a full sort with a bounded heap and define tie order. |
-| ENG-04 | Graphs, intervals and state | ENG-03 | Order dependent imports using a graph. Return a useful error for a cycle and prove that independent imports remain runnable. |
-| ENG-05 | Unit, integration and contract tests | ENG-02 | Stub one unavailable service. Show a test failing on an unexpected response field type and passing after validation. |
-| ENG-06 | Debugging an unfamiliar codebase | ENG-05 | Minimize a timezone bug to two inputs across midnight. Trace the first wrong value and keep both as regression tests. |
-| ENG-07 | Concurrency and bounded work | ENG-05 | Fan out to eight simulated endpoints with at most three in flight. Show that one timeout releases its slot and preserves seven results. |
-| ENG-08 | Code review and coding assistants | ENG-05 | Review a suggested parser patch against a written contract. Show a missed edge case, a test and a smaller diff. Use synthetic inputs only. |
+| ENG-02 | [Python, files and data validation](lessons/ENG-02/README.md) | ENG-01 | Normalize CSV and JSON tickets. Test blank IDs, a comma inside quotes, Unicode and a bad timestamp. Report accepted and rejected row counts. |
+| ENG-03 | [Collections, algorithms and complexity](lessons/ENG-03/README.md) | ENG-02 | Group events by account and find the top three queues. Compare a full sort with a bounded heap and define tie order. |
+| ENG-04 | [Graphs, intervals and state](lessons/ENG-04/README.md) | ENG-03 | Order dependent imports using a graph. Return a useful error for a cycle and prove that independent imports remain runnable. |
+| ENG-05 | [Unit, integration and contract tests](lessons/ENG-05/README.md) | ENG-02 | Stub one unavailable service. Show a test failing on an unexpected response field type and passing after validation. |
+| ENG-06 | [Debugging an unfamiliar codebase](lessons/ENG-06/README.md) | ENG-05 | Minimize a timezone bug to two inputs across midnight. Trace the first wrong value and keep both as regression tests. |
+| ENG-07 | [Concurrency and bounded work](lessons/ENG-07/README.md) | ENG-05 | Fan out to eight simulated endpoints with at most three in flight. Show that one timeout releases its slot and preserves seven results. |
+| ENG-08 | [Code review and coding assistants](lessons/ENG-08/README.md) | ENG-05 | Review a suggested parser patch against a written contract. Show a missed edge case, a test and a smaller diff. Use synthetic inputs only. |
 
 ## DAT Data and SQL
 
