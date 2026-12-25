@@ -164,10 +164,10 @@ For a focused list, run `python3 tools/roadmap.py path CAP-01` from the reposito
 | ID | Skill | Needs | Practice and pass check |
 | --- | --- | --- | --- |
 | EVA-01 | [Score a support routing pilot](lessons/EVA-01/README.md) | DSC-01 | Compare accuracy, precision, recall and misses by language. Explain why a more accurate candidate might still fail the pilot. |
-| EVA-02 | Representative evaluation sets | EVA-01, AIM-01 | Write a labeling guide, double-label ten cases and resolve disagreements. Freeze a held-out set with common, rare and ambiguous cases. |
-| EVA-03 | Retrieval and answer evaluation | EVA-02, RET-04 | Score document recall, citation support and refusal behavior separately. Trace a wrong answer to retrieval or generation with one controlled change. |
-| EVA-04 | Agent traces and model graders | EVA-02, AGT-03 | Inspect tool calls and side effects for a simulated refund. Compare a rubric grader to human labels. Record disagreement even when the final wording looks correct. |
-| EVA-05 | Online experiments and drift | EVA-02, OPS-06 | Design a shadow run and staged experiment. Pick a randomization unit, a safety threshold and a rollback owner. Detect a shift in the mix of cases. |
+| EVA-02 | [Representative evaluation sets](lessons/EVA-02/README.md) | EVA-01, AIM-01 | Write a labeling guide, double-label ten cases and resolve disagreements. Freeze a held-out set with common, rare and ambiguous cases. |
+| EVA-03 | [Retrieval and answer evaluation](lessons/EVA-03/README.md) | EVA-02, RET-04 | Score document recall, citation support and refusal behavior separately. Trace a wrong answer to retrieval or generation with one controlled change. |
+| EVA-04 | [Agent traces and model graders](lessons/EVA-04/README.md) | EVA-02, AGT-03 | Inspect tool calls and side effects for a simulated refund. Compare a rubric grader to human labels. Record disagreement even when the final wording looks correct. |
+| EVA-05 | [Online experiments and drift](lessons/EVA-05/README.md) | EVA-02, OPS-06 | Design a shadow run and staged experiment. Pick a randomization unit, a safety threshold and a rollback owner. Detect a shift in the mix of cases. |
 
 ## SPC Specialist systems
 
@@ -175,11 +175,11 @@ For a focused list, run `python3 tools/roadmap.py path CAP-01` from the reposito
 
 | ID | Skill | Needs | Practice and pass check |
 | --- | --- | --- | --- |
-| SPC-01 | Inference performance and GPU sizing | AIM-06, OPS-05 | Split first-token delay from generation time. Estimate weight and cache memory. Compare batching and quantization on quality, throughput and tail latency. |
-| SPC-02 | Model adaptation and fine-tuning | AIM-04, EVA-02 | Separate missing facts from format errors. Choose examples, retrieval or supervised tuning. Specify a held-out comparison, adapter cost and rollback trigger. |
-| SPC-03 | Voice and real-time interaction | APP-04, AIM-05 | Allocate a response budget across speech recognition, reasoning and synthesis. Simulate an interruption and verify only heard audio enters the conversation record. |
-| SPC-04 | Multimodal document processing | RET-01, AIM-04 | Extract line items from two invoice layouts. Check amounts and units against totals and send an unreadable page to human review. |
-| SPC-05 | Edge deployments and disconnected sites | INT-06, OPS-07 | Buffer readings during a 30-minute outage. Size local storage and demonstrate ordered recovery with no duplicate readings and a visible freshness alarm. |
+| SPC-01 | [Inference performance and GPU sizing](lessons/SPC-01/README.md) | AIM-06, OPS-05 | Split first-token delay from generation time. Estimate weight and cache memory. Compare batching and quantization on quality, throughput and tail latency. |
+| SPC-02 | [Model adaptation and fine-tuning](lessons/SPC-02/README.md) | AIM-04, EVA-02 | Separate missing facts from format errors. Choose examples, retrieval or supervised tuning. Specify a held-out comparison, adapter cost and rollback trigger. |
+| SPC-03 | [Voice and real-time interaction](lessons/SPC-03/README.md) | APP-04, AIM-05 | Allocate a response budget across speech recognition, reasoning and synthesis. Simulate an interruption and verify only heard audio enters the conversation record. |
+| SPC-04 | [Multimodal document processing](lessons/SPC-04/README.md) | RET-01, AIM-04 | Extract line items from two invoice layouts. Check amounts and units against totals and send an unreadable page to human review. |
+| SPC-05 | [Edge deployments and disconnected sites](lessons/SPC-05/README.md) | INT-06, OPS-07 | Buffer readings during a 30-minute outage. Size local storage and demonstrate ordered recovery with no duplicate readings and a visible freshness alarm. |
 
 ## FLD Customer delivery
 
