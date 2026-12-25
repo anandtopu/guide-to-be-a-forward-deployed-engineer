@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1054.2879999999996 335.6" width="1054.2879999999996" height="335.6" style="--bg:#f5f8ff;--fg:#172d55;--line:#58729f;--accent:#245fe6;--muted:#344f79;--surface:#ffffff;--border:#728bb5;background:var(--bg)">
+<style>
+  
+  text { font-family: 'Arial', system-ui, sans-serif; }
+  svg {
+    /* Derived from --bg and --fg (overridable via --line, --accent, etc.) */
+    --_text:          var(--fg);
+    --_text-sec:      var(--muted, color-mix(in srgb, var(--fg) 60%, var(--bg)));
+    --_text-muted:    var(--muted, color-mix(in srgb, var(--fg) 40%, var(--bg)));
+    --_text-faint:    color-mix(in srgb, var(--fg) 25%, var(--bg));
+    --_line:          var(--line, color-mix(in srgb, var(--fg) 50%, var(--bg)));
+    --_arrow:         var(--accent, color-mix(in srgb, var(--fg) 85%, var(--bg)));
+    --_node-fill:     var(--surface, color-mix(in srgb, var(--fg) 3%, var(--bg)));
+    --_node-stroke:   var(--border, color-mix(in srgb, var(--fg) 20%, var(--bg)));
+    --_group-fill:    var(--bg);
+    --_group-hdr:     color-mix(in srgb, var(--fg) 5%, var(--bg));
+    --_inner-stroke:  color-mix(in srgb, var(--fg) 12%, var(--bg));
+    --_key-badge:     color-mix(in srgb, var(--fg) 10%, var(--bg));
+  }
+</style>
+<defs>
+  <marker id="arrowhead" markerWidth="8" markerHeight="5" refX="7" refY="2.5" orient="auto">
+    <polygon points="0 0, 8 2.5, 0 5" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+  <marker id="arrowhead-start" markerWidth="8" markerHeight="5" refX="1" refY="2.5" orient="auto-start-reverse">
+    <polygon points="8 0, 0 2.5, 8 5" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+</defs>
+<polyline class="edge" data-from="AGT01" data-to="AGT02" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="526.0324999999998,58.900000000000006 526.0324999999998,106.9" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="AGT02" data-to="AGT03" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="526.0324999999998,143.8 526.0324999999998,161.8 180.80099999999996,161.8 180.80099999999996,179.8" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="AGT02" data-to="AGT04" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="526.0324999999998,143.8 526.0324999999998,161.8 526.0324999999998,161.8 526.0324999999998,179.8" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="AGT02" data-to="AGT05" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="526.0324999999998,143.8 526.0324999999998,161.8 872.3754999999996,161.8 872.3754999999996,179.8" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="AGT03" data-to="AGT06" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="180.80099999999996,216.70000000000002 180.80099999999996,240.70000000000005 174.62599999999986,240.70000000000005 174.62599999999986,264.70000000000005" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="AGT04" data-to="AGT06" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="526.0324999999998,216.70000000000002 526.0324999999998,240.70000000000005 174.62599999999986,240.70000000000005 174.62599999999986,264.70000000000005" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="AGT03" data-to="AGT07" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="180.80099999999996,216.70000000000002 180.80099999999996,240.70000000000005 483.2258333333331,240.70000000000005 483.2258333333331,264.70000000000005" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="AGT04" data-to="AGT07" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="526.0324999999998,216.70000000000002 526.0324999999998,240.70000000000005 483.2258333333331,240.70000000000005 483.2258333333331,264.70000000000005" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="AGT04" data-to="AGT08" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="526.0324999999998,216.70000000000002 526.0324999999998,240.70000000000005 767.324833333333,240.70000000000005 767.324833333333,264.70000000000005" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<g class="node" data-id="AGT01" data-label="AGT-01 Workflows and model decisions" data-shape="rectangle">
+  <rect x="392.42549999999983" y="22" width="267.21399999999994" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="526.0324999999998" y="40.45" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">AGT-01 Workflows and model decisions</text>
+</g>
+<g class="node" data-id="AGT02" data-label="AGT-02 Function calling and validation" data-shape="rectangle">
+  <rect x="393.5369999999998" y="106.9" width="264.991" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="526.0324999999998" y="125.35000000000001" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">AGT-02 Function calling and validation</text>
+</g>
+<g class="node" data-id="AGT03" data-label="AGT-03 State, durable execution and approvals" data-shape="rectangle">
+  <rect x="22" y="179.8" width="317.6019999999999" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="180.80099999999996" y="198.25" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">AGT-03 State, durable execution and approvals</text>
+</g>
+<g class="node" data-id="AGT04" data-label="AGT-04 Prompt injection defenses and tool limits" data-shape="rectangle">
+  <rect x="367.60199999999986" y="179.8" width="316.8609999999999" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="526.0324999999998" y="198.25" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">AGT-04 Prompt injection defenses and tool limits</text>
+</g>
+<g class="node" data-id="AGT05" data-label="AGT-05 Model Context Protocol and connectors" data-shape="rectangle">
+  <rect x="712.4629999999997" y="179.8" width="319.8249999999999" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="872.3754999999996" y="198.25" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">AGT-05 Model Context Protocol and connectors</text>
+</g>
+<g class="node" data-id="AGT06" data-label="AGT-06 Memory, delegation and handoffs" data-shape="rectangle">
+  <rect x="34.3499999999999" y="264.70000000000005" width="280.5519999999999" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="174.62599999999986" y="283.15000000000003" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">AGT-06 Memory, delegation and handoffs</text>
+</g>
+<g class="node" data-id="AGT07" data-label="AGT-07 Choosing a level of autonomy" data-shape="rectangle">
+  <rect x="354.80583333333317" y="264.70000000000005" width="256.8399999999999" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="483.2258333333331" y="283.15000000000003" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">AGT-07 Choosing a level of autonomy</text>
+</g>
+<g class="node" data-id="AGT08" data-label="AGT-08 Sandboxing generated code" data-shape="rectangle">
+  <rect x="639.645833333333" y="264.70000000000005" width="255.35799999999998" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="767.324833333333" y="283.15000000000003" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">AGT-08 Sandboxing generated code</text>
+</g>
+</svg>

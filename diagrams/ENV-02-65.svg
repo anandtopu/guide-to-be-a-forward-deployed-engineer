@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 854.782 247.7" width="854.782" height="247.7" style="--bg:#f5f8ff;--fg:#172d55;--line:#58729f;--accent:#245fe6;--muted:#344f79;--surface:#ffffff;--border:#728bb5;background:var(--bg)">
+<style>
+  
+  text { font-family: 'Arial', system-ui, sans-serif; }
+  svg {
+    /* Derived from --bg and --fg (overridable via --line, --accent, etc.) */
+    --_text:          var(--fg);
+    --_text-sec:      var(--muted, color-mix(in srgb, var(--fg) 60%, var(--bg)));
+    --_text-muted:    var(--muted, color-mix(in srgb, var(--fg) 40%, var(--bg)));
+    --_text-faint:    color-mix(in srgb, var(--fg) 25%, var(--bg));
+    --_line:          var(--line, color-mix(in srgb, var(--fg) 50%, var(--bg)));
+    --_arrow:         var(--accent, color-mix(in srgb, var(--fg) 85%, var(--bg)));
+    --_node-fill:     var(--surface, color-mix(in srgb, var(--fg) 3%, var(--bg)));
+    --_node-stroke:   var(--border, color-mix(in srgb, var(--fg) 20%, var(--bg)));
+    --_group-fill:    var(--bg);
+    --_group-hdr:     color-mix(in srgb, var(--fg) 5%, var(--bg));
+    --_inner-stroke:  color-mix(in srgb, var(--fg) 12%, var(--bg));
+    --_key-badge:     color-mix(in srgb, var(--fg) 10%, var(--bg));
+  }
+</style>
+<defs>
+  <marker id="arrowhead" markerWidth="8" markerHeight="5" refX="7" refY="2.5" orient="auto">
+    <polygon points="0 0, 8 2.5, 0 5" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+  <marker id="arrowhead-start" markerWidth="8" markerHeight="5" refX="1" refY="2.5" orient="auto-start-reverse">
+    <polygon points="8 0, 0 2.5, 8 5" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+</defs>
+<polyline class="edge" data-from="N" data-to="B" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="137.30900000000003,137.8 162.97625000000005,137.8 162.97625000000005,105.35000000000001 188.64350000000005,105.35000000000001" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="N" data-to="L" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="137.30900000000003,137.8 162.97625000000005,137.8 162.97625000000005,40.45 407.30100000000004,40.45" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="N" data-to="D" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="137.30900000000003,137.8 162.97625000000005,137.8 162.97625000000005,170.25 364.9200000000001,170.25" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="N" data-to="F" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="137.30900000000003,137.8 162.97625000000005,137.8 162.97625000000005,199.7 188.64350000000005,199.7" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="B" data-to="A" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="353.59950000000003,105.35000000000001 407.30100000000004,105.35000000000001" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="A" data-to="V" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="507.7900000000001,105.35000000000001 529.9375,105.35000000000001 529.9375,69.825 552.085,69.825" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="L" data-to="V" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="500.38000000000005,40.45 545.416,40.45 545.416,63.675000000000004 552.085,63.675000000000004" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="A" data-to="R" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="507.7900000000001,105.35000000000001 529.9375,105.35000000000001 529.9375,140.875 552.085,140.875" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="D" data-to="R" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="498.7540000000001,170.25 534.754,170.25 534.754,147.02500000000003 552.085,147.02500000000003" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="V" data-to="T" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="699.2570000000001,69.825 713.9225000000001,69.825 713.9225000000001,140.875 728.5880000000001,140.875" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="R" data-to="T" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="685.9190000000001,140.875 713.9225000000001,140.875 713.9225000000001,140.875 728.5880000000001,140.875" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="F" data-to="T" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="313.5855,199.7 713.9225000000001,199.7 713.9225000000001,140.875 728.5880000000001,140.875" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<g class="node" data-id="N" data-label="Agreement 2" data-shape="rectangle">
+  <rect x="22" y="119.35000000000001" width="115.30900000000001" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="79.65450000000001" y="137.8" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Agreement 2</text>
+</g>
+<g class="node" data-id="B" data-label="Background check 8" data-shape="rectangle">
+  <rect x="188.64350000000005" y="86.9" width="164.95600000000002" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="271.1215000000001" y="105.35000000000001" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Background check 8</text>
+</g>
+<g class="node" data-id="L" data-label="Laptop 5" data-shape="rectangle">
+  <rect x="407.30100000000004" y="22" width="93.079" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="453.8405" y="40.45" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Laptop 5</text>
+</g>
+<g class="node" data-id="D" data-label="Data approval 6" data-shape="rectangle">
+  <rect x="364.9200000000001" y="151.8" width="133.834" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="431.8370000000001" y="170.25" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Data approval 6</text>
+</g>
+<g class="node" data-id="F" data-label="Firewall rule 9" data-shape="rectangle">
+  <rect x="188.64350000000005" y="181.25" width="124.94200000000001" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="251.11450000000005" y="199.7" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Firewall rule 9</text>
+</g>
+<g class="node" data-id="A" data-label="Account 3" data-shape="rectangle">
+  <rect x="407.30100000000004" y="86.9" width="100.489" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="457.54550000000006" y="105.35000000000001" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Account 3</text>
+</g>
+<g class="node" data-id="V" data-label="Network access 2" data-shape="rectangle">
+  <rect x="552.085" y="51.375" width="147.172" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="625.671" y="69.825" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Network access 2</text>
+</g>
+<g class="node" data-id="R" data-label="Database role 3" data-shape="rectangle">
+  <rect x="552.085" y="122.42500000000001" width="133.834" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="619.0020000000001" y="140.875" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Database role 3</text>
+</g>
+<g class="node" data-id="T" data-label="Test read 1" data-shape="rectangle">
+  <rect x="728.5880000000001" y="122.42500000000001" width="104.194" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="780.6850000000001" y="140.875" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Test read 1</text>
+</g>
+</svg>

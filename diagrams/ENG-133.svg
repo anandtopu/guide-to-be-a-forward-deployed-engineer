@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1267.992 311.6" width="1267.992" height="311.6" style="--bg:#f5f8ff;--fg:#172d55;--line:#58729f;--accent:#245fe6;--muted:#344f79;--surface:#ffffff;--border:#728bb5;background:var(--bg)">
+<style>
+  
+  text { font-family: 'Arial', system-ui, sans-serif; }
+  svg {
+    /* Derived from --bg and --fg (overridable via --line, --accent, etc.) */
+    --_text:          var(--fg);
+    --_text-sec:      var(--muted, color-mix(in srgb, var(--fg) 60%, var(--bg)));
+    --_text-muted:    var(--muted, color-mix(in srgb, var(--fg) 40%, var(--bg)));
+    --_text-faint:    color-mix(in srgb, var(--fg) 25%, var(--bg));
+    --_line:          var(--line, color-mix(in srgb, var(--fg) 50%, var(--bg)));
+    --_arrow:         var(--accent, color-mix(in srgb, var(--fg) 85%, var(--bg)));
+    --_node-fill:     var(--surface, color-mix(in srgb, var(--fg) 3%, var(--bg)));
+    --_node-stroke:   var(--border, color-mix(in srgb, var(--fg) 20%, var(--bg)));
+    --_group-fill:    var(--bg);
+    --_group-hdr:     color-mix(in srgb, var(--fg) 5%, var(--bg));
+    --_inner-stroke:  color-mix(in srgb, var(--fg) 12%, var(--bg));
+    --_key-badge:     color-mix(in srgb, var(--fg) 10%, var(--bg));
+  }
+</style>
+<defs>
+  <marker id="arrowhead" markerWidth="8" markerHeight="5" refX="7" refY="2.5" orient="auto">
+    <polygon points="0 0, 8 2.5, 0 5" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+  <marker id="arrowhead-start" markerWidth="8" markerHeight="5" refX="1" refY="2.5" orient="auto-start-reverse">
+    <polygon points="8 0, 0 2.5, 8 5" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+</defs>
+<polyline class="edge" data-from="ENG01" data-to="ENG02" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="481.202,58.900000000000006 481.202,106.9" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="ENG02" data-to="ENG03" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="481.202,143.8 481.202,155.8 176.72549999999998,155.8 176.72549999999998,167.8" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="ENG03" data-to="ENG04" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="176.72549999999998,204.70000000000002 176.7255,240.70000000000002" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="ENG02" data-to="ENG05" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="481.202,143.8 481.202,155.8 785.6785,155.8 785.6785,167.8" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="ENG05" data-to="ENG06" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="785.6785,204.70000000000002 785.6785,222.70000000000002 472.6805,222.70000000000002 472.6805,240.70000000000002" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="ENG05" data-to="ENG07" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="785.6785,204.70000000000002 785.6785,222.70000000000002 785.6785,222.70000000000002 785.6785,240.70000000000002" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="ENG05" data-to="ENG08" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="785.6785,204.70000000000002 785.6785,222.70000000000002 1099.788,222.70000000000002 1099.788,240.70000000000002" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<g class="node" data-id="ENG01" data-label="ENG-01 Terminal, Git and reproducible setup" data-shape="rectangle">
+  <rect x="333.516" y="22" width="295.37199999999996" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="481.202" y="40.45" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">ENG-01 Terminal, Git and reproducible setup</text>
+</g>
+<g class="node" data-id="ENG02" data-label="ENG-02 Python, files and data validation" data-shape="rectangle">
+  <rect x="346.113" y="106.9" width="270.178" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="481.202" y="125.35000000000001" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">ENG-02 Python, files and data validation</text>
+</g>
+<g class="node" data-id="ENG03" data-label="ENG-03 Collections, algorithms and complexity" data-shape="rectangle">
+  <rect x="22" y="167.8" width="309.45099999999996" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="176.72549999999998" y="186.25" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">ENG-03 Collections, algorithms and complexity</text>
+</g>
+<g class="node" data-id="ENG04" data-label="ENG-04 Graphs, intervals and state" data-shape="rectangle">
+  <rect x="53.86300000000003" y="240.70000000000002" width="245.72499999999997" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="176.7255" y="259.15000000000003" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">ENG-04 Graphs, intervals and state</text>
+</g>
+<g class="node" data-id="ENG05" data-label="ENG-05 Unit, integration and contract tests" data-shape="rectangle">
+  <rect x="643.1795" y="167.8" width="284.99799999999993" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="785.6785" y="186.25" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">ENG-05 Unit, integration and contract tests</text>
+</g>
+<g class="node" data-id="ENG06" data-label="ENG-06 Debugging an unfamiliar codebase" data-shape="rectangle">
+  <rect x="327.588" y="240.70000000000002" width="290.18499999999995" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="472.6805" y="259.15000000000003" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">ENG-06 Debugging an unfamiliar codebase</text>
+</g>
+<g class="node" data-id="ENG07" data-label="ENG-07 Concurrency and bounded work" data-shape="rectangle">
+  <rect x="645.7729999999999" y="240.70000000000002" width="279.81100000000004" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="785.6785" y="259.15000000000003" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">ENG-07 Concurrency and bounded work</text>
+</g>
+<g class="node" data-id="ENG08" data-label="ENG-08 Code review and coding assistants" data-shape="rectangle">
+  <rect x="953.5840000000001" y="240.70000000000002" width="292.40799999999996" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="1099.788" y="259.15000000000003" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">ENG-08 Code review and coding assistants</text>
+</g>
+</svg>

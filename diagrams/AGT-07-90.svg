@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 554.2860000000001 234.10000000000002" width="554.2860000000001" height="234.10000000000002" style="--bg:#f5f8ff;--fg:#172d55;--line:#58729f;--accent:#245fe6;--muted:#344f79;--surface:#ffffff;--border:#728bb5;background:var(--bg)">
+<style>
+  
+  text { font-family: 'Arial', system-ui, sans-serif; }
+  svg {
+    /* Derived from --bg and --fg (overridable via --line, --accent, etc.) */
+    --_text:          var(--fg);
+    --_text-sec:      var(--muted, color-mix(in srgb, var(--fg) 60%, var(--bg)));
+    --_text-muted:    var(--muted, color-mix(in srgb, var(--fg) 40%, var(--bg)));
+    --_text-faint:    color-mix(in srgb, var(--fg) 25%, var(--bg));
+    --_line:          var(--line, color-mix(in srgb, var(--fg) 50%, var(--bg)));
+    --_arrow:         var(--accent, color-mix(in srgb, var(--fg) 85%, var(--bg)));
+    --_node-fill:     var(--surface, color-mix(in srgb, var(--fg) 3%, var(--bg)));
+    --_node-stroke:   var(--border, color-mix(in srgb, var(--fg) 20%, var(--bg)));
+    --_group-fill:    var(--bg);
+    --_group-hdr:     color-mix(in srgb, var(--fg) 5%, var(--bg));
+    --_inner-stroke:  color-mix(in srgb, var(--fg) 12%, var(--bg));
+    --_key-badge:     color-mix(in srgb, var(--fg) 10%, var(--bg));
+  }
+</style>
+<defs>
+  <marker id="arrowhead" markerWidth="8" markerHeight="5" refX="7" refY="2.5" orient="auto">
+    <polygon points="0 0, 8 2.5, 0 5" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+  <marker id="arrowhead-start" markerWidth="8" markerHeight="5" refX="1" refY="2.5" orient="auto-start-reverse">
+    <polygon points="8 0, 0 2.5, 8 5" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+</defs>
+<polyline class="edge" data-from="_start" data-to="AskFirst" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="506.28600000000006,151.2 506.28600000000006,163.2 362.25533333333334,163.2 362.25533333333334,175.2" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="AskFirst" data-to="ActAndReport" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="evidence met and ceiling allows" points="299.70866666666666,175.2 299.70866666666666,163.2 99.5,163.2 99.5,94.9 240.23306666666667,94.9 240.23306666666667,58.900000000000006" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="ActAndReport" data-to="AskFirst" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="serious error" points="265.22146666666663,58.900000000000006 265.22146666666663,106.9 226.08599999999998,106.9 226.08599999999998,151.2 315.3453333333333,151.2 315.3453333333333,175.2" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="ActAndReport" data-to="AskFirst" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="model or tool changed" points="290.2098666666667,58.900000000000006 290.2098666666667,94.9 330.98199999999997,94.9 330.98199999999997,175.2" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="ActAndReport" data-to="AskFirst" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="wider reach" points="315.19826666666665,58.900000000000006 315.19826666666665,82.9 431.706,82.9 431.706,151.2 346.6186666666667,151.2 346.6186666666667,175.2" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<g class="edge-label" data-from="AskFirst" data-to="ActAndReport" data-label="evidence met and ceiling allows">
+  <rect x="18" y="125.9" width="162.58599999999998" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="99.29299999999999" y="141.05" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">evidence met and ceiling allows</text>
+</g>
+<g class="edge-label" data-from="ActAndReport" data-to="AskFirst" data-label="serious error">
+  <rect x="184.58599999999998" y="113.9" width="82.39600000000002" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="225.784" y="129.05" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">serious error</text>
+</g>
+<g class="edge-label" data-from="ActAndReport" data-to="AskFirst" data-label="model or tool changed">
+  <rect x="270.98199999999997" y="101.9" width="119.22400000000002" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="330.594" y="117.05000000000001" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">model or tool changed</text>
+</g>
+<g class="edge-label" data-from="ActAndReport" data-to="AskFirst" data-label="wider reach">
+  <rect x="394.206" y="113.9" width="74.08000000000001" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="431.24600000000004" y="129.05" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">wider reach</text>
+</g>
+<g class="node" data-id="_start" data-label="" data-shape="state-start">
+  <circle cx="506.28600000000006" cy="137.2" r="12" fill="var(--_text)" stroke="none" />
+</g>
+<g class="node" data-id="AskFirst" data-label="AskFirst" data-shape="rounded">
+  <rect x="284.072" y="175.2" width="93.82000000000001" height="36.900000000000006" rx="6" ry="6" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="330.982" y="193.64999999999998" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">AskFirst</text>
+</g>
+<g class="node" data-id="ActAndReport" data-label="ActAndReport" data-shape="rounded">
+  <rect x="215.24466666666666" y="22" width="124.94200000000001" height="36.900000000000006" rx="6" ry="6" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="277.71566666666666" y="40.45" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">ActAndReport</text>
+</g>
+</svg>

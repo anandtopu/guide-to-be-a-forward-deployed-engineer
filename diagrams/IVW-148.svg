@@ -1,0 +1,146 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 791.6719999999999 1061.9499999999998" width="791.6719999999999" height="1061.9499999999998" style="--bg:#f5f8ff;--fg:#172d55;--line:#58729f;--accent:#245fe6;--muted:#344f79;--surface:#ffffff;--border:#728bb5;background:var(--bg)">
+<style>
+  
+  text { font-family: 'Arial', system-ui, sans-serif; }
+  svg {
+    /* Derived from --bg and --fg (overridable via --line, --accent, etc.) */
+    --_text:          var(--fg);
+    --_text-sec:      var(--muted, color-mix(in srgb, var(--fg) 60%, var(--bg)));
+    --_text-muted:    var(--muted, color-mix(in srgb, var(--fg) 40%, var(--bg)));
+    --_text-faint:    color-mix(in srgb, var(--fg) 25%, var(--bg));
+    --_line:          var(--line, color-mix(in srgb, var(--fg) 50%, var(--bg)));
+    --_arrow:         var(--accent, color-mix(in srgb, var(--fg) 85%, var(--bg)));
+    --_node-fill:     var(--surface, color-mix(in srgb, var(--fg) 3%, var(--bg)));
+    --_node-stroke:   var(--border, color-mix(in srgb, var(--fg) 20%, var(--bg)));
+    --_group-fill:    var(--bg);
+    --_group-hdr:     color-mix(in srgb, var(--fg) 5%, var(--bg));
+    --_inner-stroke:  color-mix(in srgb, var(--fg) 12%, var(--bg));
+    --_key-badge:     color-mix(in srgb, var(--fg) 10%, var(--bg));
+  }
+</style>
+<defs>
+  <marker id="arrowhead" markerWidth="8" markerHeight="5" refX="7" refY="2.5" orient="auto">
+    <polygon points="0 0, 8 2.5, 0 5" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+  <marker id="arrowhead-start" markerWidth="8" markerHeight="5" refX="1" refY="2.5" orient="auto-start-reverse">
+    <polygon points="8 0, 0 2.5, 8 5" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+</defs>
+<polyline class="edge" data-from="DSC03" data-to="IVW01" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="165.611,105.35 171.45649999999995,105.35" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="ENG03" data-to="IVW02" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="165.611,170.25 198.43099999999998,170.25 198.43099999999998,235.14999999999998 231.25099999999995,235.14999999999998" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="DAT04" data-to="IVW02" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="165.611,235.14999999999998 198.43099999999998,235.14999999999998 198.43099999999998,235.14999999999998 231.25099999999995,235.14999999999998" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="INT02" data-to="IVW02" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="159.68299999999996,300.04999999999995 198.43099999999998,300.04999999999995 198.43099999999998,235.14999999999998 231.25099999999995,235.14999999999998" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="ENG06" data-to="IVW03" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="165.611,364.94999999999993 231.25099999999995,364.94999999999993" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="SYS02" data-to="IVW04" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="165.611,429.8499999999999 168.53374999999997,429.8499999999999 168.53374999999997,494.7499999999999 171.45649999999995,494.7499999999999" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="SEC03" data-to="IVW04" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="165.611,494.7499999999999 168.53374999999997,494.7499999999999 168.53374999999997,494.7499999999999 171.45649999999995,494.7499999999999" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="OPS05" data-to="IVW04" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="165.611,559.6499999999999 168.53374999999997,559.6499999999999 168.53374999999997,494.7499999999999 171.45649999999995,494.7499999999999" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="RET04" data-to="IVW05" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="258.60749999999996,624.55 273.4577499999999,624.55 273.4577499999999,689.4499999999998 288.30799999999994,689.4499999999998" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="EVA01" data-to="IVW05" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="254.16149999999993,689.4499999999998 273.4577499999999,689.4499999999998 273.4577499999999,689.4499999999998 288.30799999999994,689.4499999999998" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="AGT02" data-to="IVW05" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="258.60749999999996,754.3499999999999 273.4577499999999,754.3499999999999 273.4577499999999,689.4499999999998 288.30799999999994,689.4499999999998" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="INT03" data-to="IVW06" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="159.68299999999996,819.2499999999998 198.43099999999998,819.2499999999998 198.43099999999998,851.6999999999998 231.25099999999995,851.6999999999998" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="ENG08" data-to="IVW06" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="165.611,884.1499999999999 198.43099999999998,884.1499999999999 198.43099999999998,851.6999999999998 231.25099999999995,851.6999999999998" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="DSC01" data-to="IVW07" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="161.16499999999996,949.0499999999998 171.45649999999995,949.0499999999998" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="FLD06" data-to="IVW08" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="165.611,1013.9499999999998 171.45649999999995,1013.9499999999998" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="IVW07" data-to="IVW09" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="493.50449999999984,949.0499999999998 496.12874999999985,949.0499999999998 496.12874999999985,494.7499999999999 498.7529999999999,494.7499999999999" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="FLD05" data-to="IVW09" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="474.7529999999999,40.45 496.12874999999985,40.45 496.12874999999985,494.7499999999999 498.7529999999999,494.7499999999999" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<g class="node" data-id="DSC03" data-label="DSC-03" data-shape="rectangle">
+  <rect x="78.45999999999998" y="86.89999999999999" width="87.151" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="122.03549999999998" y="105.35" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">DSC-03</text>
+</g>
+<g class="node" data-id="ENG03" data-label="ENG-03" data-shape="rectangle">
+  <rect x="78.45999999999998" y="151.79999999999998" width="87.151" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="122.03549999999998" y="170.25" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">ENG-03</text>
+</g>
+<g class="node" data-id="DAT04" data-label="DAT-04" data-shape="rectangle">
+  <rect x="78.45999999999998" y="216.7" width="87.151" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="122.03549999999998" y="235.14999999999998" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">DAT-04</text>
+</g>
+<g class="node" data-id="INT02" data-label="INT-02" data-shape="rectangle">
+  <rect x="78.45999999999998" y="281.59999999999997" width="81.22299999999998" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="119.07149999999997" y="300.04999999999995" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">INT-02</text>
+</g>
+<g class="node" data-id="ENG06" data-label="ENG-06" data-shape="rectangle">
+  <rect x="78.45999999999998" y="346.49999999999994" width="87.151" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="122.03549999999998" y="364.94999999999993" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">ENG-06</text>
+</g>
+<g class="node" data-id="SYS02" data-label="SYS-02" data-shape="rectangle">
+  <rect x="78.45999999999998" y="411.3999999999999" width="87.151" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="122.03549999999998" y="429.8499999999999" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">SYS-02</text>
+</g>
+<g class="node" data-id="SEC03" data-label="SEC-03" data-shape="rectangle">
+  <rect x="78.45999999999998" y="476.2999999999999" width="87.151" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="122.03549999999998" y="494.7499999999999" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">SEC-03</text>
+</g>
+<g class="node" data-id="OPS05" data-label="OPS-05" data-shape="rectangle">
+  <rect x="78.45999999999998" y="541.1999999999998" width="87.151" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="122.03549999999998" y="559.6499999999999" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">OPS-05</text>
+</g>
+<g class="node" data-id="RET04" data-label="RET-04" data-shape="rectangle">
+  <rect x="171.45649999999995" y="606.0999999999999" width="87.151" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="215.03199999999995" y="624.55" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">RET-04</text>
+</g>
+<g class="node" data-id="EVA01" data-label="EVA-01" data-shape="rectangle">
+  <rect x="171.45649999999995" y="670.9999999999998" width="82.705" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="212.80899999999994" y="689.4499999999998" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">EVA-01</text>
+</g>
+<g class="node" data-id="AGT02" data-label="AGT-02" data-shape="rectangle">
+  <rect x="171.45649999999995" y="735.8999999999999" width="87.151" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="215.03199999999995" y="754.3499999999999" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">AGT-02</text>
+</g>
+<g class="node" data-id="INT03" data-label="INT-03" data-shape="rectangle">
+  <rect x="78.45999999999998" y="800.7999999999997" width="81.22299999999998" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="119.07149999999997" y="819.2499999999998" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">INT-03</text>
+</g>
+<g class="node" data-id="ENG08" data-label="ENG-08" data-shape="rectangle">
+  <rect x="78.45999999999998" y="865.6999999999998" width="87.151" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="122.03549999999998" y="884.1499999999999" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">ENG-08</text>
+</g>
+<g class="node" data-id="DSC01" data-label="DSC-01" data-shape="rectangle">
+  <rect x="78.45999999999998" y="930.5999999999998" width="82.705" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="119.81249999999997" y="949.0499999999998" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">DSC-01</text>
+</g>
+<g class="node" data-id="FLD06" data-label="FLD-06" data-shape="rectangle">
+  <rect x="78.45999999999998" y="995.4999999999998" width="87.151" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="122.03549999999998" y="1013.9499999999998" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">FLD-06</text>
+</g>
+<g class="node" data-id="FLD05" data-label="FLD-05" data-shape="rectangle">
+  <rect x="387.60199999999986" y="22" width="87.151" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="431.17749999999984" y="40.45" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">FLD-05</text>
+</g>
+<g class="node" data-id="IVW01" data-label="IVW-01 Customer discovery and decomposition" data-shape="rectangle">
+  <rect x="171.45649999999995" y="86.89999999999999" width="311.674" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="327.29349999999994" y="105.35" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">IVW-01 Customer discovery and decomposition</text>
+</g>
+<g class="node" data-id="IVW02" data-label="IVW-02 Practical coding and SQL" data-shape="rectangle">
+  <rect x="231.25099999999995" y="216.7" width="234.60999999999993" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="348.5559999999999" y="235.14999999999998" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">IVW-02 Practical coding and SQL</text>
+</g>
+<g class="node" data-id="IVW03" data-label="IVW-03 Learning and debugging live" data-shape="rectangle">
+  <rect x="231.25099999999995" y="346.49999999999994" width="252.39399999999998" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="357.4479999999999" y="364.94999999999993" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">IVW-03 Learning and debugging live</text>
+</g>
+<g class="node" data-id="IVW04" data-label="IVW-04 System design at a whiteboard" data-shape="rectangle">
+  <rect x="171.45649999999995" y="476.2999999999999" width="260.54499999999996" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="301.7289999999999" y="494.7499999999999" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">IVW-04 System design at a whiteboard</text>
+</g>
+<g class="node" data-id="IVW05" data-label="IVW-05 Applied AI design" data-shape="rectangle">
+  <rect x="288.30799999999994" y="670.9999999999998" width="186.44499999999996" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="381.5304999999999" y="689.4499999999998" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">IVW-05 Applied AI design</text>
+</g>
+<g class="node" data-id="IVW06" data-label="IVW-06 Take-home and live defense" data-shape="rectangle">
+  <rect x="231.25099999999995" y="833.2499999999998" width="248.68899999999996" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="355.5954999999999" y="851.6999999999998" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">IVW-06 Take-home and live defense</text>
+</g>
+<g class="node" data-id="IVW07" data-label="IVW-07 Behavioral stories and project deep dive" data-shape="rectangle">
+  <rect x="171.45649999999995" y="930.5999999999998" width="322.0479999999999" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="332.4804999999999" y="949.0499999999998" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">IVW-07 Behavioral stories and project deep dive</text>
+</g>
+<g class="node" data-id="IVW08" data-label="IVW-08 Customer presentation and pushback" data-shape="rectangle">
+  <rect x="171.45649999999995" y="995.4999999999998" width="304.26399999999995" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="323.58849999999995" y="1013.9499999999998" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">IVW-08 Customer presentation and pushback</text>
+</g>
+<g class="node" data-id="IVW09" data-label="IVW-09 Repositioning your background" data-shape="rectangle">
+  <rect x="498.7529999999999" y="476.2999999999999" width="270.919" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="634.2124999999999" y="494.7499999999999" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">IVW-09 Repositioning your background</text>
+</g>
+</svg>

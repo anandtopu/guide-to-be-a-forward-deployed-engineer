@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 484.6450000000001 460" width="484.6450000000001" height="460" style="--bg:#f5f8ff;--fg:#172d55;--line:#58729f;--accent:#245fe6;--muted:#344f79;--surface:#ffffff;--border:#728bb5;background:var(--bg)">
+<style>
+  
+  text { font-family: 'Arial', system-ui, sans-serif; }
+  svg {
+    /* Derived from --bg and --fg (overridable via --line, --accent, etc.) */
+    --_text:          var(--fg);
+    --_text-sec:      var(--muted, color-mix(in srgb, var(--fg) 60%, var(--bg)));
+    --_text-muted:    var(--muted, color-mix(in srgb, var(--fg) 40%, var(--bg)));
+    --_text-faint:    color-mix(in srgb, var(--fg) 25%, var(--bg));
+    --_line:          var(--line, color-mix(in srgb, var(--fg) 50%, var(--bg)));
+    --_arrow:         var(--accent, color-mix(in srgb, var(--fg) 85%, var(--bg)));
+    --_node-fill:     var(--surface, color-mix(in srgb, var(--fg) 3%, var(--bg)));
+    --_node-stroke:   var(--border, color-mix(in srgb, var(--fg) 20%, var(--bg)));
+    --_group-fill:    var(--bg);
+    --_group-hdr:     color-mix(in srgb, var(--fg) 5%, var(--bg));
+    --_inner-stroke:  color-mix(in srgb, var(--fg) 12%, var(--bg));
+    --_key-badge:     color-mix(in srgb, var(--fg) 10%, var(--bg));
+  }
+
+      .message text { paint-order: stroke; stroke: var(--bg); stroke-width: 4px; }
+    </style>
+<defs>
+  <marker id="seq-arrow" markerWidth="8" markerHeight="5" refX="8" refY="2.5" orient="auto-start-reverse">
+    <polygon points="0 0, 8 2.5, 0 5" fill="var(--_arrow)" />
+  </marker>
+  <marker id="seq-arrow-open" markerWidth="8" markerHeight="5" refX="8" refY="2.5" orient="auto-start-reverse">
+    <polyline points="0 0, 8 2.5, 0 5" fill="none" stroke="var(--_arrow)" stroke-width="1" />
+  </marker>
+</defs>
+<line class="lifeline" data-actor="D" x1="75.13300000000001" y1="70" x2="75.13300000000001" y2="430" stroke="var(--_line)" stroke-width="0.75" stroke-dasharray="6 4" />
+<line class="lifeline" data-actor="A" x1="215.133" y1="70" x2="215.133" y2="430" stroke="var(--_line)" stroke-width="0.75" stroke-dasharray="6 4" />
+<line class="lifeline" data-actor="P" x1="362.8125" y1="70" x2="362.8125" y2="430" stroke="var(--_line)" stroke-width="0.75" stroke-dasharray="6 4" />
+<g class="message" data-from="D" data-to="D" data-label="17:00 Tomas marked as gone" data-line-style="solid" data-arrow-head="filled" data-self="true">
+  <polyline points="75.13300000000001,90 105.13300000000001,90 105.13300000000001,110 75.13300000000001,110" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" />
+  <text x="113.13300000000001" y="100" font-size="11" text-anchor="start" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">17:00 Tomas marked as gone</text>
+</g>
+<g class="message" data-from="D" data-to="A" data-label="17:10 Set active to false" data-line-style="solid" data-arrow-head="filled" data-self="false">
+  <line x1="75.13300000000001" y1="160" x2="215.133" y2="160" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" />
+  <text x="145.133" y="150" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">17:10 Set active to false</text>
+</g>
+<g class="message" data-from="A" data-to="A" data-label="End sessions and revoke refresh tokens" data-line-style="solid" data-arrow-head="filled" data-self="true">
+  <polyline points="215.133,200 245.133,200 245.133,220 215.133,220" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" />
+  <text x="253.133" y="210" font-size="11" text-anchor="start" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">End sessions and revoke refresh tokens</text>
+</g>
+<g class="message" data-from="P" data-to="A" data-label="17:11 Request with old access token" data-line-style="solid" data-arrow-head="filled" data-self="false">
+  <line x1="362.8125" y1="270" x2="215.133" y2="270" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" />
+  <text x="288.97275" y="260" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">17:11 Request with old access token</text>
+</g>
+<g class="message" data-from="A" data-to="P" data-label="Accepted until the token expires" data-line-style="dashed" data-arrow-head="filled" data-self="false">
+  <line x1="215.133" y1="310" x2="362.8125" y2="310" stroke="var(--_line)" stroke-width="1" stroke-dasharray="6 4" marker-end="url(#seq-arrow)" />
+  <text x="288.97275" y="300" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">Accepted until the token expires</text>
+</g>
+<g class="message" data-from="P" data-to="A" data-label="Ask for a new token" data-line-style="solid" data-arrow-head="filled" data-self="false">
+  <line x1="362.8125" y1="350" x2="215.133" y2="350" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" />
+  <text x="288.97275" y="340" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">Ask for a new token</text>
+</g>
+<g class="message" data-from="A" data-to="P" data-label="Refused" data-line-style="dashed" data-arrow-head="filled" data-self="false">
+  <line x1="215.133" y1="390" x2="362.8125" y2="390" stroke="var(--_line)" stroke-width="1" stroke-dasharray="6 4" marker-end="url(#seq-arrow)" />
+  <text x="288.97275" y="380" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">Refused</text>
+</g>
+<g class="actor" data-id="D" data-label="Directory" data-type="participant">
+  <rect x="30.000000000000007" y="30" width="90.266" height="40" rx="4" ry="4" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="75.13300000000001" y="50" font-size="13" text-anchor="middle" font-weight="500" fill="var(--_text)" dy="4.55">Directory</text>
+</g>
+<g class="actor" data-id="A" data-label="Your app" data-type="participant">
+  <rect x="171.1115" y="30" width="88.04299999999999" height="40" rx="4" ry="4" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="215.133" y="50" font-size="13" text-anchor="middle" font-weight="500" fill="var(--_text)" dy="4.55">Your app</text>
+</g>
+<g class="actor" data-id="P" data-label="Phone of Tomas" data-type="participant">
+  <rect x="299.1545" y="30" width="127.31599999999999" height="40" rx="4" ry="4" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="362.8125" y="50" font-size="13" text-anchor="middle" font-weight="500" fill="var(--_text)" dy="4.55">Phone of Tomas</text>
+</g>
+</svg>

@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 556.0340000000001 390" width="556.0340000000001" height="390" style="--bg:#f5f8ff;--fg:#172d55;--line:#58729f;--accent:#245fe6;--muted:#344f79;--surface:#ffffff;--border:#728bb5;background:var(--bg)">
+<style>
+  
+  text { font-family: 'Arial', system-ui, sans-serif; }
+  svg {
+    /* Derived from --bg and --fg (overridable via --line, --accent, etc.) */
+    --_text:          var(--fg);
+    --_text-sec:      var(--muted, color-mix(in srgb, var(--fg) 60%, var(--bg)));
+    --_text-muted:    var(--muted, color-mix(in srgb, var(--fg) 40%, var(--bg)));
+    --_text-faint:    color-mix(in srgb, var(--fg) 25%, var(--bg));
+    --_line:          var(--line, color-mix(in srgb, var(--fg) 50%, var(--bg)));
+    --_arrow:         var(--accent, color-mix(in srgb, var(--fg) 85%, var(--bg)));
+    --_node-fill:     var(--surface, color-mix(in srgb, var(--fg) 3%, var(--bg)));
+    --_node-stroke:   var(--border, color-mix(in srgb, var(--fg) 20%, var(--bg)));
+    --_group-fill:    var(--bg);
+    --_group-hdr:     color-mix(in srgb, var(--fg) 5%, var(--bg));
+    --_inner-stroke:  color-mix(in srgb, var(--fg) 12%, var(--bg));
+    --_key-badge:     color-mix(in srgb, var(--fg) 10%, var(--bg));
+  }
+
+      .message text { paint-order: stroke; stroke: var(--bg); stroke-width: 4px; }
+    </style>
+<defs>
+  <marker id="seq-arrow" markerWidth="8" markerHeight="5" refX="8" refY="2.5" orient="auto-start-reverse">
+    <polygon points="0 0, 8 2.5, 0 5" fill="var(--_arrow)" />
+  </marker>
+  <marker id="seq-arrow-open" markerWidth="8" markerHeight="5" refX="8" refY="2.5" orient="auto-start-reverse">
+    <polyline points="0 0, 8 2.5, 0 5" fill="none" stroke="var(--_arrow)" stroke-width="1" />
+  </marker>
+<marker id="seq-cross" markerWidth="12" markerHeight="12" refX="6" refY="6">
+    <path d="M2 2L10 10M2 10L10 2" stroke="var(--_arrow)" stroke-width="2" />
+  </marker>
+</defs>
+<line class="lifeline" data-actor="S" x1="92.54650000000001" y1="70" x2="92.54650000000001" y2="360" stroke="var(--_line)" stroke-width="0.75" stroke-dasharray="6 4" />
+<line class="lifeline" data-actor="P" x1="261.34450000000004" y1="70" x2="261.34450000000004" y2="360" stroke="var(--_line)" stroke-width="0.75" stroke-dasharray="6 4" />
+<line class="lifeline" data-actor="C" x1="446.81500000000005" y1="70" x2="446.81500000000005" y2="360" stroke="var(--_line)" stroke-width="0.75" stroke-dasharray="6 4" />
+<g class="message" data-from="S" data-to="P" data-label="CONNECT to claims service port 443" data-line-style="solid" data-arrow-head="filled" data-self="false">
+  <line x1="92.54650000000001" y1="90" x2="261.34450000000004" y2="90" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" />
+  <text x="176.94550000000004" y="80" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">CONNECT to claims service port 443</text>
+</g>
+<g class="message" data-from="P" data-to="C" data-label="Start TLS" data-line-style="solid" data-arrow-head="filled" data-self="false">
+  <line x1="261.34450000000004" y1="130" x2="446.81500000000005" y2="130" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" />
+  <text x="354.07975000000005" y="120" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">Start TLS</text>
+</g>
+<g class="message" data-from="C" data-to="P" data-label="Certificate signed by public CA" data-line-style="dashed" data-arrow-head="filled" data-self="false">
+  <line x1="446.81500000000005" y1="170" x2="261.34450000000004" y2="170" stroke="var(--_line)" stroke-width="1" stroke-dasharray="6 4" marker-end="url(#seq-arrow)" />
+  <text x="354.07975000000005" y="160" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">Certificate signed by public CA</text>
+</g>
+<g class="message" data-from="P" data-to="S" data-label="Certificate signed by company CA" data-line-style="dashed" data-arrow-head="filled" data-self="false">
+  <line x1="261.34450000000004" y1="210" x2="92.54650000000001" y2="210" stroke="var(--_line)" stroke-width="1" stroke-dasharray="6 4" marker-end="url(#seq-arrow)" />
+  <text x="176.94550000000004" y="200" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">Certificate signed by company CA</text>
+</g>
+<g class="message" data-from="S" data-to="S" data-label="Look for company CA in trust store" data-line-style="solid" data-arrow-head="filled" data-self="true">
+  <polyline points="92.54650000000001,250 122.54650000000001,250 122.54650000000001,270 92.54650000000001,270" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" />
+  <text x="130.5465" y="260" font-size="11" text-anchor="start" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">Look for company CA in trust store</text>
+</g>
+<g class="message" data-from="S" data-to="P" data-label="Stop if it is missing" data-line-style="dashed" data-arrow-head="cross" data-self="false">
+  <line x1="92.54650000000001" y1="320" x2="261.34450000000004" y2="320" stroke="var(--_line)" stroke-width="1" stroke-dasharray="6 4" marker-end="url(#seq-cross)" />
+  <text x="176.94550000000004" y="310" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">Stop if it is missing</text>
+</g>
+<g class="actor" data-id="S" data-label="Claims checker" data-type="participant">
+  <rect x="30.000000000000007" y="30" width="125.093" height="40" rx="4" ry="4" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="92.54650000000001" y="50" font-size="13" text-anchor="middle" font-weight="500" fill="var(--_text)" dy="4.55">Claims checker</text>
+</g>
+<g class="actor" data-id="P" data-label="Inspecting proxy" data-type="participant">
+  <rect x="195.09300000000002" y="30" width="132.50300000000001" height="40" rx="4" ry="4" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="261.34450000000004" y="50" font-size="13" text-anchor="middle" font-weight="500" fill="var(--_text)" dy="4.55">Inspecting proxy</text>
+</g>
+<g class="actor" data-id="C" data-label="Public claims service" data-type="participant">
+  <rect x="367.59600000000006" y="30" width="158.438" height="40" rx="4" ry="4" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="446.81500000000005" y="50" font-size="13" text-anchor="middle" font-weight="500" fill="var(--_text)" dy="4.55">Public claims service</text>
+</g>
+</svg>

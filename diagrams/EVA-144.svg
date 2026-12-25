@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1187.5935 311.6" width="1187.5935" height="311.6" style="--bg:#f5f8ff;--fg:#172d55;--line:#58729f;--accent:#245fe6;--muted:#344f79;--surface:#ffffff;--border:#728bb5;background:var(--bg)">
+<style>
+  
+  text { font-family: 'Arial', system-ui, sans-serif; }
+  svg {
+    /* Derived from --bg and --fg (overridable via --line, --accent, etc.) */
+    --_text:          var(--fg);
+    --_text-sec:      var(--muted, color-mix(in srgb, var(--fg) 60%, var(--bg)));
+    --_text-muted:    var(--muted, color-mix(in srgb, var(--fg) 40%, var(--bg)));
+    --_text-faint:    color-mix(in srgb, var(--fg) 25%, var(--bg));
+    --_line:          var(--line, color-mix(in srgb, var(--fg) 50%, var(--bg)));
+    --_arrow:         var(--accent, color-mix(in srgb, var(--fg) 85%, var(--bg)));
+    --_node-fill:     var(--surface, color-mix(in srgb, var(--fg) 3%, var(--bg)));
+    --_node-stroke:   var(--border, color-mix(in srgb, var(--fg) 20%, var(--bg)));
+    --_group-fill:    var(--bg);
+    --_group-hdr:     color-mix(in srgb, var(--fg) 5%, var(--bg));
+    --_inner-stroke:  color-mix(in srgb, var(--fg) 12%, var(--bg));
+    --_key-badge:     color-mix(in srgb, var(--fg) 10%, var(--bg));
+  }
+</style>
+<defs>
+  <marker id="arrowhead" markerWidth="8" markerHeight="5" refX="7" refY="2.5" orient="auto">
+    <polygon points="0 0, 8 2.5, 0 5" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+  <marker id="arrowhead-start" markerWidth="8" markerHeight="5" refX="1" refY="2.5" orient="auto-start-reverse">
+    <polygon points="8 0, 0 2.5, 8 5" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+</defs>
+<polyline class="edge" data-from="EVA01" data-to="EVA02" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="610.4692500000001,58.900000000000006 610.4692499999999,106.9" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="EVA02" data-to="EVA03" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="610.4692499999999,143.8 610.4692499999999,161.8 160.4235,161.8 160.4235,179.8" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="EVA02" data-to="EVA04" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="610.4692499999999,143.8 610.4692499999999,161.8 464.9,161.8 464.9,179.8" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="EVA02" data-to="EVA05" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="610.4692499999999,143.8 610.4692499999999,161.8 756.0384999999999,161.8 756.0384999999999,179.8" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="EVA02" data-to="EVA06" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="610.4692499999999,143.8 610.4692499999999,161.8 1035.6915,161.8 1035.6915,179.8" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="EVA06" data-to="EVA07" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="1035.6915,216.70000000000002 1035.6915,252.70000000000002" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<g class="node" data-id="EVA01" data-label="EVA-01 Score a support routing pilot" data-shape="rectangle">
+  <rect x="485.75425" y="22" width="249.42999999999995" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="610.46925" y="40.45" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">EVA-01 Score a support routing pilot</text>
+</g>
+<g class="node" data-id="EVA02" data-label="EVA-02 Representative evaluation sets" data-shape="rectangle">
+  <rect x="475.38025" y="106.9" width="270.1779999999999" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="610.4692499999999" y="125.35000000000001" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">EVA-02 Representative evaluation sets</text>
+</g>
+<g class="node" data-id="EVA03" data-label="EVA-03 Retrieval and answer evaluation" data-shape="rectangle">
+  <rect x="22" y="179.8" width="276.847" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="160.4235" y="198.25" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">EVA-03 Retrieval and answer evaluation</text>
+</g>
+<g class="node" data-id="EVA04" data-label="EVA-04 Agent traces and model graders" data-shape="rectangle">
+  <rect x="326.847" y="179.8" width="276.106" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="464.9" y="198.25" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">EVA-04 Agent traces and model graders</text>
+</g>
+<g class="node" data-id="EVA05" data-label="EVA-05 Online experiments and drift" data-shape="rectangle">
+  <rect x="630.953" y="179.8" width="250.17099999999994" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="756.0384999999999" y="198.25" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">EVA-05 Online experiments and drift</text>
+</g>
+<g class="node" data-id="EVA06" data-label="EVA-06 Sample size and uncertainty" data-shape="rectangle">
+  <rect x="909.124" y="179.8" width="253.13499999999993" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="1035.6915" y="198.25" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">EVA-06 Sample size and uncertainty</text>
+</g>
+<g class="node" data-id="EVA07" data-label="EVA-07 Release gates for AI changes" data-shape="rectangle">
+  <rect x="905.7894999999999" y="252.70000000000002" width="259.804" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="1035.6915" y="271.15000000000003" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">EVA-07 Release gates for AI changes</text>
+</g>
+</svg>

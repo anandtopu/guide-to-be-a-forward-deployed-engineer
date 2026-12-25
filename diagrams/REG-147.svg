@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1253.7291249999998 165.8" width="1253.7291249999998" height="165.8" style="--bg:#f5f8ff;--fg:#172d55;--line:#58729f;--accent:#245fe6;--muted:#344f79;--surface:#ffffff;--border:#728bb5;background:var(--bg)">
+<style>
+  
+  text { font-family: 'Arial', system-ui, sans-serif; }
+  svg {
+    /* Derived from --bg and --fg (overridable via --line, --accent, etc.) */
+    --_text:          var(--fg);
+    --_text-sec:      var(--muted, color-mix(in srgb, var(--fg) 60%, var(--bg)));
+    --_text-muted:    var(--muted, color-mix(in srgb, var(--fg) 40%, var(--bg)));
+    --_text-faint:    color-mix(in srgb, var(--fg) 25%, var(--bg));
+    --_line:          var(--line, color-mix(in srgb, var(--fg) 50%, var(--bg)));
+    --_arrow:         var(--accent, color-mix(in srgb, var(--fg) 85%, var(--bg)));
+    --_node-fill:     var(--surface, color-mix(in srgb, var(--fg) 3%, var(--bg)));
+    --_node-stroke:   var(--border, color-mix(in srgb, var(--fg) 20%, var(--bg)));
+    --_group-fill:    var(--bg);
+    --_group-hdr:     color-mix(in srgb, var(--fg) 5%, var(--bg));
+    --_inner-stroke:  color-mix(in srgb, var(--fg) 12%, var(--bg));
+    --_key-badge:     color-mix(in srgb, var(--fg) 10%, var(--bg));
+  }
+</style>
+<defs>
+  <marker id="arrowhead" markerWidth="8" markerHeight="5" refX="7" refY="2.5" orient="auto">
+    <polygon points="0 0, 8 2.5, 0 5" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+  <marker id="arrowhead-start" markerWidth="8" markerHeight="5" refX="1" refY="2.5" orient="auto-start-reverse">
+    <polygon points="8 0, 0 2.5, 8 5" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+</defs>
+<polyline class="edge" data-from="REG01" data-to="REG03" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="403.5836249999999,58.900000000000006 403.5836249999999,82.9 197.84399999999997,82.9 197.84399999999997,106.9" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="REG01" data-to="REG04" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="403.5836249999999,58.900000000000006 403.5836249999999,82.9 522.6979999999999,82.9 522.6979999999999,106.9" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="REG01" data-to="REG06" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="403.5836249999999,58.900000000000006 403.5836249999999,82.9 830.8794999999998,82.9 830.8794999999998,106.9" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<g class="node" data-id="REG01" data-label="REG-01 From a requirement to a control and evidence" data-shape="rectangle">
+  <rect x="230.33312499999997" y="22" width="346.5009999999999" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="403.5836249999999" y="40.45" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">REG-01 From a requirement to a control and evidence</text>
+</g>
+<g class="node" data-id="REG02" data-label="REG-02 Change windows, freezes and approvals" data-shape="rectangle">
+  <rect x="604.8341249999999" y="22" width="326.49399999999997" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="768.0811249999998" y="40.45" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">REG-02 Change windows, freezes and approvals</text>
+</g>
+<g class="node" data-id="REG03" data-label="REG-03 Security questionnaires and review meetings" data-shape="rectangle">
+  <rect x="22" y="106.9" width="351.68799999999993" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="197.84399999999997" y="125.35000000000001" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">REG-03 Security questionnaires and review meetings</text>
+</g>
+<g class="node" data-id="REG04" data-label="REG-04 Incident notification clocks" data-shape="rectangle">
+  <rect x="401.68799999999993" y="106.9" width="242.01999999999992" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="522.6979999999999" y="125.35000000000001" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">REG-04 Incident notification clocks</text>
+</g>
+<g class="node" data-id="REG05" data-label="REG-05 Residency and support access" data-shape="rectangle">
+  <rect x="959.3281249999999" y="22" width="272.40099999999995" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="1095.528625" y="40.45" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">REG-05 Residency and support access</text>
+</g>
+<g class="node" data-id="REG06" data-label="REG-06 AI risk classification and model records" data-shape="rectangle">
+  <rect x="671.7079999999999" y="106.9" width="318.34299999999996" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="830.8794999999998" y="125.35000000000001" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">REG-06 AI risk classification and model records</text>
+</g>
+</svg>
