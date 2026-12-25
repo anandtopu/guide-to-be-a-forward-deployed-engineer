@@ -137,12 +137,12 @@ For a focused list, run `python3 tools/roadmap.py path CAP-01` from the reposito
 
 | ID | Skill | Needs | Practice and pass check |
 | --- | --- | --- | --- |
-| RET-01 | Ingestion, OCR and chunk boundaries | DAT-06, SEC-01 | Extract a policy containing a table and a scanned page. Split into passages while retaining section, page, version and visibility metadata. |
-| RET-02 | Lexical and vector search | RET-01, AIM-02 | Rank five passages by terms and cosine similarity. Try a product code and a paraphrase. Explain when an approximate index trades recall for speed. |
-| RET-03 | Hybrid search and reranking | RET-02 | Combine keyword and embedding ranks, rerank the top results and compare recall at three against each method alone on labeled queries. |
-| RET-04 | Citations, abstention and permissions | RET-02, AIM-04, SEC-03 | Answer from authorized passages only. Verify sentence-level support and test a missing answer, a conflicting document and a restricted user. |
-| RET-05 | Index freshness and invalidation | RET-04, DAT-07 | Change a policy, revoke a user and delete a page. Confirm old passages disappear from search, caches and citations within a stated deadline. |
-| RET-06 | Natural language to SQL | DAT-04, AIM-04, SEC-03 | Map three questions to a read-only reporting view. Compare results to known queries, bound row counts and decline an ambiguous metric. |
+| RET-01 | [Ingestion, OCR and chunk boundaries](lessons/RET-01/README.md) | DAT-06, SEC-01 | Extract a policy containing a table and a scanned page. Split into passages while retaining section, page, version and visibility metadata. |
+| RET-02 | [Lexical and vector search](lessons/RET-02/README.md) | RET-01, AIM-02 | Rank five passages by terms and cosine similarity. Try a product code and a paraphrase. Explain when an approximate index trades recall for speed. |
+| RET-03 | [Hybrid search and reranking](lessons/RET-03/README.md) | RET-02 | Combine keyword and embedding ranks, rerank the top results and compare recall at three against each method alone on labeled queries. |
+| RET-04 | [Citations, abstention and permissions](lessons/RET-04/README.md) | RET-02, AIM-04, SEC-03 | Answer from authorized passages only. Verify sentence-level support and test a missing answer, a conflicting document and a restricted user. |
+| RET-05 | [Index freshness and invalidation](lessons/RET-05/README.md) | RET-04, DAT-07 | Change a policy, revoke a user and delete a page. Confirm old passages disappear from search, caches and citations within a stated deadline. |
+| RET-06 | [Natural language to SQL](lessons/RET-06/README.md) | DAT-04, AIM-04, SEC-03 | Map three questions to a read-only reporting view. Compare results to known queries, bound row counts and decline an ambiguous metric. |
 
 ## AGT Tools and agents
 
@@ -150,12 +150,12 @@ For a focused list, run `python3 tools/roadmap.py path CAP-01` from the reposito
 
 | ID | Skill | Needs | Practice and pass check |
 | --- | --- | --- | --- |
-| AGT-01 | Workflows and model decisions | AIM-04, SYS-02 | Draw a fixed routing workflow and a model-directed alternative. Identify one justified model decision and a safe fallback when it is uncertain. |
-| AGT-02 | Function calling and validation | AGT-01, SEC-03 | Define a typed lookup tool. Reject invalid arguments and out-of-scope requests before the tool runs. Derive identity from the session. |
-| AGT-03 | State, durable execution and approvals | AGT-02, INT-03 | Pause a simulated refund for approval. Prove rejection leaves the ledger empty and two resumes after approval create one entry. |
-| AGT-04 | Prompt injection defenses and tool limits | AGT-02, SEC-01 | Treat document text as untrusted input. Test that an instruction embedded in a document cannot authorize a write. Cap calls, time and spending. |
-| AGT-05 | Model Context Protocol and connectors | AGT-02, SEC-02 | Sketch client, server and resource scopes. Compare a direct API with an MCP tool. Demonstrate discovery and a denied call using a mock server. |
-| AGT-06 | Memory, delegation and handoffs | AGT-03, AGT-04 | Separate temporary conversation state from durable facts. Hand a case to a specialist with minimum context, then test expiry and a bounded handoff loop. |
+| AGT-01 | [Workflows and model decisions](lessons/AGT-01/README.md) | AIM-04, SYS-02 | Draw a fixed routing workflow and a model-directed alternative. Identify one justified model decision and a safe fallback when it is uncertain. |
+| AGT-02 | [Function calling and validation](lessons/AGT-02/README.md) | AGT-01, SEC-03 | Define a typed lookup tool. Reject invalid arguments and out-of-scope requests before the tool runs. Derive identity from the session. |
+| AGT-03 | [State, durable execution and approvals](lessons/AGT-03/README.md) | AGT-02, INT-03 | Pause a simulated refund for approval. Prove rejection leaves the ledger empty and two resumes after approval create one entry. |
+| AGT-04 | [Prompt injection defenses and tool limits](lessons/AGT-04/README.md) | AGT-02, SEC-01 | Treat document text as untrusted input. Test that an instruction embedded in a document cannot authorize a write. Cap calls, time and spending. |
+| AGT-05 | [Model Context Protocol and connectors](lessons/AGT-05/README.md) | AGT-02, SEC-02 | Sketch client, server and resource scopes. Compare a direct API with an MCP tool. Demonstrate discovery and a denied call using a mock server. |
+| AGT-06 | [Memory, delegation and handoffs](lessons/AGT-06/README.md) | AGT-03, AGT-04 | Separate temporary conversation state from durable facts. Hand a case to a specialist with minimum context, then test expiry and a bounded handoff loop. |
 
 ## EVA Evaluation and experiments
 
