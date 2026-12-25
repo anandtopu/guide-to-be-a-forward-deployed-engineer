@@ -89,6 +89,15 @@ class RoadmapTests(unittest.TestCase):
         draft = self.root / "lessons/DSC-02/README.md"
         self.assertEqual(draft.read_text(), "# DSC-02 Measure DSC-01 Set a target. TODO")
 
+    def test_skip_website_dependencies_and_output(self):
+        for directory in ("node_modules", "dist"):
+            path = self.root / directory
+            path.mkdir()
+            (path / "README.md").write_text("[internal](missing.md)", encoding="utf-8")
+        self.cli("check")
+        (self.root / "README.md").write_text("[broken](missing.md)", encoding="utf-8")
+        self.assertIn("broken link", self.cli("check", 1))
+
     def test_bad_catalog(self):
         for old, new in [
             ("DSC-03 |", "DSC-02 |"), ("| DSC-02, DSC-01 |", "| DSC-05 |"),

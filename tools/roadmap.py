@@ -80,7 +80,9 @@ def check_lesson(topic, body):
 def check_links(root):
     for file in root.rglob("*.md"):
         path = file.relative_to(root)
-        if any(p == "scratch" or p.startswith(".") for p in path.parts):
+        if path.parts[0] in {"node_modules", "dist"} or any(
+            p == "scratch" or p.startswith(".") for p in path.parts
+        ):
             continue
         text = file.read_text(encoding="utf-8")
         prose = re.sub(r"^ *```.*?^ *```[ \t]*$|`[^`\n]*`", "", text, flags=re.M | re.S)

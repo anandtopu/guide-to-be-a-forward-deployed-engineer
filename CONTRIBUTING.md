@@ -73,6 +73,10 @@ Have someone other than the author repeat the exercise. Review the diff includin
 
 Capture the decision with the change using the note below. Fix any failures, rerun affected checks and get a second look. Publish only the reviewed version through the repository’s normal review process. After merging, run `next` again.
 
+## 5. Update the website
+
+The [learning website](https://anandtopu.github.io/guide-to-be-a-forward-deployed-engineer/) reads these same lessons at build time. Check the [site build and publishing instructions](web/README.md) before merging a lesson change. After merging, publish a fresh build from the updated main branch to refresh the live guide.
+
 ## Continue in a later session
 
 Copy this prompt and replace the topic ID. A reviewer can use the same prompt with the final instruction changed to “Review only.”

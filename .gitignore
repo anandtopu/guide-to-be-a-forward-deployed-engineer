@@ -5,3 +5,6 @@ __pycache__/
 .env.*
 /scratch/
 /lessons/INT-03/my_retry.py
+
+/node_modules/
+/dist/

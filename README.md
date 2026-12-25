@@ -1,6 +1,10 @@
 # Forward Deployed Engineer Roadmap
 
+**[Open the learning website →](https://anandtopu.github.io/guide-to-be-a-forward-deployed-engineer/)** · [Practice quizzes](https://anandtopu.github.io/guide-to-be-a-forward-deployed-engineer/#/quizzes) · [My progress](https://anandtopu.github.io/guide-to-be-a-forward-deployed-engineer/#/progress)
+
 A **forward deployed engineer (FDE)** works with customers to understand a problem, build a solution and check whether it helps in real use. Practice those decisions in **96 lessons across 16 topics**.
+
+On the website, press `/` to search by skill, concept or lesson ID. Bookmark a lesson to revisit it and select **Mark complete** when you finish. The guide saves progress and best quiz scores in your browser on this device. No account is required.
 
 **[Start lesson 1](lessons/DSC-01/README.md) · [Explore topics](#learn-by-topic) · [Prepare for an interview](topics/IVW.md) · [Take a quiz](#offline-quiz)**
 
@@ -129,4 +133,4 @@ Look for three callback rows, one stored ticket after two deliveries and `NO SHI
 
 ## Sources and contributions
 
-See the [research notes](SOURCES.md) for the public roadmaps, role descriptions and technical references. Each lesson links to its own sources. To add or improve a lesson, follow the [writing and review guide](CONTRIBUTING.md).
+See the [research notes](SOURCES.md) for the public roadmaps, role descriptions and technical references. Each lesson links to its own sources. To add or improve a lesson, follow the [writing and review guide](CONTRIBUTING.md). See [website development and publishing](web/README.md) to build and update GitHub Pages.
