@@ -24,7 +24,7 @@ A cursor is a provider-issued bookmark. Treat it as opaque. A successful page ad
 
 ## Worked example
 
-Paste into `python3 -` from the guide root and press Ctrl+D. Trace the cursor on each request. The function uses a list to record waits without sleeping.
+For practice, save the Python block as `demo.py` in a fresh scratch directory and run `python3 demo.py` there. Trace the cursor on each request. The function uses a list to record waits without sleeping.
 
 Run the example from the guide root with `python3 tools/example.py INT-02`.
 

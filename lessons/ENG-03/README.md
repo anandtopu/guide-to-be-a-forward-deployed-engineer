@@ -22,7 +22,7 @@ A dictionary separates accounts. A counter per account turns repeated queue name
 
 ## Worked example
 
-From the guide root paste this into `python3 -` and end with Ctrl+D. Predict which of the three single-event queues will miss the cutoff. The first implementation fully sorts the counts. The second uses a heap, a structure that can keep the best few entries seen so far.
+For practice, save the Python block as `demo.py` in a fresh scratch directory and run `python3 demo.py` there. Predict which of the three single-event queues will miss the cutoff. The first implementation fully sorts the counts. The second uses a heap, a structure that can keep the best few entries seen so far.
 
 Run the example from the guide root with `python3 tools/example.py ENG-03`.
 

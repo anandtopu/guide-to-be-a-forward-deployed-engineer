@@ -24,7 +24,7 @@ The receiver acknowledges **durable receipt**. A worker later records the busine
 
 ## Worked example
 
-From the guide root, paste into `python3 -` and press Ctrl+D. Predict the final status after revision 1 arrives behind revision 2. Watch the database reopen before processing.
+For practice, save the Python block as `demo.py` in a fresh scratch directory and run `python3 demo.py` there. Predict the final status after revision 1 arrives behind revision 2. Watch the database reopen before processing.
 
 Run the example from the guide root with `python3 tools/example.py INT-04`.
 

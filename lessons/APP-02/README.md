@@ -21,7 +21,7 @@ A **state** describes what the user sees and which action is allowed next. Keep 
 
 ## Worked example
 
-In an empty scratch directory run `python3 -`, paste this block and press Ctrl+D. It writes a local HTML exercise. The first load deliberately fails. A retry returns one ticket.
+For practice, save the Python block as `demo.py` in a fresh scratch directory and run `python3 demo.py` there. It writes a local HTML exercise. The first load deliberately fails. A retry returns one ticket.
 
 For a quick self-test only, `python3 tools/example.py APP-02` runs in a temporary folder and discards the generated page. Save and run the block as described above to keep `queue.html` for practice.
 

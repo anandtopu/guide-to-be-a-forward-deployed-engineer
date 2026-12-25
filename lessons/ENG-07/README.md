@@ -24,7 +24,7 @@ A **semaphore** hands out a limited number of permits. A task holds one while aw
 
 ## Worked example
 
-Paste into `python3 -` at the guide root and use Ctrl+D to finish. Watch depot 0. It waits forever on an unset event unless the deadline cancels it. The other seven yield once to let the scheduler run their peers.
+For practice, save the Python block as `demo.py` in a fresh scratch directory and run `python3 demo.py` there. Watch depot 0. It waits forever on an unset event unless the deadline cancels it. The other seven yield once to let the scheduler run their peers.
 
 Run the example from the guide root with `python3 tools/example.py ENG-07`.
 

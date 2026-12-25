@@ -21,7 +21,7 @@ Start with a testable agreement. Accept strings, strip surrounding whitespace an
 
 ## Worked example
 
-From the guide root paste into `python3 -` and end with Ctrl+D. Predict the output for `" 007 "` before looking at the diff. Use only these synthetic cases when discussing the code with a tool.
+For practice, save the Python block as `demo.py` in a fresh scratch directory and run `python3 demo.py` there. Predict the output for `" 007 "` before looking at the diff. Use only these synthetic cases when discussing the code with a tool.
 
 Run the example from the guide root with `python3 tools/example.py ENG-08`.
 

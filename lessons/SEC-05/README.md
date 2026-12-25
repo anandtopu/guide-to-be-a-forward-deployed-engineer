@@ -38,7 +38,8 @@ allowed = {
 }
 
 def project(event):
-    if any(event.get(k) not in values for k, values in allowed.items()):
+    if any(not isinstance(event.get(k), str) or event[k] not in values
+           for k, values in allowed.items()):
         return None
     return {k: event[k] for k in allowed}
 
@@ -48,6 +49,7 @@ safe = project(event)
 assert safe and set(safe) == set(allowed)
 assert project({**event, "outcome": "rejected at Fictional street"}) is None
 assert project({}) is None
+assert project({**event, "outcome": []}) is None
 print(*safe.values())
 ```
 ```text

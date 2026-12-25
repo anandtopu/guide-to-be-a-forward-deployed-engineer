@@ -22,7 +22,7 @@ A request handler can be replaced while the database survives. Use a file on per
 
 ## Worked example
 
-From the guide root, paste into `python3 -` and press Ctrl+D. The test gateway sends complete, small JSON bodies. A temporary file survives two service instances and disappears after the example.
+For practice, save the Python block as `demo.py` in a fresh scratch directory and run `python3 demo.py` there. The test gateway sends complete, small JSON bodies. A temporary file survives two service instances and disappears after the example.
 
 Run the example from the guide root with `python3 tools/example.py APP-01`.
 

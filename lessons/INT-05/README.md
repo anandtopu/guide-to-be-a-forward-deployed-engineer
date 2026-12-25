@@ -24,7 +24,7 @@ flowchart LR
 
 ## Worked example
 
-Paste into `python3 -` at the repository root and press Ctrl+D. The letters are ticket IDs. Predict which titles will remain untouched. An operator note lives outside this comparison because only the local team owns it.
+For practice, save the Python block as `demo.py` in a fresh scratch directory and run `python3 demo.py` there. The letters are ticket IDs. Predict which titles will remain untouched. An operator note lives outside this comparison because only the local team owns it.
 
 Run the example from the guide root with `python3 tools/example.py INT-05`.
 

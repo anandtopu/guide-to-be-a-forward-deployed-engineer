@@ -22,7 +22,7 @@ Each step updates a **checkpoint** describing what the workflow has confirmed. A
 
 ## Worked example
 
-Paste into `python3 -` at the repository root and press Ctrl+D. Treat the dictionaries as shared records surviving a worker change. Each job has one immutable request. Repeat calls to the simulated services use the job ID to prevent duplicate effects.
+For practice, save the Python block as `demo.py` in a fresh scratch directory and run `python3 demo.py` there. Treat the dictionaries as shared records surviving a worker change. Each job has one immutable request. Repeat calls to the simulated services use the job ID to prevent duplicate effects.
 
 Run the example from the guide root with `python3 tools/example.py INT-07`.
 

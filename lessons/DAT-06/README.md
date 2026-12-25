@@ -23,7 +23,7 @@ Profile the batch before conversion. Without a trusted revision number, two rows
 
 ## Worked example
 
-Paste into `python3 -` at the guide root and finish with Ctrl+D. Predict the rejection counts. The fixture uses positive integer amounts and emits one reason per rejected row.
+For practice, save the Python block as `demo.py` in a fresh scratch directory and run `python3 demo.py` there. Predict the rejection counts. The fixture uses positive integer amounts and emits one reason per rejected row.
 
 Run the example from the guide root with `python3 tools/example.py DAT-06`.
 

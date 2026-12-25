@@ -22,7 +22,7 @@ A directed edge points from a prerequisite to a dependent job. Tickets and assig
 
 ## Worked example
 
-Paste this into `python3 -` from the repository root and press Ctrl+D. Mark the jobs with no prerequisites before looking at the result. Each round represents a wave of imports. Here every runnable import succeeds immediately.
+For practice, save the Python block as `demo.py` in a fresh scratch directory and run `python3 demo.py` there. Mark the jobs with no prerequisites before looking at the result. Each round represents a wave of imports. Here every runnable import succeeds immediately.
 
 Run the example from the guide root with `python3 tools/example.py ENG-04`.
 

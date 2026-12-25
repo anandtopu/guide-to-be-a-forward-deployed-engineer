@@ -23,7 +23,7 @@ A **window** calculates a value across related rows while keeping each row visib
 
 ## Worked example
 
-Run `python3 -` at the guide root, paste the block and finish with Ctrl+D. One account uses minute offsets from the start of March 1 UTC. Which cohort should include a ticket opened at 23:59 and assigned after midnight?
+For practice, save the Python block as `demo.py` in a fresh scratch directory and run `python3 demo.py` there. One account uses minute offsets from the start of March 1 UTC. Which cohort should include a ticket opened at 23:59 and assigned after midnight?
 
 Run the example from the guide root with `python3 tools/example.py DAT-04`.
 

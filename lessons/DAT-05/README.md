@@ -22,7 +22,7 @@ An **index** stores search keys in an order that helps a query find matching rec
 
 ## Worked example
 
-Paste into `python3 -` from the repository root and press Ctrl+D. This synthetic table has 50,000 rows spread across 100 depots. Guess how many entries remain relevant when the depot and lower time bound are both applied.
+For practice, save the Python block as `demo.py` in a fresh scratch directory and run `python3 demo.py` there. This synthetic table has 50,000 rows spread across 100 depots. Guess how many entries remain relevant when the depot and lower time bound are both applied.
 
 Run the example from the guide root with `python3 tools/example.py DAT-05`.
 

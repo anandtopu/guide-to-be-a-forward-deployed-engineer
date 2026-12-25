@@ -53,7 +53,7 @@ version gap 1
 
 ## Practice
 
-Take ten minutes. Move Birch to Y in the model. Compute both loads. Then ask what happens if X fails before version 8 reaches its replica.
+Take ten minutes. After the existing checks, move Birch to Y with `route["Birch"] = "Y"` and call `load(100)` again. Compute both loads. Then ask what happens if X fails before version 8 reaches its replica.
 
 <details>
 <summary>Check the proposal</summary>

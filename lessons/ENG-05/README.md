@@ -22,7 +22,7 @@ A **unit test** checks a decision directly. A **contract test** checks that both
 
 ## Worked example
 
-From the repository root, paste into `python3 -` and finish with Ctrl+D. Predict which branch the old function takes. The first assertion intentionally catches its wrong answer. A missing failure makes the demonstration stop.
+For practice, save the Python block as `demo.py` in a fresh scratch directory and run `python3 demo.py` there. Predict which branch the old function takes. The first assertion intentionally catches its wrong answer. A missing failure makes the demonstration stop.
 
 Run the example from the guide root with `python3 tools/example.py ENG-05`.
 

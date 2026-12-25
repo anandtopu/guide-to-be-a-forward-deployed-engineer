@@ -23,7 +23,7 @@ A **backfill** reloads historical data. A **change feed** records individual ins
 
 ## Worked example
 
-From the guide root paste into `python3 -` and press Ctrl+D. Batch two contains a late correction and a deletion. A missing destination represents deletion by explicit agreement in this fixture.
+For practice, save the Python block as `demo.py` in a fresh scratch directory and run `python3 demo.py` there. Batch two contains a late correction and a deletion. A missing destination represents deletion by explicit agreement in this fixture.
 
 Run the example from the guide root with `python3 tools/example.py DAT-07`.
 

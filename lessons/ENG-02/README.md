@@ -23,7 +23,7 @@ A parser understands file syntax. A validator checks the business rules behind t
 
 ## Worked example
 
-From the guide root, run `python3 -`, paste this block and press Ctrl+D on a new line. The two in-memory files stand in for UTF-8 vendor exports. Predict whether `007` keeps its zeros.
+For practice, save the Python block as `demo.py` in a fresh scratch directory and run `python3 demo.py` there. The two in-memory files stand in for UTF-8 vendor exports. Predict whether `007` keeps its zeros.
 
 Run the example from the guide root with `python3 tools/example.py ENG-02`.
 

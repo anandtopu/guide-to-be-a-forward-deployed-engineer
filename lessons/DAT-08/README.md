@@ -21,7 +21,7 @@ A **fact table** records measurable activity at a declared level of detail. Here
 
 ## Worked example
 
-From the guide root paste into `python3 -` and finish with Ctrl+D. Here each row is a shipment, revision and UTC day. Trace A's move from Monday to Tuesday before calculating totals.
+For practice, save the Python block as `demo.py` in a fresh scratch directory and run `python3 demo.py` there. Here each row is a shipment, revision and UTC day. Trace A's move from Monday to Tuesday before calculating totals.
 
 Run the example from the guide root with `python3 tools/example.py DAT-08`.
 

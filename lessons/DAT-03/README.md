@@ -21,7 +21,7 @@ A **transaction** groups changes into one decision. A database constraint reject
 
 ## Worked example
 
-At the guide root paste into `python3 -` and press Ctrl+D. The first assignment intentionally breaks the audit rule. Then two independent connections overlap. A zero lock timeout exposes contention immediately.
+For practice, save the Python block as `demo.py` in a fresh scratch directory and run `python3 demo.py` there. The first assignment intentionally breaks the audit rule. Then two independent connections overlap. A zero lock timeout exposes contention immediately.
 
 Run the example from the guide root with `python3 tools/example.py DAT-03`.
 

@@ -57,7 +57,7 @@ The cached owner can lag for up to five seconds here. That bound assumes a fresh
 
 ## Practice
 
-Spend eight minutes adding invalidation after the edit. Remove only Alder’s key. Update the stale assertion and prove Birch’s entry survives by loading Birch before the edit.
+Spend eight minutes adding invalidation after the edit. Remove only Alder’s key. Update the stale assertion and prove Birch’s entry survives by loading Birch before the edit and asserting `b in cache` after removal, before any reread.
 
 <details>
 <summary>Check the change</summary>

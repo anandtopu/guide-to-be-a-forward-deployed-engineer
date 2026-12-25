@@ -23,7 +23,7 @@ An HTTP contract pairs a method, path and request format with a status and respo
 
 ## Worked example
 
-Run `python3 -` from the guide root, paste this handler and press Ctrl+D. Predict what happens when a version 1 payload reaches version 2. Assume the gateway has already verified the method and media type.
+For practice, save the Python block as `demo.py` in a fresh scratch directory and run `python3 demo.py` there. Predict what happens when a version 1 payload reaches version 2. Assume the gateway has already verified the method and media type.
 
 Run the example from the guide root with `python3 tools/example.py INT-01`.
 

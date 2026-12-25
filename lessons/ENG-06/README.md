@@ -19,7 +19,7 @@ Start at the wrong count and follow the data back to the source. Then replay one
 
 ## Worked example
 
-Paste into `python3 -` from the guide root and press Ctrl+D. These synthetic events sit two minutes apart across local midnight. Predict each calendar date in UTC and on the shift clock. Inspect the first trace where they diverge.
+For practice, save the Python block as `demo.py` in a fresh scratch directory and run `python3 demo.py` there. These synthetic events sit two minutes apart across local midnight. Predict each calendar date in UTC and on the shift clock. Inspect the first trace where they diverge.
 
 Run the example from the guide root with `python3 tools/example.py ENG-06`.
 

@@ -22,7 +22,7 @@ A **manifest** lists the expected batch ID, byte digest and row count. Get it th
 
 ## Worked example
 
-Run `python3 -` from the guide root, paste this block and press Ctrl+D. Predict which attempt can write invoice rows. A fictional sender generates the manifest once before transfer.
+For practice, save the Python block as `demo.py` in a fresh scratch directory and run `python3 demo.py` there. Predict which attempt can write invoice rows. A fictional sender generates the manifest once before transfer.
 
 Run the example from the guide root with `python3 tools/example.py INT-06`.
 

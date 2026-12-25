@@ -23,7 +23,7 @@ A **join** pairs rows with matching keys. Joining one ticket to two assignments 
 
 ## Worked example
 
-Paste into `python3 -` from the guide root and press Ctrl+D. Predict which number changes after a second assignment. This customer counts all assignments, including the initial one, in the handoff column.
+For practice, save the Python block as `demo.py` in a fresh scratch directory and run `python3 demo.py` there. Predict which number changes after a second assignment. This customer counts all assignments, including the initial one, in the handoff column.
 
 Run the example from the guide root with `python3 tools/example.py DAT-02`.
 

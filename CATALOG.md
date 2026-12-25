@@ -109,14 +109,14 @@ For a focused list, run `python3 tools/roadmap.py path CAP-01` from the reposito
 
 | ID | Skill | Needs | Practice and pass check |
 | --- | --- | --- | --- |
-| OPS-01 | Linux processes and runtime diagnosis | ENG-01, SYS-03 | Diagnose a local service with a wrong port, missing config and full mock disk. Separate startup errors from network symptoms. |
-| OPS-02 | Containers and repeatable environments | APP-01, OPS-01 | Package a local service with pinned dependencies, external config and a non-root process. Rebuild from scratch and test a real request. |
-| OPS-03 | Cloud, private networks and infrastructure as code | SYS-03, SEC-04 | Sketch public, private and on-premises placement. Mark permitted traffic, storage, identity and backup boundaries. Review a proposed infrastructure diff for unintended exposure. |
-| OPS-04 | Delivery pipelines and rollback | OPS-02, ENG-05 | Design build, test and smoke checks. Release behind a flag to one account, then roll back after a failed probe without breaking the database schema. |
-| OPS-05 | Logs, metrics and distributed traces | SYS-02, SEC-01 | Trace one slow ticket through a queue and a worker. Correlate IDs and timings while keeping raw ticket text out of logs. |
-| OPS-06 | Reliability targets and incident response | OPS-05 | Set a monthly freshness target. Compute the allowed bad events, draft an actionable alert and lead a timed incident update with a recovery check. |
-| OPS-07 | Recovery, backups and continuity | OPS-06, DAT-07 | Define acceptable data loss and downtime. Restore a fixture, replay the gap and compare counts and timestamps against both targets. |
-| OPS-08 | Kubernetes rollout and scaling | OPS-04, OPS-06 | Explain startup, liveness and readiness probes. Diagnose a rollout that restarts healthy slow pods, then specify a safe rollback and scaling signal. |
+| OPS-01 | [Linux processes and runtime diagnosis](lessons/OPS-01/README.md) | ENG-01, SYS-03 | Diagnose a local service with a wrong port, missing config and full mock disk. Separate startup errors from network symptoms. |
+| OPS-02 | [Containers and repeatable environments](lessons/OPS-02/README.md) | APP-01, OPS-01 | Package a local service with pinned dependencies, external config and a non-root process. Rebuild from scratch and test a real request. |
+| OPS-03 | [Cloud, private networks and infrastructure as code](lessons/OPS-03/README.md) | SYS-03, SEC-04 | Sketch public, private and on-premises placement. Mark permitted traffic, storage, identity and backup boundaries. Review a proposed infrastructure diff for unintended exposure. |
+| OPS-04 | [Delivery pipelines and rollback](lessons/OPS-04/README.md) | OPS-02, ENG-05 | Design build, test and smoke checks. Release behind a flag to one account, then roll back after a failed probe without breaking the database schema. |
+| OPS-05 | [Logs, metrics and distributed traces](lessons/OPS-05/README.md) | SYS-02, SEC-01 | Trace one slow ticket through a queue and a worker. Correlate IDs and timings while keeping raw ticket text out of logs. |
+| OPS-06 | [Reliability targets and incident response](lessons/OPS-06/README.md) | OPS-05 | Set a monthly freshness target. Compute the allowed bad events, draft an actionable alert and lead a timed incident update with a recovery check. |
+| OPS-07 | [Recovery, backups and continuity](lessons/OPS-07/README.md) | OPS-06, DAT-07 | Define acceptable data loss and downtime. Restore a fixture, replay the gap and compare counts and timestamps against both targets. |
+| OPS-08 | [Kubernetes rollout and scaling](lessons/OPS-08/README.md) | OPS-04, OPS-06 | Explain startup, liveness and readiness probes. Diagnose a rollout that restarts healthy slow pods, then specify a safe rollback and scaling signal. |
 
 ## AIM Models and prompts
 
@@ -187,12 +187,12 @@ For a focused list, run `python3 tools/roadmap.py path CAP-01` from the reposito
 
 | ID | Skill | Needs | Practice and pass check |
 | --- | --- | --- | --- |
-| FLD-01 | Prototypes and user testing | DSC-03 | Storyboard one task. Observe a peer attempting it without hints, record where they pause and adjust one step. |
-| FLD-02 | Pilot rollout and adoption | DSC-05, FLD-01, EVA-01 | Define an eligible cohort and a holdout. Create onboarding, opt-out and weekly adoption checks. Separate usage from time saved. |
-| FLD-03 | Escalation and expectation management | DSC-02, OPS-06 | Write a five-sentence outage update with impact, verified facts, unknowns, workaround and next update time. Deliver it in one minute. |
-| FLD-04 | Runbooks and technical handoff | OPS-06, FLD-01 | Give a peer only the runbook. Observe whether they can deploy, verify, troubleshoot and safely disable a feature. Correct missing steps. |
-| FLD-05 | Product feedback and reusable patterns | FLD-02 | Compare two customer requests. Extract a shared interface, preserve tenant configuration and send a redacted product proposal with evidence and maintenance cost. |
-| FLD-06 | Executive readout and expansion | FLD-02 | Present baseline, actual result, uncertainty, cost and next decision on one page. Explain when you would stop even with positive user feedback. |
+| FLD-01 | [Prototypes and user testing](lessons/FLD-01/README.md) | DSC-03 | Storyboard one task. Observe a peer attempting it without hints, record where they pause and adjust one step. |
+| FLD-02 | [Pilot rollout and adoption](lessons/FLD-02/README.md) | DSC-05, FLD-01, EVA-01 | Define an eligible cohort and a holdout. Create onboarding, opt-out and weekly adoption checks. Separate usage from time saved. |
+| FLD-03 | [Escalation and expectation management](lessons/FLD-03/README.md) | DSC-02, OPS-06 | Write a five-sentence outage update with impact, verified facts, unknowns, workaround and next update time. Deliver it in one minute. |
+| FLD-04 | [Runbooks and technical handoff](lessons/FLD-04/README.md) | OPS-06, FLD-01 | Give a peer only the runbook. Observe whether they can deploy, verify, troubleshoot and safely disable a feature. Correct missing steps. |
+| FLD-05 | [Product feedback and reusable patterns](lessons/FLD-05/README.md) | FLD-02 | Compare two customer requests. Extract a shared interface, preserve tenant configuration and send a redacted product proposal with evidence and maintenance cost. |
+| FLD-06 | [Executive readout and expansion](lessons/FLD-06/README.md) | FLD-02 | Present baseline, actual result, uncertainty, cost and next decision on one page. Explain when you would stop even with positive user feedback. |
 
 ## IVW Interview practice
 
