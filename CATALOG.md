@@ -2,9 +2,9 @@
 
 [Start here](README.md) · [Study plans](PLAN.md) · [Research notes](SOURCES.md) · [Write a lesson](CONTRIBUTING.md)
 
-**Linked skills have a complete lesson.** Plain titles are practice briefs for future lessons. Try each brief now with synthetic data and the readings above its table. “Needs” lists the skills to bring or learn first. If you can already pass those checks, skip ahead. Each ID stays with its topic when the curriculum changes.
+Open a linked skill for the full lesson. **Needs** lists earlier topics to review. If you can already pass their checks, skip ahead. Use the rightmost column to decide whether you can demonstrate the skill without notes.
 
-For a focused list, run `python3 tools/roadmap.py path CAP-01` from the repository root. It includes prerequisite briefs. A dependency describes knowledge, so an available lesson can have an unwritten prerequisite.
+For a focused list, run `python3 tools/roadmap.py path CAP-01` from the repository root. Replace `CAP-01` with your target ID. The command lists prerequisites in study order. [Study plans](PLAN.md) combine topics into sessions.
 
 - **Build the core** · [Discovery](#dsc-discovery-and-scope) · [Coding](#eng-software-engineering) · [Data](#dat-data-and-sql) · [Integrations](#int-integrations) · [Interfaces](#app-customer-applications)
 - **Ship and operate** · [Design](#sys-systems-design) · [Security](#sec-security-and-governance) · [Operations](#ops-deployment-and-operations)
@@ -215,6 +215,6 @@ For a focused list, run `python3 tools/roadmap.py path CAP-01` from the reposito
 
 | ID | Skill | Needs | Practice and pass check |
 | --- | --- | --- | --- |
-| CAP-01 | Support ticket integration | INT-03, EVA-01, DAT-06 | Ingest two accounts’ events, reconcile one lost reply and assess the routing pilot. Defend the decision with row counts, missed cases and a customer memo. |
-| CAP-02 | Permission-aware knowledge assistant | EVA-03, RET-05, AGT-04 | Return cited answers for two roles, abstain on missing information and demonstrate revocation. Show your baseline, quality results and tool boundaries. |
-| CAP-03 | Reliable remote-site telemetry | SPC-05, FLD-04 | Replay an offline site’s backlog into a reporting store. Provide an outage timeline, capacity math, recovery checks and a field operator’s runbook. |
+| CAP-01 | [Support ticket integration](lessons/CAP-01/README.md) | INT-03, EVA-01, DAT-06 | Ingest two accounts’ events, reconcile one lost reply and assess the routing pilot. Defend the decision with row counts, missed cases and a customer memo. |
+| CAP-02 | [Permission-aware knowledge assistant](lessons/CAP-02/README.md) | EVA-03, RET-05, AGT-04 | Return cited answers for two roles, abstain on missing information and demonstrate revocation. Show your baseline, quality results and tool boundaries. |
+| CAP-03 | [Reliable remote-site telemetry](lessons/CAP-03/README.md) | SPC-05, FLD-04 | Replay an offline site’s backlog into a reporting store. Provide an outage timeline, capacity math, recovery checks and a field operator’s runbook. |

@@ -21,21 +21,29 @@ Find at least two credible sources. Prefer specifications, official guides, publ
 
 ## 3. Start and finish a draft
 
-For example, the command below was used to illustrate drafting DSC-02. Replace that ID with a plain title’s ID. Existing lessons are protected against overwriting.
+When all lessons are available, first propose a new skill in the relevant section of `CATALOG.md`. Give it a unique ID and put it after all prerequisites. For example, to add a lesson on interviewing a second shift, insert this row below DSC-05.
 
-```sh
-python3 tools/roadmap.py new DSC-02
+```markdown
+| DSC-06 | Interview a second shift | DSC-03 | Compare two shifts and identify one assumption that fails overnight. |
 ```
 
-The command fills in the catalog details in `lessons/DSC-02/README.md`. It refuses to overwrite existing work. Resume an existing draft by opening that file. Replace every `TODO`. A full lesson includes a short introduction, a worked example, a text explanation of the diagram, an independent task, a checkable answer, an interview drill and a handoff.
+After adding the row, create a draft. Use the new ID throughout.
 
-For short standalone examples, place `<!-- run-example -->` on the line immediately before one fenced `python` block. Follow the block with a fenced `text` block containing its exact stdout. Include assertions for both success and a likely failure. Run it with `python3 tools/example.py DSC-02` using your lesson ID. Use standard input only for the script itself. Keep it deterministic, offline and independent of the current directory. Read code before running it. Temporary directories do not sandbox it.
+```sh
+python3 tools/roadmap.py new DSC-06
+```
+
+The command fills in the catalog details in `lessons/DSC-06/README.md`. It refuses to overwrite existing work. Resume an existing draft by opening that file. Replace every `TODO`. A full lesson includes a short introduction, a worked example, a text explanation of the diagram, an independent task, a checkable answer, an interview drill and a handoff.
+
+For short standalone examples, place `<!-- run-example -->` on the line immediately before one fenced `python` block. Follow the block with a fenced `text` block containing its exact stdout. Include assertions for both success and a likely failure. Use standard input only for the script itself. Keep it deterministic, offline and independent of the current directory. Read code before running it. Temporary directories do not sandbox it.
 
 For larger coding projects, include runnable code, a tiny synthetic fixture if needed and local `test_*.py` files using `unittest`. Cover success, invalid input and the customer’s most costly failure. Keep practice answers separate from the starter. Show commands from the repository root, exact expected output and common fixes. Prefer offline examples. State costs and supply a simulation if discussing a paid integration.
 
-Change only the relevant skill cell to a link using the existing title, for example `[Stakeholders and decision rights](lessons/DSC-02/README.md)`. Keep four columns, an em dash (`—`) for no prerequisites and comma-separated prerequisite IDs that occur earlier. Avoid literal pipe characters within table cells. Add substantive new references to [SOURCES.md](SOURCES.md).
+Change only the relevant skill cell to a link using the existing title, for example `[Interview a second shift](lessons/DSC-06/README.md)`. Keep four columns, an em dash (`—`) for no prerequisites and comma-separated prerequisite IDs that occur earlier. Avoid literal pipe characters within table cells. Add substantive new references to [SOURCES.md](SOURCES.md).
 
 ## 4. Test, review and publish
+
+After linking the draft on your branch, run its example with `python3 tools/example.py DSC-06` using the new ID. Then run the full checks.
 
 ```sh
 python3 tools/check.py
@@ -62,7 +70,7 @@ Capture the decision with the change using the note below. Fix any failures, rer
 Copy this prompt and replace the topic ID. A reviewer can use the same prompt with the final instruction changed to “Review only.”
 
 ```text
-Prepare one FDE lesson for DSC-02. Read CONTRIBUTING.md, its CATALOG.md row,
+Prepare one FDE lesson for DSC-06. Read CONTRIBUTING.md, its CATALOG.md row,
 prerequisites and any existing draft first. Open two reliable sources and
 summarize what they establish. Use an original customer case. Follow the
 template and include a hands-on task, a way to fail, a worked answer and

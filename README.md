@@ -29,7 +29,7 @@ Look for three callback rows, one stored ticket after two deliveries, and `NO SH
 
 ## Run a worked example
 
-Most lessons have an inline Python example. Read its code, predict the output, then run it by ID from the repository root. For example, try the approval check and the workflow timeline.
+The 92 lessons beyond the starter set each include a runnable Python example. Read its code, predict the output, then run it by ID from the repository root. For example, try the approval check and the workflow timeline.
 
 ```sh
 python3 tools/example.py DSC-02
@@ -37,11 +37,11 @@ python3 tools/example.py DSC-03
 python3 tools/example.py ENG-01
 ```
 
-The runner checks the printed result and executes the assertions in a temporary directory. It runs trusted lesson code with your permissions. ENG-01 also needs Git 2.28+. To experiment, copy the Python block into a scratch file, change one input and rerun it with Python. The four introductory lessons above have their own instructions.
+The runner checks the printed result and executes the assertions in a temporary directory. It runs trusted lesson code with your permissions. ENG-01 also needs Git 2.28+. To experiment, copy the Python block into a scratch file, change one input and rerun it with Python. The four introductory lessons above have their own instructions. [APP-02](lessons/APP-02/README.md) adds a keyboard exercise in a browser. [OPS-02](lessons/OPS-02/README.md) includes an optional Docker build. AI exercises use simulated outputs or local algorithms so they work without a paid provider.
 
 ## Choose what to study next
 
-The [catalog](CATALOG.md) contains **96 topics in 16 sections**. **93 lessons are ready.** The remaining 3 topics have practice briefs and prerequisites.
+The [catalog](CATALOG.md) has **96 lessons across 16 sections**, including eight timed interview exercises and three portfolio projects.
 
 | Your goal | Start here |
 | --- | --- |
@@ -56,13 +56,23 @@ python3 tools/roadmap.py path CAP-01
 
 Replace `CAP-01` with any topic ID. Try `IVW-05` for an applied AI interview or `OPS-08` for Kubernetes rollout and scaling. Skip a prerequisite when you can demonstrate its pass check.
 
-## Help build the next lesson
+## Build a portfolio
 
-Follow the [writing and review guide](CONTRIBUTING.md). Choose a brief, verify sources, build the exercise, have someone else try it and publish the reviewed change. The catalog doubles as the backlog.
+Pick a project, then work backward from its acceptance checks. Each project includes a reference implementation. Try writing your own before you compare results.
+
+| Project | What to demonstrate |
+| --- | --- |
+| [Support ticket integration](lessons/CAP-01/README.md) | Lose a receipt, replay the feed and defend a decision about urgent paging. |
+| [Permission-aware assistant](lessons/CAP-02/README.md) | Compare two search methods and show what changes when someone loses access. |
+| [Remote telemetry](lessons/CAP-03/README.md) | Recover 1,800 delayed readings without duplicates and verify the live feed. |
+
+## Extend the guide
+
+Follow the [writing and review guide](CONTRIBUTING.md). Propose a new topic or improve an existing lesson. Verify sources, build the exercise and have another person test it before publication.
 
 ```sh
 python3 tools/roadmap.py next
 python3 tools/check.py
 ```
 
-The first command suggests topics ready to write. The second validates the catalog, checks local file links and runs the offline test suites. See [research notes](SOURCES.md) for the original roadmaps, role data, public hiring exercises and technical references.
+The first command reports whether there are any unlinked topics ready to write. The second validates the catalog, checks local file links and runs the offline test suites. See [research notes](SOURCES.md) for the original roadmaps, role data, public hiring exercises and technical references.

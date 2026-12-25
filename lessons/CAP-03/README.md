@@ -1,0 +1,115 @@
+# CAP-03 · Reliable remote-site telemetry
+
+[Home](../../README.md) · [Catalog](../../CATALOG.md) · **120 minutes** · Builds on [SPC-05](../SPC-05/README.md), [FLD-04](../FLD-04/README.md)
+
+## Scenario
+
+A fleet operator monitors two depots. Each sends one temperature reading per second. At time zero, East loses connectivity for 30 minutes. West stays online. Dispatch must know when East is stale and when to trust it again.
+
+Build a replayable simulation. Give another person a field runbook they can use to distinguish empty, delayed and recovered data. The goal is **no missing or duplicated readings** at the end and a visible stale status during the outage.
+
+```mermaid
+flowchart TD
+    A[Timestamp each reading at its source] --> B[Append to local queue]
+    B --> C{Link available?}
+    C -->|No| D[Retain readings and flag staleness]
+    C -->|Yes| E[Send oldest first and retry on lost receipt]
+    E --> F[Store by site plus sequence]
+    F --> G[Verify latest capture time and gaps]
+```
+
+### Set the contract
+
+1. **15 minutes.** Draw the link failure and choose a freshness threshold. Assume synchronized clocks and one reading at every integer second starting at 1. At 1,000 bytes per event, East needs at least 1,800,000 bytes during the outage, plus storage overhead and headroom. A twofold allowance gives 3.6 MB of payload space.
+2. **40 minutes.** Hold East’s events through second 1,800. West remains current. From second 1,801 send up to four distinct East readings per second, oldest first. Inject one repeated receipt attempt as extra test traffic outside that capacity budget.
+3. **25 minutes.** Store by site and sequence. Compare expected keys against received keys, including both accounts at the same sequence. Measure age against capture time, not receipt time.
+4. **20 minutes.** Challenge the system by delaying, dropping or duplicating a reading. Give your partner only the runbook below and note which recovery step they find unclear.
+
+The example uses memory so every run starts clean. It deliberately omits crash persistence. For a deployment, test a disk-backed outbox and a restart before trusting the queue.
+
+Run the example from the guide root with `python3 tools/example.py CAP-03`.
+
+<!-- run-example -->
+```python
+from collections import deque
+
+pending, received = deque(), {}
+latest = {"East": None, "West": None}
+duplicates = 0
+
+def deliver(site, seq, value):
+    global duplicates
+    key = site, seq
+    if key in received:
+        if received[key] != value:
+            raise ValueError("conflicting duplicate")
+        duplicates += 1
+        return
+    received[key] = value
+    latest[site] = max(latest[site] or 0, seq)
+
+def state(now):
+    last = latest["East"]
+    if last is None or now - last > 90:
+        return "stale"
+    if pending or any(("East", n) not in received for n in range(1, now + 1)):
+        return "catching up"
+    return "current"
+
+for second in range(1, 2401):
+    deliver("West", second, 8)
+    pending.append((second, 6))
+    if second > 1800:
+        for _ in range(min(4, len(pending))):
+            seq, temperature = pending.popleft()
+            deliver("East", seq, temperature)
+            if seq == 1:
+                deliver("East", seq, temperature)
+    if second in {1800, 1801, 2370, 2400}:
+        print(second, len(pending), state(second))
+    assert latest["West"] == second
+
+expected = {(site, n) for site in latest for n in range(1, 2401)}
+assert set(received) == expected and duplicates == 1 and not pending
+assert state(2400) == "current"
+print(len(received), "stored", duplicates, "duplicate")
+```
+
+```text
+1800 1800 stale
+1801 1797 stale
+2370 90 catching up
+2400 0 current
+4800 stored 1 duplicate
+```
+
+## Practice
+
+**Final 20 minutes.** Deliver the simulation, a four-row incident timeline, capacity calculation and a runbook. Try this runbook with a peer.
+
+1. Confirm that West is current and check East’s last capture, disk and queued count. If stale, notify dispatch and request a manual reading. Avoid clearing the queue.
+2. After reconnect, inspect two successive counts. If the backlog fails to shrink, escalate with arrival and delivery rates.
+3. Before announcing recovery, compare distinct IDs with the expected sequence, verify the newest capture and confirm one new reading with the site.
+
+After the original checks, remove East’s reading 12 from the store. Recheck the last status. Then send a different value for East 1 and record the error.
+
+<details>
+<summary>Check your work</summary>
+
+The net drain is three readings per second, so 1,800 queued readings take 600 seconds to clear. At second 2,370 the newest reading is only 90 seconds old, yet 90 records are pending. A green freshness signal alone would be premature.
+
+Try `del received["East", 12]` and `assert state(2400) == "catching up"`. The newest timestamp stays unchanged. Calling `deliver("East", 1, 99)` raises a conflict. Preserve the original and request a reconciliation from East. The list of all expected keys is a small-lab check. For long-lived sites, track contiguous sequence progress and gaps by device generation.
+
+</details>
+
+## Interview
+
+Use five minutes to present the outage. Score two points each for storage math, correct live-site behavior, duplicate protection, gap detection and a successful operator drill. Require eight points and no false recovery. Explain how you would test power loss during replay.
+
+**Handoff.** Ask the site operator to retain unsent readings until durable acknowledgments arrive. Dispatch owns the decision to resume automated monitoring after the gap and fresh reading checks pass.
+
+## Sources
+
+- [RabbitMQ reliability guide](https://github.com/rabbitmq/rabbitmq-website/blob/main/docs/reliability.md) describes retries and duplicate deliveries.
+- [Spartan Maritime public field exercise](https://github.com/spartan-maritime-hiring/forward-deployed-engineer-assessment/blob/df7d1618377f522917ad2df85b5c209c5a933cf3/README.md) illustrates offline recovery and acceptance evidence. The fictional depot exercise uses its own conditions.
+- [Prometheus alerting rules](https://github.com/prometheus/prometheus/blob/main/docs/configuration/alerting_rules.md) describe the fields for an actionable operator alert.

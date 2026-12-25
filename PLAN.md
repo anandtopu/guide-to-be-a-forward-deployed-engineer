@@ -15,23 +15,23 @@ A retailer wants faster help for stores. The help desk retries requests, differe
 | 45 min | [INT-03 · Handle a lost reply](lessons/INT-03/README.md) | A retry function that passes the four practice checks. |
 | 25 min | [EVA-01 · Evaluate routing](lessons/EVA-01/README.md) | A decision with counts of urgent misses and false alarms. |
 
-The estimates total **two hours** if you already know basic Python and SQL. New to code? Start with the two paper exercises and the table in EVA-01. Use ENG-01, ENG-02, DAT-02 and DAT-03 in the [catalog](CATALOG.md) to build up to INT-03. You can use the linked references and practice briefs while full lessons are being written.
+The estimates total **two hours** if you already know basic Python and SQL. New to code? Start with the two paper exercises and the table in [EVA-01](lessons/EVA-01/README.md). Use [ENG-01](lessons/ENG-01/README.md), [ENG-02](lessons/ENG-02/README.md), [DAT-02](lessons/DAT-02/README.md) and [DAT-03](lessons/DAT-03/README.md) in the [catalog](CATALOG.md) to build up to [INT-03](lessons/INT-03/README.md).
 
 ## Ten sessions before an interview
 
-Budget about an hour per session. This is a rehearsal schedule for someone who can already build a small program. Use the IDs to find exercises in the [catalog](CATALOG.md). If you stall on a prerequisite, use the longer path below.
+Budget about an hour per session. This is a rehearsal schedule for someone who can already build a small program. Follow the linked IDs below for instructions and worked answers. If you stall on a prerequisite, use the longer path below.
 
 | Session | Rehearse | Evidence to save |
 | --- | --- | --- |
-| 1 | Read the job and do DSC-01 and IVW-01 aloud. | A map of who does what, a baseline and three questions you still have. |
-| 2 | Extend DAT-01 with an empty account and tied assignment timestamps. Apply DAT-02 and DAT-04, breaking ties by step. | SQL that preserves empty accounts and returns one latest owner per ticket. |
-| 3 | Build the INT-02 fake client and attempt IVW-02 under time pressure. | A trace of pages fetched and tests for rate limits and duplicates. |
-| 4 | Do INT-03. Then remove the account from a scratch copy’s uniqueness rule and diagnose the failing test. | The reproduction, smallest correction and an explanation of why retries are safe. |
-| 5 | Try IVW-04. Add SYS-01 capacity math, SEC-03 permissions and OPS-05 tracing. | A labeled system diagram and a new constraint that changes one decision. |
-| 6 | Score EVA-01. Explain the decision once to an operator and once to an engineer. | A two-minute recording or transcript using counts from the sample. |
+| 1 | Read the job and do [DSC-01](lessons/DSC-01/README.md) and [IVW-01](lessons/IVW-01/README.md) aloud. | A map of who does what, a baseline and three questions you still have. |
+| 2 | Extend [DAT-01](lessons/DAT-01/README.md) with an empty account and tied assignment timestamps. Apply [DAT-02](lessons/DAT-02/README.md) and [DAT-04](lessons/DAT-04/README.md), breaking ties by step. | SQL that preserves empty accounts and returns one latest owner per ticket. |
+| 3 | Build the [INT-02](lessons/INT-02/README.md) fake client and attempt [IVW-02](lessons/IVW-02/README.md) under time pressure. | A trace of pages fetched and tests for rate limits and duplicates. |
+| 4 | Do [INT-03](lessons/INT-03/README.md). Then remove the account from a scratch copy’s uniqueness rule and diagnose the failing test. | The reproduction, smallest correction and an explanation of why retries are safe. |
+| 5 | Try [IVW-04](lessons/IVW-04/README.md). Add [SYS-01](lessons/SYS-01/README.md) capacity math, [SEC-03](lessons/SEC-03/README.md) permissions and [OPS-05](lessons/OPS-05/README.md) tracing. | A labeled system diagram and a new constraint that changes one decision. |
+| 6 | Score [EVA-01](lessons/EVA-01/README.md). Explain the decision once to an operator and once to an engineer. | A two-minute recording or transcript using counts from the sample. |
 | 7 | Pick a drill from the role table below. | One failure you intentionally tested and how you detected it. |
-| 8 | Do a one-hour version of IVW-06. Deliver a narrow feature and write down omissions. | A runnable submission with a client note and explicit assumptions. |
-| 9 | Rehearse IVW-07 and IVW-08. Ask a peer to challenge your proposed rollout. | Four truthful story outlines and one five-minute walkthrough. |
+| 8 | Do a one-hour version of [IVW-06](lessons/IVW-06/README.md). Deliver a narrow feature and write down omissions. | A runnable submission with a client note and explicit assumptions. |
+| 9 | Rehearse [IVW-07](lessons/IVW-07/README.md) and [IVW-08](lessons/IVW-08/README.md). Ask a peer to challenge your proposed rollout. | Four truthful story outlines and one five-minute walkthrough. |
 | 10 | Run the [mock interview](#mock-interview) without notes. | A score, one correction and a scheduled retry of the weakest skill. |
 
 For session 4, update the matching SQL conflict target in your scratch copy as well. Otherwise the conflict target would no longer match the table’s uniqueness rule. Keep the lookup scoped to the account and explain why the second write can no longer create a distinct ticket.
@@ -42,24 +42,24 @@ Allow four to six hours a week for a first pass. These are suggested milestones.
 
 | Week | Work | Move on when |
 | --- | --- | --- |
-| 1. Understand | Shadow an operator in a role-play. Write a scoped agreement using DSC-01 through DSC-05. Set up a scratch project with ENG-01. | A peer can repeat the outcome, access constraints and stop rule in their own words. |
-| 2. Model | Use ENG-02, ENG-05 and DAT-01 through DAT-03 to build a small store with fixtures. | You can reject a malformed row, retain history and recover from a failed transaction. |
-| 3. Connect | Use INT-01 through INT-04 and DAT-06. Define a contract before implementing it. | Losing a reply and restarting a process both preserve the intended result. |
-| 4. Protect | Sketch SYS-01 and SYS-02. Apply SEC-01 through SEC-03 and OPS-05. | You can demonstrate separate accounts, measure a slow request and explain where sensitive data goes. |
+| 1. Understand | Shadow an operator in a role-play. Write a scoped agreement using [DSC-01](lessons/DSC-01/README.md) through [DSC-05](lessons/DSC-05/README.md). Set up a scratch project with [ENG-01](lessons/ENG-01/README.md). | A peer can repeat the outcome, access constraints and stop rule in their own words. |
+| 2. Model | Use [ENG-02](lessons/ENG-02/README.md), [ENG-05](lessons/ENG-05/README.md) and [DAT-01](lessons/DAT-01/README.md) through [DAT-03](lessons/DAT-03/README.md) to build a small store with fixtures. | You can reject a malformed row, retain history and recover from a failed transaction. |
+| 3. Connect | Use [INT-01](lessons/INT-01/README.md) through [INT-04](lessons/INT-04/README.md) and [DAT-06](lessons/DAT-06/README.md). Define a contract before implementing it. | Losing a reply and restarting a process both preserve the intended result. |
+| 4. Protect | Sketch [SYS-01](lessons/SYS-01/README.md) and [SYS-02](lessons/SYS-02/README.md). Apply [SEC-01](lessons/SEC-01/README.md) through [SEC-03](lessons/SEC-03/README.md) and [OPS-05](lessons/OPS-05/README.md). | You can demonstrate separate accounts, measure a slow request and explain where sensitive data goes. |
 | 5. Specialize | Choose one row below. Start with a tiny version and extend it only after it works. | A second person can reproduce the most important failure and the recovery or safe refusal. |
-| 6. Deliver | Use EVA-01 and FLD-01 through FLD-06 as prompts. Package the demo, test instructions, evidence and operator handoff. | The operator can disable the feature. You can defend the rollout decision and name the reusable product change. |
+| 6. Deliver | Use [EVA-01](lessons/EVA-01/README.md) and [FLD-01](lessons/FLD-01/README.md) through [FLD-06](lessons/FLD-06/README.md) as prompts. Package the demo, test instructions, evidence and operator handoff. | The operator can disable the feature. You can defend the rollout decision and name the reusable product change. |
 
 ### Choose a role
 
 | Signals in the listing | Focus drill for one session | Longer project |
 | --- | --- | --- |
-| SQL, enterprise APIs, ERP, data onboarding | Reconcile a missing record and a conflicting edit in INT-05. | CAP-01 with a nightly feed and a reconciliation report. |
-| Full-stack development, workflow tools, rapid prototypes | Sketch the APP-02 queue in all four states and test with a peer. | CAP-01 with an accessible operator screen and stale-write protection. |
-| LLMs, retrieval, tools, agent reliability | Design IVW-05. Show an unauthorized query, a missing answer and a failed tool call. | CAP-02 with evaluation, permissions and approval tests. |
-| Cloud, Kubernetes, reliability, disconnected sites | Diagnose a stale dashboard with healthy processes using OPS-06. | CAP-03 with an offline buffer and a recovery drill. |
-| Inference, GPU capacity, throughput | Use SPC-01 to estimate memory and identify which measurement would invalidate the estimate. | Adapt CAP-03 to report queue delay, first-token latency and throughput for a simulated inference service. |
+| SQL, enterprise APIs, ERP, data onboarding | Reconcile a missing record and a conflicting edit in [INT-05](lessons/INT-05/README.md). | [CAP-01](lessons/CAP-01/README.md) with a nightly feed and a reconciliation report. |
+| Full-stack development, workflow tools, rapid prototypes | Sketch the [APP-02](lessons/APP-02/README.md) queue in all four states and test with a peer. | [CAP-01](lessons/CAP-01/README.md) with an accessible operator screen and stale-write protection. |
+| LLMs, retrieval, tools, agent reliability | Design [IVW-05](lessons/IVW-05/README.md). Show an unauthorized query, a missing answer and a failed tool call. | [CAP-02](lessons/CAP-02/README.md) with evaluation, permissions and approval tests. |
+| Cloud, Kubernetes, reliability, disconnected sites | Diagnose a stale dashboard with healthy processes using [OPS-06](lessons/OPS-06/README.md). | [CAP-03](lessons/CAP-03/README.md) with an offline buffer and a recovery drill. |
+| Inference, GPU capacity, throughput | Use [SPC-01](lessons/SPC-01/README.md) to estimate memory and identify which measurement would invalidate the estimate. | Adapt [CAP-03](lessons/CAP-03/README.md) to report queue delay, first-token latency and throughput for a simulated inference service. |
 
-For a complete prerequisite list, run one command from the repository root. An available lesson has a guide. A planned topic has a practice brief.
+For a complete prerequisite list, run one command from the repository root. Follow each ID in the [catalog](CATALOG.md) to open the full lesson.
 
 ```sh
 python3 tools/roadmap.py path CAP-01
@@ -120,13 +120,19 @@ Use fictional inputs. A reviewer should need one command or one short sequence t
 
 ### CAP-01 · Support integration
 
+[Open the complete CAP-01 project](lessons/CAP-01/README.md)
+
 Import the mock interview events, a missing ID and a conflicting redelivery. Keep a rejection report. Show that a retry after a lost reply leaves two valid incidents and that a conflicting subject leaves the original unchanged. Run the separate [routing evaluation](lessons/EVA-01/README.md) and explain why correct ingestion alone cannot justify automated paging.
 
 ### CAP-02 · Knowledge assistant
 
+[Open the complete CAP-02 project](lessons/CAP-02/README.md)
+
 Write six short policies split between two accounts. Give a staff member and a manager different access. Prepare eight questions with expected sources, including a restricted page, a missing answer and a changed policy. Compare keyword search to a second retrieval method. Report correct sources, unsupported answers and unauthorized results. Hold the release on any unauthorized result. A deterministic answer stub is enough to test access logic. Explain what still needs a model evaluation.
 
 ### CAP-03 · Remote telemetry
+
+[Open the complete CAP-03 project](lessons/CAP-03/README.md)
 
 Simulate two sites producing one event per second each. Disconnect one for 30 minutes. At 1 KB per event, predict a 1,800-event buffer of about 1.8 MB before overhead at that site. Reconnect, inject one duplicate and compare unique counts. Verify an alert when data grows stale and a recovery signal when it catches up. Have another person follow your runbook.
 
@@ -136,4 +142,4 @@ Hand over a one-page problem statement, a diagram, a reproducible demo, test evi
 
 | Date | Topic | What I demonstrated | What broke | Next attempt |
 | --- | --- | --- | --- | --- |
-| Example | INT-03 | Two deliveries, one stored ticket | My sender retried a validation error | Test the exception type before waiting |
+| Example | [INT-03](lessons/INT-03/README.md) | Two deliveries, one stored ticket | My sender retried a validation error | Test the exception type before waiting |
