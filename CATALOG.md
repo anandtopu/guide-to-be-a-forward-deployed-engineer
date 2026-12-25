@@ -45,13 +45,13 @@ For a focused list, run `python3 tools/roadmap.py path CAP-01` from the reposito
 | ID | Skill | Needs | Practice and pass check |
 | --- | --- | --- | --- |
 | DAT-01 | [Relational models and business objects](lessons/DAT-01/README.md) | — | Draw accounts, tickets and assignment events. Define keys, relationships and actions so two accounts can both own ticket 42. |
-| DAT-02 | SQL joins, aggregation and nulls | DAT-01 | Count open tickets per account including an empty account. Add a second assignment and verify it cannot inflate the ticket count. |
-| DAT-03 | Transactions, constraints and isolation | DAT-02 | Write an assignment and audit entry together. Force the second insert to fail and show neither change persists. Test two writers. |
-| DAT-04 | Windows, time series and cohorts | DAT-02 | Find the first owner per ticket with a window function. Break timestamp ties deterministically and keep unassigned tickets visible. |
-| DAT-05 | Indexes and query plans | DAT-02 | Capture a query plan before and after a composite index on a large fixture. Explain read savings and extra write cost. |
-| DAT-06 | Data quality and schema evolution | DAT-02, ENG-02 | Profile a vendor feed for duplicates, missing fields, units and time zones. Quarantine ambiguous rows and reconcile totals. |
-| DAT-07 | Pipelines, backfills and change capture | DAT-06, DAT-03 | Load two batches with a late edit and a deletion. Replay the second batch and compare final rows with a clean rebuild. |
-| DAT-08 | Warehouses, lineage and operational analytics | DAT-04, DAT-07 | Trace a dashboard number to raw events through a fact table. Identify which partitions to recompute after a source correction. |
+| DAT-02 | [SQL joins, aggregation and nulls](lessons/DAT-02/README.md) | DAT-01 | Count open tickets per account including an empty account. Add a second assignment and verify it cannot inflate the ticket count. |
+| DAT-03 | [Transactions, constraints and isolation](lessons/DAT-03/README.md) | DAT-02 | Write an assignment and audit entry together. Force the second insert to fail and show neither change persists. Test two writers. |
+| DAT-04 | [Windows, time series and cohorts](lessons/DAT-04/README.md) | DAT-02 | Find the first owner per ticket with a window function. Break timestamp ties deterministically and keep unassigned tickets visible. |
+| DAT-05 | [Indexes and query plans](lessons/DAT-05/README.md) | DAT-02 | Capture a query plan before and after a composite index on a large fixture. Explain read savings and extra write cost. |
+| DAT-06 | [Data quality and schema evolution](lessons/DAT-06/README.md) | DAT-02, ENG-02 | Profile a vendor feed for duplicates, missing fields, units and time zones. Quarantine ambiguous rows and reconcile totals. |
+| DAT-07 | [Pipelines, backfills and change capture](lessons/DAT-07/README.md) | DAT-06, DAT-03 | Load two batches with a late edit and a deletion. Replay the second batch and compare final rows with a clean rebuild. |
+| DAT-08 | [Warehouses, lineage and operational analytics](lessons/DAT-08/README.md) | DAT-04, DAT-07 | Trace a dashboard number to raw events through a fact table. Identify which partitions to recompute after a source correction. |
 
 ## INT Integrations
 

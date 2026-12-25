@@ -17,7 +17,7 @@ Start on paper. Then use three small offline programs to check your work. Each l
 | 45 min | [3 · Retry an import](lessons/INT-03/README.md) | A write succeeded but the reply disappeared. Can you retry safely? |
 | 25 min | [4 · Evaluate routing](lessons/EVA-01/README.md) | Would you ship a more accurate router that misses an outage? |
 
-The examples use synthetic support tickets. Run them from the repository root with **Python 3.10+** and its built-in SQLite module (SQLite 3.24+). No package installation, API keys or cloud accounts are needed. On Windows, use `py -3` in place of `python3`.
+The examples use synthetic support tickets. Run them from the repository root with **Python 3.10+** and its built-in SQLite module (SQLite 3.25+). No package installation, API keys or cloud accounts are needed. On Windows, use `py -3` in place of `python3`.
 
 ```sh
 python3 lessons/DAT-01/tickets.py
@@ -41,7 +41,7 @@ The runner checks the printed result and executes the assertions in a temporary 
 
 ## Choose what to study next
 
-The [catalog](CATALOG.md) contains **96 topics in 16 sections**. **16 lessons are ready.** The remaining 80 topics have practice briefs and prerequisites.
+The [catalog](CATALOG.md) contains **96 topics in 16 sections**. **23 lessons are ready.** The remaining 73 topics have practice briefs and prerequisites.
 
 | Your goal | Start here |
 | --- | --- |

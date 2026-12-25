@@ -2,7 +2,7 @@
 
 [Catalog](CATALOG.md) · [Research index](SOURCES.md) · [Lesson template](templates/lesson.md)
 
-One contribution should let a learner **do one new thing** and explain why it matters to a customer. Work from the repository root with Python 3.10+ and SQLite 3.24+. Use separate sessions for research, writing and independent review when needed.
+One contribution should let a learner **do one new thing** and explain why it matters to a customer. Work from the repository root with Python 3.10+ and SQLite 3.25+. Use separate sessions for research, writing and independent review when needed.
 
 ## 1. Choose a topic
 
