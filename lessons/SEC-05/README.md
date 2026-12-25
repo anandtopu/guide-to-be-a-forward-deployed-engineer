@@ -1,6 +1,6 @@
 # SEC-05 · Privacy review and auditability
 
-[Home](../../README.md) / [Security and governance](../../topics/SEC.md) / Lesson 5 of 5
+[Home](../../README.md) / [Security and governance](../../topics/SEC.md) / Lesson 5 of 8
 
 **30 minutes** · Intermediate · Python 3.10+ · Builds on [SEC-01](../SEC-01/README.md), [DAT-06](../DAT-06/README.md)
 
@@ -141,21 +141,21 @@ The first projection contains three approved fields. The second returns `None`. 
    - C. An unfiltered copy of the customer’s note
 
 2. A former customer is absent from the restored database, but an export for that account is queued. What should recovery staff do before restarting delivery?
-   - A. Hold the task and verify that no new copy can be delivered
-   - B. Restart delivery because database checks passed
+   - A. Restart delivery because database checks passed
+   - B. Hold the task and verify that no new copy can be delivered
    - C. Allow one delivery and mark it expired
 
 3. An earlier backup is restored. What preserves an approved deletion?
-   - A. Reapplying recorded deletions before restored data becomes available
-   - B. Marking the backup as previously approved
-   - C. Deleting only the support ticket that requested removal
+   - A. Marking the backup as previously approved
+   - B. Deleting only the support ticket that requested removal
+   - C. Reapplying recorded deletions before restored data becomes available
 
 <details>
 <summary>Answers and explanations</summary>
 
 1. **A** — An internal reference can support accountability while limiting unrelated information.
-2. **A** — Queued work can recreate deleted data outside the recovered store. Inspect and resolve that side effect before resuming.
-3. **A** — A restored copy could bring back information removed from the live system.
+2. **B** — Queued work can recreate deleted data outside the recovered store. Inspect and resolve that side effect before resuming.
+3. **C** — A restored copy could bring back information removed from the live system.
 
 </details>
 
@@ -173,4 +173,4 @@ In two minutes, score one point each for field minimization, destination approva
 
 ---
 
-[← Service permissions and secret rotation](../SEC-04/README.md) · [Security and governance](../../topics/SEC.md) · [Choose another topic →](../../README.md#learn-by-topic)
+[← Service permissions and secret rotation](../SEC-04/README.md) · [Security and governance](../../topics/SEC.md) · [Threat modeling a customer deployment →](../SEC-06/README.md)

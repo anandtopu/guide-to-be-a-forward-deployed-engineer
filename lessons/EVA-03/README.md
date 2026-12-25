@@ -1,6 +1,6 @@
 # EVA-03 · Retrieval and answer evaluation
 
-[Home](../../README.md) / [Evaluation and experiments](../../topics/EVA.md) / Lesson 3 of 5
+[Home](../../README.md) / [Evaluation and experiments](../../topics/EVA.md) / Lesson 3 of 7
 
 **35 minutes** · Intermediate · Builds on [EVA-02](../EVA-02/README.md), [RET-04](../RET-04/README.md)
 

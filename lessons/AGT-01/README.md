@@ -1,6 +1,6 @@
 # AGT-01 · Workflows and model decisions
 
-[Home](../../README.md) / [Tools and agents](../../topics/AGT.md) / Lesson 1 of 6
+[Home](../../README.md) / [Tools and agents](../../topics/AGT.md) / Lesson 1 of 8
 
 **25 minutes** · Intermediate · Builds on [AIM-04](../AIM-04/README.md), [SYS-02](../SYS-02/README.md)
 

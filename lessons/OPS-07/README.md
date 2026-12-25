@@ -1,6 +1,6 @@
 # OPS-07 · Recovery, backups and continuity
 
-[Home](../../README.md) / [Deployment and operations](../../topics/OPS.md) / Lesson 7 of 8
+[Home](../../README.md) / [Deployment and operations](../../topics/OPS.md) / Lesson 7 of 10
 
 **35 minutes** · Field exercise · Python 3.10+ for the example · Builds on [OPS-06](../OPS-06/README.md), [DAT-07](../DAT-07/README.md)
 

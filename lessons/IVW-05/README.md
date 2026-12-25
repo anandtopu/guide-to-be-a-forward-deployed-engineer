@@ -1,6 +1,6 @@
 # IVW-05 · Applied AI design
 
-[Home](../../README.md) / [Interview practice](../../topics/IVW.md) / Lesson 5 of 8
+[Home](../../README.md) / [Interview practice](../../topics/IVW.md) / Lesson 5 of 9
 
 **35 minutes** · Timed interview · Python 3.10+ for the example · Builds on [RET-04](../RET-04/README.md), [EVA-01](../EVA-01/README.md), [AGT-02](../AGT-02/README.md)
 

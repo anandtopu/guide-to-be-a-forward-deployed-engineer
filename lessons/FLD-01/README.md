@@ -1,6 +1,6 @@
 # FLD-01 · Prototypes and user testing
 
-[Home](../../README.md) / [Customer delivery](../../topics/FLD.md) / Lesson 1 of 6
+[Home](../../README.md) / [Customer delivery](../../topics/FLD.md) / Lesson 1 of 8
 
 **25 minutes** · Field exercise · Python 3.10+ for the example · Builds on [DSC-03](../DSC-03/README.md)
 

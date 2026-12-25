@@ -1,6 +1,6 @@
 # OPS-08 · Kubernetes rollout and scaling
 
-[Home](../../README.md) / [Deployment and operations](../../topics/OPS.md) / Lesson 8 of 8
+[Home](../../README.md) / [Deployment and operations](../../topics/OPS.md) / Lesson 8 of 10
 
 **35 minutes** · Field exercise · Python 3.10+ for the example · Builds on [OPS-04](../OPS-04/README.md), [OPS-06](../OPS-06/README.md)
 
@@ -156,4 +156,4 @@ In 90 seconds, distinguish three probes and propose a scaling signal. Give one p
 
 ---
 
-[← Recovery, backups and continuity](../OPS-07/README.md) · [Deployment and operations](../../topics/OPS.md) · [Choose another topic →](../../README.md#learn-by-topic)
+[← Recovery, backups and continuity](../OPS-07/README.md) · [Deployment and operations](../../topics/OPS.md) · [Canary releases and automated aborts →](../OPS-09/README.md)

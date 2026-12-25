@@ -1,6 +1,7 @@
 """Run a lesson's worked example and check its printed result."""
 
 import argparse
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 import re
 import subprocess
@@ -32,7 +33,7 @@ def verify(body):
     with TemporaryDirectory() as cwd:
         result = subprocess.run(
             [sys.executable, "-I", "-B", "-X", "utf8", "-"],
-            input=code, encoding="utf-8", capture_output=True, cwd=cwd, timeout=30,
+            input=code, encoding="utf-8", capture_output=True, cwd=cwd, timeout=90,
         )
     if result.returncode:
         raise ValueError(result.stderr or f"Example exited with {result.returncode}")
@@ -50,7 +51,7 @@ def main():
     topics = catalog(ROOT)
     if args.topic and args.topic not in topics:
         parser.error(f"Unknown topic {args.topic}")
-    count = 0
+    bodies = {}
     for topic in topics.values():
         if args.topic and topic.id != args.topic:
             continue
@@ -61,17 +62,22 @@ def main():
         body = (ROOT / topic.file).read_text(encoding="utf-8")
         if MARKER not in body:
             if args.topic:
-                parser.error(f"Follow the standalone instructions in {topic.file}")
+                parser.error(f"Follow the standalone instructions in {topic.file.as_posix()}")
             continue
-        try:
-            result = verify(body)
-        except (ValueError, subprocess.TimeoutExpired) as exc:
-            sys.exit(f"{topic.id} failed\n{exc}")
-        if args.topic:
-            print(result, end="")
-        count += 1
+        bodies[topic.id] = body
+    # Each example is its own process in its own directory, so a few can run at once.
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        jobs = {code: pool.submit(verify, body) for code, body in bodies.items()}
+        for code, job in jobs.items():
+            try:
+                result = job.result()
+            except (ValueError, subprocess.TimeoutExpired) as exc:
+                pool.shutdown(cancel_futures=True)
+                sys.exit(f"{code} failed\n{exc}")
+            if args.topic:
+                print(result, end="")
     if args.all:
-        print(f"Verified {count} inline examples")
+        print(f"Verified {len(bodies)} inline examples")
 
 
 if __name__ == "__main__":

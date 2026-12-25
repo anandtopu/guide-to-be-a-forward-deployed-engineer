@@ -167,9 +167,9 @@ A queue change targets the observed wait and can be reversed immediately. Automa
    - C. We need the resolution time first
 
 3. The pilot requires all urgent markers to remain visible. Five of six cases meet the time target, but one urgent marker disappears. What does the pilot agreement allow?
-   - A. Expand to all stores
+   - A. Expand to all stores, since five of six met the time target
    - B. Stop, investigate the missed marker and keep the original queue
-   - C. Exclude that ticket and recount
+   - C. Exclude that ticket, recount and continue with the new queue
 
 <details>
 <summary>Answers and explanations</summary>

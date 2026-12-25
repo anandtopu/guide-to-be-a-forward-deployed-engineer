@@ -1,6 +1,6 @@
 # IVW-07 · Behavioral stories and project deep dive
 
-[Home](../../README.md) / [Interview practice](../../topics/IVW.md) / Lesson 7 of 8
+[Home](../../README.md) / [Interview practice](../../topics/IVW.md) / Lesson 7 of 9
 
 **35 minutes** · Timed interview · Python 3.10+ for the example · Builds on [DSC-01](../DSC-01/README.md)
 

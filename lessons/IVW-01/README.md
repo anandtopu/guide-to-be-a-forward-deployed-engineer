@@ -1,6 +1,6 @@
 # IVW-01 · Customer discovery and decomposition
 
-[Home](../../README.md) / [Interview practice](../../topics/IVW.md) / Lesson 1 of 8
+[Home](../../README.md) / [Interview practice](../../topics/IVW.md) / Lesson 1 of 9
 
 **15 minutes** · Beginner · Builds on [DSC-03](../DSC-03/README.md)
 

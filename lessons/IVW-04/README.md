@@ -1,6 +1,6 @@
 # IVW-04 · System design at a whiteboard
 
-[Home](../../README.md) / [Interview practice](../../topics/IVW.md) / Lesson 4 of 8
+[Home](../../README.md) / [Interview practice](../../topics/IVW.md) / Lesson 4 of 9
 
 **40 minutes** · Advanced · Builds on [SYS-02](../SYS-02/README.md), [SEC-03](../SEC-03/README.md), [OPS-05](../OPS-05/README.md)
 

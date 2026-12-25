@@ -1,6 +1,6 @@
 # DAT-02 · SQL joins, aggregation and nulls
 
-[Home](../../README.md) / [Data and SQL](../../topics/DAT.md) / Lesson 2 of 8
+[Home](../../README.md) / [Data and SQL](../../topics/DAT.md) / Lesson 2 of 9
 
 **25 minutes** · Beginner · Builds on [DAT-01](../DAT-01/README.md)
 

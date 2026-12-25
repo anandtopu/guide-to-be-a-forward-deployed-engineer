@@ -1,6 +1,6 @@
 # EVA-05 · Online experiments and drift
 
-[Home](../../README.md) / [Evaluation and experiments](../../topics/EVA.md) / Lesson 5 of 5
+[Home](../../README.md) / [Evaluation and experiments](../../topics/EVA.md) / Lesson 5 of 7
 
 **35 minutes** · Intermediate · Builds on [EVA-02](../EVA-02/README.md), [OPS-06](../OPS-06/README.md)
 
@@ -185,4 +185,4 @@ The support lead should disable exposure on a missed inspection and verify fallb
 
 ---
 
-[← Agent traces and model graders](../EVA-04/README.md) · [Evaluation and experiments](../../topics/EVA.md) · [Choose another topic →](../../README.md#learn-by-topic)
+[← Agent traces and model graders](../EVA-04/README.md) · [Evaluation and experiments](../../topics/EVA.md) · [Sample size and uncertainty →](../EVA-06/README.md)

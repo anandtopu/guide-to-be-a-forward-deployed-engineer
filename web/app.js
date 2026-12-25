@@ -205,6 +205,7 @@ function topic(t) {
       ${meter(n,t.lessons.length,t.title)}</div>
       ${link(first, !n ? "Start topic" : n < t.lessons.length ? "Continue topic" : "Review topic")}</div>
     <h2 class="subheading">Lessons</h2>${rows(t.lessons)}
+    ${t.map ? `<section class="prose"><h2 class="subheading">How the lessons connect</h2>${t.map}</section>` : ""}
     <section class="prose field-cases">
       <h2 class="subheading">Field cases</h2>
       <p>Try a customer decision in about five extra minutes. Make your call before opening the answer. All examples use fictional data.</p>
@@ -236,7 +237,8 @@ function mountQuiz(l, inline = false) {
 function quizzes() {
   const total = lessons.reduce((n,l) => n + l.questions.length, 0);
   layout("Quizzes", sectionTitle("Quizzes", `${total} questions across ${lessons.length} quizzes. Check your answers, review explanations and improve your best scores.`) +
-    `<div class="section-bar quiz-bar"><strong>${study.scores.size} of ${lessons.length} quizzes taken</strong>
+    `<p><a href="#/checkpoints" class="secondary">${icon("Target", 18)}Mixed checkpoints · 40 questions</a></p>
+    <div class="section-bar quiz-bar"><strong>${study.scores.size} of ${lessons.length} quizzes taken</strong>
       <label class="filter"><select aria-label="Choose a quiz topic"><option value="">All topics</option>
       ${topics.map(t => `<option value="${t.id}">${esc(t.title)}</option>`).join("")}
       </select>${icon("ChevronDown", 16)}</label></div><div id="quiz-list"></div>`, "narrow");
@@ -248,6 +250,12 @@ function quizzes() {
   $(".filter select").onchange = update;
   update();
 }
+function checkpoints() {
+  layout("Checkpoints", `${back("quizzes", "Quizzes")}<h1>Checkpoints</h1>
+    <article class="prose">${course.checkpoints}</article>`, "narrow");
+  enhanceReading();
+}
+
 function quiz(l) {
   layout(l.title + " quiz", `${back("quizzes", "All quizzes")}
     <p class="eyebrow">Quiz · ${l.id}</p><h1>${esc(l.title)}</h1>
@@ -290,6 +298,8 @@ function studyPlans() {
     ["Database","audit-a-pickup-dashboard","30-minute SQL lab"],
     ["Clock3","start-with-one-case","Two-hour introduction"],
     ["CalendarDays","ten-sessions-before-an-interview","Ten interview sessions"],
+    ["Map","twelve-week-roadmap","Twelve-week roadmap"],
+    ["Compass","start-from-your-background","Start from your background"],
     ["BriefcaseBusiness","six-week-project-path","Six-week project path"],
     ["Layers","portfolio-projects","Portfolio projects"],
     ["MessagesSquare","mock-interview","50-minute mock interview"],
@@ -426,7 +436,7 @@ function route() {
   const [page, id, section] = location.hash.replace(/^#\/?/, "").split("/");
   const t = findTopic(id);
   const l = findLesson(id);
-  const target = (page === "plans" ? id : section) || "";
+  const target = (["plans", "checkpoints"].includes(page) ? id : section) || "";
   const sameLesson = page === "lesson" && l && l === currentLesson;
   if (!sameLesson) {
     currentLesson = null;
@@ -438,11 +448,12 @@ function route() {
     else if (page === "bookmarks") bookmarks();
     else if (page === "progress") progress();
     else if (page === "plans") studyPlans();
+    else if (page === "checkpoints") checkpoints();
     else layout("Page not found", empty("Search", "Page not found", "Choose a topic to continue."));
     main.focus({preventScroll:true});
   }
   const selected = page === "lesson" && l ? "topic/" + l.topic : page === "topic" && t ? "topic/" + t.id :
-    page === "quiz" ? "quizzes" : page;
+    ["quiz", "checkpoints"].includes(page) ? "quizzes" : page;
   for (const a of sidebar.querySelectorAll("[data-page]")) {
     if (a.dataset.page === selected) a.setAttribute("aria-current","page");
     else a.removeAttribute("aria-current");

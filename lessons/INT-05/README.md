@@ -1,6 +1,6 @@
 # INT-05 · Synchronization and reconciliation
 
-[Home](../../README.md) / [Integrations](../../topics/INT.md) / Lesson 5 of 7
+[Home](../../README.md) / [Integrations](../../topics/INT.md) / Lesson 5 of 8
 
 **30 minutes** · Intermediate · Builds on [INT-03](../INT-03/README.md), [DAT-07](../DAT-07/README.md)
 

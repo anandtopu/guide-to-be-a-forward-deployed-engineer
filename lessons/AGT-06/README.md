@@ -1,6 +1,6 @@
 # AGT-06 · Memory, delegation and handoffs
 
-[Home](../../README.md) / [Tools and agents](../../topics/AGT.md) / Lesson 6 of 6
+[Home](../../README.md) / [Tools and agents](../../topics/AGT.md) / Lesson 6 of 8
 
 **30 minutes** · Intermediate · Builds on [AGT-03](../AGT-03/README.md), [AGT-04](../AGT-04/README.md)
 
@@ -184,4 +184,4 @@ The reception lead should own unresolved transfers. Engineering must persist the
 
 ---
 
-[← Model Context Protocol and connectors](../AGT-05/README.md) · [Tools and agents](../../topics/AGT.md) · [Choose another topic →](../../README.md#learn-by-topic)
+[← Model Context Protocol and connectors](../AGT-05/README.md) · [Tools and agents](../../topics/AGT.md) · [Choosing a level of autonomy →](../AGT-07/README.md)

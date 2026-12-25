@@ -158,8 +158,8 @@ The same button becomes “Assign to me.” Space completes one assignment and r
 
 1. A dispatcher is typing a note when the queue refresh fails. The previous five tickets are still visible. Which update preserves the work and describes the evidence?
    - A. Keep the draft and focus, label the list as last known and announce the failed refresh
-   - B. Clear the list and announce zero waiting tickets
-   - C. Focus the first ticket and mark all five current
+   - B. Keep the draft and focus, clear the list and announce zero waiting tickets
+   - C. Keep the draft, move focus to the first ticket and mark all five current
 
 2. The expected text appears, but a screen reader stays silent. What should you inspect first?
    - A. Whether a longer loading delay changes the HTTP status

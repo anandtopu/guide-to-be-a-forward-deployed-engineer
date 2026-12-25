@@ -1,6 +1,6 @@
 # EVA-01 · Score a support routing pilot
 
-[Home](../../README.md) / [Evaluation and experiments](../../topics/EVA.md) / Lesson 1 of 5
+[Home](../../README.md) / [Evaluation and experiments](../../topics/EVA.md) / Lesson 1 of 7
 
 **25 minutes** · Beginner · Python 3.10+ · Builds on [DSC-01](../DSC-01/README.md)
 
@@ -197,5 +197,3 @@ Award one point per item. Aim for four.
 ---
 
 [Evaluation and experiments](../../topics/EVA.md) · [Representative evaluation sets →](../EVA-02/README.md)
-
-**Two-hour path** · [Try the mock interview →](../../PLAN.md#mock-interview)

@@ -1,6 +1,6 @@
 # IVW-03 · Learning and debugging live
 
-[Home](../../README.md) / [Interview practice](../../topics/IVW.md) / Lesson 3 of 8
+[Home](../../README.md) / [Interview practice](../../topics/IVW.md) / Lesson 3 of 9
 
 **30 minutes** · Intermediate · Builds on [ENG-06](../ENG-06/README.md)
 

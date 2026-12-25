@@ -1,6 +1,6 @@
 # AIM-06 · AI serving costs and routing
 
-[Home](../../README.md) / [Models and prompts](../../topics/AIM.md) / Lesson 6 of 6
+[Home](../../README.md) / [Models and prompts](../../topics/AIM.md) / Lesson 6 of 7
 
 **30 minutes** · Intermediate · Builds on [AIM-03](../AIM-03/README.md), [SYS-01](../SYS-01/README.md)
 
@@ -176,4 +176,4 @@ Ask finance to verify billable usage. Support should track reopens and handling 
 
 ---
 
-[← Context management and fallback](../AIM-05/README.md) · [Models and prompts](../../topics/AIM.md) · [Choose another topic →](../../README.md#learn-by-topic)
+[← Context management and fallback](../AIM-05/README.md) · [Models and prompts](../../topics/AIM.md) · [Prompt caching and batch work →](../AIM-07/README.md)

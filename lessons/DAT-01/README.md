@@ -1,6 +1,6 @@
 # DAT-01 · Relational models and business objects
 
-[Home](../../README.md) / [Data and SQL](../../topics/DAT.md) / Lesson 1 of 8
+[Home](../../README.md) / [Data and SQL](../../topics/DAT.md) / Lesson 1 of 9
 
 **25 minutes** · Beginner · No prerequisites
 
@@ -176,5 +176,3 @@ Birch #42 -> Sam
 ---
 
 [Data and SQL](../../topics/DAT.md) · [SQL joins, aggregation and nulls →](../DAT-02/README.md)
-
-**Two-hour path** · [Continue to Retry a support ticket import safely →](../INT-03/README.md)

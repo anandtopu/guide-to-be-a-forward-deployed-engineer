@@ -1,6 +1,6 @@
 # AIM-01 · Machine learning and baselines
 
-[Home](../../README.md) / [Models and prompts](../../topics/AIM.md) / Lesson 1 of 6
+[Home](../../README.md) / [Models and prompts](../../topics/AIM.md) / Lesson 1 of 7
 
 **30 minutes** · Beginner · Builds on [DSC-01](../DSC-01/README.md), [ENG-02](../ENG-02/README.md)
 

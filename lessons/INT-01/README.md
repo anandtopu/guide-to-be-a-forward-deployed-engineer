@@ -1,6 +1,6 @@
 # INT-01 · HTTP, REST and API contracts
 
-[Home](../../README.md) / [Integrations](../../topics/INT.md) / Lesson 1 of 7
+[Home](../../README.md) / [Integrations](../../topics/INT.md) / Lesson 1 of 8
 
 **25 minutes** · Beginner · Builds on [ENG-02](../ENG-02/README.md)
 

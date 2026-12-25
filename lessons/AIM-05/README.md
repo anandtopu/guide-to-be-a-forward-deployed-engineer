@@ -1,6 +1,6 @@
 # AIM-05 · Context management and fallback
 
-[Home](../../README.md) / [Models and prompts](../../topics/AIM.md) / Lesson 5 of 6
+[Home](../../README.md) / [Models and prompts](../../topics/AIM.md) / Lesson 5 of 7
 
 **25 minutes** · Intermediate · Builds on [AIM-04](../AIM-04/README.md)
 

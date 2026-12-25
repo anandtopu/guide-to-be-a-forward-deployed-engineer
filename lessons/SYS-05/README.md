@@ -1,6 +1,6 @@
 # SYS-05 · Replication, partitioning and availability
 
-[Home](../../README.md) / [Systems design](../../topics/SYS.md) / Lesson 5 of 6
+[Home](../../README.md) / [Systems design](../../topics/SYS.md) / Lesson 5 of 8
 
 **30 minutes** · Intermediate · Python 3.10+ · Builds on [SYS-02](../SYS-02/README.md), [DAT-03](../DAT-03/README.md)
 

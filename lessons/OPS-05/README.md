@@ -1,6 +1,6 @@
 # OPS-05 · Logs, metrics and distributed traces
 
-[Home](../../README.md) / [Deployment and operations](../../topics/OPS.md) / Lesson 5 of 8
+[Home](../../README.md) / [Deployment and operations](../../topics/OPS.md) / Lesson 5 of 10
 
 **30 minutes** · Intermediate · Python 3.10+ · Builds on [SYS-02](../SYS-02/README.md), [SEC-01](../SEC-01/README.md)
 

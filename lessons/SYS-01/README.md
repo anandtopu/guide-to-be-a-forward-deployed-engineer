@@ -1,6 +1,6 @@
 # SYS-01 · Requirements and capacity estimates
 
-[Home](../../README.md) / [Systems design](../../topics/SYS.md) / Lesson 1 of 6
+[Home](../../README.md) / [Systems design](../../topics/SYS.md) / Lesson 1 of 8
 
 **20 minutes** · Beginner · Calculator or Python 3.10+ · Builds on [DSC-01](../DSC-01/README.md)
 

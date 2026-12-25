@@ -135,8 +135,8 @@ One final check is `assert (active, status, answer) == (None, "done", "Refund pe
 
 1. Why check the run number after requesting cancellation?
    - A. Cancellation always deletes previous output
-   - B. The browser may already have queued a callback
-   - C. The second response must reuse the first request
+   - B. The second response must reuse the first request
+   - C. The browser may already have queued a callback
 
 2. A per-order stream guarantees consecutive updates. After event 20 a reconnect delivers 20 and then 22. What should the client do?
    - A. Apply both because reconnects start a new sequence
@@ -144,16 +144,16 @@ One final check is `assert (active, status, answer) == (None, "done", "Refund pe
    - C. Show 22 immediately because its number is largest
 
 3. What evidence shows whether cancelling the browser request saves server costs?
-   - A. The next answer displayed correctly
-   - B. The server recorded the job stopping and its actual usage
-   - C. The spinner stopped immediately
+   - A. The server recorded the job stopping and its actual usage
+   - B. The next answer displayed correctly with no late text
+   - C. The spinner stopped as soon as Stop was clicked
 
 <details>
 <summary>Answers and explanations</summary>
 
-1. **B** — Stopping the transport cannot guarantee every pending handler has disappeared.
+1. **C** — Stopping the transport cannot guarantee every pending handler has disappeared.
 2. **B** — Event 20 was already applied. Event 21 could change how to interpret 22. Recover the gap or load a current snapshot.
-3. **B** — Local display behavior cannot measure remote work or its billing.
+3. **A** — Local display behavior cannot measure remote work or its billing.
 
 </details>
 

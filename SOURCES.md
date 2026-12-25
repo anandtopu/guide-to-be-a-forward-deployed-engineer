@@ -72,6 +72,23 @@ Read public briefs for the constraints and deliverables. Use the original scenar
 - [System Design Primer](https://github.com/donnemartin/system-design-primer) offers trade-offs for caching, partitioning, replication and load balancing. Compare a diagram with the services in [Google’s Online Boutique](https://github.com/GoogleCloudPlatform/microservices-demo).
 - Kubernetes documentation on [deployments](https://github.com/kubernetes/website/blob/main/content/en/docs/concepts/workloads/controllers/deployment.md) and [probes](https://github.com/kubernetes/website/blob/main/content/en/docs/concepts/workloads/pods/probes.md) separates rollout behavior, readiness and restarts.
 - [OpenTelemetry’s Astronomy Shop](https://github.com/open-telemetry/opentelemetry-demo) illustrates distributed instrumentation. [OpenSLO](https://github.com/OpenSLO/OpenSLO) describes service targets in a vendor-independent format. Pick one user action and specify the events that count as good.
+- Google's workbook on [canary releases](https://sre.google/workbook/canarying-releases/) explains why a canary needs a comparison group from the same period. The [cascading failures chapter](https://sre.google/sre-book/addressing-cascading-failures/) shows how retries multiply across layers.
+- The FinOps Foundation defines [unit economics](https://www.finops.org/framework/capabilities/unit-economics/). [OpenCost's specification](https://github.com/opencost/opencost/blob/develop/spec/opencost-specv01.md) separates idle cost from workload cost. The prices in [OPS-10](lessons/OPS-10/README.md) are fictional.
+
+## Customer environments
+
+- The [mitmproxy documentation](https://docs.mitmproxy.org/stable/concepts/how-mitmproxy-works/) shows how an inspecting proxy ends and re-signs an encrypted connection. Use it to explain why a laptop and a server can disagree in [ENV-03](lessons/ENV-03/README.md).
+- [Troubleshoot's redaction guide](https://troubleshoot.sh/docs/redact/) treats a support file as something that may contain secrets. [ENV-04](lessons/ENV-04/README.md) removes them before the file leaves the customer.
+- [GitLab's upgrade paths](https://docs.gitlab.com/update/upgrade_paths/) and the [Kubernetes version skew policy](https://kubernetes.io/releases/version-skew-policy/) are two public examples of supported jumps between versions. Read your own product's policy before quoting either.
+- [Zarf](https://github.com/zarf-dev/zarf/blob/main/README.md) packages an application for a disconnected site. [SLSA's verification guide](https://slsa.dev/spec/v1.2/verifying-artifacts) explains what provenance adds to a matching digest.
+
+## Regulated delivery
+
+These references support engineering lessons. Rules change, and applicability depends on the customer. Ask the customer's legal or compliance team before relying on a deadline or a classification.
+
+- [NIST SP 800-53](https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final) lists controls, and [SP 800-53A](https://csrc.nist.gov/pubs/sp/800/53/a/r5/final) explains how to examine, interview and test for evidence. [REG-01](lessons/REG-01/README.md) uses that distinction.
+- [REG-04](lessons/REG-04/README.md) links the legal text behind each notification clock and names what it simplifies. [REG-06](lessons/REG-06/README.md) does the same for the EU's rules on high-risk AI.
+- The European Data Protection Board's [guidelines on transfers](https://www.edpb.europa.eu/our-work-tools/our-documents/guidelines/guidelines-052021-interplay-between-application-article-3_en) discuss remote access from another country. [REG-05](lessons/REG-05/README.md) turns the idea into a data path review.
 
 ## Applied AI
 
@@ -84,7 +101,7 @@ Read public briefs for the constraints and deliverables. Use the original scenar
 - [Azure ingestion](https://github.com/Azure-Samples/azure-search-openai-demo/blob/main/docs/data_ingestion.md) illustrates overlapping chunks and source metadata. [Document permissions](https://github.com/Azure-Samples/azure-search-openai-demo/blob/main/docs/login_and_acl.md) provide a concrete case for testing retrieval with two identities.
 - [pgvector](https://github.com/pgvector/pgvector) describes exact and approximate search, filtering and index trade-offs. Benchmark recall on your own questions before choosing an index.
 - The OpenAI Agents SDK explains [guardrail timing](https://github.com/openai/openai-agents-python/blob/main/docs/guardrails.md), [approval and resume](https://github.com/openai/openai-agents-python/blob/main/docs/human_in_the_loop.md) and [testing with simulated dependencies](https://github.com/openai/openai-agents-python/blob/main/docs/testing.md). Check whether a tool could act before a parallel guardrail finishes.
-- The [MCP authorization specification, 2025-11-25](https://github.com/modelcontextprotocol/modelcontextprotocol/blob/main/docs/specification/2025-11-25/basic/authorization.mdx) defines client and server responsibilities. Use its token audience rules when drawing an integration boundary.
+- The [MCP authorization specification, 2026-07-28](https://github.com/modelcontextprotocol/modelcontextprotocol/blob/main/docs/specification/2026-07-28/basic/authorization/index.mdx) defines client and server responsibilities. Use its token audience rules when drawing an integration boundary. The [change list](https://github.com/modelcontextprotocol/modelcontextprotocol/blob/main/docs/specification/2026-07-28/changelog.mdx) explains what moved since 2025-11-25, including the removal of protocol sessions.
 
 ## Specialist systems
 

@@ -18,6 +18,8 @@ class SiteDataTests(unittest.TestCase):
         output = subprocess.check_output([sys.executable, "-B", root / "tools/site_data.py"])
         data = json.loads(output)
         self.assertEqual(data["plan"], (root / "PLAN.md").read_text(encoding="utf-8"))
+        self.assertIn("## Checkpoint 1", data["checkpoints"])
+        self.assertTrue(all(t["map"].startswith("```mermaid") for t in data["topics"]))
         published = [item for item in roadmap.catalog(root).values() if item.available]
         self.assertEqual([lesson["id"] for lesson in data["lessons"]], [item.id for item in published])
         self.assertEqual([topic["id"] for topic in data["topics"]],
@@ -113,7 +115,7 @@ Explain [the output](../PLAN.md).
             path.write_text(source, encoding="utf-8")
             self.assertEqual(site_data.topic_data(root, "TST", "Drills"), {
                 "id": "TST", "title": "Drills", "intro": "Review the steps.",
-                "challenge": "What went wrong?", "answer": "Explain [the output](../PLAN.md)."})
+                "map": "", "challenge": "What went wrong?", "answer": "Explain [the output](../PLAN.md)."})
             for marker in ["Review the steps.", "What went wrong?", "Explain [the output](../PLAN.md).",
                            "</details>", "# Drills"]:
                 with self.subTest(marker=marker), self.assertRaisesRegex(ValueError, "topics/TST.md"):

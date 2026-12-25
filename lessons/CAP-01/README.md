@@ -1,6 +1,6 @@
 # CAP-01 · Support ticket integration
 
-[Home](../../README.md) / [Portfolio projects](../../topics/CAP.md) / Lesson 1 of 3
+[Home](../../README.md) / [Portfolio projects](../../topics/CAP.md) / Lesson 1 of 5
 
 **120 minutes** · Project · Python 3.10+ for the example · Builds on [INT-03](../INT-03/README.md), [EVA-01](../EVA-01/README.md), [DAT-06](../DAT-06/README.md)
 

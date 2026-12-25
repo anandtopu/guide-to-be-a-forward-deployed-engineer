@@ -1,6 +1,6 @@
 # AIM-02 · Tokens, attention and generation
 
-[Home](../../README.md) / [Models and prompts](../../topics/AIM.md) / Lesson 2 of 6
+[Home](../../README.md) / [Models and prompts](../../topics/AIM.md) / Lesson 2 of 7
 
 **30 minutes** · Beginner · Builds on [AIM-01](../AIM-01/README.md)
 

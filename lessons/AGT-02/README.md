@@ -1,6 +1,6 @@
 # AGT-02 · Function calling and validation
 
-[Home](../../README.md) / [Tools and agents](../../topics/AGT.md) / Lesson 2 of 6
+[Home](../../README.md) / [Tools and agents](../../topics/AGT.md) / Lesson 2 of 8
 
 **25 minutes** · Intermediate · Builds on [AGT-01](../AGT-01/README.md), [SEC-03](../SEC-03/README.md)
 

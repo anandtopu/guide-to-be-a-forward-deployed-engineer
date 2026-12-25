@@ -1,6 +1,6 @@
 # RET-05 · Index freshness and invalidation
 
-[Home](../../README.md) / [Search and retrieval](../../topics/RET.md) / Lesson 5 of 6
+[Home](../../README.md) / [Search and retrieval](../../topics/RET.md) / Lesson 5 of 7
 
 **35 minutes** · Intermediate · Builds on [RET-04](../RET-04/README.md), [DAT-07](../DAT-07/README.md)
 

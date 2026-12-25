@@ -26,6 +26,7 @@ function internalLink(href, file) {
   const path = relative ? posix.join(posix.dirname(file), relative) : file;
   const suffix = anchor ? "/" + anchor : "";
   if (path === "PLAN.md") return "#/plans" + suffix;
+  if (path === "CHECKPOINTS.md") return "#/checkpoints" + suffix;
   if (path === "README.md" || path === "CATALOG.md") {
     return anchor === "offline-quiz" ? "#/quizzes" : "#/";
   }
@@ -83,6 +84,8 @@ for (const lesson of course.lessons) {
     delete section.markdown;
   }
 }
+for (const topic of course.topics) topic.map = markdown(topic.map, "topics/" + topic.id + ".md", topic.id);
+course.checkpoints = markdown(course.checkpoints.split("\n").slice(4).join("\n"), "CHECKPOINTS.md", "checkpoint");
 course.plan = markdown(course.plan.split("\n").slice(4).join("\n"), "PLAN.md", "study");
 course.repo = repo;
 const bundle = await build({

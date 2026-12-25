@@ -1,6 +1,6 @@
 # CAP-03 · Reliable remote-site telemetry
 
-[Home](../../README.md) / [Portfolio projects](../../topics/CAP.md) / Lesson 3 of 3
+[Home](../../README.md) / [Portfolio projects](../../topics/CAP.md) / Lesson 3 of 5
 
 **120 minutes** · Project · Python 3.10+ for the example · Builds on [SPC-05](../SPC-05/README.md), [FLD-04](../FLD-04/README.md)
 
@@ -199,4 +199,4 @@ Use five minutes to present the outage. Score two points each for storage math, 
 
 ---
 
-[← Permission-aware knowledge assistant](../CAP-02/README.md) · [Portfolio projects](../../topics/CAP.md) · [Choose another topic →](../../README.md#learn-by-topic)
+[← Permission-aware knowledge assistant](../CAP-02/README.md) · [Portfolio projects](../../topics/CAP.md) · [Customer-hosted release bundle →](../CAP-04/README.md)

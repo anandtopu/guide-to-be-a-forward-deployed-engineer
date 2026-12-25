@@ -1,6 +1,6 @@
 # AGT-04 · Prompt injection defenses and tool limits
 
-[Home](../../README.md) / [Tools and agents](../../topics/AGT.md) / Lesson 4 of 6
+[Home](../../README.md) / [Tools and agents](../../topics/AGT.md) / Lesson 4 of 8
 
 **30 minutes** · Intermediate · Builds on [AGT-02](../AGT-02/README.md), [SEC-01](../SEC-01/README.md)
 

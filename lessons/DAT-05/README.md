@@ -1,6 +1,6 @@
 # DAT-05 · Indexes and query plans
 
-[Home](../../README.md) / [Data and SQL](../../topics/DAT.md) / Lesson 5 of 8
+[Home](../../README.md) / [Data and SQL](../../topics/DAT.md) / Lesson 5 of 9
 
 **30 minutes** · Intermediate · Builds on [DAT-02](../DAT-02/README.md)
 

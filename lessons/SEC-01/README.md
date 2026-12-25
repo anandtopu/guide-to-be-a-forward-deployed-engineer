@@ -1,6 +1,6 @@
 # SEC-01 · Data classification and trust boundaries
 
-[Home](../../README.md) / [Security and governance](../../topics/SEC.md) / Lesson 1 of 5
+[Home](../../README.md) / [Security and governance](../../topics/SEC.md) / Lesson 1 of 8
 
 **25 minutes** · Beginner · Paper or Python 3.10+ · Builds on [DSC-01](../DSC-01/README.md)
 

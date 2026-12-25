@@ -1,6 +1,6 @@
 # OPS-02 · Containers and repeatable environments
 
-[Home](../../README.md) / [Deployment and operations](../../topics/OPS.md) / Lesson 2 of 8
+[Home](../../README.md) / [Deployment and operations](../../topics/OPS.md) / Lesson 2 of 10
 
 **40 minutes** · Intermediate · Python 3.10+ · Optional Docker Engine and curl · Builds on [APP-01](../APP-01/README.md), [OPS-01](../OPS-01/README.md)
 

@@ -1,6 +1,6 @@
 # OPS-06 · Reliability targets and incident response
 
-[Home](../../README.md) / [Deployment and operations](../../topics/OPS.md) / Lesson 6 of 8
+[Home](../../README.md) / [Deployment and operations](../../topics/OPS.md) / Lesson 6 of 10
 
 **30 minutes** · Field exercise · Python 3.10+ for the example · Builds on [OPS-05](../OPS-05/README.md)
 

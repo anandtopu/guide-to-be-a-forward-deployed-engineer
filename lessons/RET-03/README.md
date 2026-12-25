@@ -1,6 +1,6 @@
 # RET-03 · Hybrid search and reranking
 
-[Home](../../README.md) / [Search and retrieval](../../topics/RET.md) / Lesson 3 of 6
+[Home](../../README.md) / [Search and retrieval](../../topics/RET.md) / Lesson 3 of 7
 
 **35 minutes** · Intermediate · Builds on [RET-02](../RET-02/README.md)
 

@@ -17,6 +17,7 @@ def run(*args):
 
 def main():
     run("tools/roadmap.py", "check")
+    run("tools/maps.py", "--check")
     run("tools/quiz.py", "--check")
     run("tools/example.py", "--all")
     # Lessons may share module names such as lab.py. Discover them separately.

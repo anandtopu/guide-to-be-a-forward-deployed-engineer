@@ -1,6 +1,6 @@
 # AGT-03 · State, durable execution and approvals
 
-[Home](../../README.md) / [Tools and agents](../../topics/AGT.md) / Lesson 3 of 6
+[Home](../../README.md) / [Tools and agents](../../topics/AGT.md) / Lesson 3 of 8
 
 **35 minutes** · Intermediate · Builds on [AGT-02](../AGT-02/README.md), [INT-03](../INT-03/README.md)
 

@@ -103,7 +103,7 @@ An electricity customer reports 5 kWh missing from a Los Angeles meter on Novemb
 
 Clocks moved back an hour. Both conversions are correct. A **key** is what the program uses to distinguish entries. Here the report keeps a dictionary per day and assigns each value to the meter and displayed time. The second write replaces the first, leaving 7 kWh where the source sums to 12.
 
-Put a check just before and after building the dictionary. Expect two distinct intervals and 12 kWh. Keep the meter and UTC instant as identity, then display local labels with their offsets. Verify both readings with `ZoneInfo("America/Los_Angeles")` using a timezone database.
+Put a check just before and after building the dictionary. Expect two distinct intervals and 12 kWh. Keep the meter and UTC instant as identity, then display local labels with their offsets. Verify both readings with `ZoneInfo("America/Los_Angeles")` using a timezone database. Windows does not supply one to Python, so install the `tzdata` package there first.
 
 **New requirement.** Operations wants a single 01:00 row grouping both repeated hours. Should the report keep the latest reading?
 

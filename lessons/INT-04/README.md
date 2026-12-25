@@ -1,6 +1,6 @@
 # INT-04 · Webhooks and message queues
 
-[Home](../../README.md) / [Integrations](../../topics/INT.md) / Lesson 4 of 7
+[Home](../../README.md) / [Integrations](../../topics/INT.md) / Lesson 4 of 8
 
 **35 minutes** · Intermediate · Builds on [INT-03](../INT-03/README.md)
 

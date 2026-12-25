@@ -1,6 +1,6 @@
 # FLD-02 · Pilot rollout and adoption
 
-[Home](../../README.md) / [Customer delivery](../../topics/FLD.md) / Lesson 2 of 6
+[Home](../../README.md) / [Customer delivery](../../topics/FLD.md) / Lesson 2 of 8
 
 **35 minutes** · Field exercise · Python 3.10+ for the example · Builds on [DSC-05](../DSC-05/README.md), [FLD-01](../FLD-01/README.md), [EVA-01](../EVA-01/README.md)
 

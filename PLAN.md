@@ -190,6 +190,9 @@ Allow four to six hours a week for a first pass. These are suggested milestones.
 | Full-stack development, workflow tools, rapid prototypes | Sketch the [APP-02](lessons/APP-02/README.md) queue in all four states and test with a peer. | [CAP-01](lessons/CAP-01/README.md) with an accessible operator screen and stale-write protection. |
 | LLMs, retrieval, tools, agent reliability | Design [IVW-05](lessons/IVW-05/README.md). Show an unauthorized query, a missing answer and a failed tool call. | [CAP-02](lessons/CAP-02/README.md) with evaluation, permissions and approval tests. |
 | Cloud, Kubernetes, reliability, disconnected sites | Diagnose a stale dashboard with healthy processes using [OPS-06](lessons/OPS-06/README.md). | [CAP-03](lessons/CAP-03/README.md) with an offline buffer and a recovery drill. |
+| Customer cloud accounts, on-premises installs, upgrades, support | Rank three causes from a support file in [ENV-04](lessons/ENV-04/README.md) without asking for access. | [CAP-04](lessons/CAP-04/README.md) with a verified install, an upgrade and a rollback. |
+| Government, banking, healthcare, security reviews | Turn one requirement into a control and dated evidence with [REG-01](lessons/REG-01/README.md). | [CAP-04](lessons/CAP-04/README.md) plus one page of security review answers from [REG-03](lessons/REG-03/README.md). |
+| Agents that act, workflow automation, evaluation | Set an approval level for five actions with [AGT-07](lessons/AGT-07/README.md). | [CAP-05](lessons/CAP-05/README.md) with a release gate and an audit trail. |
 | Inference, GPU capacity, throughput | Use [SPC-01](lessons/SPC-01/README.md) to estimate memory and identify which measurement would invalidate the estimate. | Adapt [CAP-03](lessons/CAP-03/README.md) to report queue delay, first-token latency and throughput for a simulated inference service. |
 
 For a complete prerequisite list, run one command from the repository root. Follow each ID in the [catalog](CATALOG.md) to open the full lesson.
@@ -198,7 +201,64 @@ For a complete prerequisite list, run one command from the repository root. Foll
 python3 tools/roadmap.py path CAP-01
 python3 tools/roadmap.py path CAP-02 IVW-05
 python3 tools/roadmap.py path CAP-03
+python3 tools/roadmap.py path CAP-04 REG-03
+python3 tools/roadmap.py path CAP-05
 ```
+
+## Twelve-week roadmap
+
+Use this when you have three months and five to seven hours a week. It covers the shared core, then one specialty. Each stage ends with something another person can check.
+
+In weeks 1 to 9 the lessons take about three to four hours a week, including practice, quizzes and field cases. Spend the rest on setup, retries and the **Prove it** column. If you are new to code, allow more weeks.
+
+```mermaid
+flowchart TD
+    A[Weeks 1 to 3 Understand and build] --> B[Checkpoint 1]
+    B --> C[Weeks 4 to 6 Ship and support]
+    C --> D[Checkpoint 2]
+    D --> E{Which role are you aiming for}
+    E -->|AI| F[Weeks 7 to 9 Models search and agents]
+    E -->|Infrastructure| G[Weeks 7 to 9 Customer networks and regulation]
+    F --> H[Weeks 10 to 11 Portfolio project]
+    G --> H
+    H --> I[Week 12 Checkpoint 4 and mock interview]
+```
+
+Both routes meet at the portfolio project. If your target role needs both, take the route closer to the listing first and return to the other after the interview.
+
+| Weeks | Study | Prove it |
+| --- | --- | --- |
+| 1 | [DSC-01](lessons/DSC-01/README.md) to [DSC-05](lessons/DSC-05/README.md), [ENG-01](lessons/ENG-01/README.md) | A one-page scope that a friend can repeat back to you |
+| 2 | [ENG-02](lessons/ENG-02/README.md), [ENG-05](lessons/ENG-05/README.md), [DAT-01](lessons/DAT-01/README.md) to [DAT-03](lessons/DAT-03/README.md), [DAT-06](lessons/DAT-06/README.md) | A small store that rejects a bad row and survives a failed write |
+| 3 | [INT-01](lessons/INT-01/README.md) to [INT-04](lessons/INT-04/README.md), [APP-01](lessons/APP-01/README.md) | A retry that creates one record, then [Checkpoint 1](CHECKPOINTS.md#checkpoint-1--understand-and-build) |
+| 4 | [SYS-01](lessons/SYS-01/README.md) to [SYS-03](lessons/SYS-03/README.md), [SYS-06](lessons/SYS-06/README.md), [SYS-08](lessons/SYS-08/README.md), [OPS-01](lessons/OPS-01/README.md), [ENV-03](lessons/ENV-03/README.md) | A diagram with a capacity figure and the first thing that fails |
+| 5 | [SEC-01](lessons/SEC-01/README.md) to [SEC-06](lessons/SEC-06/README.md) | A permission matrix, and one accepted risk with an owner |
+| 6 | [OPS-02](lessons/OPS-02/README.md), [OPS-04](lessons/OPS-04/README.md) to [OPS-06](lessons/OPS-06/README.md), [OPS-08](lessons/OPS-08/README.md), [OPS-09](lessons/OPS-09/README.md) | A release you rolled back, then [Checkpoint 2](CHECKPOINTS.md#checkpoint-2--ship-and-support) |
+| 7 to 9, AI route | [AIM-01](lessons/AIM-01/README.md) to [AIM-07](lessons/AIM-07/README.md), [RET-01](lessons/RET-01/README.md) to [RET-04](lessons/RET-04/README.md), [AGT-01](lessons/AGT-01/README.md) to [AGT-04](lessons/AGT-04/README.md), [AGT-07](lessons/AGT-07/README.md), [EVA-01](lessons/EVA-01/README.md) to [EVA-03](lessons/EVA-03/README.md), [EVA-06](lessons/EVA-06/README.md), [EVA-07](lessons/EVA-07/README.md) | An evaluated change you chose to ship or stop, then [Checkpoint 3](CHECKPOINTS.md#checkpoint-3--build-and-evaluate-ai) |
+| 7 to 9, infrastructure route | [OPS-03](lessons/OPS-03/README.md), [ENG-08](lessons/ENG-08/README.md), [SEC-07](lessons/SEC-07/README.md), [DAT-07](lessons/DAT-07/README.md), [DAT-09](lessons/DAT-09/README.md), [ENV-01](lessons/ENV-01/README.md), [ENV-02](lessons/ENV-02/README.md), [ENV-04](lessons/ENV-04/README.md) to [ENV-06](lessons/ENV-06/README.md), [FLD-03](lessons/FLD-03/README.md), [REG-01](lessons/REG-01/README.md) to [REG-05](lessons/REG-05/README.md), [EVA-01](lessons/EVA-01/README.md) | An offline install and an upgrade that a second person repeated, then the questions you missed in Checkpoint 2 |
+| 10 to 11 | One project from [CAP-01](lessons/CAP-01/README.md) to [CAP-05](lessons/CAP-05/README.md), with [FLD-01](lessons/FLD-01/README.md) to [FLD-04](lessons/FLD-04/README.md) | A clean checkout that runs, a failure log and an operator handoff |
+| 12 | Two or three lessons from [IVW-01](lessons/IVW-01/README.md) to [IVW-09](lessons/IVW-09/README.md), chosen by your target loop | [Checkpoint 4](CHECKPOINTS.md#checkpoint-4--deliver-and-explain) and a scored [mock interview](#mock-interview) |
+
+Checkpoints cover whole topics, so a few questions reach past the lessons listed so far. If you miss one of those, read its linked lesson and leave the question out of your score.
+
+For weeks 10 to 11, [CAP-01](lessons/CAP-01/README.md) suits either route, [CAP-05](lessons/CAP-05/README.md) follows the AI route and [CAP-04](lessons/CAP-04/README.md) follows the infrastructure route. [CAP-02](lessons/CAP-02/README.md) and [CAP-03](lessons/CAP-03/README.md) need extra lessons first. List them with the `path` command above. Before each interview lesson, check its **Builds on** line for anything you skipped.
+
+If a week slips, drop a lesson and keep the proof. If two weeks slip in a row, extend the plan instead of skipping the project.
+
+## Start from your background
+
+You already have evidence for part of this work. The **Start with** column points at skills your current job may use least.
+
+| You come from | What usually carries over | Start with | First thing to show |
+| --- | --- | --- | --- |
+| Product engineering | Coding, reviews, shipping | [DSC-01](lessons/DSC-01/README.md), [DSC-03](lessons/DSC-03/README.md), [ENV-02](lessons/ENV-02/README.md) | A scope you cut after watching a user |
+| Testing and quality | Failure thinking, regression suites, acceptance rules | [INT-03](lessons/INT-03/README.md), [EVA-02](lessons/EVA-02/README.md), [EVA-07](lessons/EVA-07/README.md) | A release gate that blocks a real regression |
+| Operations and reliability | Incidents, deployment, diagnosis | [DSC-02](lessons/DSC-02/README.md), [APP-01](lessons/APP-01/README.md), [FLD-03](lessons/FLD-03/README.md) | A customer update and a fix from the same incident |
+| Solutions or sales engineering | Discovery, demos, objections | [ENG-02](lessons/ENG-02/README.md), [ENG-05](lessons/ENG-05/README.md), [INT-02](lessons/INT-02/README.md) | A tested integration in a public repository |
+| Data engineering | Models, pipelines, SQL | [APP-02](lessons/APP-02/README.md), [SEC-03](lessons/SEC-03/README.md), [FLD-01](lessons/FLD-01/README.md) | A screen an operator used without help |
+| A new graduate | Fundamentals and time to practice | [DSC-01](lessons/DSC-01/README.md), [ENG-01](lessons/ENG-01/README.md), [DAT-01](lessons/DAT-01/README.md) | One finished project instead of three started ones |
+
+These are starting suggestions, not a hiring rule. Check your own gaps with [Repositioning your background](lessons/IVW-09/README.md).
 
 ## Mock interview
 
@@ -268,6 +328,18 @@ Write six short policies split between two accounts. Give a staff member and a m
 [Open the complete CAP-03 project](lessons/CAP-03/README.md)
 
 Simulate two sites producing one event per second each. Disconnect one for 30 minutes. At 1 KB per event, predict a 1,800-event buffer of about 1.8 MB before overhead at that site. Reconnect, inject one duplicate and compare unique counts. Verify an alert when data grows stale and a recovery signal when it catches up. Have another person follow your runbook.
+
+### CAP-04 · Customer-hosted release
+
+[Open the complete CAP-04 project](lessons/CAP-04/README.md)
+
+Build a release that installs without internet access. Change one file and show that the install refuses it. Upgrade a small database, force a failure partway and restore the earlier version with its data. Export a support file with the secrets removed. Explain why matching hashes alone cannot prove who published the release.
+
+### CAP-05 · Exceptions agent
+
+[Open the complete CAP-05 project](lessons/CAP-05/README.md)
+
+Give a scripted assistant two read-only tools and one write that needs approval. Hide an instruction inside a carrier’s note and show that it books nothing, even when the script believes it. Approve the same request twice and count one record. Finish with a release gate that fails when a critical case gets worse, even if the average improves. State what a test with a real model would still need.
 
 ### Review the project
 

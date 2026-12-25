@@ -1,6 +1,6 @@
 # RET-02 · Lexical and vector search
 
-[Home](../../README.md) / [Search and retrieval](../../topics/RET.md) / Lesson 2 of 6
+[Home](../../README.md) / [Search and retrieval](../../topics/RET.md) / Lesson 2 of 7
 
 **30 minutes** · Intermediate · Builds on [RET-01](../RET-01/README.md), [AIM-02](../AIM-02/README.md)
 

@@ -1,6 +1,6 @@
 # CAP-02 · Permission-aware knowledge assistant
 
-[Home](../../README.md) / [Portfolio projects](../../topics/CAP.md) / Lesson 2 of 3
+[Home](../../README.md) / [Portfolio projects](../../topics/CAP.md) / Lesson 2 of 5
 
 **120 minutes** · Project · Python 3.10+ for the example · Builds on [EVA-03](../EVA-03/README.md), [RET-05](../RET-05/README.md), [AGT-04](../AGT-04/README.md)
 

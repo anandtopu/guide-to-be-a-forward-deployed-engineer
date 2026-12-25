@@ -2,16 +2,16 @@
 
 [Start here](README.md) · [Study plans](PLAN.md) · [Research notes](SOURCES.md) · [Write a lesson](CONTRIBUTING.md)
 
-Prefer a guided introduction? [Browse the 16 topics](README.md#learn-by-topic) and choose a worked example, exercise or quiz.
+Prefer a guided introduction? [Browse the 18 topics](README.md#learn-by-topic) and choose a worked example, exercise or quiz.
 
 Open a linked skill for the full lesson. **Needs** lists earlier topics to review. If you can already pass their checks, skip ahead. Use the rightmost column to decide whether you can demonstrate the skill without notes.
 
 For a focused list, run `python3 tools/roadmap.py path CAP-01` from the repository root. Replace `CAP-01` with your target ID. The command lists prerequisites in study order. [Study plans](PLAN.md) combine topics into sessions.
 
 - **Build the core** · [Discovery](#dsc-discovery-and-scope) · [Coding](#eng-software-engineering) · [Data](#dat-data-and-sql) · [Integrations](#int-integrations) · [Interfaces](#app-customer-applications)
-- **Ship and operate** · [Design](#sys-systems-design) · [Security](#sec-security-and-governance) · [Operations](#ops-deployment-and-operations)
+- **Ship and operate** · [Design](#sys-systems-design) · [Security](#sec-security-and-governance) · [Operations](#ops-deployment-and-operations) · [Customer environments](#env-customer-environments)
 - **For AI roles** · [Models](#aim-models-and-prompts) · [Retrieval](#ret-search-and-retrieval) · [Agents](#agt-tools-and-agents) · [Evaluation](#eva-evaluation-and-experiments) · [Specialties](#spc-specialist-systems)
-- **Show your work** · [Field delivery](#fld-customer-delivery) · [Interviews](#ivw-interview-practice) · [Projects](#cap-portfolio-projects)
+- **Show your work** · [Field delivery](#fld-customer-delivery) · [Regulated delivery](#reg-regulated-delivery) · [Interviews](#ivw-interview-practice) · [Projects](#cap-portfolio-projects)
 
 ## DSC Discovery and scope
 
@@ -60,6 +60,7 @@ For a focused list, run `python3 tools/roadmap.py path CAP-01` from the reposito
 | DAT-06 | [Data quality and schema evolution](lessons/DAT-06/README.md) | DAT-02, ENG-02 | Profile a vendor feed for duplicates, missing fields, units and time zones. Quarantine ambiguous rows and reconcile totals. |
 | DAT-07 | [Pipelines, backfills and change capture](lessons/DAT-07/README.md) | DAT-06, DAT-03 | Load two batches with a late edit and a deletion. Replay the second batch and compare final rows with a clean rebuild. |
 | DAT-08 | [Warehouses, lineage and operational analytics](lessons/DAT-08/README.md) | DAT-04, DAT-07 | Trace a dashboard number to raw events through a fact table. Identify which partitions to recompute after a source correction. |
+| DAT-09 | [Live schema changes and cutover](lessons/DAT-09/README.md) | DAT-07, DAT-03 | Rename a column used by two application versions. Expand, backfill, compare and contract while both versions keep working. State the last safe point to go back. |
 
 ## INT Integrations
 
@@ -76,6 +77,7 @@ For a focused list, run `python3 tools/roadmap.py path CAP-01` from the reposito
 | INT-05 | [Synchronization and reconciliation](lessons/INT-05/README.md) | INT-03, DAT-07 | Compare a customer export with local rows. Repair one missing record without overwriting a newer edit. Log your conflict policy. |
 | INT-06 | [Legacy connectors and offline transfer](lessons/INT-06/README.md) | DAT-06, INT-03 | Simulate a nightly file drop with a partial upload and a network outage. Resume from a checkpoint with matching counts. |
 | INT-07 | [Long-running jobs and compensation](lessons/INT-07/README.md) | INT-04 | Model a two-system update as states. Fail the second write and demonstrate resume, compensation or manual review without duplicating the first. |
+| INT-08 | [Fixed-width, mainframe and EDI files](lessons/INT-08/README.md) | INT-06, ENG-02 | Decode a fixed-width export with a legacy text encoding and implied decimals. Reconcile record counts and a control total before loading a row. |
 
 ## APP Customer applications
 
@@ -104,6 +106,8 @@ For a focused list, run `python3 tools/roadmap.py path CAP-01` from the reposito
 | SYS-04 | [Caching and consistency](lessons/SYS-04/README.md) | SYS-02 | Compare read-through caching with direct reads. Demonstrate a stale answer after an edit and bound its lifetime. Isolate customer keys. |
 | SYS-05 | [Replication, partitioning and availability](lessons/SYS-05/README.md) | SYS-02, DAT-03 | Route accounts to shards, then double one account’s traffic. Explain hot partitions and what a reader sees during replica lag or failover. |
 | SYS-06 | [Backpressure and graceful degradation](lessons/SYS-06/README.md) | SYS-02, INT-04 | A queue receives 50 jobs/s and handles 40/s for a minute. Calculate the backlog and drain time at 30 arrivals/s. Define a load-shedding rule. |
+| SYS-07 | [Tenancy models and noisy neighbors](lessons/SYS-07/README.md) | SYS-05, SYS-06 | Compare shared, pooled and dedicated tenancy on isolation and cost. Show one account starving another, then enforce a fair share. |
+| SYS-08 | [Retry storms and overload recovery](lessons/SYS-08/README.md) | SYS-06, INT-02 | Calculate attempts reaching a failing service when three layers each retry. Add a retry budget and jitter, then show that the service recovers. |
 
 ## SEC Security and governance
 
@@ -118,6 +122,9 @@ For a focused list, run `python3 tools/roadmap.py path CAP-01` from the reposito
 | SEC-03 | [Authorization and tenant isolation](lessons/SEC-03/README.md) | SEC-02, DAT-01 | Write a role and resource permission matrix. Verify that two users with the same role in different accounts see separate rows, caches and files. |
 | SEC-04 | [Service permissions and secret rotation](lessons/SEC-04/README.md) | SEC-02 | Specify least-privilege cloud permissions. Rotate a mock credential without downtime and prove the old credential fails without logging it. |
 | SEC-05 | [Privacy review and auditability](lessons/SEC-05/README.md) | SEC-01, DAT-06 | Build a redacted sample trace and deletion checklist. Identify which data may leave the region and what needs customer or legal approval. |
+| SEC-06 | [Threat modeling a customer deployment](lessons/SEC-06/README.md) | SEC-03, SEC-04 | Draw a data flow with trust boundaries. List threats at each crossing, rank them and give every accepted risk an owner and a review date. |
+| SEC-07 | [Software supply chain evidence](lessons/SEC-07/README.md) | SEC-04, ENG-08 | Verify an artifact against a pinned digest and an inventory. Reject a changed file and decide whether a reported vulnerability affects this deployment. |
+| SEC-08 | [User provisioning and offboarding](lessons/SEC-08/README.md) | SEC-03, INT-05 | Synchronize a directory change to application accounts. Remove a leaver’s access, sessions and tokens within a deadline and keep their records. |
 
 ## OPS Deployment and operations
 
@@ -135,6 +142,23 @@ For a focused list, run `python3 tools/roadmap.py path CAP-01` from the reposito
 | OPS-06 | [Reliability targets and incident response](lessons/OPS-06/README.md) | OPS-05 | Set a monthly freshness target. Compute the allowed bad events, draft an actionable alert and lead a timed incident update with a recovery check. |
 | OPS-07 | [Recovery, backups and continuity](lessons/OPS-07/README.md) | OPS-06, DAT-07 | Define acceptable data loss and downtime. Restore a fixture, replay the gap and compare counts and timestamps against both targets. |
 | OPS-08 | [Kubernetes rollout and scaling](lessons/OPS-08/README.md) | OPS-04, OPS-06 | Explain startup, liveness and readiness probes. Diagnose a rollout that restarts healthy slow pods, then specify a safe rollback and scaling signal. |
+| OPS-09 | [Canary releases and automated aborts](lessons/OPS-09/README.md) | OPS-04, OPS-06 | Compare a canary with a baseline from the same period. Set a minimum sample, abort on a real regression and avoid aborting on two unlucky requests. |
+| OPS-10 | [Cloud cost and unit economics](lessons/OPS-10/README.md) | OPS-03, SYS-01 | Break a bill into compute, storage, transfer and idle capacity. Compute cost per completed task and choose one change with its effect on reliability. |
+
+## ENV Customer environments
+
+[Open the customer environments guide with examples, exercises and quizzes →](topics/ENV.md)
+
+[Read about installs, proxies and disconnected sites](SOURCES.md#customer-environments). The software worked in your account. Now it has to work in theirs, where someone else controls the network, the calendar and the keys.
+
+| ID | Skill | Needs | Practice and pass check |
+| --- | --- | --- | --- |
+| ENV-01 | [Choosing a deployment model](lessons/ENV-01/README.md) | SYS-02, SEC-01 | Compare shared cloud, customer account, on-premises and disconnected installs. Match one to a customer’s limits and name who patches, monitors and pays. |
+| ENV-02 | [Access requests and the first week onsite](lessons/ENV-02/README.md) | DSC-02, SEC-04 | List every account, network path and approval a job needs. Order them by lead time and find the one that sets the start date. |
+| ENV-03 | [Corporate proxies and private certificates](lessons/ENV-03/README.md) | SYS-03, OPS-01 | Diagnose a service that works on a laptop and fails on the customer’s server. Fix the proxy and trust settings without turning verification off. |
+| ENV-04 | [Diagnosing a system you cannot reach](lessons/ENV-04/README.md) | OPS-05, SEC-05 | Write a support bundle the customer can run and inspect. Redact secrets, rank three hypotheses and ask for the one test that separates them. |
+| ENV-05 | [Versions, upgrades and compatibility](lessons/ENV-05/README.md) | OPS-04, DAT-09 | Plan an upgrade path across three customers on different versions. Detect an unsupported jump before it starts and state when rollback stops being possible. |
+| ENV-06 | [Delivering to a disconnected network](lessons/ENV-06/README.md) | ENV-05, SEC-07 | Build a manifest for every file, image and dependency. Verify it on the far side, reject a missing or altered item and record who carried it. |
 
 ## AIM Models and prompts
 
@@ -150,6 +174,7 @@ For a focused list, run `python3 tools/roadmap.py path CAP-01` from the reposito
 | AIM-04 | [Prompt design and structured responses](lessons/AIM-04/README.md) | AIM-02, INT-01 | Turn a summary request into a typed extraction task with examples and an unknown value. Validate malformed JSON, missing evidence and extra fields. |
 | AIM-05 | [Context management and fallback](lessons/AIM-05/README.md) | AIM-04 | Trim a long conversation to a token budget. Retain the user’s latest correction, isolate untrusted text and ask for clarification when evidence is missing. |
 | AIM-06 | [AI serving costs and routing](lessons/AIM-06/README.md) | AIM-03, SYS-01 | Calculate cost per resolved case including retries, input, output and human review. Route hard cases to a second model and recompute the total. |
+| AIM-07 | [Prompt caching and batch work](lessons/AIM-07/README.md) | AIM-06, AIM-05 | Order a prompt so its stable prefix can be reused. Find the break-even number of reuses and move work that can wait to a batch. |
 
 ## RET Search and retrieval
 
@@ -165,6 +190,7 @@ For a focused list, run `python3 tools/roadmap.py path CAP-01` from the reposito
 | RET-04 | [Citations, abstention and permissions](lessons/RET-04/README.md) | RET-02, AIM-04, SEC-03 | Answer from authorized passages only. Verify sentence-level support and test a missing answer, a conflicting document and a restricted user. |
 | RET-05 | [Index freshness and invalidation](lessons/RET-05/README.md) | RET-04, DAT-07 | Change a policy, revoke a user and delete a page. Confirm old passages disappear from search, caches and citations within a stated deadline. |
 | RET-06 | [Natural language to SQL](lessons/RET-06/README.md) | DAT-04, AIM-04, SEC-03 | Map three questions to a read-only reporting view. Compare results to known queries, bound row counts and decline an ambiguous metric. |
+| RET-07 | [Replacing an embedding model](lessons/RET-07/README.md) | RET-05, RET-03 | Build a second index beside the first. Compare them on labeled queries, switch readers once and keep a tested way back. |
 
 ## AGT Tools and agents
 
@@ -180,6 +206,8 @@ For a focused list, run `python3 tools/roadmap.py path CAP-01` from the reposito
 | AGT-04 | [Prompt injection defenses and tool limits](lessons/AGT-04/README.md) | AGT-02, SEC-01 | Treat document text as untrusted input. Test that an instruction embedded in a document cannot authorize a write. Cap calls, time and spending. |
 | AGT-05 | [Model Context Protocol and connectors](lessons/AGT-05/README.md) | AGT-02, SEC-02 | Sketch client, server and resource scopes. Compare a direct API with an MCP tool. Demonstrate discovery and a denied call using a mock server. |
 | AGT-06 | [Memory, delegation and handoffs](lessons/AGT-06/README.md) | AGT-03, AGT-04 | Separate temporary conversation state from durable facts. Hand a case to a specialist with minimum context, then test expiry and a bounded handoff loop. |
+| AGT-07 | [Choosing a level of autonomy](lessons/AGT-07/README.md) | AGT-03, AGT-04 | Classify five actions by reversibility and reach. Set who approves each one and the evidence required before the system may act alone. |
+| AGT-08 | [Sandboxing generated code](lessons/AGT-08/README.md) | AGT-04, OPS-02 | Run an untrusted script with limits on time, memory, files and network. Show what each limit stops and name the threat a process limit cannot contain. |
 
 ## EVA Evaluation and experiments
 
@@ -194,6 +222,8 @@ For a focused list, run `python3 tools/roadmap.py path CAP-01` from the reposito
 | EVA-03 | [Retrieval and answer evaluation](lessons/EVA-03/README.md) | EVA-02, RET-04 | Score document recall, citation support and refusal behavior separately. Trace a wrong answer to retrieval or generation with one controlled change. |
 | EVA-04 | [Agent traces and model graders](lessons/EVA-04/README.md) | EVA-02, AGT-03 | Inspect tool calls and side effects for a simulated refund. Compare a rubric grader to human labels. Record disagreement even when the final wording looks correct. |
 | EVA-05 | [Online experiments and drift](lessons/EVA-05/README.md) | EVA-02, OPS-06 | Design a shadow run and staged experiment. Pick a randomization unit, a safety threshold and a rollback owner. Detect a shift in the mix of cases. |
+| EVA-06 | [Sample size and uncertainty](lessons/EVA-06/README.md) | EVA-02 | Put an interval around a pass rate. Decide whether 46 of 50 beats 43 of 50 and estimate how many paired cases would settle it. |
+| EVA-07 | [Release gates for AI changes](lessons/EVA-07/README.md) | EVA-06, OPS-04 | Turn an evaluation into a build check. Block a critical regression even when the average rises, and require a named owner for an exception. |
 
 ## SPC Specialist systems
 
@@ -223,6 +253,23 @@ For a focused list, run `python3 tools/roadmap.py path CAP-01` from the reposito
 | FLD-04 | [Runbooks and technical handoff](lessons/FLD-04/README.md) | OPS-06, FLD-01 | Give a peer only the runbook. Observe whether they can deploy, verify, troubleshoot and safely disable a feature. Correct missing steps. |
 | FLD-05 | [Product feedback and reusable patterns](lessons/FLD-05/README.md) | FLD-02 | Compare two customer requests. Extract a shared interface, preserve tenant configuration and send a redacted product proposal with evidence and maintenance cost. |
 | FLD-06 | [Executive readout and expansion](lessons/FLD-06/README.md) | FLD-02 | Present baseline, actual result, uncertainty, cost and next decision on one page. Explain when you would stop even with positive user feedback. |
+| FLD-07 | [Engagement economics and statements of work](lessons/FLD-07/README.md) | FLD-05, DSC-05 | Price an engagement from effort, travel and support. Separate custom work from reusable work and write a change request when scope grows. |
+| FLD-08 | [Status reports, risks and decisions](lessons/FLD-08/README.md) | FLD-03, DSC-05 | Write a one-page weekly report from a noisy week. Log risks, assumptions, issues and decisions, and turn an amber status into a request for action. |
+
+## REG Regulated delivery
+
+[Open the regulated delivery guide with examples, exercises and quizzes →](topics/REG.md)
+
+[Read the regulator and standards references](SOURCES.md#regulated-delivery). These lessons teach engineering habits and vocabulary. The customer’s compliance and legal teams decide what applies.
+
+| ID | Skill | Needs | Practice and pass check |
+| --- | --- | --- | --- |
+| REG-01 | [From a requirement to a control and evidence](lessons/REG-01/README.md) | SEC-05, SEC-06 | Turn one written requirement into a control, a test and a dated record. Find a control that exists on paper but has no evidence. |
+| REG-02 | [Change windows, freezes and approvals](lessons/REG-02/README.md) | OPS-04, FLD-03 | Fit a release into a weekly change board and a quarter-end freeze. Write the change record and decide whether an urgent fix qualifies as an emergency. |
+| REG-03 | [Security questionnaires and review meetings](lessons/REG-03/README.md) | REG-01, SEC-07 | Answer five review questions with evidence, a limitation or a dated plan. Correct an answer that promises more than the system does. |
+| REG-04 | [Incident notification clocks](lessons/REG-04/README.md) | REG-01, OPS-06 | Build a timeline from detection to notice for several regimes. Find the earliest deadline and state who decides that the clock has started. |
+| REG-05 | [Residency and support access](lessons/REG-05/README.md) | SEC-01, ENV-01 | Trace where data is stored, processed and viewed by support staff. Find a cross-border path that a storage region setting does not close. |
+| REG-06 | [AI risk classification and model records](lessons/REG-06/README.md) | EVA-02, AIM-03, REG-01 | Classify two uses of the same model by consequence. Write a model record with intended use, limits, tests, owner and a trigger for review. |
 
 ## IVW Interview practice
 
@@ -240,6 +287,7 @@ For a focused list, run `python3 tools/roadmap.py path CAP-01` from the reposito
 | IVW-06 | [Take-home and live defense](lessons/IVW-06/README.md) | INT-03, ENG-08 | Timebox a feed importer to two hours. Supply run instructions, tests, assumptions and a client note. Defend one omission and explain tool usage. |
 | IVW-07 | [Behavioral stories and project deep dive](lessons/IVW-07/README.md) | DSC-01 | Prepare four true stories covering conflict, ownership, failure and learning. Give a two-minute version of one, then answer what you personally changed and measured. |
 | IVW-08 | [Customer presentation and pushback](lessons/IVW-08/README.md) | FLD-06 | Demo a pilot in five minutes. A sponsor asks for immediate expansion. Explain the risks plainly and agree on the next decision and owner. |
+| IVW-09 | [Repositioning your background](lessons/IVW-09/README.md) | IVW-07, FLD-05 | Map evidence from a previous role to an FDE job description. Name one real gap, show how you are closing it and answer “why this move?” in 90 seconds. |
 
 ## CAP Portfolio projects
 
@@ -252,3 +300,5 @@ For a focused list, run `python3 tools/roadmap.py path CAP-01` from the reposito
 | CAP-01 | [Support ticket integration](lessons/CAP-01/README.md) | INT-03, EVA-01, DAT-06 | Ingest two accounts’ events, reconcile one lost reply and assess the routing pilot. Defend the decision with row counts, missed cases and a customer memo. |
 | CAP-02 | [Permission-aware knowledge assistant](lessons/CAP-02/README.md) | EVA-03, RET-05, AGT-04 | Return cited answers for two roles, abstain on missing information and demonstrate revocation. Show your baseline, quality results and tool boundaries. |
 | CAP-03 | [Reliable remote-site telemetry](lessons/CAP-03/README.md) | SPC-05, FLD-04 | Replay an offline site’s backlog into a reporting store. Provide an outage timeline, capacity math, recovery checks and a field operator’s runbook. |
+| CAP-04 | [Customer-hosted release bundle](lessons/CAP-04/README.md) | ENV-06, ENV-05, SEC-07 | Build a verifiable offline release, install it, upgrade it with a data migration and roll back. Reject a tampered bundle and export a redacted support file. |
+| CAP-05 | [Approval-gated exceptions agent](lessons/CAP-05/README.md) | AGT-07, EVA-07, AGT-04 | Triage shipment exceptions with read-only tools and one gated write. Prove limits, duplicate protection and an audit trail, then pass a release gate. |

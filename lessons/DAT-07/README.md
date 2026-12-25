@@ -1,6 +1,6 @@
 # DAT-07 · Pipelines, backfills and change capture
 
-[Home](../../README.md) / [Data and SQL](../../topics/DAT.md) / Lesson 7 of 8
+[Home](../../README.md) / [Data and SQL](../../topics/DAT.md) / Lesson 7 of 9
 
 **35 minutes** · Intermediate · Builds on [DAT-06](../DAT-06/README.md), [DAT-03](../DAT-03/README.md)
 
@@ -160,9 +160,9 @@ Append `[("B", 3, "Dock")]` and then `second`. B remains active at Dock. A confl
    - C. A stale destination replacing a corrected one
 
 3. When could it be safe to discard deletion markers under this design?
-   - A. Once the active report contains no canceled shipments
-   - B. After verifying that older revisions can no longer return through any supported replay path
-   - C. After the next successful batch
+   - A. Once the active report contains no canceled shipments and its totals match the source
+   - B. Once older revisions can no longer return through any supported replay path
+   - C. Once the next batch commits without changing any canceled shipment
 
 <details>
 <summary>Answers and explanations</summary>

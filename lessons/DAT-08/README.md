@@ -1,6 +1,6 @@
 # DAT-08 · Warehouses, lineage and operational analytics
 
-[Home](../../README.md) / [Data and SQL](../../topics/DAT.md) / Lesson 8 of 8
+[Home](../../README.md) / [Data and SQL](../../topics/DAT.md) / Lesson 8 of 9
 
 **30 minutes** · Intermediate · Builds on [DAT-04](../DAT-04/README.md), [DAT-07](../DAT-07/README.md)
 
@@ -184,4 +184,4 @@ In three minutes score one each for explaining what one fact row represents, tra
 
 ---
 
-[← Pipelines, backfills and change capture](../DAT-07/README.md) · [Data and SQL](../../topics/DAT.md) · [Choose another topic →](../../README.md#learn-by-topic)
+[← Pipelines, backfills and change capture](../DAT-07/README.md) · [Data and SQL](../../topics/DAT.md) · [Live schema changes and cutover →](../DAT-09/README.md)

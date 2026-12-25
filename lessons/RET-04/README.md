@@ -1,6 +1,6 @@
 # RET-04 · Citations, abstention and permissions
 
-[Home](../../README.md) / [Search and retrieval](../../topics/RET.md) / Lesson 4 of 6
+[Home](../../README.md) / [Search and retrieval](../../topics/RET.md) / Lesson 4 of 7
 
 **30 minutes** · Intermediate · Builds on [RET-02](../RET-02/README.md), [AIM-04](../AIM-04/README.md), [SEC-03](../SEC-03/README.md)
 

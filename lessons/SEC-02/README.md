@@ -1,6 +1,6 @@
 # SEC-02 · Authentication, SSO and delegation
 
-[Home](../../README.md) / [Security and governance](../../topics/SEC.md) / Lesson 2 of 5
+[Home](../../README.md) / [Security and governance](../../topics/SEC.md) / Lesson 2 of 8
 
 **35 minutes** · Intermediate · Python 3.10+ · Builds on [INT-01](../INT-01/README.md), [SEC-01](../SEC-01/README.md)
 

@@ -1,6 +1,6 @@
 # FLD-06 · Executive readout and expansion
 
-[Home](../../README.md) / [Customer delivery](../../topics/FLD.md) / Lesson 6 of 6
+[Home](../../README.md) / [Customer delivery](../../topics/FLD.md) / Lesson 6 of 8
 
 **30 minutes** · Field exercise · Python 3.10+ for the example · Builds on [FLD-02](../FLD-02/README.md)
 
@@ -157,4 +157,4 @@ Take 90 seconds. Score one point each for leading with a decision, distinguishin
 
 ---
 
-[← Product feedback and reusable patterns](../FLD-05/README.md) · [Customer delivery](../../topics/FLD.md) · [Choose another topic →](../../README.md#learn-by-topic)
+[← Product feedback and reusable patterns](../FLD-05/README.md) · [Customer delivery](../../topics/FLD.md) · [Engagement economics and statements of work →](../FLD-07/README.md)

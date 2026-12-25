@@ -1,6 +1,6 @@
 # EVA-04 · Agent traces and model graders
 
-[Home](../../README.md) / [Evaluation and experiments](../../topics/EVA.md) / Lesson 4 of 5
+[Home](../../README.md) / [Evaluation and experiments](../../topics/EVA.md) / Lesson 4 of 7
 
 **30 minutes** · Intermediate · Builds on [EVA-02](../EVA-02/README.md), [AGT-03](../AGT-03/README.md)
 

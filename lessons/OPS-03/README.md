@@ -1,6 +1,6 @@
 # OPS-03 · Cloud, private networks and infrastructure as code
 
-[Home](../../README.md) / [Deployment and operations](../../topics/OPS.md) / Lesson 3 of 8
+[Home](../../README.md) / [Deployment and operations](../../topics/OPS.md) / Lesson 3 of 10
 
 **35 minutes** · Intermediate · Python 3.10+ · Builds on [SYS-03](../SYS-03/README.md), [SEC-04](../SEC-04/README.md)
 
@@ -129,21 +129,21 @@ If `revised = corrected - {("api", "database", 5432)}`, then `(revised - before)
    - C. A fresh comparison with the intended subnet and current resources
 
 2. The plan contains no unexpected additions. Which failure could remain?
-   - A. Every declared path works in production
-   - B. The reviewer necessarily tested every application
-   - C. A required route was removed
+   - A. A required route was removed
+   - B. Every declared path works in production
+   - C. The reviewer necessarily tested every application
 
 3. A restored service can reach the backup vault. What else matters before restoring data?
    - A. Whether the report worker can bypass the API
-   - B. The number of public gateway addresses
-   - C. Whether the restore identity is permitted to read that backup
+   - B. Whether the restore identity is permitted to read that backup
+   - C. The number of public gateway addresses
 
 <details>
 <summary>Answers and explanations</summary>
 
 1. **C** — The desired configuration may undo the emergency repair. Confirm the intended state and review changes to connectivity and replacement actions.
-2. **C** — The original check compares only newly introduced connections.
-3. **C** — Reachability does not authorize access to protected snapshots.
+2. **A** — The original check compares only newly introduced connections.
+3. **B** — Reachability does not authorize access to protected snapshots.
 
 </details>
 

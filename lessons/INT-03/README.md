@@ -1,6 +1,6 @@
 # INT-03 · Retry a support ticket import safely
 
-[Home](../../README.md) / [Integrations](../../topics/INT.md) / Lesson 3 of 7
+[Home](../../README.md) / [Integrations](../../topics/INT.md) / Lesson 3 of 8
 
 **45 minutes** · Intermediate · Builds on [INT-02](../INT-02/README.md), [DAT-03](../DAT-03/README.md)
 
@@ -217,5 +217,3 @@ In a real deployment, use durable storage shared by the workers, retain keys thr
 ---
 
 [← Pagination, rate limits and retry budgets](../INT-02/README.md) · [Integrations](../../topics/INT.md) · [Webhooks and message queues →](../INT-04/README.md)
-
-**Two-hour path** · [Continue to Score a support routing pilot →](../EVA-01/README.md)

@@ -1,6 +1,6 @@
 # SEC-03 · Authorization and tenant isolation
 
-[Home](../../README.md) / [Security and governance](../../topics/SEC.md) / Lesson 3 of 5
+[Home](../../README.md) / [Security and governance](../../topics/SEC.md) / Lesson 3 of 8
 
 **30 minutes** · Intermediate · Python 3.10+ · Builds on [SEC-02](../SEC-02/README.md), [DAT-01](../DAT-01/README.md)
 

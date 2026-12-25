@@ -1,6 +1,6 @@
 # OPS-01 · Linux processes and runtime diagnosis
 
-[Home](../../README.md) / [Deployment and operations](../../topics/OPS.md) / Lesson 1 of 8
+[Home](../../README.md) / [Deployment and operations](../../topics/OPS.md) / Lesson 1 of 10
 
 **25 minutes** · Intermediate · Python 3.10+ · Builds on [ENG-01](../ENG-01/README.md), [SYS-03](../SYS-03/README.md)
 
@@ -132,9 +132,9 @@ Both `df` commands use the current directory (the dot) to select a filesystem. T
 ## Quiz
 
 1. The service exited before accepting requests. What evidence is most useful first?
-   - A. The response times of unrelated services
-   - B. The count of successful responses yesterday
-   - C. The last startup error and exit status
+   - A. The last startup error and exit status
+   - B. The response times of unrelated services
+   - C. The count of successful responses yesterday
 
 2. A process can hold 256 open descriptors. It starts with 40 and leaves two additional files open after each batch. With no other changes, how many batches fill the remaining slots?
    - A. 128
@@ -143,15 +143,15 @@ Both `df` commands use the current directory (the dot) to select a filesystem. T
 
 3. Free storage bytes remain, yet the service cannot create another file. What else could be exhausted?
    - A. The HTTP status code range
-   - B. The number of valid hostnames
-   - C. The supply of filesystem entries called inodes
+   - B. The supply of filesystem entries called inodes
+   - C. The number of valid hostnames
 
 <details>
 <summary>Answers and explanations</summary>
 
-1. **C** — A startup message can identify a missing setting before any network troubleshooting.
+1. **A** — A startup message can identify a missing setting before any network troubleshooting.
 2. **C** — 216 slots remain. Each batch consumes two, so 108 batches fill the available capacity. Confirm that closing the files stops the growth.
-3. **C** — A filesystem may run out of entries for new files before exhausting available data blocks.
+3. **B** — A filesystem may run out of entries for new files before exhausting available data blocks.
 
 </details>
 

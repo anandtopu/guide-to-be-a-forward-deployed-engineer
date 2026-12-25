@@ -1,6 +1,6 @@
 # DAT-03 · Transactions, constraints and isolation
 
-[Home](../../README.md) / [Data and SQL](../../topics/DAT.md) / Lesson 3 of 8
+[Home](../../README.md) / [Data and SQL](../../topics/DAT.md) / Lesson 3 of 9
 
 **35 minutes** · Intermediate · Builds on [DAT-02](../DAT-02/README.md)
 

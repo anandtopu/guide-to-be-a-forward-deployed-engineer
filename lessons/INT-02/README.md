@@ -1,6 +1,6 @@
 # INT-02 · Pagination, rate limits and retry budgets
 
-[Home](../../README.md) / [Integrations](../../topics/INT.md) / Lesson 2 of 7
+[Home](../../README.md) / [Integrations](../../topics/INT.md) / Lesson 2 of 8
 
 **30 minutes** · Intermediate · Builds on [INT-01](../INT-01/README.md), [ENG-05](../ENG-05/README.md)
 

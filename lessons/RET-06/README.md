@@ -1,6 +1,6 @@
 # RET-06 · Natural language to SQL
 
-[Home](../../README.md) / [Search and retrieval](../../topics/RET.md) / Lesson 6 of 6
+[Home](../../README.md) / [Search and retrieval](../../topics/RET.md) / Lesson 6 of 7
 
 **35 minutes** · Intermediate · Builds on [DAT-04](../DAT-04/README.md), [AIM-04](../AIM-04/README.md), [SEC-03](../SEC-03/README.md)
 
@@ -189,10 +189,10 @@ Reporting operations should enforce read-only roles and query deadlines. This de
 
 ## Sources
 
-- [Python SQLite guide](https://github.com/python/cpython/blob/3.12/Doc/library/sqlite3.rst#L2015-L2045) documents parameter binding and read-only database connections.
+- [Python SQLite guide](https://github.com/python/cpython/blob/3.12/Doc/library/sqlite3.rst#L2015-L2045) documents parameter binding. Its [URI examples](https://github.com/python/cpython/blob/3.12/Doc/library/sqlite3.rst#L2411-L2427) open a read-only database.
 - [PostgreSQL row security](https://github.com/postgres/postgres/blob/master/doc/src/sgml/ddl.sgml) explains how policies restrict which rows a role can see.
 - [PostgreSQL join semantics](https://github.com/postgres/postgres/blob/master/doc/src/sgml/queries.sgml#L289-L307) explains how a left join keeps rows without matching notes.
 
 ---
 
-[← Index freshness and invalidation](../RET-05/README.md) · [Search and retrieval](../../topics/RET.md) · [Choose another topic →](../../README.md#learn-by-topic)
+[← Index freshness and invalidation](../RET-05/README.md) · [Search and retrieval](../../topics/RET.md) · [Replacing an embedding model →](../RET-07/README.md)

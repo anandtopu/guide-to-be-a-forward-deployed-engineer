@@ -1,6 +1,6 @@
 # SYS-03 · DNS, TCP, TLS and load balancing
 
-[Home](../../README.md) / [Systems design](../../topics/SYS.md) / Lesson 3 of 6
+[Home](../../README.md) / [Systems design](../../topics/SYS.md) / Lesson 3 of 8
 
 **25 minutes** · Intermediate · Python 3.10+ · Builds on [INT-01](../INT-01/README.md)
 

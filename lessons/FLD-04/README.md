@@ -1,6 +1,6 @@
 # FLD-04 · Runbooks and technical handoff
 
-[Home](../../README.md) / [Customer delivery](../../topics/FLD.md) / Lesson 4 of 6
+[Home](../../README.md) / [Customer delivery](../../topics/FLD.md) / Lesson 4 of 8
 
 **30 minutes** · Field exercise · Python 3.10+ for the example · Builds on [OPS-06](../OPS-06/README.md), [FLD-01](../FLD-01/README.md)
 

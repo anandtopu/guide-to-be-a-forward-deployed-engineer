@@ -1,6 +1,6 @@
 # IVW-06 · Take-home and live defense
 
-[Home](../../README.md) / [Interview practice](../../topics/IVW.md) / Lesson 6 of 8
+[Home](../../README.md) / [Interview practice](../../topics/IVW.md) / Lesson 6 of 9
 
 **120 minutes** · Timed interview · Python 3.10+ for the example · Builds on [INT-03](../INT-03/README.md), [ENG-08](../ENG-08/README.md)
 

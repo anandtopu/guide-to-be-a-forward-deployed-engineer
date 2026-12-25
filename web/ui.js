@@ -1,20 +1,20 @@
 import {
   ArrowLeft, ArrowRight, ArrowUpRight, BookOpen, Bookmark, BookmarkCheck,
-  Bot, BrainCircuit, BriefcaseBusiness, CalendarDays, ChartNoAxesColumn, Check,
+  Bot, BrainCircuit, BriefcaseBusiness, Building2, CalendarDays, ChartNoAxesColumn, Check,
   ChevronDown, ChevronRight, Circle, CircleCheck, ClipboardCheck, Clock3,
   CloudCog, CodeXml, Compass, Copy, Cpu, Database,
   Layers, LayoutGrid, List, ListChecks, Map, Menu, MessagesSquare, Moon, Network,
-  PanelsTopLeft, Presentation, ScanSearch, Search, ShieldCheck, Sun, Target,
+  PanelsTopLeft, Presentation, Scale, ScanSearch, Search, ShieldCheck, Sun, Target,
   Unplug, X,
 } from "lucide";
 
 const icons = {
   ArrowLeft, ArrowRight, ArrowUpRight, BookOpen, Bookmark, BookmarkCheck,
-  Bot, BrainCircuit, BriefcaseBusiness, CalendarDays, ChartNoAxesColumn, Check,
+  Bot, BrainCircuit, BriefcaseBusiness, Building2, CalendarDays, ChartNoAxesColumn, Check,
   ChevronDown, ChevronRight, Circle, CircleCheck, ClipboardCheck, Clock3,
   CloudCog, CodeXml, Compass, Copy, Cpu, Database,
   Layers, LayoutGrid, List, ListChecks, Map, Menu, MessagesSquare, Moon, Network,
-  PanelsTopLeft, Presentation, ScanSearch, Search, ShieldCheck, Sun, Target,
+  PanelsTopLeft, Presentation, Scale, ScanSearch, Search, ShieldCheck, Sun, Target,
   Unplug, X,
 };
 
@@ -35,6 +35,8 @@ export const descriptions = {
   APP: ["PanelsTopLeft", "pink", "Build accessible interfaces that handle real-world failures."],
   SYS: ["Network", "indigo", "Design services that scale and recover from outages."],
   SEC: ["ShieldCheck", "teal", "Protect customer data and control who can access it."],
+  ENV: ["Building2", "orange", "Install, access and diagnose software inside a customer’s network."],
+  REG: ["Scale", "purple", "Turn rules into controls, evidence and deadlines you can meet."],
   OPS: ["CloudCog", "blue", "Deploy, monitor and troubleshoot production systems."],
   AIM: ["BrainCircuit", "purple", "Choose a model, write prompts and manage AI costs."],
   RET: ["ScanSearch", "orange", "Find reliable sources and build permission-aware search."],

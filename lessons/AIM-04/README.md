@@ -1,6 +1,6 @@
 # AIM-04 · Prompt design and structured responses
 
-[Home](../../README.md) / [Models and prompts](../../topics/AIM.md) / Lesson 4 of 6
+[Home](../../README.md) / [Models and prompts](../../topics/AIM.md) / Lesson 4 of 7
 
 **25 minutes** · Beginner · Builds on [AIM-02](../AIM-02/README.md), [INT-01](../INT-01/README.md)
 

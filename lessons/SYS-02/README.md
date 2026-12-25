@@ -1,6 +1,6 @@
 # SYS-02 · Service boundaries and storage choices
 
-[Home](../../README.md) / [Systems design](../../topics/SYS.md) / Lesson 2 of 6
+[Home](../../README.md) / [Systems design](../../topics/SYS.md) / Lesson 2 of 8
 
 **30 minutes** · Intermediate · Python 3.10+ · Builds on [SYS-01](../SYS-01/README.md), [DAT-01](../DAT-01/README.md), [INT-01](../INT-01/README.md)
 

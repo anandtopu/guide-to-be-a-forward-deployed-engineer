@@ -1,6 +1,6 @@
 # FLD-05 · Product feedback and reusable patterns
 
-[Home](../../README.md) / [Customer delivery](../../topics/FLD.md) / Lesson 5 of 6
+[Home](../../README.md) / [Customer delivery](../../topics/FLD.md) / Lesson 5 of 8
 
 **30 minutes** · Field exercise · Python 3.10+ for the example · Builds on [FLD-02](../FLD-02/README.md)
 

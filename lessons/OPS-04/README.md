@@ -1,6 +1,6 @@
 # OPS-04 · Delivery pipelines and rollback
 
-[Home](../../README.md) / [Deployment and operations](../../topics/OPS.md) / Lesson 4 of 8
+[Home](../../README.md) / [Deployment and operations](../../topics/OPS.md) / Lesson 4 of 10
 
 **35 minutes** · Intermediate · Python 3.10+ with SQLite · Builds on [OPS-02](../OPS-02/README.md), [ENG-05](../ENG-05/README.md)
 

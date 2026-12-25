@@ -127,21 +127,21 @@ If you change the function inside the full example, the old printed memory value
    - C. 210 ms
 
 2. Which memory component grows with each additional live request in this estimate?
-   - A. The attention cache
-   - B. The fixed runtime reserve
-   - C. The number of stored model weights
+   - A. The fixed runtime reserve
+   - B. The number of stored model weights
+   - C. The attention cache
 
 3. A server has 48,000 cache tokens available. Two long requests need 16,000 each. With no sharing or overhead, how many additional 4,000-token requests fit at once?
-   - A. 4
-   - B. 8
-   - C. 12
+   - A. 12
+   - B. 4
+   - C. 8
 
 <details>
 <summary>Answers and explanations</summary>
 
 1. **A** — The first token is already present at 300 ms. Twenty more take 200 ms.
-2. **A** — Each concurrent request retains its own data for earlier tokens.
-3. **A** — 32,000 tokens are reserved, leaving 16,000. Four requests fit in memory. This calculation cannot establish their response time.
+2. **C** — Each concurrent request retains its own data for earlier tokens.
+3. **B** — 32,000 tokens are reserved, leaving 16,000. Four requests fit in memory. This calculation cannot establish their response time.
 
 </details>
 

@@ -1,6 +1,6 @@
 # RET-01 · Ingestion, OCR and chunk boundaries
 
-[Home](../../README.md) / [Search and retrieval](../../topics/RET.md) / Lesson 1 of 6
+[Home](../../README.md) / [Search and retrieval](../../topics/RET.md) / Lesson 1 of 7
 
 **30 minutes** · Beginner · Builds on [DAT-06](../DAT-06/README.md), [SEC-01](../SEC-01/README.md)
 

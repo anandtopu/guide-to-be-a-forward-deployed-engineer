@@ -1,6 +1,6 @@
 # INT-06 · Legacy connectors and offline transfer
 
-[Home](../../README.md) / [Integrations](../../topics/INT.md) / Lesson 6 of 7
+[Home](../../README.md) / [Integrations](../../topics/INT.md) / Lesson 6 of 8
 
 **30 minutes** · Intermediate · Builds on [DAT-06](../DAT-06/README.md), [INT-03](../INT-03/README.md)
 

@@ -1,6 +1,6 @@
 # IVW-08 · Customer presentation and pushback
 
-[Home](../../README.md) / [Interview practice](../../topics/IVW.md) / Lesson 8 of 8
+[Home](../../README.md) / [Interview practice](../../topics/IVW.md) / Lesson 8 of 9
 
 **25 minutes** · Timed interview · Python 3.10+ for the example · Builds on [FLD-06](../FLD-06/README.md)
 
@@ -159,4 +159,4 @@ The 1,200-hour estimate multiplies ten hours by 120 stores. It assumes identical
 
 ---
 
-[← Behavioral stories and project deep dive](../IVW-07/README.md) · [Interview practice](../../topics/IVW.md) · [Choose another topic →](../../README.md#learn-by-topic)
+[← Behavioral stories and project deep dive](../IVW-07/README.md) · [Interview practice](../../topics/IVW.md) · [Repositioning your background →](../IVW-09/README.md)

@@ -1,6 +1,6 @@
 # FLD-03 · Escalation and expectation management
 
-[Home](../../README.md) / [Customer delivery](../../topics/FLD.md) / Lesson 3 of 6
+[Home](../../README.md) / [Customer delivery](../../topics/FLD.md) / Lesson 3 of 8
 
 **20 minutes** · Field exercise · Python 3.10+ for the example · Builds on [DSC-02](../DSC-02/README.md), [OPS-06](../OPS-06/README.md)
 

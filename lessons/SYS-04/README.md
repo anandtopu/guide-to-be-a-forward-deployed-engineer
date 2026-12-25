@@ -1,6 +1,6 @@
 # SYS-04 · Caching and consistency
 
-[Home](../../README.md) / [Systems design](../../topics/SYS.md) / Lesson 4 of 6
+[Home](../../README.md) / [Systems design](../../topics/SYS.md) / Lesson 4 of 8
 
 **30 minutes** · Intermediate · Python 3.10+ · Builds on [SYS-02](../SYS-02/README.md)
 

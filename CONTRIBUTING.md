@@ -46,7 +46,7 @@ For short standalone examples, place `<!-- run-example -->` on the line immediat
 
 For larger coding projects, include runnable code, a tiny synthetic fixture if needed and local `test_*.py` files using `unittest`. Cover success, invalid input and the customer’s most costly failure. Keep practice answers separate from the starter. Show commands from the repository root, exact expected output and common fixes. Prefer offline examples. State costs and supply a simulation if discussing a paid integration.
 
-Change only the relevant skill cell to a link using the existing title, for example `[Interview a second shift](lessons/DSC-06/README.md)`. Keep four columns, an em dash (`—`) for no prerequisites and comma-separated prerequisite IDs that occur earlier. Avoid literal pipe characters within table cells. Add substantive new references to [SOURCES.md](SOURCES.md). Update the corresponding [topic guide](topics/DSC.md) with the new lesson’s title, goal, time and direct links to the example, practice and quiz. Update the lesson order and counts wherever they appear.
+Change only the relevant skill cell to a link using the existing title, for example `[Interview a second shift](lessons/DSC-06/README.md)`. Keep four columns, an em dash (`—`) for no prerequisites and comma-separated prerequisite IDs that occur earlier. Avoid literal pipe characters within table cells. Add substantive new references to [SOURCES.md](SOURCES.md). Update the corresponding [topic guide](topics/DSC.md) with the new lesson’s title, goal, time and direct links to the example, practice and quiz. Update the lesson order and counts wherever they appear. If the lesson changes what a stage covers, add or replace a question in [CHECKPOINTS.md](CHECKPOINTS.md).
 
 ## 4. Test, review and publish
 
@@ -54,10 +54,13 @@ After linking the draft on your branch, run its example with `python3 tools/exam
 
 ```sh
 python3 tools/quiz.py
+python3 tools/maps.py
 python3 tools/check.py
 git diff --check
 git status --short
 ```
+
+`tools/maps.py` redraws the lesson map in each topic guide from the catalog. Run it after adding a lesson, a title or a prerequisite, and leave the generated block alone.
 
 The checker validates IDs, prerequisite order, linked lesson paths, ordered lesson sections, two exercises with hidden answers, quiz structure, workbook freshness, diagram blocks, source count and local inline file links. It executes marked examples, compares the output and runs the tool and lesson test suites separately. It intentionally fails on an unlinked draft. A successful run cannot establish source accuracy, working fragment links, diagram rendering or educational quality.
 

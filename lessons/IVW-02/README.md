@@ -1,6 +1,6 @@
 # IVW-02 · Practical coding and SQL
 
-[Home](../../README.md) / [Interview practice](../../topics/IVW.md) / Lesson 2 of 8
+[Home](../../README.md) / [Interview practice](../../topics/IVW.md) / Lesson 2 of 9
 
 **45 minutes** · Intermediate · Builds on [ENG-03](../ENG-03/README.md), [DAT-04](../DAT-04/README.md), [INT-02](../INT-02/README.md)
 

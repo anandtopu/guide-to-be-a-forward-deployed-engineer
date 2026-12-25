@@ -1,6 +1,6 @@
 # INT-07 · Long-running jobs and compensation
 
-[Home](../../README.md) / [Integrations](../../topics/INT.md) / Lesson 7 of 7
+[Home](../../README.md) / [Integrations](../../topics/INT.md) / Lesson 7 of 8
 
 **35 minutes** · Intermediate · Builds on [INT-04](../INT-04/README.md)
 
@@ -149,9 +149,9 @@ Both attempts leave C held with one reservation call. After the second timeout, 
 ## Quiz
 
 1. A confirmed appointment refusal triggered a release. Its response was lost. Which action best prevents adding stock twice?
-   - A. Increase available stock by one on restart
-   - B. Check the original reservation and retry the keyed release only if still held under the provider’s duplicate protection
-   - C. Mark it released because the appointment was declined
+   - A. Increase available stock by one on restart to complete the release
+   - B. Check the original reservation and retry its keyed release only if still held
+   - C. Mark the reservation released because the appointment was declined
 
 2. The appointment service saved a booking but the response was lost. Which recovery protects against duplicates?
    - A. Start a separate job using a new ID
@@ -187,4 +187,4 @@ Take four minutes. Score one each for naming the uncertain state, preventing dup
 
 ---
 
-[← Legacy connectors and offline transfer](../INT-06/README.md) · [Integrations](../../topics/INT.md) · [Choose another topic →](../../README.md#learn-by-topic)
+[← Legacy connectors and offline transfer](../INT-06/README.md) · [Integrations](../../topics/INT.md) · [Fixed-width, mainframe and EDI files →](../INT-08/README.md)

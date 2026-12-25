@@ -1,10 +1,11 @@
 """Export the learning site as JSON on stdout, reading only the Markdown sources."""
 
 import json
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 import re
 import sys
 
+import maps
 import quiz
 import roadmap
 
@@ -14,7 +15,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 def topic_data(root, code, title):
     """Collect introductory prose and the end-of-topic challenge, skipping link lists."""
-    path = Path("topics", f"{code}.md")
+    path = PurePosixPath("topics", f"{code}.md")
     body = (root / path).read_text(encoding="utf-8")
     if not body.startswith(f"# {title}\n"):
         raise ValueError(f"{path} expected title {title!r}")
@@ -29,7 +30,10 @@ def topic_data(root, code, title):
     answer, end, _ = details.partition("</summary>")[2].partition("</details>")
     if not challenge.strip() or not answer.strip() or not end:
         raise ValueError(f"{path} needs a challenge and a hidden answer under ## Try it without notes")
-    return {"id": code, "title": title, "intro": intro,
+    # Omit the generated heading. The site supplies its own.
+    chart = body.partition(maps.START)[2].partition(maps.END)[0]
+    chart = chart.partition("\n## How the lessons connect\n")[2].strip()
+    return {"id": code, "title": title, "intro": intro, "map": chart,
             "challenge": challenge.strip(), "answer": answer.strip()}
 
 
@@ -114,10 +118,15 @@ def collect(root):
     plan = (root / "PLAN.md").read_text(encoding="utf-8")
     if not plan.strip():
         raise ValueError("PLAN.md is empty")
-    return {"topics": list(topics.values()), "lessons": lessons, "plan": plan}
+    checkpoints = (root / "CHECKPOINTS.md").read_text(encoding="utf-8")
+    if not checkpoints.strip():
+        raise ValueError("CHECKPOINTS.md is empty")
+    return {"topics": list(topics.values()), "lessons": lessons, "plan": plan, "checkpoints": checkpoints}
 
 
 if __name__ == "__main__":
+    # Windows redirects stdout with a legacy code page unless told otherwise.
+    sys.stdout.reconfigure(encoding="utf-8")
     try:
         json.dump(collect(ROOT), sys.stdout, ensure_ascii=False)
         print()

@@ -1,6 +1,6 @@
 # SYS-06 · Backpressure and graceful degradation
 
-[Home](../../README.md) / [Systems design](../../topics/SYS.md) / Lesson 6 of 6
+[Home](../../README.md) / [Systems design](../../topics/SYS.md) / Lesson 6 of 8
 
 **25 minutes** · Intermediate · Python 3.10+ · Builds on [SYS-02](../SYS-02/README.md), [INT-04](../INT-04/README.md)
 
@@ -159,4 +159,4 @@ In two minutes, earn one point each for correct growth, recovery time, protected
 
 ---
 
-[← Replication, partitioning and availability](../SYS-05/README.md) · [Systems design](../../topics/SYS.md) · [Choose another topic →](../../README.md#learn-by-topic)
+[← Replication, partitioning and availability](../SYS-05/README.md) · [Systems design](../../topics/SYS.md) · [Tenancy models and noisy neighbors →](../SYS-07/README.md)

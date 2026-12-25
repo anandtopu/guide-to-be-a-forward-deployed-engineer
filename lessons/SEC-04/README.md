@@ -1,6 +1,6 @@
 # SEC-04 · Service permissions and secret rotation
 
-[Home](../../README.md) / [Security and governance](../../topics/SEC.md) / Lesson 4 of 5
+[Home](../../README.md) / [Security and governance](../../topics/SEC.md) / Lesson 4 of 8
 
 **30 minutes** · Intermediate · Python 3.10+ · Builds on [SEC-02](../SEC-02/README.md)
 

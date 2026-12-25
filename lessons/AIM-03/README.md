@@ -1,6 +1,6 @@
 # AIM-03 · Model choice and hosting
 
-[Home](../../README.md) / [Models and prompts](../../topics/AIM.md) / Lesson 3 of 6
+[Home](../../README.md) / [Models and prompts](../../topics/AIM.md) / Lesson 3 of 7
 
 **30 minutes** · Intermediate · Builds on [AIM-02](../AIM-02/README.md), [SEC-01](../SEC-01/README.md)
 

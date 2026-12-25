@@ -2,11 +2,11 @@
 
 **[Open the learning website →](https://anandtopu.github.io/guide-to-be-a-forward-deployed-engineer/)** · [Practice quizzes](https://anandtopu.github.io/guide-to-be-a-forward-deployed-engineer/#/quizzes) · [My progress](https://anandtopu.github.io/guide-to-be-a-forward-deployed-engineer/#/progress)
 
-A **forward deployed engineer (FDE)** works with customers to understand a problem, build a solution and check whether it helps in real use. Practice those decisions in **96 lessons across 16 topics**.
+A **forward deployed engineer (FDE)** works with customers to understand a problem, build a solution and check whether it helps in real use. Practice those decisions in **128 lessons across 18 topics**.
 
 On the website, press `/` to search by skill, concept or lesson ID. Bookmark a lesson to revisit it and select **Mark complete** when you finish. The guide saves progress and best quiz scores in your browser on this device. No account is required.
 
-**[Start lesson 1](lessons/DSC-01/README.md) · [Explore topics](#learn-by-topic) · [Prepare for an interview](topics/IVW.md) · [Take a quiz](#offline-quiz)**
+**[Start lesson 1](lessons/DSC-01/README.md) · [Explore topics](#learn-by-topic) · [Follow a 12-week roadmap](PLAN.md#twelve-week-roadmap) · [Prepare for an interview](topics/IVW.md) · [Test yourself](CHECKPOINTS.md)**
 
 ## Try a customer problem in two minutes
 
@@ -35,8 +35,29 @@ In [Stakeholders and decision rights](lessons/DSC-02/README.md#worked-example), 
 | Investigate a misleading customer dashboard | [Audit a pickup report on paper or with Python and SQL](PLAN.md#audit-a-pickup-dashboard) · 30 min |
 | Build technical skills | [Reproduce a bug with Git](lessons/ENG-01/README.md) · 30 min |
 | Follow one customer problem end to end | [Four lessons in two hours](PLAN.md#start-with-one-case) |
+| Plan three months of study | [The 12-week roadmap](PLAN.md#twelve-week-roadmap) with an AI route and an infrastructure route |
+| Move from testing, operations, data or sales | [Start from your background](PLAN.md#start-from-your-background) |
+| Work with banks, hospitals or government | [Customer environments](topics/ENV.md), then [regulated delivery](topics/REG.md) |
+| Find out what you already know | [Take a ten-question checkpoint](CHECKPOINTS.md) · 15 min |
 | Get ready for an interview | [Ten practice sessions](PLAN.md#ten-sessions-before-an-interview) or [a 50-minute mock interview](PLAN.md#mock-interview) |
 | Build something to show a hiring team | [Pick a project](topics/CAP.md) and follow the [six-week plan](PLAN.md#six-week-project-path) |
+
+## See the whole roadmap
+
+```mermaid
+flowchart TD
+    A[Understand the customer] --> B[Build with data and integrations]
+    B --> C[Design and secure a service]
+    C --> D[Deploy and operate it]
+    D --> E[Install inside a customer network]
+    C --> F[Add models search and agents]
+    F --> G[Evaluate before release]
+    E --> H[Deliver under real rules]
+    G --> H
+    H --> I[Show a project and interview]
+```
+
+Learn the customer and build path first. Then take the infrastructure branch, the AI branch or both. They meet again when you deliver to a real customer. Each topic guide opens with its own map of lessons, and four [mixed checkpoints](CHECKPOINTS.md) help you decide when to move on.
 
 ## Learn by topic
 
@@ -61,6 +82,7 @@ For a quick **field case**, try [two planners overbooking a loading bay](lessons
 | [Systems design](topics/SYS.md) | What happens to the queue if one region stops processing work? |
 | [Security and governance](topics/SEC.md) | Where do you check who can read a customer record? |
 | [Deployment and operations](topics/OPS.md) | How do you diagnose a failed release and verify recovery? |
+| [Customer environments](topics/ENV.md) | What do you change when it works on your laptop and fails on their server? |
 
 ### 3. Build and evaluate AI features
 
@@ -77,6 +99,7 @@ For a quick **field case**, try [two planners overbooking a loading bay](lessons
 | Topic | What will you practice? |
 | --- | --- |
 | [Customer delivery](topics/FLD.md) | How do you measure adoption and decide whether to expand? |
+| [Regulated delivery](topics/REG.md) | Which notice is due first, and who decides that the clock has started? |
 | [Interview practice](topics/IVW.md) | Can you defend a decision when the interviewer changes a constraint? |
 | [Portfolio projects](topics/CAP.md) | Can someone else run your demo and reproduce a failure? |
 
@@ -96,11 +119,13 @@ For a timed interview drill, keep the quiz and solutions closed until the timer 
 
 You can take every quiz directly in the lesson on GitHub. For instant feedback and a score, save [**quiz.html**](quiz.html) with GitHub’s **Download raw file** button, then open the saved file in a browser. If you already downloaded the repository, open `quiz.html` at its top level.
 
-Choose a topic and a lesson. Open **Review the lesson** for a reminder of the key idea and scenario. Check each answer, read the explanation and retry or continue. All **288 questions** work offline. Best scores stay in your browser when local storage is available. **Read lesson** opens the full example on GitHub.
+Choose a topic and a lesson. Open **Review the lesson** for a reminder of the key idea and scenario. Check each answer, read the explanation and retry or continue. All **384 lesson questions** work offline. Best scores stay in your browser when local storage is available. **Read lesson** opens the full example on GitHub.
+
+For 40 more questions that mix several topics, open the [checkpoints](CHECKPOINTS.md). Their answers are on the same page.
 
 ## Run the examples
 
-You can read the lessons and use the quizzes without installing anything. For the code exercises, use Python 3.10+ with its built-in SQLite module (SQLite 3.25+). The examples use synthetic data. AI exercises use local algorithms or simulated responses. No paid account or API key is required.
+You can read the lessons and use the quizzes without installing anything. For the code exercises, use Python 3.10+ with its built-in SQLite module (SQLite 3.25+). [DAT-09](lessons/DAT-09/README.md) needs SQLite 3.35+, which current Python installers include. The examples use synthetic data. AI exercises use local algorithms or simulated responses. No paid account or API key is required.
 
 <details>
 <summary>Set up a folder and run your first example</summary>
@@ -115,7 +140,7 @@ python3 tools/example.py DSC-02
 
 You should see `['live data', 'operator confirmation']`. The script checks that the example prints the expected missing approvals. Change the ID to run another lesson, for example `DSC-03` or `ENG-01`.
 
-The runner checks 92 lessons with inline examples. It executes trusted code in a temporary directory with your permissions. To change an input, expand the lesson’s Python example, copy the code into a new file and follow its practice instructions. [ENG-01](lessons/ENG-01/README.md) also needs Git 2.28+. [APP-02](lessons/APP-02/README.md) uses a browser, and [OPS-02](lessons/OPS-02/README.md) includes an optional Docker build.
+The runner checks 124 lessons with inline examples. It executes trusted code in a temporary directory with your permissions. To change an input, expand the lesson’s Python example, copy the code into a new file and follow its practice instructions. [ENG-01](lessons/ENG-01/README.md) also needs Git 2.28+. [APP-02](lessons/APP-02/README.md) uses a browser, and [OPS-02](lessons/OPS-02/README.md) includes an optional Docker build.
 
 </details>
 
