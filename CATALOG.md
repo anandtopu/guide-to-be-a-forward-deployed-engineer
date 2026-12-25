@@ -59,11 +59,11 @@ For a focused list, run `python3 tools/roadmap.py path CAP-01` from the reposito
 
 | ID | Skill | Needs | Practice and pass check |
 | --- | --- | --- | --- |
-| INT-01 | HTTP, REST and API contracts | ENG-02 | Specify a ticket endpoint with typed JSON, status codes and stable error fields. Test success, missing input and a version change. |
-| INT-02 | Pagination, rate limits and retry budgets | INT-01, ENG-05 | Consume a two-page fake API. Honor a 429 retry delay, stop on a repeated cursor and bound total waiting time. |
+| INT-01 | [HTTP, REST and API contracts](lessons/INT-01/README.md) | ENG-02 | Specify a ticket endpoint with typed JSON, status codes and stable error fields. Test success, missing input and a version change. |
+| INT-02 | [Pagination, rate limits and retry budgets](lessons/INT-02/README.md) | INT-01, ENG-05 | Consume a two-page fake API. Honor a 429 retry delay, stop on a repeated cursor and bound total waiting time. |
 | INT-03 | [Retry a support ticket import safely](lessons/INT-03/README.md) | INT-02, DAT-03 | Lose the response after a commit and retry. Prove one ticket per account and event, even after reopening the database. |
-| INT-04 | Webhooks and message queues | INT-03 | Acknowledge after durable receipt. Replay a duplicate, an out-of-order update and a permanently invalid event. Show where each ended up. |
-| INT-05 | Synchronization and reconciliation | INT-03, DAT-07 | Compare a customer export with local rows. Repair one missing record without overwriting a newer edit. Log your conflict policy. |
+| INT-04 | [Webhooks and message queues](lessons/INT-04/README.md) | INT-03 | Acknowledge after durable receipt. Replay a duplicate, an out-of-order update and a permanently invalid event. Show where each ended up. |
+| INT-05 | [Synchronization and reconciliation](lessons/INT-05/README.md) | INT-03, DAT-07 | Compare a customer export with local rows. Repair one missing record without overwriting a newer edit. Log your conflict policy. |
 | INT-06 | Legacy connectors and offline transfer | DAT-06, INT-03 | Simulate a nightly file drop with a partial upload and a network outage. Resume from a checkpoint with matching counts. |
 | INT-07 | Long-running jobs and compensation | INT-04 | Model a two-system update as states. Fail the second write and demonstrate resume, compensation or manual review without duplicating the first. |
 
@@ -84,12 +84,12 @@ For a focused list, run `python3 tools/roadmap.py path CAP-01` from the reposito
 
 | ID | Skill | Needs | Practice and pass check |
 | --- | --- | --- | --- |
-| SYS-01 | Requirements and capacity estimates | DSC-01 | Convert 86,400 daily events into average requests per second. Size for a 20× peak and estimate storage for 30 days at 2 KB each. |
-| SYS-02 | Service boundaries and storage choices | SYS-01, DAT-01, INT-01 | Draw a synchronous service and an asynchronous alternative. Label the source of truth, trust boundaries, latency budget and first failure point. |
-| SYS-03 | DNS, TCP, TLS and load balancing | INT-01 | Trace a request from name lookup to backend. Distinguish a DNS error, certificate mismatch, connection timeout and HTTP 503 from example logs. |
-| SYS-04 | Caching and consistency | SYS-02 | Compare read-through caching with direct reads. Demonstrate a stale answer after an edit and bound its lifetime. Isolate customer keys. |
-| SYS-05 | Replication, partitioning and availability | SYS-02, DAT-03 | Route accounts to shards, then double one account’s traffic. Explain hot partitions and what a reader sees during replica lag or failover. |
-| SYS-06 | Backpressure and graceful degradation | SYS-02, INT-04 | A queue receives 50 jobs/s and handles 40/s for a minute. Calculate the backlog and drain time at 30 arrivals/s. Define a load-shedding rule. |
+| SYS-01 | [Requirements and capacity estimates](lessons/SYS-01/README.md) | DSC-01 | Convert 86,400 daily events into average requests per second. Size for a 20× peak and estimate storage for 30 days at 2 KB each. |
+| SYS-02 | [Service boundaries and storage choices](lessons/SYS-02/README.md) | SYS-01, DAT-01, INT-01 | Draw a synchronous service and an asynchronous alternative. Label the source of truth, trust boundaries, latency budget and first failure point. |
+| SYS-03 | [DNS, TCP, TLS and load balancing](lessons/SYS-03/README.md) | INT-01 | Trace a request from name lookup to backend. Distinguish a DNS error, certificate mismatch, connection timeout and HTTP 503 from example logs. |
+| SYS-04 | [Caching and consistency](lessons/SYS-04/README.md) | SYS-02 | Compare read-through caching with direct reads. Demonstrate a stale answer after an edit and bound its lifetime. Isolate customer keys. |
+| SYS-05 | [Replication, partitioning and availability](lessons/SYS-05/README.md) | SYS-02, DAT-03 | Route accounts to shards, then double one account’s traffic. Explain hot partitions and what a reader sees during replica lag or failover. |
+| SYS-06 | [Backpressure and graceful degradation](lessons/SYS-06/README.md) | SYS-02, INT-04 | A queue receives 50 jobs/s and handles 40/s for a minute. Calculate the backlog and drain time at 30 arrivals/s. Define a load-shedding rule. |
 
 ## SEC Security and governance
 
