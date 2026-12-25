@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 948.2040000000001 136" width="948.2040000000001" height="136" style="--bg:#f5f8ff;--fg:#172d55;--line:#58729f;--accent:#245fe6;--muted:#344f79;--surface:#ffffff;--border:#728bb5;background:var(--bg)">
+<style>
+  
+  
+  text { font-family: 'Arial', system-ui, sans-serif; }
+  .mono { font-family: 'JetBrains Mono', 'SF Mono', 'Fira Code', ui-monospace, monospace; }
+  svg {
+    /* Derived from --bg and --fg (overridable via --line, --accent, etc.) */
+    --_text:          var(--fg);
+    --_text-sec:      var(--muted, color-mix(in srgb, var(--fg) 60%, var(--bg)));
+    --_text-muted:    var(--muted, color-mix(in srgb, var(--fg) 40%, var(--bg)));
+    --_text-faint:    color-mix(in srgb, var(--fg) 25%, var(--bg));
+    --_line:          var(--line, color-mix(in srgb, var(--fg) 50%, var(--bg)));
+    --_arrow:         var(--accent, color-mix(in srgb, var(--fg) 85%, var(--bg)));
+    --_node-fill:     var(--surface, color-mix(in srgb, var(--fg) 3%, var(--bg)));
+    --_node-stroke:   var(--border, color-mix(in srgb, var(--fg) 20%, var(--bg)));
+    --_group-fill:    var(--bg);
+    --_group-hdr:     color-mix(in srgb, var(--fg) 5%, var(--bg));
+    --_inner-stroke:  color-mix(in srgb, var(--fg) 12%, var(--bg));
+    --_key-badge:     color-mix(in srgb, var(--fg) 10%, var(--bg));
+  }
+</style>
+<defs>
+</defs>
+<polyline class="er-relationship" data-entity1="ACCOUNT" data-entity2="TICKET" data-cardinality1="one" data-cardinality2="zero-many" data-identifying="true" data-label="opens" points="180,68 399.35,68" fill="none" stroke="var(--_line)" stroke-width="1" />
+<polyline class="er-relationship" data-entity1="TICKET" data-entity2="ASSIGNMENT" data-cardinality1="one" data-cardinality2="zero-many" data-identifying="true" data-label="records" points="539.35,68 768.2040000000001,68" fill="none" stroke="var(--_line)" stroke-width="1" />
+<g class="entity" data-id="ACCOUNT" data-label="ACCOUNT">
+  <rect x="40" y="40" width="140" height="56" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <rect x="40" y="40" width="140" height="34" rx="0" ry="0" fill="var(--_group-hdr)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="110" y="57" text-anchor="middle" font-size="13" font-weight="700" fill="var(--_text)" dy="4.55">ACCOUNT</text>
+  <line x1="40" y1="74" x2="180" y2="74" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="110" y="85" text-anchor="middle" dy="0.35em" font-size="11" fill="var(--_text-muted)" font-style="italic">Fields omitted</text>
+</g>
+<g class="entity" data-id="TICKET" data-label="TICKET">
+  <rect x="399.35" y="40" width="140" height="56" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <rect x="399.35" y="40" width="140" height="34" rx="0" ry="0" fill="var(--_group-hdr)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="469.35" y="57" text-anchor="middle" font-size="13" font-weight="700" fill="var(--_text)" dy="4.55">TICKET</text>
+  <line x1="399.35" y1="74" x2="539.35" y2="74" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="469.35" y="85" text-anchor="middle" dy="0.35em" font-size="11" fill="var(--_text-muted)" font-style="italic">Fields omitted</text>
+</g>
+<g class="entity" data-id="ASSIGNMENT" data-label="ASSIGNMENT">
+  <rect x="768.2040000000001" y="40" width="140" height="56" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <rect x="768.2040000000001" y="40" width="140" height="34" rx="0" ry="0" fill="var(--_group-hdr)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="838.2040000000001" y="57" text-anchor="middle" font-size="13" font-weight="700" fill="var(--_text)" dy="4.55">ASSIGNMENT</text>
+  <line x1="768.2040000000001" y1="74" x2="908.2040000000001" y2="74" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="838.2040000000001" y="85" text-anchor="middle" dy="0.35em" font-size="11" fill="var(--_text-muted)" font-style="italic">Fields omitted</text>
+</g>
+<line x1="184" y1="62" x2="184" y2="74" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="188" y1="62" x2="188" y2="74" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="395.35" y1="75" x2="383.35" y2="68" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="395.35" y1="68" x2="383.35" y2="68" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="395.35" y1="61" x2="383.35" y2="68" stroke="var(--_line)" stroke-width="1.25" />
+<circle cx="379.35" cy="68" r="4" fill="var(--bg)" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="543.35" y1="62" x2="543.35" y2="74" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="547.35" y1="62" x2="547.35" y2="74" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="764.2040000000001" y1="75" x2="752.2040000000001" y2="68" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="764.2040000000001" y1="68" x2="752.2040000000001" y2="68" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="764.2040000000001" y1="61" x2="752.2040000000001" y2="68" stroke="var(--_line)" stroke-width="1.25" />
+<circle cx="748.2040000000001" cy="68" r="4" fill="var(--bg)" stroke="var(--_line)" stroke-width="1.25" />
+<rect x="270" y="57.85" width="39.35" height="20.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="0.5" />
+<text x="289.675" y="68" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">opens</text>
+<rect x="629.35" y="57.85" width="48.854" height="20.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="0.5" />
+<text x="653.777" y="68" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">records</text>
+</svg>

@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 715.808 192.20099999999996" width="715.808" height="192.20099999999996" style="--bg:#f5f8ff;--fg:#172d55;--line:#58729f;--accent:#245fe6;--muted:#344f79;--surface:#ffffff;--border:#728bb5;background:var(--bg)">
+<style>
+  
+  text { font-family: 'Arial', system-ui, sans-serif; }
+  svg {
+    /* Derived from --bg and --fg (overridable via --line, --accent, etc.) */
+    --_text:          var(--fg);
+    --_text-sec:      var(--muted, color-mix(in srgb, var(--fg) 60%, var(--bg)));
+    --_text-muted:    var(--muted, color-mix(in srgb, var(--fg) 40%, var(--bg)));
+    --_text-faint:    color-mix(in srgb, var(--fg) 25%, var(--bg));
+    --_line:          var(--line, color-mix(in srgb, var(--fg) 50%, var(--bg)));
+    --_arrow:         var(--accent, color-mix(in srgb, var(--fg) 85%, var(--bg)));
+    --_node-fill:     var(--surface, color-mix(in srgb, var(--fg) 3%, var(--bg)));
+    --_node-stroke:   var(--border, color-mix(in srgb, var(--fg) 20%, var(--bg)));
+    --_group-fill:    var(--bg);
+    --_group-hdr:     color-mix(in srgb, var(--fg) 5%, var(--bg));
+    --_inner-stroke:  color-mix(in srgb, var(--fg) 12%, var(--bg));
+    --_key-badge:     color-mix(in srgb, var(--fg) 10%, var(--bg));
+  }
+</style>
+<defs>
+  <marker id="arrowhead" markerWidth="8" markerHeight="5" refX="7" refY="2.5" orient="auto">
+    <polygon points="0 0, 8 2.5, 0 5" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+  <marker id="arrowhead-start" markerWidth="8" markerHeight="5" refX="1" refY="2.5" orient="auto-start-reverse">
+    <polygon points="8 0, 0 2.5, 8 5" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+</defs>
+<polyline class="edge" data-from="Stub" data-to="V" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="168.43099999999998,96.10049999999998 216.43099999999998,96.10049999999998" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="V" data-to="Route" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="Yes" points="339.93183333333326,71.40033333333332 400.63199999999995,71.40033333333332 400.63199999999995,63.65049999999998 486.31999999999994,63.65049999999998" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="V" data-to="Review" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="No" points="339.93183333333326,120.80066666666664 400.63199999999995,120.80066666666664 400.63199999999995,128.5505 486.31999999999994,128.5505" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Route" data-to="Queue" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="562.356,63.65049999999998 613.326,63.65049999999998" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<g class="edge-label" data-from="V" data-to="Route" data-label="Yes">
+  <rect x="408.63199999999995" y="47.65049999999998" width="36.658" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="426.96099999999996" y="62.80049999999998" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">Yes</text>
+</g>
+<g class="edge-label" data-from="V" data-to="Review" data-label="No">
+  <rect x="408.63199999999995" y="112.55049999999999" width="30.718000000000004" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="423.99099999999993" y="127.70049999999999" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">No</text>
+</g>
+<g class="node" data-id="Stub" data-label="Simulated service" data-shape="rectangle">
+  <rect x="22" y="77.65049999999998" width="146.43099999999998" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="95.21549999999999" y="96.10049999999998" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Simulated service</text>
+</g>
+<g class="node" data-id="V" data-label="Boolean field?" data-shape="diamond">
+  <polygon points="290.53149999999994,22 364.63199999999995,96.10049999999998 290.53149999999994,170.20099999999996 216.43099999999995,96.10049999999998" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="290.53149999999994" y="96.10049999999998" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Boolean field?</text>
+</g>
+<g class="node" data-id="Route" data-label="Route" data-shape="rectangle">
+  <rect x="486.31999999999994" y="45.20049999999998" width="76.036" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="524.338" y="63.65049999999998" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Route</text>
+</g>
+<g class="node" data-id="Review" data-label="Review" data-shape="rectangle">
+  <rect x="486.31999999999994" y="110.10049999999998" width="84.928" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="528.7839999999999" y="128.5505" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Review</text>
+</g>
+<g class="node" data-id="Queue" data-label="Queue" data-shape="rectangle">
+  <rect x="613.326" y="45.20049999999998" width="80.482" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="653.567" y="63.65049999999998" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Queue</text>
+</g>
+</svg>

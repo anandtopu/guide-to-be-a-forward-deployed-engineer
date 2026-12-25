@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660.803 153.35000000000002" width="660.803" height="153.35000000000002" style="--bg:#f5f8ff;--fg:#172d55;--line:#58729f;--accent:#245fe6;--muted:#344f79;--surface:#ffffff;--border:#728bb5;background:var(--bg)">
+<style>
+  
+  text { font-family: 'Arial', system-ui, sans-serif; }
+  svg {
+    /* Derived from --bg and --fg (overridable via --line, --accent, etc.) */
+    --_text:          var(--fg);
+    --_text-sec:      var(--muted, color-mix(in srgb, var(--fg) 60%, var(--bg)));
+    --_text-muted:    var(--muted, color-mix(in srgb, var(--fg) 40%, var(--bg)));
+    --_text-faint:    color-mix(in srgb, var(--fg) 25%, var(--bg));
+    --_line:          var(--line, color-mix(in srgb, var(--fg) 50%, var(--bg)));
+    --_arrow:         var(--accent, color-mix(in srgb, var(--fg) 85%, var(--bg)));
+    --_node-fill:     var(--surface, color-mix(in srgb, var(--fg) 3%, var(--bg)));
+    --_node-stroke:   var(--border, color-mix(in srgb, var(--fg) 20%, var(--bg)));
+    --_group-fill:    var(--bg);
+    --_group-hdr:     color-mix(in srgb, var(--fg) 5%, var(--bg));
+    --_inner-stroke:  color-mix(in srgb, var(--fg) 12%, var(--bg));
+    --_key-badge:     color-mix(in srgb, var(--fg) 10%, var(--bg));
+  }
+</style>
+<defs>
+  <marker id="arrowhead" markerWidth="8" markerHeight="5" refX="7" refY="2.5" orient="auto">
+    <polygon points="0 0, 8 2.5, 0 5" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+  <marker id="arrowhead-start" markerWidth="8" markerHeight="5" refX="1" refY="2.5" orient="auto-start-reverse">
+    <polygon points="8 0, 0 2.5, 8 5" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+</defs>
+<polyline class="edge" data-from="Read" data-to="Scan" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="174.35900000000004,72.9 198.35900000000004,72.9 198.35900000000004,40.45 260.15000000000003,40.45" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Read" data-to="Index" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="174.35900000000004,72.9 198.35900000000004,72.9 198.35900000000004,105.35000000000001 222.35900000000004,105.35000000000001" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Index" data-to="Five" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="428.81100000000004,105.35000000000001 452.81100000000004,105.35000000000001 452.81100000000004,72.9 476.81100000000004,72.9" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Scan" data-to="Five" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="428.81100000000004,40.45 452.81100000000004,40.45 452.81100000000004,72.9 476.81100000000004,72.9" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<g class="node" data-id="Read" data-label="Depot and time filter" data-shape="rectangle">
+  <rect x="22" y="54.45" width="152.35900000000004" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="98.17950000000002" y="72.9" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Depot and time filter</text>
+</g>
+<g class="node" data-id="Scan" data-label="Inspect table then sort" data-shape="rectangle">
+  <rect x="260.15000000000003" y="22" width="168.661" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="344.4805" y="40.45" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Inspect table then sort</text>
+</g>
+<g class="node" data-id="Index" data-label="Seek depot in ordered index" data-shape="rectangle">
+  <rect x="222.35900000000004" y="86.9" width="206.452" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="325.58500000000004" y="105.35000000000001" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Seek depot in ordered index</text>
+</g>
+<g class="node" data-id="Five" data-label="Read five timestamps" data-shape="rectangle">
+  <rect x="476.81100000000004" y="54.45" width="161.992" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="557.807" y="72.9" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Read five timestamps</text>
+</g>
+</svg>

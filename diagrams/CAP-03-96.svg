@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 589.385 668.411" width="589.385" height="668.411" style="--bg:#f5f8ff;--fg:#172d55;--line:#58729f;--accent:#245fe6;--muted:#344f79;--surface:#ffffff;--border:#728bb5;background:var(--bg)">
+<style>
+  
+  text { font-family: 'Arial', system-ui, sans-serif; }
+  svg {
+    /* Derived from --bg and --fg (overridable via --line, --accent, etc.) */
+    --_text:          var(--fg);
+    --_text-sec:      var(--muted, color-mix(in srgb, var(--fg) 60%, var(--bg)));
+    --_text-muted:    var(--muted, color-mix(in srgb, var(--fg) 40%, var(--bg)));
+    --_text-faint:    color-mix(in srgb, var(--fg) 25%, var(--bg));
+    --_line:          var(--line, color-mix(in srgb, var(--fg) 50%, var(--bg)));
+    --_arrow:         var(--accent, color-mix(in srgb, var(--fg) 85%, var(--bg)));
+    --_node-fill:     var(--surface, color-mix(in srgb, var(--fg) 3%, var(--bg)));
+    --_node-stroke:   var(--border, color-mix(in srgb, var(--fg) 20%, var(--bg)));
+    --_group-fill:    var(--bg);
+    --_group-hdr:     color-mix(in srgb, var(--fg) 5%, var(--bg));
+    --_inner-stroke:  color-mix(in srgb, var(--fg) 12%, var(--bg));
+    --_key-badge:     color-mix(in srgb, var(--fg) 10%, var(--bg));
+  }
+</style>
+<defs>
+  <marker id="arrowhead" markerWidth="8" markerHeight="5" refX="7" refY="2.5" orient="auto">
+    <polygon points="0 0, 8 2.5, 0 5" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+  <marker id="arrowhead-start" markerWidth="8" markerHeight="5" refX="1" refY="2.5" orient="auto-start-reverse">
+    <polygon points="8 0, 0 2.5, 8 5" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+</defs>
+<polyline class="edge" data-from="A" data-to="B" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="286.35624999999993,58.900000000000006 286.35624999999993,106.9" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="B" data-to="C" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="286.35624999999993,143.8 286.35624999999993,191.8" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="C" data-to="D" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="No" points="260.4210833333333,321.47583333333336 260.4210833333333,359.411 143.00999999999996,359.411 143.00999999999996,439.711" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="C" data-to="E" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="Yes" points="312.2914166666666,321.47583333333336 312.2914166666666,359.411 429.7025,359.411 429.7025,439.711" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="E" data-to="F" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="429.7025,476.611 429.7025,524.611" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="F" data-to="G" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="429.7025,561.511 429.7024999999999,609.511" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<g class="edge-label" data-from="C" data-to="D" data-label="No">
+  <rect x="127.50999999999996" y="366.411" width="30.718000000000004" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="142.86899999999997" y="381.561" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">No</text>
+</g>
+<g class="edge-label" data-from="C" data-to="E" data-label="Yes">
+  <rect x="411.2025" y="366.411" width="36.658" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="429.5315" y="381.561" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">Yes</text>
+</g>
+<g class="node" data-id="A" data-label="Timestamp each reading at its source" data-shape="rectangle">
+  <rect x="157.56574999999995" y="22" width="257.581" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="286.35624999999993" y="40.45" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Timestamp each reading at its source</text>
+</g>
+<g class="node" data-id="B" data-label="Append to local queue" data-shape="rectangle">
+  <rect x="201.28474999999995" y="106.9" width="170.143" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="286.35624999999993" y="125.35000000000001" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Append to local queue</text>
+</g>
+<g class="node" data-id="C" data-label="Link available?" data-shape="diamond">
+  <polygon points="286.35624999999993,191.8 364.1617499999999,269.6055 286.35624999999993,347.411 208.55074999999994,269.6055" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="286.35624999999993" y="269.6055" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Link available?</text>
+</g>
+<g class="node" data-id="D" data-label="Retain readings and flag staleness" data-shape="rectangle">
+  <rect x="22" y="439.711" width="242.01999999999992" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="143.00999999999996" y="458.161" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Retain readings and flag staleness</text>
+</g>
+<g class="node" data-id="E" data-label="Send oldest first and retry on lost receipt" data-shape="rectangle">
+  <rect x="292.02" y="439.711" width="275.365" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="429.7025" y="458.161" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Send oldest first and retry on lost receipt</text>
+</g>
+<g class="node" data-id="F" data-label="Store by site plus sequence" data-shape="rectangle">
+  <rect x="327.95849999999996" y="524.611" width="203.488" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="429.7025" y="543.061" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Store by site plus sequence</text>
+</g>
+<g class="node" data-id="G" data-label="Verify latest capture time and gaps" data-shape="rectangle">
+  <rect x="309.804" y="609.511" width="239.79699999999994" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="429.70249999999993" y="627.961" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Verify latest capture time and gaps</text>
+</g>
+</svg>

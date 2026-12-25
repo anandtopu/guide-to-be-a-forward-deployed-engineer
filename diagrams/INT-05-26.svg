@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 441.91999999999996 218.25" width="441.91999999999996" height="218.25" style="--bg:#f5f8ff;--fg:#172d55;--line:#58729f;--accent:#245fe6;--muted:#344f79;--surface:#ffffff;--border:#728bb5;background:var(--bg)">
+<style>
+  
+  text { font-family: 'Arial', system-ui, sans-serif; }
+  svg {
+    /* Derived from --bg and --fg (overridable via --line, --accent, etc.) */
+    --_text:          var(--fg);
+    --_text-sec:      var(--muted, color-mix(in srgb, var(--fg) 60%, var(--bg)));
+    --_text-muted:    var(--muted, color-mix(in srgb, var(--fg) 40%, var(--bg)));
+    --_text-faint:    color-mix(in srgb, var(--fg) 25%, var(--bg));
+    --_line:          var(--line, color-mix(in srgb, var(--fg) 50%, var(--bg)));
+    --_arrow:         var(--accent, color-mix(in srgb, var(--fg) 85%, var(--bg)));
+    --_node-fill:     var(--surface, color-mix(in srgb, var(--fg) 3%, var(--bg)));
+    --_node-stroke:   var(--border, color-mix(in srgb, var(--fg) 20%, var(--bg)));
+    --_group-fill:    var(--bg);
+    --_group-hdr:     color-mix(in srgb, var(--fg) 5%, var(--bg));
+    --_inner-stroke:  color-mix(in srgb, var(--fg) 12%, var(--bg));
+    --_key-badge:     color-mix(in srgb, var(--fg) 10%, var(--bg));
+  }
+</style>
+<defs>
+  <marker id="arrowhead" markerWidth="8" markerHeight="5" refX="7" refY="2.5" orient="auto">
+    <polygon points="0 0, 8 2.5, 0 5" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+  <marker id="arrowhead-start" markerWidth="8" markerHeight="5" refX="1" refY="2.5" orient="auto-start-reverse">
+    <polygon points="8 0, 0 2.5, 8 5" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+</defs>
+<polyline class="edge" data-from="Base" data-to="Compare" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="167.69,40.45 179.69,40.45 179.69,105.35000000000001 191.69,105.35000000000001" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Local" data-to="Compare" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="150.503,105.35000000000001 179.69,105.35000000000001 179.69,105.35000000000001 191.69,105.35000000000001" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Source" data-to="Compare" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="160.877,170.25 179.69,170.25 179.69,105.35000000000001 191.69,105.35000000000001" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Compare" data-to="Repair" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="286.99199999999996,105.35000000000001 304.99199999999996,105.35000000000001 304.99199999999996,40.45 322.99199999999996,40.45" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Compare" data-to="Review" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="286.99199999999996,105.35000000000001 304.99199999999996,105.35000000000001 304.99199999999996,105.35000000000001 322.99199999999996,105.35000000000001" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Compare" data-to="Keep" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="286.99199999999996,105.35000000000001 304.99199999999996,105.35000000000001 304.99199999999996,170.25 322.99199999999996,170.25" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<g class="node" data-id="Base" data-label="Last agreed copy" data-shape="rectangle">
+  <rect x="22" y="22" width="145.69" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="94.845" y="40.45" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Last agreed copy</text>
+</g>
+<g class="node" data-id="Compare" data-label="Compare" data-shape="rectangle">
+  <rect x="191.69" y="86.9" width="95.30199999999999" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="239.341" y="105.35000000000001" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Compare</text>
+</g>
+<g class="node" data-id="Local" data-label="Local" data-shape="rectangle">
+  <rect x="74.467" y="86.9" width="76.036" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="112.485" y="105.35000000000001" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Local</text>
+</g>
+<g class="node" data-id="Source" data-label="Source" data-shape="rectangle">
+  <rect x="74.467" y="151.8" width="86.41" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="117.672" y="170.25" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Source</text>
+</g>
+<g class="node" data-id="Repair" data-label="Repair" data-shape="rectangle">
+  <rect x="322.99199999999996" y="22" width="81.964" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="363.97399999999993" y="40.45" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Repair</text>
+</g>
+<g class="node" data-id="Review" data-label="Review" data-shape="rectangle">
+  <rect x="322.99199999999996" y="86.9" width="84.928" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="365.45599999999996" y="105.35000000000001" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Review</text>
+</g>
+<g class="node" data-id="Keep" data-label="Keep" data-shape="rectangle">
+  <rect x="322.99199999999996" y="151.8" width="73.072" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="359.52799999999996" y="170.25" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Keep</text>
+</g>
+</svg>
