@@ -41,7 +41,7 @@ The runner checks the printed result and executes the assertions in a temporary 
 
 ## Choose what to study next
 
-The [catalog](CATALOG.md) contains **96 topics in 16 sections**. **33 lessons are ready.** The remaining 63 topics have practice briefs and prerequisites.
+The [catalog](CATALOG.md) contains **96 topics in 16 sections**. **44 lessons are ready.** The remaining 52 topics have practice briefs and prerequisites.
 
 | Your goal | Start here |
 | --- | --- |

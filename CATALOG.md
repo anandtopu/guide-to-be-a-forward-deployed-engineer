@@ -97,11 +97,11 @@ For a focused list, run `python3 tools/roadmap.py path CAP-01` from the reposito
 
 | ID | Skill | Needs | Practice and pass check |
 | --- | --- | --- | --- |
-| SEC-01 | Data classification and trust boundaries | DSC-01 | Trace sensitive fields through a request, log, backup and export. Specify minimization, retention, residency, deletion and an accountable owner. |
-| SEC-02 | Authentication, SSO and delegation | INT-01, SEC-01 | Diagram a user login with OpenID Connect and delegated API access with OAuth. Contrast a service identity. Reject expired and wrong-audience test tokens. |
-| SEC-03 | Authorization and tenant isolation | SEC-02, DAT-01 | Write a role and resource permission matrix. Verify that two users with the same role in different accounts see separate rows, caches and files. |
-| SEC-04 | Service permissions and secret rotation | SEC-02 | Specify least-privilege cloud permissions. Rotate a mock credential without downtime and prove the old credential fails without logging it. |
-| SEC-05 | Privacy review and auditability | SEC-01, DAT-06 | Build a redacted sample trace and deletion checklist. Identify which data may leave the region and what needs customer or legal approval. |
+| SEC-01 | [Data classification and trust boundaries](lessons/SEC-01/README.md) | DSC-01 | Trace sensitive fields through a request, log, backup and export. Specify minimization, retention, residency, deletion and an accountable owner. |
+| SEC-02 | [Authentication, SSO and delegation](lessons/SEC-02/README.md) | INT-01, SEC-01 | Diagram a user login with OpenID Connect and delegated API access with OAuth. Contrast a service identity. Reject expired and wrong-audience test tokens. |
+| SEC-03 | [Authorization and tenant isolation](lessons/SEC-03/README.md) | SEC-02, DAT-01 | Write a role and resource permission matrix. Verify that two users with the same role in different accounts see separate rows, caches and files. |
+| SEC-04 | [Service permissions and secret rotation](lessons/SEC-04/README.md) | SEC-02 | Specify least-privilege cloud permissions. Rotate a mock credential without downtime and prove the old credential fails without logging it. |
+| SEC-05 | [Privacy review and auditability](lessons/SEC-05/README.md) | SEC-01, DAT-06 | Build a redacted sample trace and deletion checklist. Identify which data may leave the region and what needs customer or legal approval. |
 
 ## OPS Deployment and operations
 
@@ -124,12 +124,12 @@ For a focused list, run `python3 tools/roadmap.py path CAP-01` from the reposito
 
 | ID | Skill | Needs | Practice and pass check |
 | --- | --- | --- | --- |
-| AIM-01 | Machine learning and baselines | DSC-01, ENG-02 | Compare a keyword rule to a proposed classifier. Split by account or time, keep duplicate cases in the same split and identify a feature that leaks the answer. |
-| AIM-02 | Tokens, attention and generation | AIM-01 | Trace text through tokenization, embeddings, attention and next-token prediction. Fit a prompt, examples and output into a fixed window. Explain sampling variability. |
-| AIM-03 | Model choice and hosting | AIM-02, SEC-01 | Compare managed, small local and open-weight models on the same ten cases. Record privacy, license, quality, latency and cost assumptions. Label simulated results if offline. |
-| AIM-04 | Prompt design and structured responses | AIM-02, INT-01 | Turn a summary request into a typed extraction task with examples and an unknown value. Validate malformed JSON, missing evidence and extra fields. |
-| AIM-05 | Context management and fallback | AIM-04 | Trim a long conversation to a token budget. Retain the user’s latest correction, isolate untrusted text and ask for clarification when evidence is missing. |
-| AIM-06 | AI serving costs and routing | AIM-03, SYS-01 | Calculate cost per resolved case including retries, input, output and human review. Route hard cases to a second model and recompute the total. |
+| AIM-01 | [Machine learning and baselines](lessons/AIM-01/README.md) | DSC-01, ENG-02 | Compare a keyword rule to a proposed classifier. Split by account or time, keep duplicate cases in the same split and identify a feature that leaks the answer. |
+| AIM-02 | [Tokens, attention and generation](lessons/AIM-02/README.md) | AIM-01 | Trace text through tokenization, embeddings, attention and next-token prediction. Fit a prompt, examples and output into a fixed window. Explain sampling variability. |
+| AIM-03 | [Model choice and hosting](lessons/AIM-03/README.md) | AIM-02, SEC-01 | Compare managed, small local and open-weight models on the same ten cases. Record privacy, license, quality, latency and cost assumptions. Label simulated results if offline. |
+| AIM-04 | [Prompt design and structured responses](lessons/AIM-04/README.md) | AIM-02, INT-01 | Turn a summary request into a typed extraction task with examples and an unknown value. Validate malformed JSON, missing evidence and extra fields. |
+| AIM-05 | [Context management and fallback](lessons/AIM-05/README.md) | AIM-04 | Trim a long conversation to a token budget. Retain the user’s latest correction, isolate untrusted text and ask for clarification when evidence is missing. |
+| AIM-06 | [AI serving costs and routing](lessons/AIM-06/README.md) | AIM-03, SYS-01 | Calculate cost per resolved case including retries, input, output and human review. Route hard cases to a second model and recompute the total. |
 
 ## RET Search and retrieval
 
