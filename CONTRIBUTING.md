@@ -33,25 +33,32 @@ After adding the row, create a draft. Use the new ID throughout.
 python3 tools/roadmap.py new DSC-06
 ```
 
-The command fills in the catalog details in `lessons/DSC-06/README.md`. It refuses to overwrite existing work. Resume an existing draft by opening that file. Replace every `TODO`. A full lesson includes a short introduction, a worked example, a text explanation of the diagram, an independent task, a checkable answer, an interview drill and a handoff.
+The command fills in the catalog details in `lessons/DSC-06/README.md`. It refuses to overwrite existing work. Resume an existing draft by opening that file. Replace every `TODO`. Use [DSC-02](lessons/DSC-02/README.md) as a short example of the layout.
+
+- Start with a goal, an everyday explanation and a customer scenario. Define new terms as they appear. The offline quiz uses the first two paragraphs of the key idea and scenario for review.
+- Make the worked example readable with the code closed. Show actual input, an intermediate decision, the outcome and why it follows. Include a diagram with a text explanation.
+- Give two numbered exercises. Start with a quick prediction and then change one constraint for a hands-on task. Give each its own expandable answer. Keep any required input visible before the solution.
+- Write three multiple-choice questions with three distinct choices each. Include all the facts needed to solve them. Use the template’s numbering and indentation, one line per choice. Give one correct letter and a reason for every answer inside the details block. Vary the correct position.
+- End with a scored interview prompt, a short customer handoff, sources and links to the adjacent lessons.
 
 For short standalone examples, place `<!-- run-example -->` on the line immediately before one fenced `python` block. Follow the block with a fenced `text` block containing its exact stdout. Include assertions for both success and a likely failure. Use standard input only for the script itself. Keep it deterministic, offline and independent of the current directory. Read code before running it. Temporary directories do not sandbox it.
 
 For larger coding projects, include runnable code, a tiny synthetic fixture if needed and local `test_*.py` files using `unittest`. Cover success, invalid input and the customer’s most costly failure. Keep practice answers separate from the starter. Show commands from the repository root, exact expected output and common fixes. Prefer offline examples. State costs and supply a simulation if discussing a paid integration.
 
-Change only the relevant skill cell to a link using the existing title, for example `[Interview a second shift](lessons/DSC-06/README.md)`. Keep four columns, an em dash (`—`) for no prerequisites and comma-separated prerequisite IDs that occur earlier. Avoid literal pipe characters within table cells. Add substantive new references to [SOURCES.md](SOURCES.md).
+Change only the relevant skill cell to a link using the existing title, for example `[Interview a second shift](lessons/DSC-06/README.md)`. Keep four columns, an em dash (`—`) for no prerequisites and comma-separated prerequisite IDs that occur earlier. Avoid literal pipe characters within table cells. Add substantive new references to [SOURCES.md](SOURCES.md). Update the corresponding [topic guide](topics/DSC.md) with the new lesson’s title, goal, time and direct links to the example, practice and quiz. Update the lesson order and counts wherever they appear.
 
 ## 4. Test, review and publish
 
-After linking the draft on your branch, run its example with `python3 tools/example.py DSC-06` using the new ID. Then run the full checks.
+After linking the draft on your branch, run its example with `python3 tools/example.py DSC-06` using the new ID. After changing a lesson’s quiz, introduction or catalog title, run the first command below to update [quiz.html](quiz.html). This file works on its own. Its generated question data comes from the lessons. Edit the Markdown for content changes and keep any interface changes outside the generated block. Run the remaining checks before publication.
 
 ```sh
+python3 tools/quiz.py
 python3 tools/check.py
 git diff --check
 git status --short
 ```
 
-The checker validates IDs, prerequisite order, linked lesson paths, required sections, diagram blocks, source count and local inline file links. It executes marked examples, compares the output and runs the tool and lesson test suites separately. It intentionally fails on an unlinked draft. A successful run cannot establish source accuracy, working fragment links, diagram rendering or educational quality.
+The checker validates IDs, prerequisite order, linked lesson paths, ordered lesson sections, two exercises with hidden answers, quiz structure, workbook freshness, diagram blocks, source count and local inline file links. It executes marked examples, compares the output and runs the tool and lesson test suites separately. It intentionally fails on an unlinked draft. A successful run cannot establish source accuracy, working fragment links, diagram rendering or educational quality.
 
 Have someone other than the author repeat the exercise. Review the diff including new files.
 
@@ -59,6 +66,7 @@ Have someone other than the author repeat the exercise. Review the diff includin
 - [ ] The diagram renders and the accompanying text conveys the same information.
 - [ ] Each source opens and supports the claim. Estimates and simulations are labeled.
 - [ ] The worked output matches a fresh run. The practice check distinguishes an incorrect answer from a correct one. Test counts are positive for each suite.
+- [ ] A reviewer solved each quiz question independently. In the offline file, a correct and an incorrect choice both show the expected explanations.
 - [ ] The task includes a realistic failure, an operational response and a client-facing decision.
 - [ ] The interview scoring criteria reward reasoning, observable results and explicit uncertainty.
 - [ ] No customer data, scratch answers, generated caches or secrets are in the diff.
@@ -73,8 +81,9 @@ Copy this prompt and replace the topic ID. A reviewer can use the same prompt wi
 Prepare one FDE lesson for DSC-06. Read CONTRIBUTING.md, its CATALOG.md row,
 prerequisites and any existing draft first. Open two reliable sources and
 summarize what they establish. Use an original customer case. Follow the
-template and include a hands-on task, a way to fail, a worked answer and
-an interview rubric. Run the example and python3 tools/check.py. Ask for
+template with a worked example, two exercises, an explained three-question
+quiz and an interview rubric. Update the topic guide. Run the example,
+python3 tools/quiz.py and python3 tools/check.py. Ask for
 independent review and record the results and next topic. Stop before
 publication unless authorized.
 ```

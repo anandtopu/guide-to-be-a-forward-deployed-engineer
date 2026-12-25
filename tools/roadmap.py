@@ -58,9 +58,17 @@ def check_lesson(topic, body):
         raise ValueError(f"{topic.file} must start with # {topic.id}")
     if re.search(r"\bTODO\b|{{[^}]+}}", body):
         raise ValueError(f"{topic.file} has unfinished template text")
-    for section in ("Scenario", "Practice", "Interview", "Sources"):
-        if not re.search(rf"^## {section}\b", body, re.M):
-            raise ValueError(f"{topic.file} needs ## {section}")
+    if not re.search(r"^\*\*Goal\.\*\* \S", body, re.M):
+        raise ValueError(f"{topic.file} needs a goal")
+    sections = ("Key idea", "Scenario", "Worked example", "Practice", "Quiz", "Interview", "Sources")
+    headings = re.findall(r"^## (.+)$", body, re.M)
+    if tuple(h for h in headings if h in sections) != sections:
+        raise ValueError(f"{topic.file} expected one section each in this order: {', '.join(sections)}")
+    practice = body.split("\n## Practice\n", 1)[1].split("\n## Quiz\n", 1)[0]
+    parts = re.split(r"^### (\d+)\. ", practice, flags=re.M)
+    answer = re.compile(r"<details>\s*<summary>.+?</summary>.+?</details>", re.S)
+    if parts[1::2] != ["1", "2"] or not all(answer.search(ex) for ex in parts[2::2]):
+        raise ValueError(f"{topic.file} needs two numbered exercises with answers")
     diagram = re.search(r"^```mermaid\s*\n(.*?)^```", body, re.M | re.S)
     if not diagram or not diagram[1].strip():
         raise ValueError(f"{topic.file} needs a Mermaid diagram")

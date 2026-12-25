@@ -1,8 +1,10 @@
 # Pick a learning plan
 
-[Home](README.md) · [Catalog](CATALOG.md) · [Research](SOURCES.md)
+[Home](README.md) · [Learn by topic](README.md#learn-by-topic) · [Catalog](CATALOG.md) · [Research](SOURCES.md)
 
 Start with the role description. Underline the verbs. “Integrate our platform with customer systems” calls for a different demonstration from “optimize GPU inference.” If you don’t have a listing, use the support integration project.
+
+Each lesson has two practice exercises and a three-question quiz. After each session, close your notes and explain a missed question in your own words. You can retry the quiz [offline](README.md#offline-quiz). For a timed interview, save the quiz for after the timer.
 
 ## Start with one case
 

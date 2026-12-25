@@ -1,6 +1,16 @@
 # CAP-03 · Reliable remote-site telemetry
 
-[Home](../../README.md) · [Catalog](../../CATALOG.md) · **120 minutes** · Builds on [SPC-05](../SPC-05/README.md), [FLD-04](../FLD-04/README.md)
+[Home](../../README.md) / [Portfolio projects](../../topics/CAP.md) / Lesson 3 of 3
+
+**120 minutes** · Project · Python 3.10+ for the example · Builds on [SPC-05](../SPC-05/README.md), [FLD-04](../FLD-04/README.md)
+
+**Goal.** Simulate a depot outage, calculate catch-up time and show dispatch when the readings can be trusted.
+
+[Key idea](#key-idea) · [Worked example](#worked-example) · [Practice](#practice) · [Quiz](#quiz) · [Interview](#interview)
+
+## Key idea
+
+**Freshness** measures the age of the newest reading. **Completeness** asks whether all expected readings arrived. At second 5, a depot has reported readings 1, 2, 4 and 5. The latest reading is current, but the gap at 3 may hide the highest temperature of the day. Your display needs both signals.
 
 ## Scenario
 
@@ -18,7 +28,7 @@ flowchart TD
     F --> G[Verify latest capture time and gaps]
 ```
 
-### Set the contract
+## Worked example
 
 1. **15 minutes.** Draw the link failure and choose a freshness threshold. Assume synchronized clocks and one reading at every integer second starting at 1. At 1,000 bytes per event, East needs at least 1,800,000 bytes during the outage, plus storage overhead and headroom. A twofold allowance gives 3.6 MB of payload space.
 2. **40 minutes.** Hold East’s events through second 1,800. West remains current. From second 1,801 send up to four distinct East readings per second, oldest first. Inject one repeated receipt attempt as extra test traffic outside that capacity budget.
@@ -27,7 +37,10 @@ flowchart TD
 
 The example uses memory so every run starts clean. It deliberately omits crash persistence. For a deployment, test a disk-backed outbox and a restart before trusting the queue.
 
-Run the example from the guide root with `python3 tools/example.py CAP-03`.
+<details>
+<summary>Compare with the reference solution and expected output</summary>
+
+From the repository root, run `python3 tools/example.py CAP-03`.
 
 <!-- run-example -->
 ```python
@@ -83,7 +96,22 @@ print(len(received), "stored", duplicates, "duplicate")
 4800 stored 1 duplicate
 ```
 
+</details>
+
 ## Practice
+
+### 1. Size a shorter recovery
+
+Simulate a one-minute outage on paper. One new reading arrives each second. After reconnection you can send four per second. Write the queue length at reconnection and ten seconds later. When will it empty?
+
+<details>
+<summary>Check your answer</summary>
+
+There are 60 readings at reconnection. Each second four leave and one joins. After ten seconds 30 remain. It takes 20 seconds in total to drain at that rate.
+
+</details>
+
+### 2. Run the incident with a second person
 
 **Final 20 minutes.** Deliver the simulation, a four-row incident timeline, capacity calculation and a runbook. Try this runbook with a peer.
 
@@ -102,6 +130,32 @@ Try `del received["East", 12]` and `assert state(2400) == "catching up"`. The ne
 
 </details>
 
+## Quiz
+
+1. A sensor sends one reading per second. How many readings accumulate during a 30-minute outage?
+   - A. 30
+   - B. 3,600
+   - C. 1,800
+
+2. A site has 1,800 queued readings. Every second it records one new reading and sends four. When will the entire queue first be empty?
+   - A. 600 seconds
+   - B. 450 seconds
+   - C. 1,800 seconds
+
+3. A current reading arrives but a sequence number is missing. What should dispatch see?
+   - A. An all-clear because the newest reading is fresh
+   - B. An empty feed
+   - C. An incomplete history until the gap is reconciled
+
+<details>
+<summary>Answers and explanations</summary>
+
+1. **C** — Thirty minutes contain 1,800 seconds. Each produces one reading.
+2. **A** — The total queue shrinks by three readings each second. After 450 seconds the original readings have gone, but 450 newer ones remain. The queue empties after 600 seconds.
+3. **C** — The latest capture establishes freshness. A gap still makes the history incomplete.
+
+</details>
+
 ## Interview
 
 Use five minutes to present the outage. Score two points each for storage math, correct live-site behavior, duplicate protection, gap detection and a successful operator drill. Require eight points and no false recovery. Explain how you would test power loss during replay.
@@ -113,3 +167,7 @@ Use five minutes to present the outage. Score two points each for storage math, 
 - [RabbitMQ reliability guide](https://github.com/rabbitmq/rabbitmq-website/blob/main/docs/reliability.md) describes retries and duplicate deliveries.
 - [Spartan Maritime public field exercise](https://github.com/spartan-maritime-hiring/forward-deployed-engineer-assessment/blob/df7d1618377f522917ad2df85b5c209c5a933cf3/README.md) illustrates offline recovery and acceptance evidence. The fictional depot exercise uses its own conditions.
 - [Prometheus alerting rules](https://github.com/prometheus/prometheus/blob/main/docs/configuration/alerting_rules.md) describe the fields for an actionable operator alert.
+
+---
+
+[← Permission-aware knowledge assistant](../CAP-02/README.md) · [Portfolio projects](../../topics/CAP.md) · [Choose another topic →](../../README.md#learn-by-topic)

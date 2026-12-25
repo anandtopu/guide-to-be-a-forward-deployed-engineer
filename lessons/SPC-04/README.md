@@ -1,10 +1,22 @@
 # SPC-04 · Multimodal document processing
 
-[Home](../../README.md) · [Catalog](../../CATALOG.md) · **35 minutes** · Builds on [RET-01](../RET-01/README.md), [AIM-04](../AIM-04/README.md)
+[Home](../../README.md) / [Specialist systems](../../topics/SPC.md) / Lesson 4 of 5
+
+**35 minutes** · Advanced · Python 3.10+ for the example · Builds on [RET-01](../RET-01/README.md), [AIM-04](../AIM-04/README.md)
+
+**Goal.** Check whether extracted invoice amounts, quantities and units support a reviewable draft.
+
+[Key idea](#key-idea) · [Worked example](#worked-example) · [Practice](#practice) · [Quiz](#quiz) · [Interview](#interview)
+
+## Key idea
+
+Reading a document involves more than identifying numbers. The layout tells you which label or row a number belongs to. The **price basis** is the unit covered by a quoted price. Multiply quantity by price only when the units agree or a verified conversion is available.
+
+A supplier lists two cartons at $30 per carton. The invoice total is $60. If a reader mistakes the quantity for two individual bottles, the arithmetic still produces $60. Checking the label beside each number catches the mismatch.
 
 ## Scenario
 
-A finance team gets one invoice as a table and another as a scanned form. It needs **line items** with quantity, unit and unit price. OCR turns pixels into text. A layout-aware extractor also connects labels, rows and columns. A model can read a number correctly and still attach it to the wrong field.
+A finance team gets one invoice as a table and another as a scanned form. It needs **line items** with quantity, unit and unit price. Optical character recognition (OCR) turns pixels into text. A layout-aware extractor also connects labels, rows and columns. A model can read a number correctly and still attach it to the wrong field.
 
 ```mermaid
 flowchart TD
@@ -15,11 +27,17 @@ flowchart TD
     D -->|No| F[Hold page with reason]
 ```
 
-1. Sketch page A as two rows, “2 each at 150 cents” and “1 each at 200 cents”. Page B uses labels “Count 3, unit box, price per box 400 cents”. Circle the evidence for each value.
-2. The code starts with simulated extraction results for each layout. Use integer cents. These examples have one currency, no discounts, no taxes and whole quantities.
-3. Preserve the source page for review. An unreadable amount must never silently become zero.
+## Worked example
 
-Run the example from the guide root with `python3 tools/example.py SPC-04`.
+1. Sketch page A as two rows, “2 each at 150 cents” and “1 each at 200 cents”. Page B uses labels “Count 3, unit box, price per box 400 cents”. Circle the evidence for each value.
+2. The code starts with simulated extraction results for each layout. Each row stores quantity, quantity unit, price in cents and price basis in that order. These examples have one currency, no discounts, no taxes and whole quantities.
+3. Page A gives 2 × 150 + 1 × 200 = 500 cents. Page B gives 3 × 400 = 1,200 cents. Both match their printed totals and use matching units, so both can become drafts.
+4. Now obscure the price on page B. The total is still visible, but the price can no longer be verified. Hold the page as unreadable and preserve the source for review. An unreadable amount must never silently become zero.
+
+<details>
+<summary>View the Python example and expected output</summary>
+
+From the repository root, run `python3 tools/example.py SPC-04`.
 
 <!-- run-example -->
 ```python
@@ -46,14 +64,58 @@ draft draft
 hold unreadable
 ```
 
+</details>
+
 ## Practice
 
-Change the scanned page to “3 each” while leaving its price per box unchanged. The printed total still matches the multiplication. Create a review entry with page, conflicting fields and action. Then test a missing row on page A.
+### 1. Quick check
+
+Page B has a missing unit price. Why should it go to review even if the total is legible?
+
+<details>
+<summary>Check your reasoning</summary>
+
+A missing price and a verified zero price mean different things. The total alone cannot verify the source field or identify a discount or missing row.
+
+</details>
+
+### 2. Prepare two review records in five minutes
+
+1. In a copy, replace the scanned page's quantity unit with “each”. Keep its price basis as “box” and the total at 1,200 cents. Record the reason returned by `check`.
+2. Run `check(a[:1], 500)` to simulate a missing second row on page A. Compute the difference from the printed amount.
+3. For each rejected page, write down the page ID, conflicting evidence and next action. Name one condition that would let finance reconsider it.
 
 <details>
 <summary>Check your work</summary>
 
 Hold page B. Ask the operator for the pack size and original price basis. A matching total cannot certify compatible units. Removing the second A row leaves 300 against 500 and triggers a total mismatch. Preserve the original crop in an authorized store for review. A passing draft still requires normal payment controls.
+B returns `hold units or value`. A returns `hold total` and is short by 200 cents. Retrieve A's missing row and verify B's quantity and pack size against the original before repeating the checks.
+
+</details>
+
+## Quiz
+
+1. What does a layout-aware extractor help identify?
+   - A. Which quantity and price belong to the same row
+   - B. Whether the vendor is entitled to immediate payment
+   - C. Whether taxes were legally calculated
+
+2. Three boxes are priced per individual item. What evidence is needed before multiplying?
+   - A. The invoice's page count
+   - B. A verified number of items per box
+   - C. A higher image resolution alone
+
+3. Why use integer cents in this exercise?
+   - A. It removes the need to verify quantity.
+   - B. It makes every extracted price trustworthy.
+   - C. It keeps arithmetic exact for whole quantities and cent-denominated prices.
+
+<details>
+<summary>Answers and explanations</summary>
+
+1. **A** — Spatial relationships connect labels, numbers and rows on a page.
+2. **B** — You need a conversion from boxes to individual items before applying the unit price.
+3. **C** — Integer multiplication and addition avoid fractional binary rounding for these values.
 
 </details>
 
@@ -67,3 +129,7 @@ In two minutes name three distinct errors and one control per error. Give a bonu
 
 - [Azure invoice sample](https://github.com/Azure/azure-sdk-for-python/blob/main/sdk/documentintelligence/azure-ai-documentintelligence/samples/sample_analyze_invoices.py) shows invoice items and extracted fields.
 - [Azure ingestion walkthrough](https://github.com/Azure-Samples/azure-search-openai-demo/blob/main/docs/data_ingestion.md) covers page ranges and layout-aware text and table extraction.
+
+---
+
+[← Voice and real-time interaction](../SPC-03/README.md) · [Specialist systems](../../topics/SPC.md) · [Edge deployments and disconnected sites →](../SPC-05/README.md)

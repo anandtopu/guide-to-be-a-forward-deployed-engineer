@@ -1,14 +1,26 @@
 # RET-03 · Hybrid search and reranking
 
-[Guide](../../README.md) · [Topic catalog](../../CATALOG.md)
+[Home](../../README.md) / [Search and retrieval](../../topics/RET.md) / Lesson 3 of 6
 
-**Intermediate · 35 minutes · RET-02**. Know how term search and vector similarity produce ranked lists. Use Python 3.10+ offline.
+**35 minutes** · Intermediate · Builds on [RET-02](../RET-02/README.md)
+
+**Goal.** Calculate how many required pages reach the screen after combining and reordering search results.
+
+[Key idea](#key-idea) · [Worked example](#worked-example) · [Practice](#practice) · [Quiz](#quiz) · [Interview](#interview)
+
+Know how term search and vector similarity produce ranked lists. Use Python 3.10+ offline.
+
+## Key idea
+
+**Fusion** combines several ordered lists into one. **Reranking** evaluates the strongest candidates again, usually with a more expensive comparison. The number of candidates allowed into the second step limits what it can fix.
+
+Imagine two librarians each suggesting three books. A reviewer can choose the best two from a pile of four finalists. If a necessary atlas was left out of that pile, even a perfect reviewer cannot select it.
 
 ## Scenario
 
 A parts supplier gets recurring questions about seal replacement and motor resets. Each question needs two manual pages. The interface can display only three results. Determine whether combining search methods helps.
 
-## How it works
+### How it works
 
 **Reciprocal rank fusion** awards a page `1 / (k + rank)` for each list containing it. Ranks start at one. A constant softens the advantage of high ranks. This avoids adding scores from incompatible scales.
 
@@ -25,10 +37,16 @@ The second scorer reads a question and passage together. It can improve ordering
 
 ## Worked example
 
-1. For seals, term search returns ACDE and vector search BCDE. Pages A and B are required. With k equal to two, shared page C earns two quarters.
-2. Use fixed simulated pair preferences for two queries. Keep the required-page labels separate from scoring. Compare average recall across queries.
+1. For seals, term search returns ACDE and vector search BCDE. Pages A and B are required. With k equal to two, C earns 1/4 from each list for a total of 1/2. D earns 2/5. A, B and E each earn 1/3.
+2. Break ties by page ID. The fused order is CDABE. The first three pages include only A from the required pair, so recall at three is 1/2.
+3. Give the second scorer the top four, CDAB. Its simulated preference puts them in order ABCD. A and B now both reach the screen, raising recall to 2/2.
 
-Run the example from the guide root with `python3 tools/example.py RET-03`.
+The example repeats the comparison for a motor reset. Keep the required-page labels separate from the simulated scoring preferences. Read the four mean scores in order as term search, vector search, fused results and reranked results.
+
+<details>
+<summary>View the Python example and expected output</summary>
+
+From the repository root, run `python3 tools/example.py RET-03`.
 
 <!-- run-example -->
 ```python
@@ -61,14 +79,58 @@ motor GHEFI FEHG
 mean recall [0.5, 0.5, 0.5, 1.0]
 ```
 
+</details>
+
 ## Practice
 
-Spend five minutes reducing the reranking pool to three. Predict which relevant pages disappear, then adjust the first assertion and rerun.
+### 1. Quick check
+
+Page C ranks second in both seal lists. With k equal to two, what score does it earn?
+
+<details>
+<summary>Check your reasoning</summary>
+
+Each appearance adds 1 / (2 + 2). Together they contribute 0.5, more than A gets from first place in just one list.
+
+</details>
+
+### 2. Shrink the shortlist in five minutes
+
+1. Write down the first three letters of each fused ranking. Compare them with the required pages in `gold` and circle each missing page.
+2. In a copy, change `merged[:4]` to `merged[:3]`. Predict the sum of final recall across both queries and adjust the first assertion.
+3. Run the copy. Compare the new mean with the original and explain whether a more accurate second scorer could restore the missing pages.
 
 <details>
 <summary>Check your work</summary>
 
 B and F disappear. Each final list contains one required page, so the recall sum falls to one and the mean to 0.5. If the final score stays perfect, confirm the scorer uses only the shortlist.
+The first assertion should now require `totals[-1] == 1`. The four mean scores all become 0.5.
+
+</details>
+
+## Quiz
+
+1. Why combine ranks when search engines report scores on different scales?
+   - A. Rank one always means a perfect match.
+   - B. Ranks encode equal probability differences.
+   - C. Positions can be combined without treating the raw scores as comparable.
+
+2. The question needs four documents. Three fit on the screen and two of those are required. What is recall at three?
+   - A. 2/3
+   - B. 2/4
+   - C. 3/4
+
+3. A relevant page never reaches the second scorer. Which change could restore it?
+   - A. Move the current top result to the end.
+   - B. Increase the final scorer's confidence threshold.
+   - C. Improve candidate retrieval or expand the shortlist.
+
+<details>
+<summary>Answers and explanations</summary>
+
+1. **C** — A rank describes order even when one engine reports a distance and another reports a term score.
+2. **B** — Recall divides the recovered required documents by all required documents.
+3. **C** — The page needs to enter the candidate set before any final reordering can help.
 
 </details>
 
@@ -88,3 +150,7 @@ Ask search operations to time both phases. These simulated preferences favor the
 
 - [pgvector fusion example](https://github.com/pgvector/pgvector-python/blob/master/examples/hybrid_search/rrf.py) combines lexical and semantic rank contributions in SQL.
 - [pgvector cross-encoder example](https://github.com/pgvector/pgvector-python/blob/master/examples/hybrid_search/cross_encoder.py) scores query and document pairs before sorting.
+
+---
+
+[← Lexical and vector search](../RET-02/README.md) · [Search and retrieval](../../topics/RET.md) · [Citations, abstention and permissions →](../RET-04/README.md)

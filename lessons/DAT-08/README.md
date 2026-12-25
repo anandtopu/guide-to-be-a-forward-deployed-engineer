@@ -1,14 +1,26 @@
 # DAT-08 · Warehouses, lineage and operational analytics
 
-[Guide](../../README.md) · [Topic catalog](../../CATALOG.md)
+[Home](../../README.md) / [Data and SQL](../../topics/DAT.md) / Lesson 8 of 8
 
-**Intermediate · 30 minutes · Prerequisites DAT-04, DAT-07**. Use Python 3.10+ and dictionary lookups. Model an offline warehouse as three in-memory tables.
+**30 minutes** · Intermediate · Builds on [DAT-04](../DAT-04/README.md), [DAT-07](../DAT-07/README.md)
+
+**Goal.** Trace a dashboard total to its source records and repair the exact dates affected by a correction.
+
+[Key idea](#key-idea) · [Worked example](#worked-example) · [Practice](#practice) · [Quiz](#quiz) · [Interview](#interview)
+
+Use Python 3.10+ and dictionary lookups. Model an offline warehouse as three in-memory tables.
+
+## Key idea
+
+A teacher records attendance per student per day. A corrected entry moves one visit from Monday to Tuesday. Tuesday must gain a visit and Monday must lose one. Updating only Tuesday counts the same visit twice.
+
+**Lineage** is the trail from a displayed number to the source records and calculations that produced it. Following that trail tells you which old totals to revisit when a fact changes.
 
 ## Scenario
 
 Finance asks why Monday's dispatch dashboard lost a shipment after a timestamp correction. The nightly job usually rebuilds only yesterday. Show where each number came from and repair both dates without reprocessing the whole year.
 
-## How it works
+### How it works
 
 ```mermaid
 flowchart LR
@@ -17,13 +29,26 @@ flowchart LR
     Daily --> Tile[Dispatch dashboard]
 ```
 
-A **fact table** records measurable activity at a declared level of detail. Here one row represents one dispatched shipment. A **partition** groups rows by UTC dispatch date. **Lineage** traces the dashboard through those partitions back to exact source revisions. Store the source key with the fact so an analyst can follow the chain.
+A **fact table** records measurable activity at a declared level of detail. Here one row represents one dispatched shipment. A **partition** groups rows by UTC dispatch date. Here the trail runs from the dashboard through the affected partitions to exact source revisions. Store the source key with the fact so an analyst can follow the chain.
 
 ## Worked example
 
-For practice, save the Python block as `demo.py` in a fresh scratch directory and run `python3 demo.py` there. Here each row is a shipment, revision and UTC day. Trace A's move from Monday to Tuesday before calculating totals.
+Monday starts with shipments A and B. Tuesday has none. C shipped on Wednesday. A correction moves A from Monday to Tuesday.
 
-Run the example from the guide root with `python3 tools/example.py DAT-08`.
+| Day | Original total | Corrected total | Current source records |
+| --- | --- | --- | --- |
+| Monday, March 2 | 2 | 1 | B, revision 1 |
+| Tuesday, March 3 | 0 | 1 | A, revision 2 |
+| Wednesday, March 4 | 1 | 1 | C, revision 1 |
+
+Save A’s previous date before replacing its current revision. Refresh both the old and new dates. The resulting dashboard shows one shipment per day and still three overall. Verify those daily values against a full recalculation.
+
+To try a variation, expand the example, save the Python block as `demo.py` in an empty scratch directory and run `python3 demo.py` there.
+
+<details>
+<summary>View the Python example and expected output</summary>
+
+From the repository root, run `python3 tools/example.py DAT-08`.
 
 <!-- run-example -->
 ```python
@@ -58,22 +83,65 @@ Totals [('03-02', 1), ('03-03', 1), ('03-04', 1)]
 Monday sources [('B', 1)]
 ```
 
-The fixture scans all facts to demonstrate the rule. A large warehouse can restrict reads to affected partitions when the storage layout supports it. Keep a full rebuild as a test oracle.
+</details>
+
+The fixture scans all facts to demonstrate the rule. A large warehouse can restrict reads to affected partitions when the storage layout supports it. Use a full rebuild as an independent check on the incremental calculation. In a large system, run that comparison on a sample or a planned schedule.
 
 ## Practice
 
-In seven minutes move B to Tuesday too. Record both changed dates and show what a Tuesday-only refresh would display.
+### 1. Quick check
+
+After A moves to Tuesday, which shipment supplies Monday’s total? Which source revision should an analyst inspect?
+
+<details>
+<summary>Check your answer</summary>
+
+B is the only remaining Monday shipment. The current fact for B points to revision 1. A’s original Monday record remains available for history but no longer contributes to Monday’s total.
+
+</details>
+
+### 2. Move Monday’s last shipment · 7 minutes
+
+1. Append a second correction after the worked example. Save `previous = facts["B"]`. Add `raw["B", 2] = "03-03"` and update `facts["B"] = ("B", 2)`.
+2. Refresh Tuesday only using `daily["03-03"] = rebuild()["03-03"]`. Print the sum of `daily.values()` and compare it with the number of current shipments.
+3. Recompute `affected` using B’s previous and new raw dates. Repeat the example’s refresh loop for both dates. Check `daily == rebuild()` and print the Monday count explicitly.
 
 <details>
 <summary>Check your work</summary>
 
-Monday becomes zero, Tuesday two and Wednesday one. A Tuesday-only refresh leaves Monday at one, inflating the total to four. Explicitly clear empty partitions.
+Monday becomes zero, Tuesday two and Wednesday one. A Tuesday-only refresh leaves Monday at one, inflating the total to four. Explicitly clear empty partitions. If a rebuild produces no Monday row, looking up the missing date in a Python `Counter` gives zero. In a stored summary table, remove or overwrite the stale Monday row yourself.
+
+</details>
+
+## Quiz
+
+1. What does one row of the current fact table represent?
+   - A. A day’s total across depots
+   - B. One dispatched shipment at its selected revision
+   - C. One revision, including all previous edits
+
+2. A dispatch moves from Monday to Wednesday. Which daily totals must be refreshed in this model?
+   - A. Only Wednesday
+   - B. Every date between Monday and Wednesday inclusive
+   - C. Monday and Wednesday
+
+3. A total matches the expected number of shipments. Why compare each day too?
+   - A. The sum cannot include revisions
+   - B. A full comparison prevents future source edits
+   - C. Two incorrect daily values could cancel each other out
+
+<details>
+<summary>Answers and explanations</summary>
+
+1. **B** — The fact key points to one current source revision per shipment.
+2. **C** — Each total groups independent dispatches by day. The shipment leaves one group and enters the other.
+3. **C** — One day could have an extra shipment while another lacks one. The grand total would conceal both errors.
 
 </details>
 
 ## Interview
 
-In three minutes score one each for declaring the fact grain, tracing Monday to B revision 1 and explaining when missing history forces a wider rebuild.
+In three minutes score one each for explaining what one fact row represents, tracing Monday to B revision 1 and explaining when missing history forces a wider rebuild.
 
 ## Handoff
 
@@ -83,3 +151,7 @@ In three minutes score one each for declaring the fact grain, tracing Monday to 
 
 - [OpenLineage specification](https://github.com/OpenLineage/OpenLineage/blob/main/spec/OpenLineage.md) describes jobs, input datasets and outputs as lineage entities.
 - [dbt incremental models](https://github.com/dbt-labs/docs.getdbt.com/blob/current/website/docs/docs/build/incremental-models.md) explain updating by unique key and the distinction between incremental and full refreshes.
+
+---
+
+[← Pipelines, backfills and change capture](../DAT-07/README.md) · [Data and SQL](../../topics/DAT.md) · [Choose another topic →](../../README.md#learn-by-topic)

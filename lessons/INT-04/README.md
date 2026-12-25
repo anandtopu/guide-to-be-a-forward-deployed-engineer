@@ -1,14 +1,26 @@
 # INT-04 · Webhooks and message queues
 
-[Guide](../../README.md) · [Topic catalog](../../CATALOG.md)
+[Home](../../README.md) / [Integrations](../../topics/INT.md) / Lesson 4 of 7
 
-**Intermediate · 35 minutes · Prerequisites INT-03**. Use Python 3.10+ and SQLite. You know why the same event may arrive twice. Simulate one verified webhook sender, one ticket and one worker.
+**35 minutes** · Intermediate · Builds on [INT-03](../INT-03/README.md)
+
+**Goal.** Acknowledge a saved delivery, prevent older snapshots from undoing newer ones and isolate invalid messages for review.
+
+[Key idea](#key-idea) · [Worked example](#worked-example) · [Practice](#practice) · [Quiz](#quiz) · [Interview](#interview)
+
+Use Python 3.10+ and SQLite. You know why the same event may arrive twice. Simulate one verified webhook sender, one ticket and one worker.
+
+## Key idea
+
+A parcel desk scans a delivery before sending a receipt. Sorting can wait until the next shift because the parcel and its reference are already stored. If the desk sent a receipt before keeping the parcel, a shift change could lose it.
+
+A **queue** holds tasks for later processing. A **worker** takes a saved task, performs the work and records the outcome. The sender and the customer may care about different milestones, so explain exactly what your receipt guarantees.
 
 ## Scenario
 
 A parts supplier sends whole-ticket snapshots. A receiver once acknowledged a message before saving it, then restarted. Another time, an older delivery reopened a closed ticket. Prevent both outcomes without endlessly retrying malformed records.
 
-## How it works
+### How it works
 
 ```mermaid
 flowchart LR
@@ -20,13 +32,27 @@ flowchart LR
     Worker --> Review
 ```
 
-The receiver acknowledges **durable receipt**. A worker later records the business outcome. Use immutable delivery IDs to recognize repeats and revision numbers to order distinct snapshots. Invalid data goes to a review queue, sometimes called a dead-letter queue.
+The webhook is the supplier’s HTTP notification. A **snapshot** contains the entire ticket state at a particular revision. The receiver acknowledges **durable receipt**, meaning it saved the notification before sending a successful reply. A worker later records the business outcome. Use immutable delivery IDs to recognize repeats and revision numbers to order distinct snapshots. Invalid data goes to a review queue, sometimes called a dead-letter queue.
 
 ## Worked example
 
-For practice, save the Python block as `demo.py` in a fresh scratch directory and run `python3 demo.py` there. Predict the final status after revision 1 arrives behind revision 2. Watch the database reopen before processing.
+Start with an open ticket at revision 0. The receiver saves each new delivery before replying. Close and reopen the database to represent a restart between receiving and processing.
 
-Run the example from the guide root with `python3 tools/example.py INT-04`.
+| Delivery | Worker’s decision | Ticket afterward |
+| --- | --- | --- |
+| a, revision 2, closed | Apply the newer snapshot | Closed, revision 2 |
+| a again | The inbox already has a, so the worker gets no second job | Closed, revision 2 |
+| b, revision 1, open | Mark stale because 1 is older than 2 | Closed, revision 2 |
+| c, revision 3, unknown state | Send to review because the state is invalid | Closed, revision 2 |
+
+Four arrivals leave three inbox rows. Run with assertions enabled as shown, since the two calls for delivery a occur inside assertions.
+
+To try a variation, expand the example, save the Python block as `demo.py` in an empty scratch directory and run `python3 demo.py` there.
+
+<details>
+<summary>View the Python example and expected output</summary>
+
+From the repository root, run `python3 tools/example.py INT-04`.
 
 <!-- run-example -->
 ```python
@@ -75,14 +101,57 @@ with TemporaryDirectory() as tmp:
 [('a', 'applied'), ('b', 'stale'), ('c', 'review')]
 ```
 
+</details>
+
 ## Practice
 
-In seven minutes add a valid revision 4 reopening the ticket with a fresh ID. Update the checks.
+### 1. Quick check
+
+The sender receives an “accepted” response, then the service restarts before a worker runs. What should another worker be able to find?
+
+<details>
+<summary>Check your answer</summary>
+
+A pending inbox row with the original ID, revision and state. The sender knows the service took responsibility. The ticket may still show the previous state until processing completes.
+
+</details>
+
+### 2. Reopen a closed ticket with a newer event · 7 minutes
+
+1. In `demo.py`, inside the first database connection, add `receive(db, ("d", 4, "open"))` immediately after delivery c.
+2. Predict the outcome for each delivery. Add the expected pair for d to the `rows` assertion and update the final ticket assertion. Run the script and inspect the printed list.
+3. Call `receive` a second time with the same d before closing the connection. Print its result. Verify that the expected row list stays unchanged.
 
 <details>
 <summary>Check your work</summary>
 
-Expect one new applied row and `(4, "open")`. If the row is missing, check whether you reused an immutable delivery ID.
+Expect one new applied row and `(4, "open")`. If the row is missing, check whether you reused an immutable delivery ID. Delivery c remains in review even after d arrives. The repeated d returns `"duplicate"`. The sample assumes a delivery ID always has identical content.
+
+</details>
+
+## Quiz
+
+1. When should the receiver acknowledge a new arrival?
+   - A. After committing it to the inbox
+   - B. After reading it into memory
+   - C. Only after every item in the inbox has been processed
+
+2. Why can the worker ignore revision 1 after revision 2 here?
+   - A. Each revision contains the complete state
+   - B. All updates arrive in source order
+   - C. The delivery ID automatically sorts by time
+
+3. A message contains a state outside the allowed set. What should this worker do?
+   - A. Apply the state because its revision is high
+   - B. Keep replaying it until queues empty
+   - C. Record it for review and keep the current valid ticket state
+
+<details>
+<summary>Answers and explanations</summary>
+
+1. **A** — A committed inbox row survives the simulated restart and can be processed later.
+2. **A** — A newer whole snapshot supersedes the earlier one. A sequence of partial edits might require every step.
+3. **C** — Retrying identical invalid content cannot resolve the bad value. Review keeps the problem visible.
 
 </details>
 
@@ -99,3 +168,7 @@ In four minutes score one each for placing the acknowledgement after commit, pre
 - [GitHub webhook guidance](https://github.com/github/docs/blob/main/content/webhooks/using-webhooks/best-practices-for-using-webhooks.md) covers asynchronous work and IDs that survive redelivery.
 - [RabbitMQ dead letters](https://github.com/rabbitmq/rabbitmq-website/blob/main/docs/dlx.md) describes routing rejected messages away from the normal queue.
 - [Python SQLite](https://github.com/python/cpython/blob/3.12/Doc/library/sqlite3.rst) explains the commit boundary used here.
+
+---
+
+[← Retry a support ticket import safely](../INT-03/README.md) · [Integrations](../../topics/INT.md) · [Synchronization and reconciliation →](../INT-05/README.md)

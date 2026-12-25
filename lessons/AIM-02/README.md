@@ -1,16 +1,28 @@
 # AIM-02 · Tokens, attention and generation
 
-[Guide](../../README.md) · [Topic catalog](../../CATALOG.md)
+[Home](../../README.md) / [Models and prompts](../../topics/AIM.md) / Lesson 2 of 6
 
-**Beginner · 30 minutes · AIM-01**. Know simple averages and the purpose of a baseline. Use Python 3.10+ offline.
+**30 minutes** · Beginner · Builds on [AIM-01](../AIM-01/README.md)
+
+**Goal.** Explain how a model chooses the next piece of text and leave room for its reply.
+
+[Key idea](#key-idea) · [Worked example](#worked-example) · [Practice](#practice) · [Quiz](#quiz) · [Interview](#interview)
+
+Know simple averages and the purpose of a baseline. Use Python 3.10+ offline.
+
+## Key idea
+
+A **token** is a piece of text that a particular model recognizes. It can be shorter than a word. A model's **context window** limits how many tokens it can work with at once, including the answer in this exercise.
+
+A meeting summary tool can use 100 units. The notes take 70 and the instructions take 10. If the summary needs 15, there are only 5 left for an example. Adding a second example of 8 units would push the request over budget.
 
 ## Scenario
 
 A help desk wants a short shipping update. Long demonstrations sometimes crowd out the actual reply. Trace one generation step and allocate enough room for the answer.
 
-## How it works
+### How it works
 
-A tokenizer turns text into IDs. An embedding maps each ID to numbers. Attention assigns weights to earlier or current positions, mixing information relevant to the current prediction. A model converts the result into scores and then a probability distribution for the next token. It repeats with the chosen token appended.
+A tokenizer divides text into tokens and looks up a numeric ID for each one. An embedding maps each ID to numbers. Attention assigns weights to earlier or current positions, mixing information relevant to the current prediction. A model converts the result into scores and then a probability distribution for the next token. It repeats with the chosen token appended.
 
 ```mermaid
 flowchart LR
@@ -21,14 +33,20 @@ flowchart LR
     E --> B
 ```
 
-The loop grows the sequence. Greedy decoding chooses a most likely token. Sampling can select a less likely token from that distribution, so repeated requests can diverge.
+The loop grows the sequence. The relative importance of the earlier tokens can change at each step. Greedy decoding chooses a most likely token. Sampling can select a less likely token from that distribution, so repeated requests can diverge.
 
 ## Worked example
 
-1. Simulate the final two words of a prompt. Give “late” three times the weight of “parcel”. Predict which embedding coordinate will dominate.
-2. Use invented weights, a two-token vocabulary for the reply and a shared window of 16 units. This teaching model counts words and omits learned projections, position information and extra message overhead.
+1. Give “parcel” the pair (1, 0) and “late” the pair (0, 1). Weight the first by 0.25 and the second by 0.75. Adding the weighted pairs gives (0.25, 0.75), so the second coordinate dominates.
+2. For this illustration only, use those numbers directly as probabilities for “arrived” and “delayed”. A draw of 0.10 falls in the first quarter and selects “arrived”. A draw of 0.80 selects “delayed”.
+3. Budget the shared window of 16 units. Subtract six for instructions, two for “parcel late” and four for the reply. Four units remain for examples.
 
-Run the example from the guide root with `python3 tools/example.py AIM-02`.
+This teaching model counts words and leaves out the extra computations that real models use to transform vectors, track word order and format messages.
+
+<details>
+<summary>View the Python example and expected output</summary>
+
+From the repository root, run `python3 tools/example.py AIM-02`.
 
 <!-- run-example -->
 ```python
@@ -58,14 +76,58 @@ arrived delayed
 example allowance 4
 ```
 
+</details>
+
 ## Practice
 
-In five minutes, reserve six output units instead of four and adjust the two boundary tests. Sketch where a real tokenizer would enter the estimate.
+### 1. Quick check
+
+The rule chooses “arrived” for draws below 0.25 and “delayed” otherwise. If a draw is 0.20, which reply does `draw` choose? What about exactly 0.25?
+
+<details>
+<summary>Check your reasoning</summary>
+
+The first quarter of the interval selects “arrived”. A draw of 0.25 selects “delayed” because the comparison is strictly less than 0.25.
+
+</details>
+
+### 2. Budget a longer reply in five minutes
+
+1. In a copy, increase the output allowance from four to six in both the `fits` function and the final printed calculation.
+2. Find the largest example size that fits. Change the two checks so the first accepts that size and the second rejects one more.
+3. Rerun the example. Sketch where a real tokenizer would replace the word count and list one more source of overhead.
 
 <details>
 <summary>Check your work</summary>
 
 The instruction and case consume eight. Six output units leave two for examples. Check `fits(2)` and reject three. If an API still truncates, count the actual model's tokens including role labels and tool definitions. Word counts break on punctuation and multilingual input.
+The last line should say `example allowance 2`. The two selected words stay the same because budgeting does not change the supplied draws.
+
+</details>
+
+## Quiz
+
+1. What does an embedding supply in this example?
+   - A. The maximum length of the reply
+   - B. A numerical representation of a token
+   - C. The next random draw
+
+2. The same prompt produces two different replies. Which observation is consistent with sampling?
+   - A. Different draws can select different tokens from unchanged probabilities.
+   - B. The model must have learned from the first request.
+   - C. Each reply must have used a different vocabulary.
+
+3. A window holds 40 tokens. Instructions and framing take 9, the case takes 18 and the reply needs 10. How many remain for examples?
+   - A. 3
+   - B. 9
+   - C. 13
+
+<details>
+<summary>Answers and explanations</summary>
+
+1. **B** — The table turns each ID into a pair of numbers that the weighted average can combine.
+2. **A** — Giving several tokens positive probability permits several outcomes.
+3. **A** — The three commitments total 37, leaving three slots.
 
 </details>
 
@@ -86,3 +148,7 @@ Ask the platform owner to measure real formatted prompt lengths and truncations.
 - [OpenAI tiktoken](https://github.com/openai/tiktoken/blob/main/README.md) documents model-specific encodings and byte-pair tokenization.
 - [Hugging Face course](https://github.com/huggingface/course/blob/main/chapters/en/chapter1/4.mdx) introduces attention layers and transformer architectures.
 - [Transformers generation strategies](https://github.com/huggingface/transformers/blob/main/docs/source/en/generation_strategies.md) describes greedy selection and sampling.
+
+---
+
+[← Machine learning and baselines](../AIM-01/README.md) · [Models and prompts](../../topics/AIM.md) · [Model choice and hosting →](../AIM-03/README.md)

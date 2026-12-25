@@ -1,14 +1,24 @@
 # SEC-02 · Authentication, SSO and delegation
 
-[Home](../../README.md) · [Catalog](../../CATALOG.md)
+[Home](../../README.md) / [Security and governance](../../topics/SEC.md) / Lesson 2 of 5
 
-**Intermediate · 35 minutes · Python 3.10+** · Builds on [INT-01](../INT-01/README.md) and [SEC-01](../SEC-01/README.md).
+**35 minutes** · Intermediate · Python 3.10+ · Builds on [INT-01](../INT-01/README.md), [SEC-01](../SEC-01/README.md)
+
+**Goal.** Distinguish a sign-in problem from an access problem by checking who issued a token, who should accept it and what it permits.
+
+[Key idea](#key-idea) · [Worked example](#worked-example) · [Practice](#practice) · [Quiz](#quiz) · [Interview](#interview)
+
+## Key idea
+
+An identity provider is the service that verifies someone’s identity. A token is a credential a system can check. Its audience names the intended recipient. Its scope describes the permitted operations.
+
+A university recognizes a student’s campus login. A library app might receive permission to read that student’s loans. The same grant cannot be used to change a course registration because it targets a different service and operation.
 
 ## Scenario
 
 A clerk signs in through the company portal. The order screen opens, but the shipment API refuses a lookup. The clerk assumes login is broken. Decide which component should verify identity and which should grant access.
 
-## Trace two different checks
+### Trace two different checks
 
 **Single sign-on** lets applications rely on an existing identity provider session. OpenID Connect (OIDC) describes how an application verifies the user’s identity. OAuth allows an application to receive limited access to another service.
 
@@ -26,15 +36,20 @@ sequenceDiagram
     C->>S: Access token for shipment reads
 ```
 
-1. The app uses a maintained OIDC library. It checks the ID token for this client and binds the login to the initiating session. PKCE ties the code exchange to a verifier supplied by the client.
+1. The app uses a maintained OIDC library. It checks the ID token for this client and binds the login to the initiating session. Proof Key for Code Exchange (PKCE) lets the app prove it started the exchange when it redeems the code.
 2. The API accepts an access token intended for the shipment service. Check the granted scope and then the clerk’s rights to this order.
-3. A nightly reconciliation service uses its own workload identity and permissions. Record the service as the actor for those jobs.
+3. A nightly reconciliation service uses a workload identity, an account for a program with its own permissions. Record the service as the actor for those jobs.
 
-## Test policy decisions
+## Worked example
 
-Save as `claims.py` and run `python3 claims.py`. These fictional records illustrate policy **after** a trusted verifier authenticates issuer, signature and token type. Never accept client-provided dictionaries as proof. This example assumes a single audience and uses a fixed time of 100 seconds.
+At second 100, consider a token for `shipments` that allows `read` and expires at second 101. All three checks pass. Keep the same permission and expiry but change the audience to `orders`. The shipment API must refuse that token because it was issued for another service. Restore the correct audience and set expiry to 100. Access now fails because the cutoff has arrived.
 
-Run the example from the guide root with `python3 tools/example.py SEC-02`.
+Save the Python example as `claims.py` and run `python3 claims.py`. These fictional records illustrate policy **after** a trusted verifier authenticates issuer, signature and token type. Never accept client-provided dictionaries as proof. This example assumes a single audience and uses a fixed time of 100 seconds.
+
+<details>
+<summary>View the Python example and expected output</summary>
+
+From the repository root, run `python3 tools/example.py SEC-02`.
 
 <!-- run-example -->
 ```python
@@ -51,14 +66,61 @@ print("at expiry:", may_read("shipments", 100, {"read"}))
 at expiry: False
 ```
 
+</details>
+
 ## Practice
 
-Take eight minutes. A valid access token for orders carries `read` and expires at 210. The shipment lookup fails. Write down which check fails and the next appropriate action.
+### 1. Quick check
+
+The shipment API receives a token intended for the shipment service, with read access, exactly at expiry. Does this exercise allow the lookup?
+
+<details>
+<summary>Check your reasoning</summary>
+
+No. Its clock must be strictly earlier than expiry. In this example a timestamp equal to 100 has already reached the cutoff.
+
+</details>
+
+### 2. Hands-on task
+
+Isolate three reasons a shipment read can fail. Allow eight minutes.
+
+1. On paper, make a table with columns for audience, expiry, scope and predicted result. Predict `may_read("orders", 210, {"read"})` at time 100.
+2. Change the audience to `"shipments"`. Keep that audience and try two independent variations, first expiry 99 with read access, then expiry 210 with only write access.
+3. Add `print(may_read("orders", 210, {"read"}))` to `claims.py` and repeat for the three variations. Run `python3 claims.py` and compare the four results with your predictions. Name the change the app should request from the provider for the original failure. Keep real credentials out of the exercise.
 
 <details>
 <summary>Check your diagnosis</summary>
 
 The audience is wrong. Request a properly scoped shipment token through the provider. Another successful login could return the same wrong audience. Never forward an ID token as a substitute.
+
+The order token fails. The shipment token with read access and expiry 210 passes. Moving expiry to 99 fails, and granting only write access also fails under this policy.
+
+</details>
+
+## Quiz
+
+1. Which credential belongs in the authenticated shipment API request?
+   - A. An ID token issued to the order app
+   - B. An access token issued for the shipment API
+   - C. The clerk’s portal password
+
+2. The access token permits shipment reads. What remains to be checked?
+   - A. Whether the app has displayed the order page
+   - B. Whether the clerk may access the requested order
+   - C. Whether the token has unrelated write access
+
+3. How should unattended nightly reconciliation identify itself?
+   - A. Use whichever clerk logged in most recently
+   - B. Reuse the oldest still-valid user session
+   - C. Use its own service identity with explicit permissions
+
+<details>
+<summary>Answers and explanations</summary>
+
+1. **B** — The API checks an access token intended for its own service.
+2. **B** — An operation-level grant does not establish rights to every record.
+3. **C** — A separate identity gives the job limited access and makes its actions attributable.
 
 </details>
 
@@ -73,3 +135,7 @@ In two minutes, earn one point each for identity, intended recipient, scope and 
 - [OWASP authentication guidance](https://github.com/OWASP/CheatSheetSeries/blob/master/cheatsheets/Authentication_Cheat_Sheet.md) describes OIDC client checks.
 - [OWASP OAuth guidance](https://github.com/OWASP/CheatSheetSeries/blob/master/cheatsheets/OAuth2_Cheat_Sheet.md) covers PKCE and audience restriction.
 - [PyJWT usage](https://github.com/jpadilla/pyjwt/blob/master/docs/usage.rst) illustrates library checks for expiry and audience.
+
+---
+
+[← Data classification and trust boundaries](../SEC-01/README.md) · [Security and governance](../../topics/SEC.md) · [Authorization and tenant isolation →](../SEC-03/README.md)

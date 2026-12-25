@@ -1,14 +1,26 @@
 # IVW-02 · Practical coding and SQL
 
-[Guide](../../README.md) · [Topic catalog](../../CATALOG.md)
+[Home](../../README.md) / [Interview practice](../../topics/IVW.md) / Lesson 2 of 8
 
-**Intermediate · 45 minutes · ENG-03, DAT-04, INT-02**. Know API cursors, dictionaries and SQL. Python needs its built-in SQLite module. Use Python 3.10+ offline.
+**45 minutes** · Intermediate · Builds on [ENG-03](../ENG-03/README.md), [DAT-04](../DAT-04/README.md), [INT-02](../INT-02/README.md)
+
+**Goal.** Find one latest ticket per account and explain your answer when the input repeats or conflicts.
+
+[Key idea](#key-idea) · [Worked example](#worked-example) · [Practice](#practice) · [Quiz](#quiz) · [Interview](#interview)
+
+Know API cursors, dictionaries and SQL. Python needs its built-in SQLite module. Use Python 3.10+ offline.
+
+**Timed attempt.** Keep the solution closed. Go from practice to the [interview](#interview) and take the [quiz](#quiz) after the timer stops.
+
+## Key idea
+
+Make two decisions separately. First ask whether a row describes a ticket you have already seen. Then rank the surviving tickets in each account. For example, a replay of A’s ticket 7 is the same ticket. B’s ticket 7 is a different one, even if both arrive at noon.
 
 ## Scenario
 
 A support manager wants the most recent ticket for every account. The API repeats a record across page boundaries and two tickets share a timestamp. Start a 45-minute timer. Attempt the task before viewing the solution.
 
-## How it works
+### How it works
 
 Ask what “latest” means. Here rows represent immutable ticket creation events. Time is an integer in seconds. Higher ticket number wins ties within one account. The same number can appear under another account.
 
@@ -24,11 +36,16 @@ Handle identity before ranking. If an existing key has another timestamp, flag a
 
 ## Worked example
 
-1. **Minutes 0–5.** Clarify identity, ties, empty pages and failure handling. Read only the two-page fixture below.
+1. **Minutes 0–5.** Clarify identity, ties, empty pages and failure handling. Start with this fixture. Each row is (account, ticket, second).
+   - Page 0 has (A, 1, 9) and (B, 1, 7). Continue to page 1.
+   - Page 1 has (A, 1, 9), (A, 2, 9) and (B, 3, 6). This is the last page.
 2. **Minutes 5–20.** Implement cursor traversal and deduplication. Explain how a repeated cursor stops.
 3. **Minutes 20–33.** Store unique records and query the winner for each account. Use a sorted index and an account-specific lookup.
 
-Run the example from the guide root with `python3 tools/example.py IVW-02`.
+<details>
+<summary>Compare with the reference solution and expected output</summary>
+
+From the repository root, run `python3 tools/example.py IVW-02`.
 
 <!-- run-example -->
 ```python
@@ -76,7 +93,22 @@ else:
 [('A', 2), ('B', 1)]
 ```
 
+</details>
+
 ## Practice
+
+### 1. Choose the winner by hand
+
+Account C has ticket 12 at second 3 and tickets 8 and 9 at second 5. A later page repeats 8 at second 5. Write the unique count and the winning ticket.
+
+<details>
+<summary>Check your answer</summary>
+
+There are three unique tickets. Time eliminates 12. The tie rule picks 9 over 8. The identical replay changes neither result.
+
+</details>
+
+### 2. Test a bad replay and an empty last page
 
 **Minutes 33–43.** Test a conflicting replay separately. Then replace the second page with an empty final page. Describe time and memory costs. Identify why choosing the largest ticket number globally fails.
 
@@ -87,9 +119,35 @@ else:
 
 </details>
 
+## Quiz
+
+1. Which key identifies an immutable ticket when customers reuse ticket numbers?
+   - A. Account and ticket number
+   - B. Account and creation time
+   - C. Ticket number alone
+
+2. The highest number wins a time tie. Which ordering puts the latest row first within an account?
+   - A. Ticket descending, time descending
+   - B. Time descending, ticket ascending
+   - C. Time descending, ticket descending
+
+3. A feed returns a cursor that has already been visited. What should this importer do?
+   - A. Restart from the first page
+   - B. Stop and report a cursor loop
+   - C. Assume the import completed
+
+<details>
+<summary>Answers and explanations</summary>
+
+1. **A** — Two customers can share a number. Two different tickets in one account can have the same time.
+2. **C** — Creation time ranks first. Only equal times use the ticket number.
+3. **B** — A loop could hide later pages. Failing explicitly prevents an endless fetch and a false success.
+
+</details>
+
 ## Interview
 
-**Two minutes.** **Minutes 43–45.** Explain how you would scale to a million records. Score one point for each item.
+**Minutes 43–45.** Explain how you would scale to a million records. Score one point for each item.
 
 - Describe account scoping.
 - Explain deterministic ties.
@@ -104,3 +162,7 @@ Ask the API owner to confirm immutable event IDs and snapshot behavior. Report c
 
 - [Azure API guidelines](https://github.com/microsoft/api-guidelines/blob/vNext/azure/Guidelines.md) discuss pagination links and duplicate or skipped records.
 - [Python SQLite guide](https://github.com/python/cpython/blob/3.12/Doc/library/sqlite3.rst) documents bulk inserts and parameter binding.
+
+---
+
+[← Customer discovery and decomposition](../IVW-01/README.md) · [Interview practice](../../topics/IVW.md) · [Learning and debugging live →](../IVW-03/README.md)

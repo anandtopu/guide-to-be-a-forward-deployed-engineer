@@ -1,14 +1,26 @@
 # APP-01 · Backend service and persistence
 
-[Guide](../../README.md) · [Topic catalog](../../CATALOG.md)
+[Home](../../README.md) / [Customer applications](../../topics/APP.md) / Lesson 1 of 4
 
-**Intermediate · 35 minutes · Prerequisites INT-01, DAT-03**. Use Python 3.10+ and SQLite. You know HTTP responses and database commits. The service runs in process, with no network listener.
+**35 minutes** · Intermediate · Builds on [INT-01](../INT-01/README.md), [DAT-03](../DAT-03/README.md)
+
+**Goal.** Prove that a newly started service can retrieve a record it previously acknowledged.
+
+[Key idea](#key-idea) · [Worked example](#worked-example) · [Practice](#practice) · [Quiz](#quiz) · [Interview](#interview)
+
+Use Python 3.10+ and SQLite. You know HTTP responses and database commits. The test calls the service inside Python, so you won’t need a running web server.
+
+## Key idea
+
+A backend receives requests and manages stored data. **Persistence** means the data survives the lifetime of the program that wrote it. A commit is the point at which the database accepts the change as a completed transaction.
+
+Imagine a café order shown on a cashier’s screen. The screen can go blank without losing the order if the kitchen can still retrieve it by number. To test that promise, open a fresh screen and look up the number without re-entering the order.
 
 ## Scenario
 
 Field technicians log repairs from a kiosk. Tickets disappear whenever the service restarts. A technician needs to create a ticket, keep its ID and read the same record after a restart.
 
-## How it works
+### How it works
 
 ```mermaid
 flowchart LR
@@ -18,13 +30,20 @@ flowchart LR
     Restart[Fresh service] --> File
 ```
 
-A request handler can be replaced while the database survives. Use a file on persistent storage, commit before reporting success and return a stable ID. Python's WSGI interface lets a test supply a request dictionary and collect a status and response bytes without opening a socket.
+A request handler can be replaced while the database survives. Use a file on persistent storage, commit before reporting success and return a stable ID. The Web Server Gateway Interface (WSGI) is a convention for passing web requests to Python applications. Here `call` plays the server. It passes a dictionary to `app` and collects the HTTP status and response bytes in memory. This tests the request logic without a network.
 
 ## Worked example
 
-For practice, save the Python block as `demo.py` in a fresh scratch directory and run `python3 demo.py` there. The test gateway sends complete, small JSON bodies. A temporary file survives two service instances and disappears after the example.
+1. Send `POST /tickets` with an empty object `{}`. The kiosk gets `400 Bad Request` because there is no title. No ticket was created.
+2. Send `{"title": "Door"}` to the same address. The service writes to `jobs.db` and returns `201 Created` with ticket ID 1.
+3. Start a fresh service using that file. Ask for `GET /tickets/1`. Receiving `200 OK` with ID 1 and title “Door” confirms the record survived the restart.
 
-Run the example from the guide root with `python3 tools/example.py APP-01`.
+For practice, save the Python block as `demo.py` in a fresh scratch directory and run `python3 demo.py` there. The test gateway sends complete, small JSON bodies. The temporary file survives both service instances and disappears when the script finishes.
+
+<details>
+<summary>View the Python example and expected output</summary>
+
+From the repository root, run `python3 tools/example.py APP-01`.
 
 <!-- run-example -->
 ```python
@@ -87,14 +106,61 @@ with TemporaryDirectory() as tmp:
 ('200 OK', {'id': 1, 'title': 'Door'})
 ```
 
+</details>
+
 ## Practice
 
-Take five minutes. Point the second service at `Path(tmp) / "empty.db"`. Predict the response, update the expected result in the assertion, then restore the original path and assertion.
+### 1. Quick check
+
+A POST request returns 201. What evidence would make you confident the record survives a restart?
+
+<details>
+<summary>Check your reasoning</summary>
+
+Keep the returned ID. Start a fresh service against the same persistent storage and read the record by ID. Compare the saved contents with the original request.
+
+</details>
+
+### 2. Hands-on task
+
+Test a mistaken storage setting in five minutes.
+
+1. In your copy of `demo.py`, leave the first `app = service(path)` alone. Change only the second one to `app = service(Path(tmp) / "empty.db")`.
+2. Predict the status and response body for ticket 1. Run the file and inspect the failing check. Temporarily print `found` above its assertion if needed.
+3. Update the expected `found` tuple and rerun. Then restore the original path and assertion together. Explain why the two results differ.
 
 <details>
 <summary>Check your work</summary>
 
 Expect 404. Verify the configured storage location before declaring data loss. Reopening the original file restores the ticket.
+
+With the empty file, `found` is `("404 Not Found", {"error": "missing"})`. The temporary directory lasts only for one run. Test both service instances inside that run.
+
+</details>
+
+## Quiz
+
+1. Which result should the test client receive when it submits a blank title?
+   - A. 400 with a validation error
+   - B. 201 with an empty title
+   - C. 404 because no record was stored
+
+2. When can this service safely tell the client that a new ticket was stored?
+   - A. As soon as it allocates a number
+   - B. Once JSON parsing succeeds
+   - C. After the database commit succeeds
+
+3. The lab passes, but replacing a host loses tickets. What should you check first?
+   - A. Whether it uses the same HTTP client
+   - B. Whether the new host mounts the same persistent volume
+   - C. Whether the service process has the same process ID
+
+<details>
+<summary>Answers and explanations</summary>
+
+1. **A** — The request reached the correct route but failed validation.
+2. **C** — An allocated number can still belong to a transaction that rolls back.
+3. **B** — This test reopens one file. Host replacement also requires storage to remain accessible.
 
 </details>
 
@@ -111,3 +177,7 @@ Take three minutes. Score one each for identifying the commit boundary, testing 
 - [PEP 3333](https://github.com/python/peps/blob/main/peps/pep-3333.rst) defines the WSGI application interface.
 - [Python wsgiref](https://github.com/python/cpython/blob/3.12/Doc/library/wsgiref.rst) documents default values for test requests.
 - [Python SQLite](https://github.com/python/cpython/blob/3.12/Doc/library/sqlite3.rst) covers file-backed connections and transaction handling.
+
+---
+
+[Customer applications](../../topics/APP.md) · [Frontend state and accessible interaction →](../APP-02/README.md)

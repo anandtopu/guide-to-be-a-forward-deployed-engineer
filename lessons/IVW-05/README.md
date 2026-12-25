@@ -1,12 +1,26 @@
 # IVW-05 · Applied AI design
 
-[Home](../../README.md) · [Catalog](../../CATALOG.md) · **35 minutes** · Builds on [RET-04](../RET-04/README.md), [EVA-01](../EVA-01/README.md), [AGT-02](../AGT-02/README.md)
+[Home](../../README.md) / [Interview practice](../../topics/IVW.md) / Lesson 5 of 8
+
+**35 minutes** · Timed interview · Python 3.10+ for the example · Builds on [RET-04](../RET-04/README.md), [EVA-01](../EVA-01/README.md), [AGT-02](../AGT-02/README.md)
+
+**Goal.** Defend the access checks, speed target and launch scope of a repair assistant.
+
+[Key idea](#key-idea) · [Worked example](#worked-example) · [Practice](#practice) · [Quiz](#quiz) · [Interview](#interview)
+
+**Timed attempt.** Keep the solution closed. Go from practice to the [interview](#interview) and take the [quiz](#quiz) after the timer stops.
+
+## Key idea
+
+A **latency budget** divides a response deadline among the steps that produce an answer. If a two-second request spends 1.5 seconds writing the answer, only half a second remains for access checks, search and verification. An improvement to search can make the whole product slower.
 
 ## Scenario
 
 “Our technicians search manuals while visiting a customer. Design an assistant that answers repair questions in two seconds. Next quarter we want it to order parts.”
 
 Draw the read path before discussing any write. Tell the interviewer what the two seconds measure. For this exercise the target is a complete cited response within two seconds on 95% of queries. Only manuals visible to the technician may be used.
+
+## Worked example
 
 ```mermaid
 flowchart TD
@@ -19,9 +33,12 @@ flowchart TD
 
 1. **Minutes 0–7.** Ask about equipment IDs, document updates, access revocations and unsafe advice. Agree that missing evidence leads to an escalation. Reserve high-risk procedures for qualified staff.
 2. **Minutes 7–17.** Draw ingestion and serving separately. Index text by equipment, version and page. Filter by access before retrieval and recheck permissions before display. An old index or cached response must never restore revoked access.
-3. **Minutes 17–25.** Compare exact part-number search with hybrid search on labeled queries. Measure recall, answer support, refusals and unauthorized disclosures. The toy example tests one permission change and a single latency trace. The costs below are synthetic dollars per thousand tokens.
+3. **Minutes 17–25.** Compare exact part-number search with hybrid search on labeled queries. Measure recall, answer support, refusals and unauthorized disclosures. The toy example tests one permission change and a single latency trace. One response takes 1,660 ms. It uses 1,500 input tokens at $0.002 per thousand and 200 output tokens at $0.006 per thousand. Estimate the token cost of 10,000 similar responses. These prices are illustrative.
 
-Run the example from the guide root with `python3 tools/example.py IVW-05`.
+<details>
+<summary>Compare with the reference solution and expected output</summary>
+
+From the repository root, run `python3 tools/example.py IVW-05`.
 
 <!-- run-example -->
 ```python
@@ -42,7 +59,22 @@ ask supervisor
 1660 ms 42.0 dollars per 10k
 ```
 
+</details>
+
 ## Practice
+
+### 1. Mark a mid-request permission change
+
+A technician could read page 7 when the search ran. A supervisor revoked access before display. Draw a line at the last place you can prevent disclosure. What should the technician see?
+
+<details>
+<summary>Check your answer</summary>
+
+Recheck the current permission immediately before returning any text or citation. Withhold the page and suggest asking a supervisor. A cache hit needs the same check.
+
+</details>
+
+### 2. Defend two changes to the design
 
 **Minutes 25–32.** A reranker adds 420 ms. A supervisor also asks for automatic ordering. On your diagram mark the point at which each proposal changes risk. Recommend what to launch and what to measure next.
 
@@ -50,6 +82,32 @@ ask supervisor
 <summary>Check your work</summary>
 
 The trace now takes 2,080 ms. A single observation cannot establish p95. Compare tail latency and answer quality across representative traffic before adding the reranker. The $42 includes only modeled token usage. Track search, rechecks and retries too. Leave the ordering tool unavailable. A later release needs server-side purchase permissions, exact item and price confirmation, duplicate protection and an audit trail. A manual can describe a part but cannot authorize a purchase.
+
+</details>
+
+## Quiz
+
+1. A request takes 1,660 ms. A second ranking step adds 420 ms. What can this observation establish?
+   - A. All requests meet the target
+   - B. This request now exceeds two seconds
+   - C. 95% of requests are too slow
+
+2. Which test covers a permission change while an answer is being prepared?
+   - A. Revoke access after retrieval and check that display is blocked
+   - B. Search for a missing term
+   - C. Repeat a permitted read
+
+3. A manual recommends a part. What must authorize a future purchase?
+   - A. The manual’s latest version
+   - B. A high search score
+   - C. A server-side permission check and explicit confirmation of the order
+
+<details>
+<summary>Answers and explanations</summary>
+
+1. **B** — 2,080 ms is over the deadline. Measuring a percentile requires a sample of requests.
+2. **A** — This tests the time between finding a passage and showing it.
+3. **C** — A manual supplies product information. A purchase also needs a separate decision about who can spend money.
 
 </details>
 
@@ -63,3 +121,7 @@ The trace now takes 2,080 ms. A single observation cannot establish p95. Compare
 
 - [Azure document access](https://github.com/Azure-Samples/azure-search-openai-demo/blob/main/docs/login_and_acl.md) illustrates document-level controls.
 - [OpenAI Agents SDK guardrails](https://github.com/openai/openai-agents-python/blob/main/docs/guardrails.md) explains why parallel input checks alone cannot prevent an early action.
+
+---
+
+[← System design at a whiteboard](../IVW-04/README.md) · [Interview practice](../../topics/IVW.md) · [Take-home and live defense →](../IVW-06/README.md)

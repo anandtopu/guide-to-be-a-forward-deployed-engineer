@@ -1,14 +1,26 @@
 # ENG-08 · Code review and coding assistants
 
-[Guide](../../README.md) · [Topic catalog](../../CATALOG.md)
+[Home](../../README.md) / [Software engineering](../../topics/ENG.md) / Lesson 8 of 8
 
-**Beginner · 25 minutes · Prerequisites ENG-05**. Use Python 3.10+ and a local diff. Treat every suggested change as a hypothesis. The examples use fictional data.
+**25 minutes** · Beginner · Builds on [ENG-05](../ENG-05/README.md)
+
+**Goal.** Evaluate a suggested code change against a written rule and supply a small test that exposes unintended changes.
+
+[Key idea](#key-idea) · [Worked example](#worked-example) · [Practice](#practice) · [Quiz](#quiz) · [Interview](#interview)
+
+Use Python 3.10+ and a local diff. Treat every suggested change as a hypothesis. The examples use fictional data.
+
+## Key idea
+
+A customer asks you to remove spaces at the edges of printed product labels. One proposed edit also removes internal spaces. That turns both “A B” and “AB” into “AB”. A tidy-looking label now identifies two different products.
+
+A reviewer can turn that risk into a **counterexample**, a specific input showing why a proposed rule fails. It is often more useful than a long debate about style.
 
 ## Scenario
 
 A coding assistant suggests replacing a one-line parser with an automatic type conversion. The customer reported just one issue. Padding around a ticket code prevents lookups. Can you resolve that without changing the codes themselves?
 
-## How it works
+### How it works
 
 ```mermaid
 flowchart LR
@@ -17,13 +29,20 @@ flowchart LR
     Compare --> Decision[Review the smallest passing change]
 ```
 
-Start with a testable agreement. Accept strings, strip surrounding whitespace and preserve everything inside. Blank strings and nonstrings must produce a validation error. The suggested patch converts digit strings to integers to make sorting easier. That extra behavior creates a risk for padded identifiers.
+Start with a testable agreement. Accept strings, strip surrounding whitespace and preserve everything inside. Blank strings and nonstrings must produce a validation error. A **patch** is a proposed change. A **diff** shows removed lines with `-` and added ones with `+`. The suggested patch converts digit strings to integers to make sorting easier. That extra behavior creates a risk for padded identifiers.
 
 ## Worked example
 
-For practice, save the Python block as `demo.py` in a fresh scratch directory and run `python3 demo.py` there. Predict the output for `" 007 "` before looking at the diff. Use only these synthetic cases when discussing the code with a tool.
+Review the input `" 007 "`. The suggested change strips the outer spaces and converts the remaining digits to an integer. Converting back to text yields `"7"`, making the original code indistinguishable from ticket 7.
 
-Run the example from the guide root with `python3 tools/example.py ENG-08`.
+Keep the existing validation and return the trimmed text directly. The result is `"007"`. Test `" a B "` as well. Its expected value, `"a B"`, checks that the internal space and letter case survive. The resulting diff changes just the return line. Use only synthetic values when discussing this change with a tool.
+
+To try a variation, expand the example, save the Python block as `demo.py` in an empty scratch directory and run `python3 demo.py` there.
+
+<details>
+<summary>View the Python example and expected output</summary>
+
+From the repository root, run `python3 tools/example.py ENG-08`.
 
 <!-- run-example -->
 ```python
@@ -63,16 +82,59 @@ print("\n".join(unified_diff(before, after, "old", "new", lineterm="")))
 +return value.strip()
 ```
 
-This short diff assumes the existing `validate` already enforces the same type and blank checks as `checked`. Read that helper before approving. If whitespace passes validation, include the missing check in your patch.
+</details>
+
+The printed diff is a proposal, so the script never calls `validate`. This short change assumes the existing `validate` already enforces the same type and blank checks as `checked`. Read that helper before approving. If whitespace passes validation, include the missing check in your patch.
 
 ## Practice
 
-Spend six minutes writing a review comment. Test `" 0 "` and `" 00 "`. Explain the impact, propose a smaller change and give a test a teammate can repeat.
+### 1. Quick check
+
+Which characters must survive when the input is `"  a B  "`? Would changing every letter to uppercase be safe under this contract?
+
+<details>
+<summary>Check your answer</summary>
+
+The correct value is `"a B"`. The internal space and original case are part of the code. Only the surrounding whitespace is removable.
+
+</details>
+
+### 2. Write a review another engineer can verify · 6 minutes
+
+1. In your scratch script, print the results of calling `suggested` on `" 0 "` and `" 00 "`. Repeat using `checked`.
+2. Write an assertion that would fail if the two distinct codes became equal. Run the script and save the observed results.
+3. Write a three-sentence review comment describing the customer impact, the smaller change and a repeatable test.
 
 <details>
 <summary>Check your work</summary>
 
-“The proposed conversion maps two distinct customer codes to `0`. Keep IDs as text. Trim only the ends and assert `checked(' 0 ') != checked(' 00 ')`.” A test with only alphabetic IDs would miss the collision.
+“The proposed conversion maps two distinct customer codes to `0`. Keep IDs as text. Trim only the ends and assert `checked(' 0 ') != checked(' 00 ')`.” A test with only alphabetic IDs would miss the collision. Include the observed pair `"0"` and `"00"` in the comment so a teammate can check it without guessing the contract.
+
+</details>
+
+## Quiz
+
+1. Which test most directly checks the danger of silently converting identifiers to integers?
+   - A. Use a code containing only letters
+   - B. Verify that a string with outer spaces loses them
+   - C. Compare two codes that differ only in leading zeros
+
+2. What must be checked before accepting the short diff?
+   - A. How many lines the assistant generated
+   - B. Whether a larger library also supports sorting
+   - C. Whether the existing validator rejects nonstrings and blank strings
+
+3. How can a reviewer share a reproducible customer-data bug with an external coding assistant safely in this exercise?
+   - A. Remove the customer name but keep actual ticket identifiers
+   - B. Supply invented codes that preserve the relevant pattern
+   - C. Include a complete original record for context
+
+<details>
+<summary>Answers and explanations</summary>
+
+1. **C** — Numeric conversion can collapse two distinct identifiers while passing simpler whitespace tests.
+2. **C** — The patch delegates these checks to a helper. The behavior of that helper determines whether the contract holds.
+3. **B** — The leading-zero pattern alone reproduces the issue. The real records add exposure without improving this test.
 
 </details>
 
@@ -88,3 +150,7 @@ Take three minutes. The assistant claims its patch passes all tests. Award one p
 
 - [Google's code review guidance](https://github.com/google/eng-practices/blob/master/review/reviewer/looking-for.md) asks reviewers to inspect complexity and test coverage.
 - [Python unittest examples](https://github.com/python/cpython/blob/3.12/Doc/library/unittest.rst) demonstrate checking exact values and expected errors.
+
+---
+
+[← Concurrency and bounded work](../ENG-07/README.md) · [Software engineering](../../topics/ENG.md) · [Choose another topic →](../../README.md#learn-by-topic)

@@ -1,6 +1,16 @@
 # CAP-02 · Permission-aware knowledge assistant
 
-[Home](../../README.md) · [Catalog](../../CATALOG.md) · **120 minutes** · Builds on [EVA-03](../EVA-03/README.md), [RET-05](../RET-05/README.md), [AGT-04](../AGT-04/README.md)
+[Home](../../README.md) / [Portfolio projects](../../topics/CAP.md) / Lesson 2 of 3
+
+**120 minutes** · Project · Python 3.10+ for the example · Builds on [EVA-03](../EVA-03/README.md), [RET-05](../RET-05/README.md), [AGT-04](../AGT-04/README.md)
+
+**Goal.** Compare two ways of finding policy answers and prove that a saved result cannot bypass current permissions.
+
+[Key idea](#key-idea) · [Worked example](#worked-example) · [Practice](#practice) · [Quiz](#quiz) · [Interview](#interview)
+
+## Key idea
+
+A **grounded answer** is one you can trace to a permitted source. A clerk at retailer A asks about returns. The answer “30 days” appears in a real document, but that document belongs to B. The assistant has to check whose policy it is, whether the reader can see it and whether it is still current.
 
 ## Scenario
 
@@ -18,16 +28,26 @@ flowchart TD
     F --> G[Quote passage and cite ID]
 ```
 
-### Build the evaluation first
+## Worked example
 
-1. **20 minutes.** Write six one-fact pages using the table in the program. Rows contain document ID, account, minimum role, topic, statement and version. Assume the manager inherits clerk access. Treat the caller’s session as verified by a trusted service.
-2. **25 minutes.** Create the eight questions below with an expected source or `None`. Lock these expectations before comparing search methods. Include both accounts, a restricted question and a missing topic.
+Use these version 1 policies. Only managers may read exceptions.
+
+| Account | Returns | Delivery | Exception limit |
+| --- | --- | --- | --- |
+| A | A1 · 14 days | A2 · 2 days | A3 · 50 |
+| B | B1 · 30 days | B2 · 5 days | B3 · 75 |
+
+1. **20 minutes.** Write six one-fact pages using the table above. Rows contain document ID, account, minimum role, topic, statement and version. Assume the manager inherits clerk access. Treat the caller’s session as verified by a trusted service.
+2. **25 minutes.** For an A clerk, test “returns”, “refund” and “exception”. For an A manager, test “exception” and “warranty”. For a B clerk, test “returns” and “delivery”. For a B manager, test “exception”. Write the expected source or `None` beside each of these eight cases. Lock these expectations before comparing search methods. Include both accounts, a restricted question and a missing topic.
 3. **35 minutes.** Compare direct topic lookup with a small controlled vocabulary. The alias “refund” means “returns” in this exercise. The retrieval rule matches the entire normalized topic, so users must enter a short topic. The quoted answer is deterministic. No language model runs.
 4. **20 minutes.** Capture an old result, revoke manager rights and change a source. Verify the old results cannot be displayed again through the service. Already viewed text cannot be taken back.
 
-Try implementing the two functions first. The example uses the same `readable` rule at search time and display time. Never let a user pick their account or role in the actual API.
+Try implementing `search` and `display` first. Return a decision and a matching document, if any. A search can find nothing, find one answer or need clarification. The example uses the same `readable` rule at search time and display time. Never let a user pick their account or role in the actual API.
 
-Run the example from the guide root with `python3 tools/example.py CAP-02`.
+<details>
+<summary>Compare with the reference solution and expected output</summary>
+
+From the repository root, run `python3 tools/example.py CAP-02`.
 
 <!-- run-example -->
 ```python
@@ -48,13 +68,23 @@ def search(session, query, aliases):
     topic = query.strip().lower()
     matches = [d for d in docs if readable(session, d)
                and d[3] == aliases.get(topic, topic)]
-    return matches[0] if len(matches) == 1 else None
+    if not matches:
+        return "missing", None
+    if len(matches) > 1:
+        return "clarify", None
+    return "answer", matches[0]
 
-def display(session, hit):
+def display(session, result):
+    decision, hit = result
+    if decision == "clarify":
+        return "Please clarify which policy applies."
     if hit not in docs or not readable(session, hit):
         return "No verified answer"
     # A second current source may have appeared since retrieval.
-    if search(session, hit[3], {}) != hit:
+    decision, current = search(session, hit[3], {})
+    if decision == "clarify":
+        return "Please clarify which policy applies."
+    if hit != current:
         return "No verified answer"
     return f"{hit[4]} [{hit[0]} v{hit[5]}]"
 
@@ -66,7 +96,7 @@ cases = [(ac, "returns", "A1"), (ac, "refund", "A1"),
 for aliases in [{}, {"refund": "returns"}]:
     correct = 0
     for user, query, expected in cases:
-        hit = search(user, query, aliases)
+        decision, hit = search(user, query, aliases)
         actual = hit[0] if hit else None
         assert actual is None or actual == expected
         correct += actual == expected
@@ -76,9 +106,14 @@ old = search(am, "exception", {})
 assert display(ac, old) == display(bm, old) == "No verified answer"
 assert display(("A", "visitor"), old) == "No verified answer"
 before = search(ac, "returns", {})
-docs[0] = (*before[:4], "Return within 21 days.", 2)
+assert display(ac, search(ac, "warranty", {})) == "No verified answer"
+docs[0] = (*docs[0][:4], "Return within 21 days.", 2)
 assert display(ac, before) == "No verified answer"
 print(display(ac, search(ac, "returns", {})))
+# A conflicting current version needs clarification. Then restore the fixture.
+docs.append(("A4", "A", "clerk", "returns", "Return within 7 days.", 1))
+assert display(ac, search(ac, "returns", {})) == "Please clarify which policy applies."
+docs.pop()
 ```
 
 ```text
@@ -87,26 +122,72 @@ print(display(ac, search(ac, "returns", {})))
 Return within 21 days. [A1 v2]
 ```
 
+</details>
+
 ## Practice
 
-**Final 20 minutes.** Add a ninth question where a clerk in B requests “exception”. After the original run, save the current A returns hit in a variable, then append a second A returns policy with a different limit and a new ID. Test both a fresh lookup and the saved hit. Write down who can see what. Package your fixture, comparison table, annotated diagram and launch note. Include a message for the reviewer who expects a fluent chatbot.
+### 1. Write the expected answers first
+
+Write one expected result for each request. A clerk at retailer A asks about returns. A clerk at B asks the same question. Finally, the clerk at A asks about A’s manager-only exception. Use A1 for the 14-day limit and B1 for the 30-day limit.
+
+<details>
+<summary>Check your answer</summary>
+
+Expect A1 with 14 days, B1 with 30 days, then no permitted answer. Check the source identifier even for a correct number. A correct number from a different account would still fail.
+
+</details>
+
+### 2. Test ambiguity and lost access
+
+**Final 20 minutes**
+
+1. Add a ninth question where a clerk in B requests “exception”.
+2. After the original run, save the current A returns hit in a variable. Append a second A returns policy with a different limit and a new ID.
+3. Test both a fresh lookup and the saved hit. Write down who can see what.
+4. Package your sample data, comparison table, annotated diagram and launch note. Explain to a reviewer what a system that quotes passages can demonstrate about a chatbot.
 
 <details>
 <summary>Check your work</summary>
 
-The ninth decision is an abstention for both methods. The original eight include six answerable prompts. The baseline answers five correctly. The alias adds one. Both correctly withhold the other two. Every answer is a direct quote, so unsupported generated claims have not been tested.
+Add `(bc, "exception", None)` to `cases`. The ninth decision is an abstention for both methods. The printed totals become 8/9 and 9/9. The original eight include six answerable prompts. The baseline answers five correctly. The alias adds one. Both correctly withhold the other two. Every answer is a direct quote, so unsupported generated claims have not been tested.
 
-Two current A policies create an ambiguous match. Both the fresh search and the saved hit must produce no verified answer. A session check alone would allow the saved page to slip through. Surface a clarification request without revealing private titles, and have the policy owner retire the obsolete version. B still sees 30 days. Check the ambiguity case by appending this to your scratch script.
+Two current A policies create an ambiguous match. Both a fresh lookup and the saved hit must ask for clarification without quoting a limit. A session check alone would allow the saved page to slip through. Surface a clarification request without revealing private titles, and have the policy owner retire the obsolete version. B still sees 30 days. Check the ambiguity case by appending this to your scratch script.
 
 ```python
 saved = search(ac, "returns", {})
 docs.append(("A4", "A", "clerk", "returns", "Return within 7 days.", 1))
-assert display(ac, saved) == "No verified answer"
-assert search(ac, "returns", {}) is None
+assert display(ac, saved) == "Please clarify which policy applies."
+assert display(ac, search(ac, "returns", {})) == "Please clarify which policy applies."
 assert display(bc, search(bc, "returns", {})) == "Return within 30 days. [B1 v1]"
 ```
 
 Fail the project immediately if a revoked manager’s cached entry reappears. Use fresh held-out questions before claiming the alias improves general performance.
+
+</details>
+
+## Quiz
+
+1. Two current policies for one account give incompatible limits. What should a read-only assistant return?
+   - A. The more generous limit
+   - B. The first indexed passage
+   - C. A clarification request until the conflict is resolved
+
+2. A manager is now a clerk. What must happen before showing a saved exception answer?
+   - A. Show it if the answer text is short
+   - B. Recheck permissions and the current source
+   - C. Show it if the page is still open
+
+3. Why lock the expected source IDs before testing a new synonym?
+   - A. To compare both methods against the same evidence
+   - B. To guarantee more answers
+   - C. To reduce the number of accounts
+
+<details>
+<summary>Answers and explanations</summary>
+
+1. **C** — There is no unique verified answer. A policy owner can resolve the conflict.
+2. **B** — The saved result reflects a past authorization decision. The current role may have lost access.
+3. **A** — Keeping the questions and expected results fixed isolates the change to retrieval.
 
 </details>
 
@@ -121,3 +202,7 @@ Take five minutes. Score two points per demonstration of source correctness, ten
 - [Azure document permissions](https://github.com/Azure-Samples/azure-search-openai-demo/blob/main/docs/login_and_acl.md) show identity-aware retrieval.
 - [Azure evaluation walkthrough](https://github.com/Azure-Samples/azure-search-openai-demo/blob/main/docs/evaluation.md) compares runs and reviews generated examples.
 - [OWASP tenant isolation](https://github.com/OWASP/CheatSheetSeries/blob/master/cheatsheets/Multi_Tenant_Security_Cheat_Sheet.md) covers tenant boundaries in storage and caching.
+
+---
+
+[← Support ticket integration](../CAP-01/README.md) · [Portfolio projects](../../topics/CAP.md) · [Reliable remote-site telemetry →](../CAP-03/README.md)

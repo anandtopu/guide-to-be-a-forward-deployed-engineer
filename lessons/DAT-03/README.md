@@ -1,14 +1,26 @@
 # DAT-03 · Transactions, constraints and isolation
 
-[Guide](../../README.md) · [Topic catalog](../../CATALOG.md)
+[Home](../../README.md) / [Data and SQL](../../topics/DAT.md) / Lesson 3 of 8
 
-**Intermediate · 35 minutes · Prerequisites DAT-02**. Use Python 3.10+ with SQLite and a disposable local file. You should recognize a primary key and a query result.
+**35 minutes** · Intermediate · Builds on [DAT-02](../DAT-02/README.md)
+
+**Goal.** Make an assignment and its audit entry succeed or fail together, then distinguish a busy database from a duplicate assignment.
+
+[Key idea](#key-idea) · [Worked example](#worked-example) · [Practice](#practice) · [Quiz](#quiz) · [Interview](#interview)
+
+Use Python 3.10+ with SQLite and a disposable local file. You should recognize a primary key and a query result.
+
+## Key idea
+
+A ticket office has one seat left. A booking removes it from inventory and adds a passenger to the list. If the passenger record fails, the seat should become available again. That all-or-nothing rule is called **atomicity**.
+
+A **commit** makes the changes permanent. A **rollback** undoes unfinished changes. Group the steps that must stay consistent so the database can make that decision once.
 
 ## Scenario
 
 Two dispatchers try to assign the same pickup. Compliance requires an audit reason with every assignment. A phone disconnect between writes must never leave an unexplained owner.
 
-## How it works
+### How it works
 
 ```mermaid
 flowchart LR
@@ -17,13 +29,24 @@ flowchart LR
     Audit -->|Rejected| Rollback
 ```
 
-A **transaction** groups changes into one decision. A database constraint rejects missing reasons. Propagate that error out of the transaction so both writes roll back. **Isolation** controls what other connections see during the decision. This lab uses SQLite's single-writer behavior.
+A **transaction** groups changes into one decision. A **constraint** is a rule the database enforces. Here `NOT NULL` rejects the missing reason represented by Python’s `None`. A blank string would need an additional check. Propagate that error out of the transaction so both writes roll back. **Isolation** controls what other connections see during the decision. This lab uses SQLite's single-writer behavior.
 
 ## Worked example
 
-For practice, save the Python block as `demo.py` in a fresh scratch directory and run `python3 demo.py` there. The first assignment intentionally breaks the audit rule. Then two independent connections overlap. A zero lock timeout exposes contention immediately.
+Two database connections, A and B, try to assign ticket 42.
 
-Run the example from the guide root with `python3 tools/example.py DAT-03`.
+1. A assigns Sam without an audit reason. The second insert violates the rule requiring a reason. SQLite rolls back both changes when the error leaves the transaction block.
+2. A tries again with Mei and the reason “shift start”. Before A commits, B sees no assignment and tries to assign Sam. With a zero lock timeout, B immediately reports that another writer is busy.
+3. A commits. B can now read the assignment and its matching audit entry.
+
+The stored result is one owner, Mei, with one reason, “shift start”. No partial record from Sam’s failed attempt remains.
+
+To try a variation, expand the example, save the Python block as `demo.py` in an empty scratch directory and run `python3 demo.py` there.
+
+<details>
+<summary>View the Python example and expected output</summary>
+
+From the repository root, run `python3 tools/example.py DAT-03`.
 
 <!-- run-example -->
 ```python
@@ -71,16 +94,59 @@ Second writer busy
 Committed owner Mei
 ```
 
+</details>
+
 Connection B sees the committed pair only after A exits the successful block. The primary key also prevents a second initial assignment later.
 
 ## Practice
 
-Spend eight minutes repeating B's insert after A commits. Catch `sqlite3.IntegrityError` outside `with b`. Check both tables.
+### 1. Quick check
+
+Sam’s first write has a valid ticket and owner but no audit reason. What should the next dispatcher see immediately after the attempt fails?
+
+<details>
+<summary>Check your answer</summary>
+
+Neither table should have a row. If the assignment survived, the next dispatcher would see an owner without the required explanation.
+
+</details>
+
+### 2. Repeat the competing write after commit · 8 minutes
+
+1. Find the final two assertions that use connection B. Immediately before them, after the `with a` block ends, insert a second attempt by B. Keep it inside the outer block that holds both connections open.
+2. Use `try` around `with b:` and call `record(b, "Sam", "backup")` inside that transaction. Catch `sqlite3.IntegrityError` outside it and print the error. Add an `else` branch that fails if Sam unexpectedly wins.
+3. Run the script. Compare this error with the earlier lock error. Verify the existing assertions on both tables still pass.
 
 <details>
 <summary>Check your work</summary>
 
-Expect a duplicate ticket error and one unchanged audit row. A busy writer might become available. A committed owner requires a decision about reassignment. Reread the record before retrying.
+Expect a duplicate ticket error and one unchanged audit row. A busy writer might become available. A committed owner requires a decision about reassignment. Reread the record before retrying. If the second attempt still reports “locked”, check that the new `try` lines up with `with a` rather than its contents.
+
+</details>
+
+## Quiz
+
+1. The audit statement fails. Why let the exception leave the transaction block?
+   - A. To ensure the transaction manager rolls back the preceding assignment
+   - B. To make Python commit only the earlier statement
+   - C. To close every connection to the database
+
+2. Why does connection B immediately receive a lock error during A’s write?
+   - A. The ticket number is too large for SQLite
+   - B. The zero timeout prevents waiting for another writer
+   - C. The supplied reason is invalid
+
+3. What does the primary key prevent once Mei’s assignment is committed?
+   - A. Adding a second audit message in every case
+   - B. Inserting another initial assignment for ticket 42
+   - C. Reading the ticket through another connection
+
+<details>
+<summary>Answers and explanations</summary>
+
+1. **A** — In this example the connection context manager rolls back when the block exits with an exception.
+2. **B** — A holds the write lock. B is configured to report contention immediately.
+3. **B** — The assignment table permits only one row per ticket. A transfer needs an intentional change to the existing state.
 
 </details>
 
@@ -96,3 +162,7 @@ Take four minutes. A colleague wants to catch the audit exception inside the tra
 
 - [Python SQLite guide](https://github.com/python/cpython/blob/3.12/Doc/library/sqlite3.rst) documents connection context commit and rollback and the lock timeout.
 - [SQLite lock tests](https://github.com/sqlite/sqlite/blob/master/test/lock.test) demonstrate readers and competing writes on separate connections.
+
+---
+
+[← SQL joins, aggregation and nulls](../DAT-02/README.md) · [Data and SQL](../../topics/DAT.md) · [Windows, time series and cohorts →](../DAT-04/README.md)

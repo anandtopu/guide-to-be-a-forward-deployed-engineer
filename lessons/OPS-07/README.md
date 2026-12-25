@@ -1,10 +1,22 @@
 # OPS-07 · Recovery, backups and continuity
 
-[Home](../../README.md) · [Catalog](../../CATALOG.md) · **35 minutes** · Builds on [OPS-06](../OPS-06/README.md), [DAT-07](../DAT-07/README.md)
+[Home](../../README.md) / [Deployment and operations](../../topics/OPS.md) / Lesson 7 of 8
+
+**35 minutes** · Field exercise · Python 3.10+ for the example · Builds on [OPS-06](../OPS-06/README.md), [DAT-07](../DAT-07/README.md)
+
+**Goal.** Restore a backup and a sequence of later changes, then test the data-loss and service-restoration targets separately.
+
+[Key idea](#key-idea) · [Worked example](#worked-example) · [Practice](#practice) · [Quiz](#quiz) · [Interview](#interview)
+
+## Key idea
+
+A snapshot records a point in time. A change log records later updates. To rebuild a trustworthy state, start from the snapshot and apply the later changes in order. An independent list of expected entries, called a manifest here, lets you check for gaps and incorrect values.
+
+Suppose a ticket office saves a copy of its seating chart at noon. Seats 5 and 6 sell at 12:01 and 12:02. If the log contains only the second sale, the latest timestamp looks current, yet seat 5 could be sold twice.
 
 ## Scenario
 
-A dispatch store fails at 10:15. A **recovery point objective** (RPO) limits how much recent data may be lost, here two minutes. A **recovery time objective** (RTO) limits the time until usable service returns, here ten minutes. An old backup can meet both targets if a separate log contains the later writes.
+A dispatch store fails at 10:15. A **recovery point objective** (RPO) limits how much recent data may be lost, here two minutes. A **recovery time objective** (RTO) limits the time until usable service returns, here ten minutes. An old backup can meet both targets if a separate log contains enough later writes and the restore finishes in time. Keep the replacement store isolated from live traffic until verification passes.
 
 ```mermaid
 flowchart TD
@@ -14,11 +26,18 @@ flowchart TD
     C -->|Yes| E[Verify reads and writes before cutover]
 ```
 
+## Worked example
+
 1. Use one synthetic write per minute, numbered 0 through 15. The snapshot includes minute zero. The copied log ends at minute 14.
 2. Restore a copy. Replay entries in order and refuse to jump a missing sequence. Compare keys and payloads with the independent manifest.
 3. Count all eight simulated minutes from detection at failure to a successful service check. The timestamps below represent a rehearsal, not a benchmark.
 
-Run the example from the guide root with `python3 tools/example.py OPS-07`.
+The snapshot supplies `route-0` and the log supplies `route-1` through `route-14`. All 15 rows match the manifest. Only `route-15` is missing, a one-minute gap within the two-minute loss limit. Service returns at 10:23, eight minutes after the 10:15 failure. That also meets the ten-minute recovery limit.
+
+<details>
+<summary>View the Python example and expected output</summary>
+
+From the repository root, run `python3 tools/example.py OPS-07`.
 
 <!-- run-example -->
 ```python
@@ -45,14 +64,61 @@ print(len(rows), "rows", "lost minutes", loss, "meets targets", loss <= 2 and ou
 15 rows lost minutes 1 meets targets True
 ```
 
+</details>
+
 ## Practice
 
-Remove the last two log entries and set the outage to eleven minutes. List affected writes, both target results and the next action. Run the changed example in a scratch file, updating the expected row count and the gap test fixture as necessary.
+### 1. Quick check
+
+The store was usable again nine minutes after failure but lost the last four minutes of writes. Which target did it meet?
+
+<details>
+<summary>Check your reasoning</summary>
+
+The nine-minute recovery meets the ten-minute RTO. The four-minute data gap exceeds the two-minute RPO. Passing either check tells you little about the other.
+
+</details>
+
+### 2. Hands-on task
+
+Test a shorter log and slower recovery in a scratch copy of the example.
+
+1. Save the Python block as `restore.py` in a scratch directory. Keep the full manifest as the independent reference. Remove the last two entries from `log` before `rows = restore(log)`. Predict the last restored sequence and list the affected writes.
+2. Adjust only the assertion for the expected restored rows. Keep the tests for a missing first log entry and an incorrect payload. Change the simulated outage from eight to eleven minutes.
+3. Run `python3 restore.py` there. Record both target results, then draft a decision about when to send traffic to the restored store.
 
 <details>
 <summary>Check your work</summary>
 
 The last restored minute is 12. There are 13 rows and three lost writes, 13–15. Both targets fail. Keep the restored store isolated, search for another log copy and notify dispatch of the manual fallback. Never use a recent final timestamp as proof of completeness if a middle write is missing.
+
+One edit is `log = log[:-2]` just before the restore. Use `range(13)` in the expected-rows assertion only. The final line becomes `13 rows lost minutes 3 meets targets False`. To repair the store, find the missing entries. Changing the manifest would only hide the gap.
+
+</details>
+
+## Quiz
+
+1. Why compare the restored rows with a separate manifest?
+   - A. The manifest makes the restore run faster
+   - B. It removes the need for a backup
+   - C. It reveals missing or changed records even if the final timestamp looks recent
+
+2. A log skips sequence 6 and resumes at 7. What does this exercise require?
+   - A. Accept 7 and report its timestamp
+   - B. Stop and investigate the missing sequence
+   - C. Invent a replacement for 6
+
+3. The database finished loading after six minutes but users could only submit jobs after twelve. Which duration matters for this RTO?
+   - A. Twelve minutes
+   - B. Six minutes
+   - C. The age of the base backup
+
+<details>
+<summary>Answers and explanations</summary>
+
+1. **C** — Independent expectations can detect gaps and incorrect values.
+2. **B** — Later entries cannot establish the state left by a missing write.
+3. **A** — The recovery target measures time until usable service returns.
 
 </details>
 
@@ -66,3 +132,7 @@ In two minutes, justify a restore drill to a sponsor. Award one point each for i
 
 - [PostgreSQL backup guide](https://github.com/postgres/postgres/blob/master/doc/src/sgml/backup.sgml) explains base backups and continuous log archiving.
 - [etcd recovery](https://github.com/etcd-io/website/blob/main/content/en/docs/v3.5/op-guide/recovery.md) shows snapshot and restore mechanics for a different store. Use the actual database’s supported recovery procedure.
+
+---
+
+[← Reliability targets and incident response](../OPS-06/README.md) · [Deployment and operations](../../topics/OPS.md) · [Kubernetes rollout and scaling →](../OPS-08/README.md)

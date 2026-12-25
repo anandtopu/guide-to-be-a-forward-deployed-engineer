@@ -1,14 +1,26 @@
 # EVA-02 · Representative evaluation sets
 
-[Guide](../../README.md) · [Topic catalog](../../CATALOG.md)
+[Home](../../README.md) / [Evaluation and experiments](../../topics/EVA.md) / Lesson 2 of 5
 
-**Intermediate · 35 minutes · EVA-01, AIM-01**. Know confusion counts and why test cases must stay separate. Use Python 3.10+ offline.
+**35 minutes** · Intermediate · Builds on [EVA-01](../EVA-01/README.md), [AIM-01](../AIM-01/README.md)
+
+**Goal.** Create a small labeled test set that covers routine, rare and ambiguous requests and record how you settled disagreements.
+
+[Key idea](#key-idea) · [Worked example](#worked-example) · [Practice](#practice) · [Quiz](#quiz) · [Interview](#interview)
+
+Know confusion counts and why test cases must stay separate. Use Python 3.10+ offline.
+
+## Key idea
+
+An evaluation set is a collection of cases with expected outcomes. A **held-out** set stays separate while the team develops the solution. A **labeling guide** tells different reviewers how to assign the same categories consistently.
+
+A parking team marks “gate stuck open” as a fault. One reviewer also marks “gate opens slowly” as a fault while another considers it normal. Timing the gate and agreeing on a threshold gives reviewers a shared rule for future cases.
 
 ## Scenario
 
-A parcel company reports nearly perfect triage accuracy. Most examples ask for tracking updates. A missed medicine delivery can be urgent. Build a small evaluation set that makes the team confront rare and unclear requests.
+A parcel company reports nearly perfect accuracy when sorting requests by urgency. Most examples ask for tracking updates. A missed medicine delivery can be urgent. Build a small evaluation set that makes the team confront rare and unclear requests.
 
-## How it works
+### How it works
 
 A labeling guide defines what information a reviewer may use and how to handle uncertainty. Ask two people to work independently. Resolve disagreements against the guide and save the reason before looking at predictions.
 
@@ -25,10 +37,25 @@ Use N for routine requests, U for an explicit immediate safety or medical impact
 
 ## Worked example
 
-1. Cover the reviewer labels. Write a one-sentence rule for “medicine” with no deadline. Label the ten cases yourself.
-2. Compare two simulated reviews. Index from one. The adjudicator assigns Q to missing deadlines and U to a documented lack of doses.
+Before opening the code, give each message an N, U or Q.
 
-Run the example from the guide root with `python3 tools/example.py EVA-02`.
+| Case | Message | Case | Message |
+| --- | --- | --- | --- |
+| 1 | track parcel | 6 | delivery date |
+| 2 | wrong color | 7 | no insulin left today |
+| 3 | send receipt | 8 | medicine, no deadline stated |
+| 4 | update address | 9 | last dose gone |
+| 5 | replacement box | 10 | urgent, no details |
+
+1. Write your rule for “medicine” with no deadline. Keep your first set of labels.
+2. Compare two simulated reviews. Number the cases starting at one. The person settling disagreements assigns Q when the deadline is unknown and U when a customer has run out of doses. These are synthetic delivery labels for this exercise.
+
+Compare cases 8 and 9. For case 8 the reviewers chose U and Q. The message says nothing about when the medicine is needed, so the reviewer settling the case chooses Q. For case 9 they chose U and N. “Last dose gone” establishes an immediate need under the rule, so U wins.
+
+<details>
+<summary>View the Python example and expected output</summary>
+
+From the repository root, run `python3 tools/example.py EVA-02`.
 
 <!-- run-example -->
 ```python
@@ -55,14 +82,58 @@ disagreements [8, 9]
 test v1 [(2, 'N'), (7, 'U'), (10, 'Q')]
 ```
 
+</details>
+
 ## Practice
 
-Spend five minutes. Replace case 10 in the held-out selection with case 3. Identify the failed coverage check and restore an ambiguous case. Save your guide with the split.
+### 1. Quick check
+
+Why might two reviewers disagree about a package containing medicine when no deadline is given?
+
+<details>
+<summary>Check your reasoning</summary>
+
+One might assume any medicine is urgent. Another might require evidence of immediate impact. The local guide assigns Q so a person can ask for missing information.
+
+</details>
+
+### 2. Audit the test split in five minutes
+
+1. Write short definitions of N, U and Q. Label the ten cases independently from the simulated reviewers, then compare cases 8 and 9 and record your reasoning.
+2. In a scratch copy, replace case 10 in the held-out selection with case 3. Run it and identify which coverage assertion fails. Keep the assertion intact.
+3. Restore coverage using a different ambiguous case. Record the revised IDs and the guide as a new test version. Keep the original split unchanged for comparison.
 
 <details>
 <summary>Check your work</summary>
 
 The test loses Q. Choose case 8 or restore 10. In a real split, group near-duplicates and accounts together. Version the actual records and restrict access. A tuple alone cannot prevent a person from reading the answers.
+One valid revision is `{2, 7, 8}`. The two sets still share no cases, and all three labels appear. A record of the change should say which version each model saw.
+
+</details>
+
+## Quiz
+
+1. The team uses its final test examples to rewrite a prompt every week. What is at risk?
+   - A. The ability to measure performance on unseen material
+   - B. The ability to count how many prompts were written
+   - C. The ability to store examples together
+
+2. Why include extra rare cases in a safety check?
+   - A. To increase the number of times reviewers agree
+   - B. To exercise behavior that a small random sample might miss
+   - C. To estimate the exact live frequency of those cases
+
+3. Who should see the model predictions before resolving reviewer disagreements in this exercise?
+   - A. The first reviewer only
+   - B. Neither reviewer
+   - C. Both reviewers
+
+<details>
+<summary>Answers and explanations</summary>
+
+1. **A** — Repeated tuning against a test set turns it into development feedback.
+2. **B** — Extra coverage helps find failures. Estimating live rates requires a representative sample or suitable weighting.
+3. **B** — Reviewers should use the guide independently of the system they are grading.
 
 </details>
 
@@ -82,3 +153,7 @@ The support lead should approve the ambiguity rule. Keep version one untouched d
 
 - [OpenAI Evals guide](https://github.com/openai/evals/blob/main/docs/build-eval.md) explains reference answers, versioned splits and evaluation criteria.
 - [scikit-learn evaluation guide](https://github.com/scikit-learn/scikit-learn/blob/main/doc/modules/model_evaluation.rst) discusses agreement between labelers, including chance-corrected measures.
+
+---
+
+[← Score a support routing pilot](../EVA-01/README.md) · [Evaluation and experiments](../../topics/EVA.md) · [Retrieval and answer evaluation →](../EVA-03/README.md)

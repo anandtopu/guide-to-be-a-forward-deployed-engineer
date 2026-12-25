@@ -1,8 +1,20 @@
 # DSC-01 · Turn a vague request into a pilot
 
-[Home](../../README.md) · [Catalog](../../CATALOG.md) · [Next exercise](../DAT-01/README.md)
+[Home](../../README.md) / [Discovery and scope](../../topics/DSC.md) / Lesson 1 of 5
 
-**Beginner · 25 minutes · Paper or a text editor.** All numbers are fictional. By the end, you’ll be able to negotiate a small experiment with a customer and explain when to stop it.
+**25 minutes** · Beginner · Paper or a text editor
+
+**Goal.** Turn a broad request into a small experiment with a measurable result and a clear stop rule.
+
+[Key idea](#key-idea) · [Worked example](#worked-example) · [Practice](#practice) · [Quiz](#quiz) · [Interview](#interview)
+
+All numbers are fictional.
+
+## Key idea
+
+A **pilot** is a limited trial that helps someone decide what to do next. A **baseline** is the number you measure before trying the change.
+
+Imagine five of ten customers currently reach a human within a minute. Moving to seven of ten on the same mix of calls would give the team a useful comparison. “We installed a chatbot” tells you what changed, but says nothing about how long customers waited.
 
 ## Scenario
 
@@ -10,7 +22,7 @@
 
 You’re on a call with the head of support. The first temptation is to choose a model. Instead, find one decision that could change by Friday. Start with a specific incident.
 
-### 1. Interview the operator · 5 minutes
+### Interview the operator · 5 minutes
 
 Say your first three questions aloud. Then open the answers below. Ask someone else to play the operator if you can.
 
@@ -26,7 +38,9 @@ Say your first three questions aloud. Then open the answers below. Ask someone e
 
 </details>
 
-### 2. Locate the delay · 5 minutes
+## Worked example
+
+### Locate the delay · 5 minutes
 
 ```mermaid
 flowchart TD
@@ -39,7 +53,7 @@ Arrival to **first owner** took 14 minutes. Arrival to **first response** took 1
 
 Write down one fact and one hypothesis. “This ticket waited 12 minutes” is a fact about this example. “The team needs another operator” is a hypothesis. Check arrivals by hour and staffing before recommending it.
 
-### 3. Set a baseline · 5 minutes
+### Set a baseline · 5 minutes
 
 The support lead wants a first owner within **10 minutes, inclusive**. This sample contains six unique cases. All have been observed for at least 10 minutes.
 
@@ -68,7 +82,20 @@ Expected output is `3/6 within target`. Change 10 to 11 in the **list**. The ans
 
 ## Practice
 
-**4. Write a five-line proposal · 7 minutes.** Name the user, the target, a small change, a safety condition and the owner of the next decision. Compare a simpler queue view with automated assignment. What can you honestly show by Friday?
+### 1. Check the denominator
+
+A second team receives four tickets. Three reach an owner in 4, 9 and 11 minutes. The fourth is still unassigned after 15 minutes. What fraction met the ten-minute target? Write the fraction and the reason for your denominator.
+
+<details>
+<summary>Check your answer</summary>
+
+Two of four, or 50%. All four tickets have had a chance to meet the target. Dropping the unassigned one would inflate performance.
+
+</details>
+
+### 2. Design Friday’s rehearsal
+
+**Write a five-line proposal · 7 minutes.** Name the user, the target, a small change, a safety condition and the owner of the next decision. Compare a simpler queue view with automated assignment. What can you honestly show by Friday?
 
 <details>
 <summary>One defensible proposal</summary>
@@ -85,9 +112,35 @@ A queue change targets the observed wait and can be reversed immediately. Automa
 
 **New constraint.** The export contains two copies of A. Their subjects match. How would you decide if these were one incident? Ask for an account and a stable delivery or event ID. A shared subject alone cannot tell you. [Try the importer](../INT-03/README.md) to see why.
 
+## Quiz
+
+1. Which question best reveals where a store is waiting?
+   - A. Which model should we buy?
+   - B. Would a chatbot be popular?
+   - C. Can you walk me through the last outage from report to first response?
+
+2. A ticket arrives at 14:00, gets an owner at 14:10 and a reply at 14:17. Did it meet the ten-minute first-owner target?
+   - A. Yes, exactly at the limit
+   - B. No, the reply was late
+   - C. We need the resolution time first
+
+3. The pilot requires all urgent markers to remain visible. Five of six cases meet the time target, but one urgent marker disappears. What does the pilot agreement allow?
+   - A. Expand to all stores
+   - B. Stop, investigate the missed marker and keep the original queue
+   - C. Exclude that ticket and recount
+
+<details>
+<summary>Answers and explanations</summary>
+
+1. **C** — Following an actual case shows where time passes and who can affect it.
+2. **A** — The agreed clock stops at assignment and includes the tenth minute.
+3. **B** — The safety condition applies even if the headline time target is met.
+
+</details>
+
 ## Interview
 
-**5. Give a 90-second answer, then score it · 3 minutes.** “The sponsor still wants a chatbot. How do you respond?”
+**Give a 90-second answer, then score it · 3 minutes.** “The sponsor still wants a chatbot. How do you respond?”
 
 Give yourself one point for each observable behavior.
 
@@ -103,3 +156,9 @@ Repeat until you can score four without reading. Finish with a customer-facing s
 - [U.S. Digital Services Playbook, Play 1](https://github.com/usds/playbook/blob/gh-pages/_plays/01.md) recommends observing users and testing prototypes with them.
 - [Play 12](https://github.com/usds/playbook/blob/gh-pages/_plays/12.md) connects service measurements with user behavior and feedback.
 - [Priyanka Vergadia’s field templates](https://github.com/priyankavergadia/fde-cookbook/blob/main/03-soft-skills/README.md) distinguish the problem, stakeholder map, agreed scope and readout.
+
+---
+
+[Discovery and scope](../../topics/DSC.md) · [Stakeholders and decision rights →](../DSC-02/README.md)
+
+**Two-hour path** · [Continue to Relational models and business objects →](../DAT-01/README.md)

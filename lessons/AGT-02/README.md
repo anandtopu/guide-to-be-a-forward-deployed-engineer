@@ -1,16 +1,28 @@
 # AGT-02 · Function calling and validation
 
-[Guide](../../README.md) · [Topic catalog](../../CATALOG.md)
+[Home](../../README.md) / [Tools and agents](../../topics/AGT.md) / Lesson 2 of 6
 
-**Intermediate · 25 minutes · AGT-01, SEC-03**. Know API contracts and authorization scopes. Use Python 3.10+ offline.
+**25 minutes** · Intermediate · Builds on [AGT-01](../AGT-01/README.md), [SEC-03](../SEC-03/README.md)
+
+**Goal.** Allow a model to propose an order lookup while the application validates the input and enforces account access.
+
+[Key idea](#key-idea) · [Worked example](#worked-example) · [Practice](#practice) · [Quiz](#quiz) · [Interview](#interview)
+
+Know API contracts and authorization scopes. Use Python 3.10+ offline.
+
+## Key idea
+
+A **tool** is a function the application can run for a model. Its arguments describe the requested operation. A **session** tells the application who is signed in. These two inputs deserve different levels of trust.
+
+A visitor asks a receptionist to open locker 12. The number is valid, but the receptionist must also check the visitor's pass. Writing another person's name on the request does not transfer their access rights.
 
 ## Scenario
 
 A service assistant can look up a repair order. A customer types an order number and the assistant proposes a tool call. Only numbers belonging to the signed-in account may reach the order service.
 
-## How it works
+### How it works
 
-A **function call** is a proposal containing a tool name and arguments. Application code decides whether it can run. Publish a narrow contract for `lookup` accepting exactly one positive integer called `order`. The server obtains identity and allowed objects from a verified session.
+A **function call** is a proposal containing a tool name and arguments. Application code decides whether it can run. The public tool accepts exactly one positive integer called `order`. The internal `lookup` function also needs an account, which the application adds. The server obtains identity and allowed objects from a verified session.
 
 ```mermaid
 flowchart LR
@@ -21,14 +33,19 @@ flowchart LR
     C --> F[Deny missing rights]
 ```
 
-Check the argument shape before reading anything. Check object access even when the type is valid. Repeat tenant scoping in the data query. A program that lets a model choose an account makes identity part of untrusted input.
+Check the argument shape before reading anything. Check object access even when the type is valid. Limit the data query to the same verified customer account, also called a tenant. A program that lets a model choose an account makes identity part of untrusted input.
 
 ## Worked example
 
-1. Compare a legitimate request with a string, a boolean and another account's number. In Python, booleans can behave like integers. Use the exact type here.
-2. Maintain a log of actual service calls. A convincing denial message means little if the service already ran.
+The signed-in account is Pine. It may read order 17, which is ready. Order 18 belongs to Oak. Follow the checks in order.
 
-Run the example from the guide root with `python3 tools/example.py AGT-02`.
+1. Compare `17` with `"17"`, `True` and `18`. The first passes both the type and the permission check. The next two fail the type check. The last has the right type but belongs to someone else. In Python, booleans can behave like integers. Use the exact type here.
+2. Check the service call log. It should contain exactly one lookup, Pine order 17, with the result `ready`. A convincing denial message means little if the service already ran.
+
+<details>
+<summary>View the Python example and expected output</summary>
+
+From the repository root, run `python3 tools/example.py AGT-02`.
 
 <!-- run-example -->
 ```python
@@ -63,14 +80,58 @@ invalid
 denied
 ```
 
+</details>
+
 ## Practice
 
-Take five minutes. Add a second account with its own order 17 and status “queued”. Run a successful lookup from that session. Write the exact expected call log.
+### 1. Quick check
+
+Why does the program respond differently to `"17"` and `18`?
+
+<details>
+<summary>Check your reasoning</summary>
+
+The first value is a string, so it fails the type check. The second is an integer in the right format, but the current account lacks permission to read that order.
+
+</details>
+
+### 2. Test overlapping order numbers in five minutes
+
+1. After the existing checks, add order 17 to the oak account with status “queued”. Keep pine's original entry.
+2. Create a separate simulated session for oak with read access to 17. Call `dispatch` using that session. Compare its status with pine's and write the full expected call log.
+3. Repeat with the oak session's read permission switched off. Confirm that the denied call leaves the log unchanged.
 
 <details>
 <summary>Check your work</summary>
 
 After the existing checks, add `records["oak", 17] = "queued"` and call `dispatch({"order": 17}, dict(session, account="oak"))`. Expect pine then oak, both with 17. A repeated pine result suggests an account-blind lookup or cache.
+The final log should be `[("pine", 17), ("oak", 17)]`. Use `dict(session, account="oak", read=False)` for the last test. Expect `"denied"`.
+
+</details>
+
+## Quiz
+
+1. Which value belongs in the proposed tool arguments here?
+   - A. The set of orders the caller may read
+   - B. The name of the account to use
+   - C. The requested order number
+
+2. Why inspect the service call log on an invalid request?
+   - A. To verify rejection happened before any access
+   - B. To show which account signed in last
+   - C. To measure response length
+
+3. A valid order number belongs to two accounts. Which key should the data lookup use?
+   - A. The account named in the conversation
+   - B. The verified account and order number together
+   - C. Only the order number
+
+<details>
+<summary>Answers and explanations</summary>
+
+1. **C** — The application obtains identity and permissions from trusted session data.
+2. **A** — A final refusal cannot undo an earlier unauthorized lookup.
+3. **B** — Account-specific order numbers can collide. The session determines which record may be read.
 
 </details>
 
@@ -90,3 +151,7 @@ Have the service owner review session expiry and per-account query filters. The 
 
 - [OpenAI function tools](https://github.com/openai/openai-agents-python/blob/main/docs/tools.md) explains schemas derived from typed arguments.
 - [OpenAI tool guardrails](https://github.com/openai/openai-agents-python/blob/main/docs/guardrails.md) describes validating arguments before a function runs.
+
+---
+
+[← Workflows and model decisions](../AGT-01/README.md) · [Tools and agents](../../topics/AGT.md) · [State, durable execution and approvals →](../AGT-03/README.md)

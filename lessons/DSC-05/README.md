@@ -1,14 +1,24 @@
 # DSC-05 · Scope, constraints and acceptance
 
-[Home](../../README.md) · [Catalog](../../CATALOG.md)
+[Home](../../README.md) / [Discovery and scope](../../topics/DSC.md) / Lesson 5 of 5
 
-**Beginner · 30 minutes · Paper or optional Python 3.10+** · Builds on [DSC-02](../DSC-02/README.md) and [DSC-04](../DSC-04/README.md).
+**30 minutes** · Beginner · Paper or optional Python 3.10+ · Builds on [DSC-02](../DSC-02/README.md), [DSC-04](../DSC-04/README.md)
+
+**Goal.** Write an agreement that distinguishes a successful rehearsal from permission to go live.
+
+[Key idea](#key-idea) · [Worked example](#worked-example) · [Practice](#practice) · [Quiz](#quiz) · [Interview](#interview)
+
+## Key idea
+
+A **scope agreement** says exactly what you will test, how you will judge it and who can authorize the next step. A good agreement helps when a deadline slips.
+
+For example, a manager can approve a mock-up after three staff members try it. Turning it on for paying customers may still require a privacy review. Writing down both decisions protects the team from making a promise it cannot keep.
 
 ## Scenario
 
-The support manager wants a Friday launch. Your team can rehearse a change before then. A **scope agreement** tells both sides what evidence the rehearsal can produce, who decides and what remains outside the commitment. Draft the acceptance tests before you see results.
+The support manager wants a Friday launch. Your team can rehearse a change before then. Agree on a trial with Jo, the operator, Kim, the sponsor, Lee, the data owner, and Noor, the lead responsible for live alerts.
 
-## Write the agreement
+## Worked example
 
 Use this fictional one-page example. Read it aloud and underline every promise that depends on another person.
 
@@ -29,11 +39,14 @@ flowchart TD
     D -->|No| F[Keep current view]
 ```
 
-Follow the upper branch first. A demonstration with invented inputs can test a screen, but cannot satisfy the agreed comparison.
+Start with the question “Approved sample ready?” A demonstration with invented inputs can test a screen, but cannot satisfy the agreed comparison.
 
-For 17 on time, only three urgent cases on time and no duplicates, predict the verdict. Check on paper or save as `accept.py` and run `python3 accept.py`.
+**Try a decision.** Seventeen cases were on time, including three urgent ones. There were no duplicates. The team must still hold the trial because one urgent case was late. The optional code assumes the approved sample includes exactly four urgent cases.
 
-Run the example from the guide root with `python3 tools/example.py DSC-05`.
+<details>
+<summary>View the Python example and expected output</summary>
+
+From the repository root, run `python3 tools/example.py DSC-05`.
 
 <!-- run-example -->
 ```python
@@ -53,14 +66,59 @@ print(verdict(True, 20, 17, 3, 0))
 hold
 ```
 
+</details>
+
 ## Practice
 
-In seven minutes, rewrite Friday’s agreement when Lee’s export slips a week. Include what Jo will deliver, what Kim can decide and the next checkpoint.
+### 1. Apply every condition
+
+The team has 20 approved cases. Sixteen reach an owner in time, including all four urgent cases. There is one duplicate assignment. What should Kim decide? Name the check that decides it.
+
+<details>
+<summary>Check your answer</summary>
+
+Hold the trial. Both timing tests pass, but one duplicate violates the requirement of zero. Fix the duplication and rerun the same comparison.
+
+</details>
+
+### 2. Renegotiate a missed deadline
+
+Lee's export will arrive a week late. Rewrite Friday’s agreement in three lines.
+
+1. Name what Jo can still demonstrate without the export.
+2. State which decision Kim can make on Friday and which must wait.
+3. Set a new checkpoint and preserve the original acceptance tests.
 
 <details>
 <summary>Example revision</summary>
 
 Jo rehearses six invented cases and records usability issues. Friday, Kim can approve screen revisions. Move the comparison to the Friday after delivery and keep its original thresholds. Changing the denominator while retaining the same success claim would invalidate the comparison.
+
+</details>
+
+## Quiz
+
+1. The agreed 20 cases arrive but only two are urgent. Can this sample prove the four-urgent-case requirement?
+   - A. Yes, if every case is timely
+   - B. No, the agreed urgent sample is missing
+   - C. Yes, if both urgent cases pass
+
+2. The rehearsal passes every check. Only Noor can authorize a live trial. What can Kim do next?
+   - A. Automatic paging begins
+   - B. Kim can ask Noor for a supervised trial
+   - C. All stores switch immediately
+
+3. A comparison fails its safety check. What makes a retest fair?
+   - A. Fix the cause and rerun with the same acceptance rules
+   - B. Drop the failed cases
+   - C. Lower the threshold after reviewing the results
+
+<details>
+<summary>Answers and explanations</summary>
+
+1. **B** — A different case mix answers a different question. Obtain the agreed cases or agree to a new test before using its results.
+2. **B** — The test gives Kim evidence for a request. Noor still owns the live routing decision.
+3. **A** — Keeping the agreed criteria lets both sides interpret the new result against the same standard.
 
 </details>
 
@@ -74,3 +132,7 @@ In two minutes, explain the delay. Score one point each for dependency, revised 
 
 - [Vergadia’s scope template](https://github.com/priyankavergadia/fde-cookbook/blob/main/03-soft-skills/templates/one-page-scope.md) includes exclusions and ownership of a measured target.
 - [Digital Services Playbook, Play 4](https://github.com/usds/playbook/blob/gh-pages/_plays/04.md) supports small working increments with early feedback.
+
+---
+
+[← Value, feasibility and uncertainty](../DSC-04/README.md) · [Discovery and scope](../../topics/DSC.md) · [Choose another topic →](../../README.md#learn-by-topic)

@@ -1,8 +1,18 @@
 # SYS-06 · Backpressure and graceful degradation
 
-[Home](../../README.md) · [Catalog](../../CATALOG.md)
+[Home](../../README.md) / [Systems design](../../topics/SYS.md) / Lesson 6 of 6
 
-**Intermediate · 25 minutes · Python 3.10+** · Builds on [SYS-02](../SYS-02/README.md) and [INT-04](../INT-04/README.md).
+**25 minutes** · Intermediate · Python 3.10+ · Builds on [SYS-02](../SYS-02/README.md), [INT-04](../INT-04/README.md)
+
+**Goal.** Predict how long a queue takes to clear and protect urgent work when arrivals exceed capacity.
+
+[Key idea](#key-idea) · [Worked example](#worked-example) · [Practice](#practice) · [Quiz](#quiz) · [Interview](#interview)
+
+## Key idea
+
+A queue stores work that has arrived but has yet to finish. The amount waiting is the backlog. Every new arrival uses some of the capacity you hoped to spend clearing it.
+
+A kitchen can finish six lunches per minute. With ten lunches already waiting and four new orders each minute, only two slots remain for old orders. It takes five minutes to clear the backlog even though the kitchen is working at full speed.
 
 ## Scenario
 
@@ -10,7 +20,7 @@ A warehouse queues shipping labels and optional inventory summaries. During each
 
 **Backpressure** means signaling producers to send less work when consumers cannot keep up. **Load shedding** means intentionally refusing or deferring some new work to protect the rest. Preserve work the system has already accepted.
 
-## Account for every job
+### Account for every job
 
 ```mermaid
 flowchart TD
@@ -20,6 +30,8 @@ flowchart TD
     C --> E[Workers complete 40 per second]
 ```
 
+## Worked example
+
 First measure the queue without limits. Start empty. Assume constant rates, interchangeable jobs and no failures. Every second, add arrivals and subtract completed jobs. Never let the result drop below zero.
 
 1. For 60 seconds, 50 jobs arrive each second and 40 leave. Ten accumulate each second, leaving 600 waiting.
@@ -28,7 +40,10 @@ First measure the queue without limits. Start empty. Assume constant rates, inte
 
 Save as `backlog.py` and run `python3 backlog.py`. The simulation advances by whole seconds.
 
-Run the example from the guide root with `python3 tools/example.py SYS-06`.
+<details>
+<summary>View the Python example and expected output</summary>
+
+From the repository root, run `python3 tools/example.py SYS-06`.
 
 <!-- run-example -->
 ```python
@@ -51,14 +66,61 @@ left after 59s 10
 left after 60s 0
 ```
 
+</details>
+
 ## Practice
 
-Spend seven minutes designing a limit. During the burst, 35 arrivals per second are labels. Keep the queue from growing and compute how many summaries need deferral.
+### 1. Quick check
+
+If a queue starts with 600 jobs and both arrivals and completions hold steady at 40 per second, how many jobs remain after one minute?
+
+<details>
+<summary>Check your reasoning</summary>
+
+There are still 600 waiting. Workers are finishing jobs, but each finished job is replaced by an arrival. Clearing the backlog requires some spare capacity.
+
+</details>
+
+### 2. Hands-on task
+
+Spend seven minutes setting limits on incoming jobs. Use the one-minute burst from the example.
+
+1. Of the 50 jobs arriving each second, 35 are labels. Reserve space for every label and calculate how many summaries can enter without growing the queue.
+2. Compute total deferred summaries over the burst. In `backlog.py`, use `run(0, accepted_per_second, 60)` to verify the limit you chose.
+3. Once fresh arrivals fall to 30 per second, choose a retry rate that clears deferred work without rebuilding the queue. Explain how you would notice summaries waiting indefinitely.
 
 <details>
 <summary>Check the policy</summary>
 
 Reserve 35 slots per second for labels. Accept five summaries and defer ten each second, or 600 total. Ask rate-limited clients to delay and stagger retries. Count deferred requests separately. An empty queue can hide an expanding backlog at clients.
+
+For example, retry five deferred summaries per second alongside 30 new arrivals. The combined rate of 35 leaves five spare slots and clears 600 deferred summaries in 120 seconds. Track how long the oldest deferred summary has waited.
+
+</details>
+
+## Quiz
+
+1. Which rate determines how fast an existing queue shrinks?
+   - A. Completions minus new arrivals, when positive
+   - B. All completions regardless of new arrivals
+   - C. New arrivals plus completed jobs
+
+2. A rate-limited client retries immediately on every refusal. What is the likely effect?
+   - A. More worker capacity per second
+   - B. Lower peak arrival rate
+   - C. Higher attempted load during the busy period
+
+3. Which observation helps detect deferred summaries being neglected?
+   - A. The age of the oldest deferred summary
+   - B. The number of label workers
+   - C. The number of active API servers
+
+<details>
+<summary>Answers and explanations</summary>
+
+1. **A** — New work consumes capacity before the total number waiting can fall.
+2. **C** — Immediate retries add requests while the original bottleneck remains.
+3. **A** — Age reveals prolonged delay even when the server queue looks empty.
 
 </details>
 
@@ -72,3 +134,7 @@ In two minutes, earn one point each for correct growth, recovery time, protected
 
 - [RabbitMQ flow control](https://github.com/rabbitmq/rabbitmq-website/blob/main/docs/flow-control.md) explains slowing publishers when queues fall behind.
 - [MDN on HTTP 429](https://github.com/mdn/content/blob/main/files/en-us/web/http/reference/status/429/index.md) illustrates signaling a retry delay to rate-limited clients.
+
+---
+
+[← Replication, partitioning and availability](../SYS-05/README.md) · [Systems design](../../topics/SYS.md) · [Choose another topic →](../../README.md#learn-by-topic)

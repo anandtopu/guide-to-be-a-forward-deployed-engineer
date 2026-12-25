@@ -21,12 +21,28 @@ CATALOG = """## DSC
 
 LESSON = """# DSC-01 · Ask
 [Catalog](../../CATALOG.md#dsc)
+**Goal.** Trace a delay.
+## Key idea
+Follow one event.
 ## Scenario
 ```mermaid
 flowchart LR
     A --> B
 ```
+## Worked example
+Trace one event.
 ## Practice
+### 1. Trace it
+<details>
+<summary>Answer</summary>
+Two minutes
+</details>
+### 2. Repeat it
+<details>
+<summary>Answer</summary>
+Three minutes
+</details>
+## Quiz
 ## Interview
 ## Sources
 - [One](https://one.example)
@@ -83,7 +99,8 @@ class RoadmapTests(unittest.TestCase):
                 self.cli("check", 1)
 
     def test_incomplete_lesson_and_links(self):
-        for token in ("# DSC-01", "## Practice", "mermaid", "https://two.example", "CATALOG.md"):
+        for token in ("# DSC-01", "**Goal.**", "## Key idea", "## Worked example", "## Practice",
+                      "### 2.", "<summary>", "## Quiz", "mermaid", "https://two.example", "CATALOG.md"):
             with self.subTest(token=token):
                 self.lesson.write_text(LESSON.replace(token, "broken"), encoding="utf-8")
                 self.cli("check", 1)

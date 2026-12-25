@@ -1,14 +1,26 @@
 # RET-05 · Index freshness and invalidation
 
-[Guide](../../README.md) · [Topic catalog](../../CATALOG.md)
+[Home](../../README.md) / [Search and retrieval](../../topics/RET.md) / Lesson 5 of 6
 
-**Intermediate · 35 minutes · RET-04, DAT-07**. Know incremental ingestion and document authorization. Use Python 3.10+ offline.
+**35 minutes** · Intermediate · Builds on [RET-04](../RET-04/README.md), [DAT-07](../DAT-07/README.md)
+
+**Goal.** Test whether a withdrawn page disappears from every copy on time and whether revoked users lose access immediately.
+
+[Key idea](#key-idea) · [Worked example](#worked-example) · [Practice](#practice) · [Quiz](#quiz) · [Interview](#interview)
+
+Know incremental ingestion and document authorization. Use Python 3.10+ offline.
+
+## Key idea
+
+**Invalidation** marks a saved result as unusable. Removing every stored copy can take longer. While cleanup runs, the service needs an independent way to reject any read that is no longer allowed.
+
+A library withdraws a book at noon. The catalog might still list it at 12:01. A checkout clerk consulting the current withdrawal list can block a loan even before the listing disappears. Verify both the refusal and the eventual removal.
 
 ## Scenario
 
 A weekend fare changes from $9 to $12. A contractor loses access. Later, the page is withdrawn. A help center promises that stale search hits, cached answers and clickable citations disappear within 60 seconds of each change.
 
-## How it works
+### How it works
 
 An index serves search. A cache stores prior replies. A citation resolver maps a link back to the source. Treat each as a copy that can go stale. Check current access on every read even while copies are being cleaned.
 
@@ -26,10 +38,20 @@ Simulate one page with a versioned key per user. A production index often stores
 
 ## Worked example
 
-1. At each event, compare the current set of permitted keys with all three copies.
-2. Simulate a worker replacing every copy after a known delay. Probe both during and after cleanup. Existing screenshots or downloaded files are outside this contract.
+Each saved key contains a user, page version and price. Follow one fare through search, the answer cache and the citation service. Each delay is measured from its own event.
 
-Run the example from the guide root with `python3 tools/example.py RET-05`.
+| Event | What the reader can see immediately | Keys left in each store after cleanup |
+| --- | --- | --- |
+| Fare rises from $9 to $12 | The $9 copy fails the version check. | After 30 seconds, both the agent and contractor have a $12 entry for version 2. |
+| Contractor loses access | Only the agent can read the $12 fare. | After 45 seconds, only the agent’s entry remains. |
+| Page is withdrawn | Neither user can read the fare. | After 60 seconds, all three stores are empty. |
+
+The simulation accepts updates that finish by the 60-second deadline and leaves late copies untouched for inspection. Probe both during and after cleanup. Existing screenshots or downloaded files are outside this contract.
+
+<details>
+<summary>View the Python example and expected output</summary>
+
+From the repository root, run `python3 tools/example.py RET-05`.
 
 <!-- run-example -->
 ```python
@@ -69,14 +91,58 @@ revoke 45 seconds 1 keys
 delete 60 seconds 0 keys
 ```
 
+</details>
+
 ## Practice
 
-Take five minutes. Change the deletion delay to 61 seconds. Predict which physical copies and which visible keys remain. Run it and diagnose the failing assertion.
+### 1. Quick check
+
+If a contractor loses permission now and cleanup takes 45 seconds, how long should the contractor still be able to read the page?
+
+<details>
+<summary>Check your reasoning</summary>
+
+Zero seconds. The current permission list excludes the contractor immediately. The 45 seconds describe cleanup.
+
+</details>
+
+### 2. Miss the cleanup deadline in five minutes
+
+1. In a scratch copy, change only the deletion delay from 60 to 61 seconds. Predict what remains in search, the cache and the citation store.
+2. Before the empty-store assertion, print `copies` and `[read(s, "agent", set()) for s in copies]`. Compare stored and visible data. Expect the original assertion to fail.
+3. Retry deletion with `apply("retry", set(), 5)` before the assertion. Run again and write a short alert describing the original breach. Keep the original deadline unchanged.
 
 <details>
 <summary>Check your work</summary>
 
 All three copies retain the agent key. Intersecting each with an empty current set yields zero visible results. Alert on the missed deadline, retry deletion and recheck every copy. Production verification needs measured timestamps and independent read probes.
+The retry should report zero keys and restore the checks. It cannot undo the missed deadline. Record the first failure even when no stale response was visible.
+
+</details>
+
+## Quiz
+
+1. A new price is authoritative but an old reply is cached. Which read is safe?
+   - A. Return the old reply until its timer expires.
+   - B. Verify the current version before using the cached reply.
+   - C. Read any copy with the right user ID.
+
+2. What does the simulation do when a change takes exactly 60 seconds?
+   - A. It accepts the change.
+   - B. It updates the cache only.
+   - C. It marks the change late.
+
+3. Search and cache checks pass after deletion. Which test remains essential?
+   - A. Recount only search records.
+   - B. Increase the cache size.
+   - C. Try opening a previously issued citation.
+
+<details>
+<summary>Answers and explanations</summary>
+
+1. **B** — Access alone cannot prove that a price is current.
+2. **A** — The late condition is strictly greater than 60.
+3. **C** — An independent citation service could still serve a withdrawn page.
 
 </details>
 
@@ -96,3 +162,7 @@ Search operations should alert on the oldest pending change. Have support retest
 
 - [Elasticsearch refresh guide](https://github.com/elastic/elasticsearch/blob/main/docs/reference/elasticsearch/rest-apis/refresh-parameter.md) explains when changes become searchable and the cost of immediate refresh.
 - [Redis DEL reference](https://github.com/redis/docs/blob/main/content/commands/del.md) describes explicit key removal and repeated deletion of missing keys.
+
+---
+
+[← Citations, abstention and permissions](../RET-04/README.md) · [Search and retrieval](../../topics/RET.md) · [Natural language to SQL →](../RET-06/README.md)

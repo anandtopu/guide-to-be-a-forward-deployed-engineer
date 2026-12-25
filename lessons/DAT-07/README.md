@@ -1,14 +1,26 @@
 # DAT-07 · Pipelines, backfills and change capture
 
-[Guide](../../README.md) · [Topic catalog](../../CATALOG.md)
+[Home](../../README.md) / [Data and SQL](../../topics/DAT.md) / Lesson 7 of 8
 
-**Intermediate · 35 minutes · Prerequisites DAT-06, DAT-03**. Use Python 3.10+ and SQLite 3.24+. You should understand transactions and how source records can change.
+**35 minutes** · Intermediate · Builds on [DAT-06](../DAT-06/README.md), [DAT-03](../DAT-03/README.md)
+
+**Goal.** Replay historical shipments without undoing later corrections or bringing canceled shipments back.
+
+[Key idea](#key-idea) · [Worked example](#worked-example) · [Practice](#practice) · [Quiz](#quiz) · [Interview](#interview)
+
+Use Python 3.10+ and SQLite 3.24+. You should understand transactions and how source records can change.
+
+## Key idea
+
+A school posts three versions of a bus route. A parent downloads version 3 today, then finds an older email with version 2 tomorrow. The later arrival is still an older instruction.
+
+A **revision** is the source’s ordering of changes for one record. Even a cancellation needs a revision. Saving that marker gives the next import enough information to recognize an outdated instruction.
 
 ## Scenario
 
 After a weekend outage, yesterday's corrected shipment arrives alongside a cancellation. The team must rerun a historical batch afterward. A canceled shipment must never return to the packing list.
 
-## How it works
+### How it works
 
 ```mermaid
 flowchart LR
@@ -23,9 +35,22 @@ A **backfill** reloads historical data. A **change feed** records individual ins
 
 ## Worked example
 
-For practice, save the Python block as `demo.py` in a fresh scratch directory and run `python3 demo.py` there. Batch two contains a late correction and a deletion. A missing destination represents deletion by explicit agreement in this fixture.
+The first file puts shipment A at North and B at East, both at revision 1. Process the second file in arrival order.
 
-Run the example from the guide root with `python3 tools/example.py DAT-07`.
+| Change received | Decision |
+| --- | --- |
+| A, revision 3, West | Replace North because revision 3 is newer. |
+| B, revision 2, `None` | Retain the deletion marker and hide B from the packing list. |
+| A, revision 2, South | Ignore this late update because A is already at revision 3. |
+
+Replay both files. The only active shipment remains A at West. B’s revision 2 still protects against the original East row. Here `None` explicitly means canceled. Merely omitting a shipment from a file makes no claim about its status.
+
+To try a variation, expand the example, save the Python block as `demo.py` in an empty scratch directory and run `python3 demo.py` there.
+
+<details>
+<summary>View the Python example and expected output</summary>
+
+From the repository root, run `python3 tools/example.py DAT-07`.
 
 <!-- run-example -->
 ```python
@@ -62,16 +87,59 @@ Ship [('A', 3, 'West')]
 Retained deletion ('B', 2)
 ```
 
-`excluded.rev` is the incoming revision. The update condition rejects revision 2 for A after revision 3 arrives. Commit each batch before recording its completion.
+</details>
+
+The SQL **upsert** inserts an unknown shipment and conditionally updates an existing one. `excluded.rev` is the incoming revision. The update condition rejects revision 2 for A after revision 3 arrives. Commit each batch before recording its completion.
 
 ## Practice
 
-In eight minutes replay a version 3 restoration of B followed by the old cancellation. Then try a different destination with the same revision as A.
+### 1. Quick check
+
+After the cancellation of B at revision 2, the original revision 1 arrives again. What would happen if the importer had completely removed B’s row?
+
+<details>
+<summary>Check your answer</summary>
+
+With no retained revision to compare against, the old row could look new and reappear as active. Keeping the cancellation protects against that replay.
+
+</details>
+
+### 2. Restore a shipment deliberately · 8 minutes
+
+1. Leave the original assertions in place. At the end of `demo.py` define `restore = [("B", 3, "Dock")]` and call `print(replay([first, second, restore, second]))`.
+2. Record B’s destination and revision. Compare the second batch’s cancellation with B’s restoration.
+3. Append a final batch `[("A", 3, "North")]` to that replay call. Run the script again and explain why A’s stored value did or did not change.
 
 <details>
 <summary>Check your work</summary>
 
-Append `[("B", 3, "Dock")]` and then `second`. B remains active at Dock. A conflicting revision 3 is silently ignored here. Quarantine equal revisions with different payloads if the source cannot guarantee immutable revisions.
+Append `[("B", 3, "Dock")]` and then `second`. B remains active at Dock. A conflicting revision 3 is silently ignored here. Quarantine equal revisions with different payloads if the source cannot guarantee immutable revisions. The final rows should be `[("A", 3, "West"), ("B", 3, "Dock")]`. Report different content at the same revision to the source owner.
+
+</details>
+
+## Quiz
+
+1. A newer correction has already been stored. Which field should decide whether to apply a late edit?
+   - A. Its source revision for that shipment
+   - B. The time the import job restarted
+   - C. Its position in the latest input file
+
+2. What does comparing complete stored rows after replay reveal that comparing counts could miss?
+   - A. The time needed to open the next connection
+   - B. The number of workers used by the vendor
+   - C. A stale destination replacing a corrected one
+
+3. When could it be safe to discard deletion markers under this design?
+   - A. Once the active report contains no canceled shipments
+   - B. After verifying that older revisions can no longer return through any supported replay path
+   - C. After the next successful batch
+
+<details>
+<summary>Answers and explanations</summary>
+
+1. **A** — The source’s ordering belongs to each shipment independently of transfer delays.
+2. **C** — One row can replace another while leaving the total unchanged.
+3. **B** — An old backup or backfill can revive a deleted shipment while stale records can still arrive.
 
 </details>
 
@@ -87,3 +155,7 @@ Take four minutes. Score one each for explaining stale deletes, comparing full s
 
 - [Debezium PostgreSQL connector](https://github.com/debezium/debezium/blob/main/documentation/modules/ROOT/pages/connectors/postgresql.adoc) describes row changes and Kafka tombstone events. The retained SQL marker here is a local application choice.
 - [SQLite UPSERT tests](https://github.com/sqlite/sqlite/blob/master/test/upsert1.test) demonstrate updating a row on a key conflict.
+
+---
+
+[← Data quality and schema evolution](../DAT-06/README.md) · [Data and SQL](../../topics/DAT.md) · [Warehouses, lineage and operational analytics →](../DAT-08/README.md)

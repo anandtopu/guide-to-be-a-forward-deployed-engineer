@@ -1,16 +1,26 @@
 # SYS-05 · Replication, partitioning and availability
 
-[Home](../../README.md) · [Catalog](../../CATALOG.md)
+[Home](../../README.md) / [Systems design](../../topics/SYS.md) / Lesson 5 of 6
 
-**Intermediate · 30 minutes · Python 3.10+** · Builds on [SYS-02](../SYS-02/README.md) and [DAT-03](../DAT-03/README.md).
+**30 minutes** · Intermediate · Python 3.10+ · Builds on [SYS-02](../SYS-02/README.md), [DAT-03](../DAT-03/README.md)
+
+**Goal.** Locate an overloaded database partition and explain which updates could be missing after switching to a replica.
+
+[Key idea](#key-idea) · [Worked example](#worked-example) · [Practice](#practice) · [Quiz](#quiz) · [Interview](#interview)
+
+## Key idea
+
+Partitioning divides records between storage locations. Replication makes additional copies. These solve different problems. One spreads work across locations, while the other gives you another place to read or recover data.
+
+Imagine two service counters divided by surname. When most visitors have names starting with A, the second counter can sit idle. Printing a second copy of the first counter’s register helps recover it if damaged. It does nothing by itself to redistribute visitors.
 
 ## Scenario
 
 Three customers share an order database. A promotion doubles Alder’s writes. Overall traffic stays below the published capacity, but Birch sees timeouts. How can both statements be true?
 
-A **shard** stores part of the data. A **replica** stores another copy of one part. Routing multiple customers to the same shard ties their performance together. Replication can help reads and recovery while keeping a single writer per shard.
+A **shard** stores part of the data. A **replica** stores another copy of one part. Routing multiple customers to the same shard ties their performance together. A writer handles changes. An asynchronous replica receives copies later, which can help with reads but introduces a delay called replication lag. If a writer fails, switching service to a replacement is called failover.
 
-## Draw the placement
+### Draw the placement
 
 ```mermaid
 flowchart TD
@@ -22,11 +32,18 @@ flowchart TD
 
 Assume each writer can handle 100 changes per second. Alder sends 50, Birch 30 and Cedar 40. Writer X starts at 80. When Alder doubles, X receives 130 while Y still receives 40. Unused capacity on Y cannot automatically accept writes belonging to X.
 
-## Measure the imbalance
+## Worked example
 
-Copy into `placement.py` and run `python3 placement.py`. The routing table stays fixed while traffic changes. The final check simulates reading an older order version from a replica.
+At the peak, writer X receives 100 changes per second from Alder and 30 from Birch. Writer Y receives 40 from Cedar. The combined rate is 170 out of 200, yet X receives 30 more changes per second than it can process. Birch shares that wait even though its own traffic stayed steady.
 
-Run the example from the guide root with `python3 tools/example.py SYS-05`.
+Now follow a single order. The writer has saved version 8 while its replica still holds version 7. A customer reading the replica sees the previous version. The gap of one tells you how many versions behind the copy is. You would need timestamps to measure the delay in seconds.
+
+Copy the example into `placement.py` and run `python3 placement.py`. The routing table stays fixed while traffic changes.
+
+<details>
+<summary>View the Python example and expected output</summary>
+
+From the repository root, run `python3 tools/example.py SYS-05`.
 
 <!-- run-example -->
 ```python
@@ -51,14 +68,61 @@ writes/s 130 40
 version gap 1
 ```
 
+</details>
+
 ## Practice
 
-Take ten minutes. After the existing checks, move Birch to Y with `route["Birch"] = "Y"` and call `load(100)` again. Compute both loads. Then ask what happens if X fails before version 8 reaches its replica.
+### 1. Quick check
+
+Alder and Birch together send 130 changes per second to a writer that can handle 100. How quickly does unfinished work grow?
+
+<details>
+<summary>Check your reasoning</summary>
+
+If the writer accepts every request, unfinished work grows by 30 changes per second. Free capacity at writer Y cannot process those changes under the current routing rules.
+
+</details>
+
+### 2. Hands-on task
+
+Test a new assignment and a failure. Allow ten minutes.
+
+1. After the existing checks in `placement.py`, move Birch to Y with `route["Birch"] = "Y"`. Predict each writer’s rate and print `load(100)`.
+2. Subtract each new load from its capacity. Identify which writer has the smallest safety margin.
+3. Sketch the sequence when X accepts version 8, its copy holds version 7 and X stops. Describe what a customer could read if the copy becomes the writer.
 
 <details>
 <summary>Check the proposal</summary>
 
 X receives 100 and Y receives 70. X has no spare capacity. If 100 concerns you, plan additional headroom. Changing a routing map alone would strand rows in production. Copy, reconcile and coordinate cutover first. Promoting version 7 can lose a previously acknowledged change. Prevent competing writers and reconcile recent orders before reopening writes.
+
+A safe move also needs an ownership handoff. Keep the old routing until copied rows and recent changes reconcile, then ensure only the designated writer accepts new updates.
+
+</details>
+
+## Quiz
+
+1. A dashboard shows 170 writes per second against 200 total capacity. Why might clients queue?
+   - A. The total must include all reads
+   - B. One writer may exceed its own limit
+   - C. The peak rate must equal the average
+
+2. Which change helps a buyer see an order immediately after submitting it?
+   - A. Read from the writer that committed it while it remains healthy
+   - B. Read from any replica chosen at random
+   - C. Add another asynchronous replica and always read from it
+
+3. What is risky about promoting a lagging replica?
+   - A. Every account automatically moves to it
+   - B. Customers can lose sight of acknowledged changes
+   - C. The replica will necessarily recover every recent change
+
+<details>
+<summary>Answers and explanations</summary>
+
+1. **B** — The placement of writes determines each writer’s load.
+2. **A** — An asynchronous copy might still be missing the committed order.
+3. **B** — An update confirmed by the old writer may never have reached the promoted copy.
 
 </details>
 
@@ -72,3 +136,7 @@ In two minutes, score one point each for locating the overloaded shard, explaini
 
 - [System Design Primer on sharding](https://github.com/donnemartin/system-design-primer/blob/master/README.md#sharding) describes placement across databases.
 - [PostgreSQL high availability](https://github.com/postgres/postgres/blob/master/doc/src/sgml/high-availability.sgml) explains standby reads and asynchronous replication trade-offs.
+
+---
+
+[← Caching and consistency](../SYS-04/README.md) · [Systems design](../../topics/SYS.md) · [Backpressure and graceful degradation →](../SYS-06/README.md)

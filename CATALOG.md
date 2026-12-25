@@ -2,6 +2,8 @@
 
 [Start here](README.md) · [Study plans](PLAN.md) · [Research notes](SOURCES.md) · [Write a lesson](CONTRIBUTING.md)
 
+Prefer a guided introduction? [Browse the 16 topics](README.md#learn-by-topic) and choose a worked example, exercise or quiz.
+
 Open a linked skill for the full lesson. **Needs** lists earlier topics to review. If you can already pass their checks, skip ahead. Use the rightmost column to decide whether you can demonstrate the skill without notes.
 
 For a focused list, run `python3 tools/roadmap.py path CAP-01` from the repository root. Replace `CAP-01` with your target ID. The command lists prerequisites in study order. [Study plans](PLAN.md) combine topics into sessions.
@@ -12,6 +14,8 @@ For a focused list, run `python3 tools/roadmap.py path CAP-01` from the reposito
 - **Show your work** · [Field delivery](#fld-customer-delivery) · [Interviews](#ivw-interview-practice) · [Projects](#cap-portfolio-projects)
 
 ## DSC Discovery and scope
+
+[Open the discovery and scope guide with examples, exercises and quizzes →](topics/DSC.md)
 
 [Read about user research and delivery](SOURCES.md#customer-work). Start with a support lead who wants “AI for tickets.” Find out whose day should change.
 
@@ -24,6 +28,8 @@ For a focused list, run `python3 tools/roadmap.py path CAP-01` from the reposito
 | DSC-05 | [Scope, constraints and acceptance](lessons/DSC-05/README.md) | DSC-02, DSC-04 | Write a one-page agreement with access dependencies, exclusions, owner, sample size and go/no-go tests. Cut scope when access slips a week. |
 
 ## ENG Software engineering
+
+[Open the software engineering guide with examples, exercises and quizzes →](topics/ENG.md)
 
 [Read the engineering references](SOURCES.md#engineering). Pick one language for timed work. The labs use Python 3 and its standard library.
 
@@ -40,6 +46,8 @@ For a focused list, run `python3 tools/roadmap.py path CAP-01` from the reposito
 
 ## DAT Data and SQL
 
+[Open the data and SQL guide with examples, exercises and quizzes →](topics/DAT.md)
+
 [Explore the data references](SOURCES.md#data-and-integration). A ticket has one owner at a time but many events. Decide which one a row represents before counting anything.
 
 | ID | Skill | Needs | Practice and pass check |
@@ -55,6 +63,8 @@ For a focused list, run `python3 tools/roadmap.py path CAP-01` from the reposito
 
 ## INT Integrations
 
+[Open the integrations guide with examples, exercises and quizzes →](topics/INT.md)
+
 [Study the API references](SOURCES.md#data-and-integration). Expect systems outside your control to return partial data, time out or repeat a delivery.
 
 | ID | Skill | Needs | Practice and pass check |
@@ -69,6 +79,8 @@ For a focused list, run `python3 tools/roadmap.py path CAP-01` from the reposito
 
 ## APP Customer applications
 
+[Open the customer applications guide with examples, exercises and quizzes →](topics/APP.md)
+
 [Read about browser requests and full-stack examples](SOURCES.md#engineering). Build the smallest screen an operator could actually use.
 
 | ID | Skill | Needs | Practice and pass check |
@@ -79,6 +91,8 @@ For a focused list, run `python3 tools/roadmap.py path CAP-01` from the reposito
 | APP-04 | [Streaming and cancellation](lessons/APP-04/README.md) | APP-02, ENG-07 | Stream a long result, interrupt it and retry. Show that the old stream cannot overwrite the new result. |
 
 ## SYS Systems design
+
+[Open the systems design guide with examples, exercises and quizzes →](topics/SYS.md)
 
 [Review system design examples](SOURCES.md#design-and-operations). For each decision, name the constraint that would change your answer.
 
@@ -93,6 +107,8 @@ For a focused list, run `python3 tools/roadmap.py path CAP-01` from the reposito
 
 ## SEC Security and governance
 
+[Open the security and governance guide with examples, exercises and quizzes →](topics/SEC.md)
+
 [Study access control guidance](SOURCES.md#identity-and-data-protection). Apply these checks whenever the design crosses a user, company or network boundary.
 
 | ID | Skill | Needs | Practice and pass check |
@@ -104,6 +120,8 @@ For a focused list, run `python3 tools/roadmap.py path CAP-01` from the reposito
 | SEC-05 | [Privacy review and auditability](lessons/SEC-05/README.md) | SEC-01, DAT-06 | Build a redacted sample trace and deletion checklist. Identify which data may leave the region and what needs customer or legal approval. |
 
 ## OPS Deployment and operations
+
+[Open the deployment and operations guide with examples, exercises and quizzes →](topics/OPS.md)
 
 [Use the deployment and observability references](SOURCES.md#design-and-operations). A healthy process can still serve stale data. Test the user-visible result.
 
@@ -120,6 +138,8 @@ For a focused list, run `python3 tools/roadmap.py path CAP-01` from the reposito
 
 ## AIM Models and prompts
 
+[Open the models and prompts guide with examples, exercises and quizzes →](topics/AIM.md)
+
 [Start with the model references](SOURCES.md#applied-ai). For AI-facing roles, establish a cheap baseline and the cost of mistakes before picking a model.
 
 | ID | Skill | Needs | Practice and pass check |
@@ -132,6 +152,8 @@ For a focused list, run `python3 tools/roadmap.py path CAP-01` from the reposito
 | AIM-06 | [AI serving costs and routing](lessons/AIM-06/README.md) | AIM-03, SYS-01 | Calculate cost per resolved case including retries, input, output and human review. Route hard cases to a second model and recompute the total. |
 
 ## RET Search and retrieval
+
+[Open the search and retrieval guide with examples, exercises and quizzes →](topics/RET.md)
 
 [Consult the retrieval examples](SOURCES.md#retrieval-and-agents). In retrieval-augmented generation (RAG), test what the system can find separately from what it writes.
 
@@ -146,6 +168,8 @@ For a focused list, run `python3 tools/roadmap.py path CAP-01` from the reposito
 
 ## AGT Tools and agents
 
+[Open the tools and agents guide with examples, exercises and quizzes →](topics/AGT.md)
+
 [Read the tool and approval guides](SOURCES.md#retrieval-and-agents). Prefer a predictable sequence when every step is known. Make permitted actions explicit.
 
 | ID | Skill | Needs | Practice and pass check |
@@ -159,6 +183,8 @@ For a focused list, run `python3 tools/roadmap.py path CAP-01` from the reposito
 
 ## EVA Evaluation and experiments
 
+[Open the evaluation and experiments guide with examples, exercises and quizzes →](topics/EVA.md)
+
 [Read about evaluation design](SOURCES.md#applied-ai). Use these skills for rules, search, predictive models and agents. Agree on the launch decision before running the comparison.
 
 | ID | Skill | Needs | Practice and pass check |
@@ -170,6 +196,8 @@ For a focused list, run `python3 tools/roadmap.py path CAP-01` from the reposito
 | EVA-05 | [Online experiments and drift](lessons/EVA-05/README.md) | EVA-02, OPS-06 | Design a shadow run and staged experiment. Pick a randomization unit, a safety threshold and a rollback owner. Detect a shift in the mix of cases. |
 
 ## SPC Specialist systems
+
+[Open the specialist systems guide with examples, exercises and quizzes →](topics/SPC.md)
 
 [Explore production examples](SOURCES.md#specialist-systems). Pick the area named in your target job. These are electives.
 
@@ -183,6 +211,8 @@ For a focused list, run `python3 tools/roadmap.py path CAP-01` from the reposito
 
 ## FLD Customer delivery
 
+[Open the customer delivery guide with examples, exercises and quizzes →](topics/FLD.md)
+
 [Review the field research](SOURCES.md#customer-work). Practice explaining the same deployment to operators, engineering and a budget owner.
 
 | ID | Skill | Needs | Practice and pass check |
@@ -195,6 +225,8 @@ For a focused list, run `python3 tools/roadmap.py path CAP-01` from the reposito
 | FLD-06 | [Executive readout and expansion](lessons/FLD-06/README.md) | FLD-02 | Present baseline, actual result, uncertainty, cost and next decision on one page. Explain when you would stop even with positive user feedback. |
 
 ## IVW Interview practice
+
+[Open the interview practice guide with examples, exercises and quizzes →](topics/IVW.md)
 
 [Compare two public hiring exercises](SOURCES.md#interview-evidence). Use the [mock interview](PLAN.md#mock-interview) to combine these drills. Confirm permitted tools for each employer.
 
@@ -210,6 +242,8 @@ For a focused list, run `python3 tools/roadmap.py path CAP-01` from the reposito
 | IVW-08 | [Customer presentation and pushback](lessons/IVW-08/README.md) | FLD-06 | Demo a pilot in five minutes. A sponsor asks for immediate expansion. Explain the risks plainly and agree on the next decision and owner. |
 
 ## CAP Portfolio projects
+
+[Open the portfolio projects guide with examples, exercises and quizzes →](topics/CAP.md)
 
 [See the project briefs and scoring guide](PLAN.md#portfolio-projects). Pick one. A reviewer should be able to reproduce your main claim from a clean checkout.
 

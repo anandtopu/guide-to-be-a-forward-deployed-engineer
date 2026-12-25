@@ -1,23 +1,121 @@
 # Forward Deployed Engineer Roadmap
 
-**[Start the first lesson](lessons/DSC-01/README.md) · [Browse the catalog](CATALOG.md) · [Choose a study plan](PLAN.md) · [Try the mock interview](PLAN.md#mock-interview)**
+A **forward deployed engineer (FDE)** works with customers to understand a problem, build a solution and check whether it helps in real use. Practice those decisions in **96 lessons across 16 topics**.
 
-A customer asks for AI to speed up support. You trace one payment outage. The ticket waited 12 minutes before anyone opened it. Triage took two. What would you change first, and what evidence would you need before rolling it out?
+**[Start lesson 1](lessons/DSC-01/README.md) · [Explore topics](#learn-by-topic) · [Prepare for an interview](topics/IVW.md) · [Take a quiz](#offline-quiz)**
 
-Forward deployed engineers work with customers to find the problem, write the integration, deploy it and check whether the outcome improved. This guide lets you practice those decisions and explain them in an interview.
+## Try a customer problem in two minutes
 
-## Your first two hours
+> “Our last payment outage sat in the support queue for twelve minutes. We have funding now. Can the software alert an engineer automatically?”
 
-Start on paper. Then use three small offline programs to check your work. Each lesson has a diagram, a worked example, a task to try yourself and a scored interview question.
+The operator can confirm an alert quickly once they see the ticket. Only fictional tickets are approved for testing. **What would you show the customer on Friday?**
 
-| Time | Lesson | Can you answer this? |
-| --- | --- | --- |
-| 25 min | [1 · Scope a pilot](lessons/DSC-01/README.md) | What would you promise by Friday if you only had read access? |
-| 25 min | [2 · Model the data](lessons/DAT-01/README.md) | Who owns ticket 42 when two customers use that number? |
-| 45 min | [3 · Retry an import](lessons/INT-03/README.md) | A write succeeded but the reply disappeared. Can you retry safely? |
-| 25 min | [4 · Evaluate routing](lessons/EVA-01/README.md) | Would you ship a more accurate router that misses an outage? |
+- **A.** Send live alerts automatically because the budget was approved.
+- **B.** Rehearse an oldest-first queue with fictional tickets and time how long an operator takes to confirm each alert.
+- **C.** Wait for access to real tickets before doing any work.
 
-The examples use synthetic support tickets. Run them from the repository root with **Python 3.10+** and its built-in SQLite module (SQLite 3.25+). No package installation, API keys or cloud accounts are needed. On Windows, use `py -3` in place of `python3`.
+<details>
+<summary>Check your answer</summary>
+
+**B** tests the delay the operator described. It keeps a human in charge and uses data the team may handle. Funding alone cannot authorize live alerts. The team can learn something while it waits for the other decisions.
+
+In [Stakeholders and decision rights](lessons/DSC-02/README.md#worked-example), follow the conversation, [write the follow-up](lessons/DSC-02/README.md#practice) and [try three questions](lessons/DSC-02/README.md#quiz).
+
+</details>
+
+## Choose a starting point
+
+| If you want to… | Start with |
+| --- | --- |
+| Understand the role without writing code | [Scope a pilot on paper](lessons/DSC-01/README.md) · 25 min |
+| Build technical skills | [Reproduce a bug with Git](lessons/ENG-01/README.md) · 30 min |
+| Follow one customer problem end to end | [Four lessons in two hours](PLAN.md#start-with-one-case) |
+| Get ready for an interview | [Ten practice sessions](PLAN.md#ten-sessions-before-an-interview) or [a 50-minute mock interview](PLAN.md#mock-interview) |
+| Build something to show a hiring team | [Pick a project](topics/CAP.md) and follow the [six-week plan](PLAN.md#six-week-project-path) |
+
+## Learn by topic
+
+Each topic guide links to the lessons, worked examples, exercises and quizzes. Pick a question you want to answer. Follow the **Builds on** links in a lesson if you need a refresher.
+
+### 1. Understand the customer and build the first version
+
+| Topic | What will you practice? |
+| --- | --- |
+| [Discovery and scope](topics/DSC.md) | Where does the customer lose time, and who can approve a trial? |
+| [Software engineering](topics/ENG.md) | How do you reproduce, fix and test a bug? |
+| [Data and SQL](topics/DAT.md) | How can two customers both have a ticket 42? |
+| [Integrations](topics/INT.md) | How do you retry a write when the receipt goes missing? |
+| [Customer applications](topics/APP.md) | What should an operator see when two people edit the same ticket? |
+
+### 2. Ship and support a reliable service
+
+| Topic | What will you practice? |
+| --- | --- |
+| [Systems design](topics/SYS.md) | What happens to the queue if one region stops processing work? |
+| [Security and governance](topics/SEC.md) | Where do you check who can read a customer record? |
+| [Deployment and operations](topics/OPS.md) | How do you diagnose a failed release and verify recovery? |
+
+### 3. Build and evaluate AI features
+
+| Topic | What will you practice? |
+| --- | --- |
+| [Models and prompts](topics/AIM.md) | When is a model worth its cost compared with a simple rule? |
+| [Search and retrieval](topics/RET.md) | Can the reader verify the answer against a current, permitted source? |
+| [Tools and agents](topics/AGT.md) | When should an assistant act, ask for approval or stop? |
+| [Evaluation and experiments](topics/EVA.md) | Should you ship a more accurate router that misses an outage? |
+| [Specialist systems](topics/SPC.md) | How do hardware, voice, images or unreliable connections change the design? |
+
+### 4. Deliver the project and explain your work
+
+| Topic | What will you practice? |
+| --- | --- |
+| [Customer delivery](topics/FLD.md) | How do you measure adoption and decide whether to expand? |
+| [Interview practice](topics/IVW.md) | Can you defend a decision when the interviewer changes a constraint? |
+| [Portfolio projects](topics/CAP.md) | Can someone else run your demo and reproduce a failure? |
+
+For a compact list of prerequisites and pass criteria, use the [full catalog](CATALOG.md). To match your practice to a job description, [choose a role](PLAN.md#choose-a-role).
+
+## How to study a lesson
+
+1. Read the **key idea** and the customer scenario. Say what you would do first.
+2. Follow the **worked example** and diagram. Predict the result before expanding the code.
+3. Do both **practice exercises**. Write down your answer before opening each solution.
+4. Take the **three-question quiz**. Reveal the explanations, revisit a missed idea and try again.
+5. Answer the **interview prompt** aloud. Use its scoring guide to identify one thing to improve.
+
+For a timed interview drill, keep the quiz and solutions closed until the timer stops. Lesson times are estimates. Allow extra time for setup, retries and review.
+
+## Offline quiz
+
+You can take every quiz directly in the lesson on GitHub. For instant feedback and a score, save [**quiz.html**](quiz.html) with GitHub’s **Download raw file** button, then open the saved file in a browser. If you already downloaded the repository, open `quiz.html` at its top level.
+
+Choose a topic and a lesson. Open **Review the lesson** for a reminder of the key idea and scenario. Check each answer, read the explanation and retry or continue. All **288 questions** work offline. Best scores stay in your browser when local storage is available. **Read lesson** opens the full example on GitHub.
+
+## Run the examples
+
+You can read the lessons and use the quizzes without installing anything. For the code exercises, use Python 3.10+ with its built-in SQLite module (SQLite 3.25+). The examples use synthetic data. AI exercises use local algorithms or simulated responses. No paid account or API key is required.
+
+<details>
+<summary>Set up a folder and run your first example</summary>
+
+1. On GitHub, select **Code → Download ZIP**. Extract the folder and open a terminal inside the folder containing `README.md` and `tools`.
+2. Run these commands. On Windows, use `py -3` in place of `python3`.
+
+```sh
+python3 --version
+python3 tools/example.py DSC-02
+```
+
+You should see `['live data', 'operator confirmation']`. The script checks that the example prints the expected missing approvals. Change the ID to run another lesson, for example `DSC-03` or `ENG-01`.
+
+The runner checks 92 lessons with inline examples. It executes trusted code in a temporary directory with your permissions. To change an input, expand the lesson’s Python example, copy the code into a new file and follow its practice instructions. [ENG-01](lessons/ENG-01/README.md) also needs Git 2.28+. [APP-02](lessons/APP-02/README.md) uses a browser, and [OPS-02](lessons/OPS-02/README.md) includes an optional Docker build.
+
+</details>
+
+<details>
+<summary>Run the three programs from the two-hour path</summary>
+
+[Scope the pilot](lessons/DSC-01/README.md) on paper first. Then run these commands from the repository root.
 
 ```sh
 python3 lessons/DAT-01/tickets.py
@@ -25,54 +123,10 @@ python3 lessons/INT-03/lab.py
 python3 lessons/EVA-01/lab.py
 ```
 
-Look for three callback rows, one stored ticket after two deliveries, and `NO SHIP: missed urgent T09`. That last line is a deliberate decision about a fictional pilot.
+Look for three callback rows, one stored ticket after two deliveries and `NO SHIP: missed urgent T09`. The last line is a deliberate decision about a fictional pilot.
 
-## Run a worked example
+</details>
 
-The 92 lessons beyond the starter set each include a runnable Python example. Read its code, predict the output, then run it by ID from the repository root. For example, try the approval check and the workflow timeline.
+## Sources and contributions
 
-```sh
-python3 tools/example.py DSC-02
-python3 tools/example.py DSC-03
-python3 tools/example.py ENG-01
-```
-
-The runner checks the printed result and executes the assertions in a temporary directory. It runs trusted lesson code with your permissions. ENG-01 also needs Git 2.28+. To experiment, copy the Python block into a scratch file, change one input and rerun it with Python. The four introductory lessons above have their own instructions. [APP-02](lessons/APP-02/README.md) adds a keyboard exercise in a browser. [OPS-02](lessons/OPS-02/README.md) includes an optional Docker build. AI exercises use simulated outputs or local algorithms so they work without a paid provider.
-
-## Choose what to study next
-
-The [catalog](CATALOG.md) has **96 lessons across 16 sections**, including eight timed interview exercises and three portfolio projects.
-
-| Your goal | Start here |
-| --- | --- |
-| An upcoming interview | [Ten practice sessions](PLAN.md#ten-sessions-before-an-interview) and a [50-minute mock](PLAN.md#mock-interview) with a scoring guide |
-| A portfolio project | [Six-week project path](PLAN.md#six-week-project-path) for support integration, a permission-aware assistant or remote telemetry |
-| A particular job description | [Match the role to a drill](PLAN.md#choose-a-role) and read the [evidence behind the priorities](SOURCES.md) |
-| Fill a specific gap | [Look up a topic](CATALOG.md) or list its prerequisites with the command below |
-
-```sh
-python3 tools/roadmap.py path CAP-01
-```
-
-Replace `CAP-01` with any topic ID. Try `IVW-05` for an applied AI interview or `OPS-08` for Kubernetes rollout and scaling. Skip a prerequisite when you can demonstrate its pass check.
-
-## Build a portfolio
-
-Pick a project, then work backward from its acceptance checks. Each project includes a reference implementation. Try writing your own before you compare results.
-
-| Project | What to demonstrate |
-| --- | --- |
-| [Support ticket integration](lessons/CAP-01/README.md) | Lose a receipt, replay the feed and defend a decision about urgent paging. |
-| [Permission-aware assistant](lessons/CAP-02/README.md) | Compare two search methods and show what changes when someone loses access. |
-| [Remote telemetry](lessons/CAP-03/README.md) | Recover 1,800 delayed readings without duplicates and verify the live feed. |
-
-## Extend the guide
-
-Follow the [writing and review guide](CONTRIBUTING.md). Propose a new topic or improve an existing lesson. Verify sources, build the exercise and have another person test it before publication.
-
-```sh
-python3 tools/roadmap.py next
-python3 tools/check.py
-```
-
-The first command reports whether there are any unlinked topics ready to write. The second validates the catalog, checks local file links and runs the offline test suites. See [research notes](SOURCES.md) for the original roadmaps, role data, public hiring exercises and technical references.
+See the [research notes](SOURCES.md) for the public roadmaps, role descriptions and technical references. Each lesson links to its own sources. To add or improve a lesson, follow the [writing and review guide](CONTRIBUTING.md).

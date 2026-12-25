@@ -1,6 +1,16 @@
 # CAP-01 · Support ticket integration
 
-[Home](../../README.md) · [Catalog](../../CATALOG.md) · **120 minutes** · Builds on [INT-03](../INT-03/README.md), [EVA-01](../EVA-01/README.md), [DAT-06](../DAT-06/README.md)
+[Home](../../README.md) / [Portfolio projects](../../topics/CAP.md) / Lesson 1 of 3
+
+**120 minutes** · Project · Python 3.10+ for the example · Builds on [INT-03](../INT-03/README.md), [EVA-01](../EVA-01/README.md), [DAT-06](../DAT-06/README.md)
+
+**Goal.** Build and demonstrate a ticket importer that survives a lost reply and reports every rejected row.
+
+[Key idea](#key-idea) · [Worked example](#worked-example) · [Practice](#practice) · [Quiz](#quiz) · [Interview](#interview)
+
+## Key idea
+
+Separate **delivery attempts** from **business events**. If a store sends one incident three times, the delivery log should explain three attempts while the help desk still sees one incident. The pair (account, event ID) tells you which attempts belong together. Keep the customer's first report intact if a later attempt disagrees.
 
 ## Scenario
 
@@ -18,7 +28,7 @@ flowchart TD
     F --> G[Evaluate routing separately]
 ```
 
-### Build it in four stages
+## Worked example
 
 1. **15 minutes.** Draw the boundary above. Use the [mock interview](../../PLAN.md#mock-interview) events. Add a missing ID and a conflicting subject. Write down the expected number of rows before running code.
 2. **35 minutes.** Implement an importer using SQLite. Commit before responding, fail the first response and close the connection. Reopen the file to replay the same event. Keep a result for every attempt. Try the task before reading this implementation.
@@ -27,7 +37,10 @@ flowchart TD
 
 The reference importer below models one sender and serialized writes. The unique key also protects against duplicate insertion. The report is an in-memory rehearsal. A production service needs a durable exception queue and a retention policy.
 
-Run the example from the guide root with `python3 tools/example.py CAP-01`.
+<details>
+<summary>Compare with the reference solution and expected output</summary>
+
+From the repository root, run `python3 tools/example.py CAP-01`.
 
 <!-- run-example -->
 ```python
@@ -85,9 +98,28 @@ Unknown outcome. Retry same key.
 Stored 2 Review [4, 5]
 ```
 
+</details>
+
 ## Practice
 
-**Final 25 minutes.** Package the script and a test transcript. Replay the five-event list again before the temporary folder closes. Prove that the two IDs and the original subject survive. Include a rejection report with row numbers and reason codes, without repeating ticket text. Write a four-sentence launch recommendation.
+### 1. Plan the assertions
+
+On paper, send (A, 9, outage) twice, then (B, 9, outage), then (A, 9, refund). Predict the four statuses and the final contents before writing any SQL.
+
+<details>
+<summary>Check your answer</summary>
+
+Expect a new record, a repeat, another new record and a conflict. The stored keys are (A, 9) and (B, 9). Both retain the subject “outage”. Check the keys and values in addition to the count.
+
+</details>
+
+### 2. Package the replay and a launch decision
+
+**Final 25 minutes**
+
+1. Replay the five-event list again before the temporary folder closes. Prove that the two IDs and the original subject survive.
+2. Package the script and a test transcript. Include a rejection report with row numbers and reason codes, without repeating ticket text.
+3. Write a four-sentence launch recommendation covering the replay, exceptions, routing results and next decision.
 
 Your reviewer should be able to run a saved copy with `python3 importer.py` and the separate evaluation with the command above. Include both commands and prerequisites in your project README.
 
@@ -96,9 +128,35 @@ Your reviewer should be able to run a saved copy with `python3 importer.py` and 
 
 A second full pass yields three repeats, one invalid and one conflict. No new ticket appears. A total of two alone is insufficient proof. A missing account could have been replaced by an extra row elsewhere. Compare key sets and verify the saved subject.
 
-Suggested memo: “The retry rehearsal stored one ticket per account despite a lost receipt. Support should correct the missing identifier and investigate the conflicting subject. In a separate evaluation the candidate caught three of four urgent tickets, compared with four of four for the baseline. Keep live routing unchanged and ask the on-call lead to review the missed case.”
+A sample memo might read “The retry rehearsal stored one ticket per account despite a lost receipt. Support should correct the missing identifier and investigate the conflicting subject. In a separate evaluation the candidate caught three of four urgent tickets, compared with four of four for the baseline. Keep live routing unchanged and ask the on-call lead to review the missed case.”
 
 If your first retry creates a new row, verify that the transaction committed before the timeout and that both calls use the same file.
+
+</details>
+
+## Quiz
+
+1. An importer commits a ticket and the reply is lost. Which retry is safe under this contract?
+   - A. Resend the same account, event ID and content
+   - B. Clear the ticket table before retrying
+   - C. Generate a new event ID
+
+2. The same event key arrives with a different subject. What should the importer do?
+   - A. Create a second incident using the same key
+   - B. Replace the original silently
+   - C. Flag a conflict and keep the original
+
+3. A replay preserves every ticket but the router misses an urgent case. Which conclusion follows?
+   - A. The replay passed and the routing decision still needs review
+   - B. Automated paging is ready
+   - C. The import must be missing a row
+
+<details>
+<summary>Answers and explanations</summary>
+
+1. **A** — The original key lets the importer recognize the completed write after a restart.
+2. **C** — The event is immutable. A disagreement is evidence for the owner to resolve.
+3. **A** — Storing incidents and detecting urgency are separate responsibilities with distinct tests.
 
 </details>
 
@@ -113,3 +171,7 @@ Use five minutes to defend the project. Award two points each for a repeatable r
 - [GitHub webhook delivery guidance](https://github.com/github/docs/blob/main/content/webhooks/using-webhooks/best-practices-for-using-webhooks.md) illustrates an identifier preserved on redelivery.
 - [SQLite conflict tests](https://github.com/sqlite/sqlite/blob/master/test/upsert1.test) demonstrate targeted uniqueness handling.
 - [Scikit-learn evaluation reference](https://github.com/scikit-learn/scikit-learn/blob/main/doc/modules/model_evaluation.rst) defines precision and recall for the separate routing check.
+
+---
+
+[Portfolio projects](../../topics/CAP.md) · [Permission-aware knowledge assistant →](../CAP-02/README.md)
