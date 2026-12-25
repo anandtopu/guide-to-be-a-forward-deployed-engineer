@@ -200,14 +200,14 @@ For a focused list, run `python3 tools/roadmap.py path CAP-01` from the reposito
 
 | ID | Skill | Needs | Practice and pass check |
 | --- | --- | --- | --- |
-| IVW-01 | Customer discovery and decomposition | DSC-03 | Take 15 minutes on “fix our backlog.” Ask for evidence, separate causes, compare two interventions and revise after a new constraint. |
-| IVW-02 | Practical coding and SQL | ENG-03, DAT-04, INT-02 | In 45 minutes ingest two API pages, remove duplicates and query the latest ticket per account. Narrate assumptions, complexity and tests. |
-| IVW-03 | Learning and debugging live | ENG-06 | In 30 minutes read an unfamiliar library example, reproduce a bug, consult docs and demonstrate a fix. State what remains uncertain. |
-| IVW-04 | System design at a whiteboard | SYS-02, SEC-03, OPS-05 | In 40 minutes design a multi-tenant support queue. Estimate peak load, trace a write and change the design after a regional outage. |
-| IVW-05 | Applied AI design | RET-04, EVA-01, AGT-02 | In 35 minutes design a read-only assistant. Discuss search, permission changes, quality, latency, spending and what must change before it can act. |
-| IVW-06 | Take-home and live defense | INT-03, ENG-08 | Timebox a feed importer to two hours. Supply run instructions, tests, assumptions and a client note. Defend one omission and explain tool usage. |
-| IVW-07 | Behavioral stories and project deep dive | DSC-01 | Prepare four true stories covering conflict, ownership, failure and learning. Give a two-minute version of one, then answer what you personally changed and measured. |
-| IVW-08 | Customer presentation and pushback | FLD-06 | Demo a pilot in five minutes. A sponsor asks for immediate expansion. Explain the risks plainly and agree on the next decision and owner. |
+| IVW-01 | [Customer discovery and decomposition](lessons/IVW-01/README.md) | DSC-03 | Take 15 minutes on “fix our backlog.” Ask for evidence, separate causes, compare two interventions and revise after a new constraint. |
+| IVW-02 | [Practical coding and SQL](lessons/IVW-02/README.md) | ENG-03, DAT-04, INT-02 | In 45 minutes ingest two API pages, remove duplicates and query the latest ticket per account. Narrate assumptions, complexity and tests. |
+| IVW-03 | [Learning and debugging live](lessons/IVW-03/README.md) | ENG-06 | In 30 minutes read an unfamiliar library example, reproduce a bug, consult docs and demonstrate a fix. State what remains uncertain. |
+| IVW-04 | [System design at a whiteboard](lessons/IVW-04/README.md) | SYS-02, SEC-03, OPS-05 | In 40 minutes design a multi-tenant support queue. Estimate peak load, trace a write and change the design after a regional outage. |
+| IVW-05 | [Applied AI design](lessons/IVW-05/README.md) | RET-04, EVA-01, AGT-02 | In 35 minutes design a read-only assistant. Discuss search, permission changes, quality, latency, spending and what must change before it can act. |
+| IVW-06 | [Take-home and live defense](lessons/IVW-06/README.md) | INT-03, ENG-08 | Timebox a feed importer to two hours. Supply run instructions, tests, assumptions and a client note. Defend one omission and explain tool usage. |
+| IVW-07 | [Behavioral stories and project deep dive](lessons/IVW-07/README.md) | DSC-01 | Prepare four true stories covering conflict, ownership, failure and learning. Give a two-minute version of one, then answer what you personally changed and measured. |
+| IVW-08 | [Customer presentation and pushback](lessons/IVW-08/README.md) | FLD-06 | Demo a pilot in five minutes. A sponsor asks for immediate expansion. Explain the risks plainly and agree on the next decision and owner. |
 
 ## CAP Portfolio projects
 
