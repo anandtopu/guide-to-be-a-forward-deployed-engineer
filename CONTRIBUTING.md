@@ -21,7 +21,7 @@ Find at least two credible sources. Prefer specifications, official guides, publ
 
 ## 3. Start and finish a draft
 
-For example, if DSC-02 is still a plain title, run this once.
+For example, the command below was used to illustrate drafting DSC-02. Replace that ID with a plain title’s ID. Existing lessons are protected against overwriting.
 
 ```sh
 python3 tools/roadmap.py new DSC-02
@@ -29,7 +29,9 @@ python3 tools/roadmap.py new DSC-02
 
 The command fills in the catalog details in `lessons/DSC-02/README.md`. It refuses to overwrite existing work. Resume an existing draft by opening that file. Replace every `TODO`. A full lesson includes a short introduction, a worked example, a text explanation of the diagram, an independent task, a checkable answer, an interview drill and a handoff.
 
-For coding topics, include runnable code, a tiny synthetic fixture if needed and local `test_*.py` files using `unittest`. Cover success, invalid input and the customer’s most costly failure. Keep practice answers separate from the starter. Show commands from the repository root, exact expected output and common fixes. Prefer offline examples. State costs and supply a simulation if discussing a paid integration.
+For short standalone examples, place `<!-- run-example -->` on the line immediately before one fenced `python` block. Follow the block with a fenced `text` block containing its exact stdout. Include assertions for both success and a likely failure. Run it with `python3 tools/example.py DSC-02` using your lesson ID. Use standard input only for the script itself. Keep it deterministic, offline and independent of the current directory. Read code before running it. Temporary directories do not sandbox it.
+
+For larger coding projects, include runnable code, a tiny synthetic fixture if needed and local `test_*.py` files using `unittest`. Cover success, invalid input and the customer’s most costly failure. Keep practice answers separate from the starter. Show commands from the repository root, exact expected output and common fixes. Prefer offline examples. State costs and supply a simulation if discussing a paid integration.
 
 Change only the relevant skill cell to a link using the existing title, for example `[Stakeholders and decision rights](lessons/DSC-02/README.md)`. Keep four columns, an em dash (`—`) for no prerequisites and comma-separated prerequisite IDs that occur earlier. Avoid literal pipe characters within table cells. Add substantive new references to [SOURCES.md](SOURCES.md).
 
@@ -41,7 +43,7 @@ git diff --check
 git status --short
 ```
 
-The checker validates IDs, prerequisite order, linked lesson paths, required sections, diagram blocks, source count and local inline file links. It runs the tool tests and each Python lesson’s tests separately. It intentionally fails on an unlinked draft. A successful run cannot establish source accuracy, working fragment links, diagram rendering or educational quality.
+The checker validates IDs, prerequisite order, linked lesson paths, required sections, diagram blocks, source count and local inline file links. It executes marked examples, compares the output and runs the tool and lesson test suites separately. It intentionally fails on an unlinked draft. A successful run cannot establish source accuracy, working fragment links, diagram rendering or educational quality.
 
 Have someone other than the author repeat the exercise. Review the diff including new files.
 

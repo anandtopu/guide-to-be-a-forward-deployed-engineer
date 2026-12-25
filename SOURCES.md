@@ -39,6 +39,7 @@ Read public briefs for the constraints and deliverables. Use the original scenar
 
 ## Engineering
 
+- Git’s [clone](https://github.com/git/git/blob/master/Documentation/git-clone.adoc), [diff](https://github.com/git/git/blob/master/Documentation/git-diff.adoc) and [revert](https://github.com/git/git/blob/master/Documentation/git-revert.adoc) manuals explain the local recovery sequence in [ENG-01](lessons/ENG-01/README.md).
 - [Python data structures](https://github.com/python/cpython/blob/3.12/Doc/tutorial/datastructures.rst) covers stacks, queues, sets and dictionaries. Choose a structure for ordering and deduplication and explain the cost.
 - [Google’s reviewer guide](https://github.com/google/eng-practices/blob/master/review/reviewer/looking-for.md) discusses design, functionality, complexity and tests. Apply it to a proposed patch before accepting it.
 - [MDN on browser network requests](https://github.com/mdn/content/blob/main/files/en-us/learn_web_development/core/scripting/network_requests/index.md) explains fetching data. [Docker’s example application](https://github.com/docker/getting-started-todo-app) connects a browser, API, container build and tests.

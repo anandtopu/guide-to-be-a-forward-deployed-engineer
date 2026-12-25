@@ -27,9 +27,21 @@ python3 lessons/EVA-01/lab.py
 
 Look for three callback rows, one stored ticket after two deliveries, and `NO SHIP: missed urgent T09`. That last line is a deliberate decision about a fictional pilot.
 
+## Run a worked example
+
+Most lessons have an inline Python example. Read its code, predict the output, then run it by ID from the repository root. For example, try the approval check and the workflow timeline.
+
+```sh
+python3 tools/example.py DSC-02
+python3 tools/example.py DSC-03
+python3 tools/example.py ENG-01
+```
+
+The runner checks the printed result and executes the assertions in a temporary directory. It runs trusted lesson code with your permissions. ENG-01 also needs Git 2.28+. To experiment, copy the Python block into a scratch file, change one input and rerun it with Python. The four introductory lessons above have their own instructions.
+
 ## Choose what to study next
 
-The [catalog](CATALOG.md) contains **96 topics in 16 sections**. Four linked topics have full lessons. Each of the other 92 has a practice brief, prerequisites and a way to check your work. Use the references above each topic group for independent study.
+The [catalog](CATALOG.md) contains **96 topics in 16 sections**. **7 lessons are ready.** The remaining 89 topics have practice briefs and prerequisites.
 
 | Your goal | Start here |
 | --- | --- |
