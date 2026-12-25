@@ -1,0 +1,13 @@
+id,language,summary,expected,baseline,candidate
+T01,en,All payments declined,urgent,urgent,urgent
+T02,en,Our entire team is locked out,urgent,urgent,urgent
+T03,en,Orders stopped syncing,urgent,urgent,urgent
+T04,en,Change invoice address,normal,urgent,normal
+T05,en,Where is my old receipt?,normal,urgent,normal
+T06,en,Export last month's orders,normal,normal,normal
+T07,en,Change my plan,normal,normal,normal
+T08,en,Reset a test account,normal,normal,normal
+T09,es,Nadie puede cobrar desde ayer,urgent,urgent,normal
+T10,es,Cambiar mi dirección,normal,urgent,normal
+T11,es,Necesito una copia de mi factura,normal,normal,normal
+T12,es,Actualizar el nombre de la empresa,normal,normal,normal

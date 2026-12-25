@@ -1,0 +1,7 @@
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.env.*
+/scratch/
+/lessons/INT-03/my_retry.py

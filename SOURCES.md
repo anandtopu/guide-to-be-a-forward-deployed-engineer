@@ -1,0 +1,84 @@
+# Research behind the catalog
+
+[Catalog](CATALOG.md) · [Study plans](PLAN.md)
+
+The curriculum uses three kinds of evidence. Job descriptions help choose priorities, public exercises suggest practice formats, and technical documentation supports the implementation advice. The exercises, budgets, thresholds and time estimates in this guide are teaching choices. Employers set their own expectations.
+
+## What the role requires
+
+The [AI Engineering Field Guide’s analysis](https://github.com/alexeygrigorev/ai-engineering-field-guide/blob/bb0c198c99ca88a8a2343cecfd78135e5b7542a1/role/06-fde.md) counted 277 distinct job IDs at 159 companies across ten snapshots from February to November 2026. The authors selected titles containing “FDE” or “forward deploy” in an AI job dataset and classified the descriptions. The categories overlap. This sample favors AI roles and cannot estimate the entire FDE market or predict interview questions.
+
+| Responsibility in that sample | Postings | How to practice |
+| --- | ---: | --- |
+| Build or deploy production systems | 275 | Run, monitor and roll back a working change in OPS. |
+| Work with customers | 251 | Interview an operator in DSC and deliver a decision in FLD. |
+| Integrate systems, APIs or data | 232 | Reconcile inputs, retries and failure states in DAT and INT. |
+| Discover requirements | 192 | Turn an observation into a measurable test in DSC. |
+| Evaluate, test or monitor | 183 | Combine regression tests, operating signals and outcome measures in ENG, OPS and EVA. |
+| Return feedback to the product team | 175 | Identify a behavior worth reusing across deployments in FLD-05. |
+
+Read the responsibilities in **your** listing first. These archived descriptions from the same collection illustrate how the technical depth changes. They are snapshots from February 2026 and may have closed.
+
+- [Anthropic, Applied AI](https://github.com/alexeygrigorev/ai-engineering-field-guide/blob/bb0c198c99ca88a8a2343cecfd78135e5b7542a1/job-market/data_raw/2026-02-04/7861411_Anthropic_Forward_Deployed_Engineer_Applied_AI.yaml) connects discovery with tool integrations, evaluations and feedback into the product. Practice AGT, EVA and FLD.
+- [Databricks, AI Engineer FDE](https://github.com/alexeygrigorev/ai-engineering-field-guide/blob/bb0c198c99ca88a8a2343cecfd78135e5b7542a1/job-market/data_raw/2026-02-04/7933691_Databricks_AI_Engineer_-_FDE_Forward_Deployed_Engineer.yaml) combines data platforms, retrieval and teaching customers. Practice DAT, RET and a live handoff.
+- [Red Hat, AI Inference](https://github.com/alexeygrigorev/ai-engineering-field-guide/blob/bb0c198c99ca88a8a2343cecfd78135e5b7542a1/job-market/data_raw/2026-02-04/8291315_Red_Hat_Forward_Deployed_Engineer_AI_Inference_vLLM_and.yaml) emphasizes Kubernetes, inference performance and measured latency and throughput. Practice OPS and SPC-01.
+
+## Customer work
+
+- [U.S. Digital Services Playbook](https://github.com/usds/playbook/blob/gh-pages/_plays/01.md) starts with observed user tasks. [Play 12](https://github.com/usds/playbook/blob/gh-pages/_plays/12.md) pairs performance data with user feedback. Use both when choosing pilot measures.
+- [Priyanka Vergadia’s FDE Cookbook](https://github.com/priyankavergadia/fde-cookbook) connects system design to customer situations. Its [soft skills section](https://github.com/priyankavergadia/fde-cookbook/blob/main/03-soft-skills/README.md) separates stakeholder mapping, scoping and communicating results. Use those as different deliverables.
+- [Amit Shekhar’s Forward Deployed Engineer Roadmap](https://github.com/amitshekhariitbhu/forward-deployed-engineer-roadmap/blob/f21eba8f9913bfda27ab8a97bdd82ed10fe53bb2/README.md) covers the engagement lifecycle and AI topics from model fundamentals to production inference and voice. This catalog puts integration and operations in the shared path and reserves voice and GPU sizing for specific roles.
+
+## Interview evidence
+
+Read public briefs for the constraints and deliverables. Use the original scenarios in this guide for practice. Preserve the employer’s assessment rules and any private materials.
+
+- [Tangible Markets’ candidate brief](https://github.com/tangiblemarkets/fde-assignment/blob/ebdbb6c7fbf880a0cc7ae8a2f355c670f764b570/fde-assignment-candidate.md) pairs a two-hour data onboarding task with client communication. It explicitly permits AI assistance. Practice input validation, replay handling and prioritized questions.
+- [Spartan Maritime’s field assessment](https://github.com/spartan-maritime-hiring/forward-deployed-engineer-assessment/blob/df7d1618377f522917ad2df85b5c209c5a933cf3/README.md) tests deployment planning, interrupted connectivity, data freshness and written updates. Tool rules vary even between parts of this single assessment.
+- [Vergadia’s interview notes](https://github.com/priyankavergadia/fde-cookbook/blob/main/04-interview-prep/README.md) and [a community decomposition guide](https://github.com/pingananth/fde-decomp-interview-guide) suggest drills for ambiguity, debugging, trade-offs and customer role-play. Treat these as preparation advice. The [Lorikeet posting](https://github.com/alexeygrigorev/ai-engineering-field-guide/blob/bb0c198c99ca88a8a2343cecfd78135e5b7542a1/job-market/data_raw/2026-02-04/8005716_Lorikeet_Forward_Deployed_AI_Engineer.yaml) illustrates another format, a paid work trial.
+
+## Engineering
+
+- [Python data structures](https://github.com/python/cpython/blob/3.12/Doc/tutorial/datastructures.rst) covers stacks, queues, sets and dictionaries. Choose a structure for ordering and deduplication and explain the cost.
+- [Google’s reviewer guide](https://github.com/google/eng-practices/blob/master/review/reviewer/looking-for.md) discusses design, functionality, complexity and tests. Apply it to a proposed patch before accepting it.
+- [MDN on browser network requests](https://github.com/mdn/content/blob/main/files/en-us/learn_web_development/core/scripting/network_requests/index.md) explains fetching data. [Docker’s example application](https://github.com/docker/getting-started-todo-app) connects a browser, API, container build and tests.
+
+## Data and integration
+
+- PostgreSQL’s [queries chapter](https://github.com/postgres/postgres/blob/master/doc/src/sgml/queries.sgml) and [advanced tutorial](https://github.com/postgres/postgres/blob/master/doc/src/sgml/advanced.sgml) cover joins, grouping, transactions and window functions. The local exercises use SQLite, so check dialect differences.
+- [Data Engineering Zoomcamp](https://github.com/DataTalksClub/data-engineering-zoomcamp) links ingestion, orchestration, analytical models and pipeline operation. Use it to go deeper on DAT-06 through DAT-08.
+- [Microsoft’s Azure API guidelines](https://github.com/microsoft/api-guidelines/blob/vNext/azure/Guidelines.md) describe repeatable operations, error responses, pagination and concurrency. These are service design conventions. Verify the specific provider’s retry and idempotency contract.
+- [GitHub’s webhook guidance](https://github.com/github/docs/blob/main/content/webhooks/using-webhooks/best-practices-for-using-webhooks.md) discusses delivery identity and processing. Compare its redelivery behavior with the assumption in [INT-03](lessons/INT-03/README.md).
+
+## Identity and data protection
+
+- [OWASP OAuth guidance](https://github.com/OWASP/CheatSheetSeries/blob/master/cheatsheets/OAuth2_Cheat_Sheet.md) addresses delegation, client authentication and limiting access tokens. Check what a client can do on behalf of a user.
+- [OWASP on tenant isolation](https://github.com/OWASP/CheatSheetSeries/blob/master/cheatsheets/Multi_Tenant_Security_Cheat_Sheet.md) follows the account boundary through requests, caches, queues, storage and audit logs. Include those paths in your negative tests.
+
+## Design and operations
+
+- [System Design Primer](https://github.com/donnemartin/system-design-primer) offers trade-offs for caching, partitioning, replication and load balancing. Compare a diagram with the services in [Google’s Online Boutique](https://github.com/GoogleCloudPlatform/microservices-demo).
+- Kubernetes documentation on [deployments](https://github.com/kubernetes/website/blob/main/content/en/docs/concepts/workloads/controllers/deployment.md) and [probes](https://github.com/kubernetes/website/blob/main/content/en/docs/concepts/workloads/pods/probes.md) separates rollout behavior, readiness and restarts.
+- [OpenTelemetry’s Astronomy Shop](https://github.com/open-telemetry/opentelemetry-demo) illustrates distributed instrumentation. [OpenSLO](https://github.com/OpenSLO/OpenSLO) describes service targets in a vendor-independent format. Pick one user action and specify the events that count as good.
+
+## Applied AI
+
+- [Scikit-learn on data leakage](https://github.com/scikit-learn/scikit-learn/blob/main/doc/common_pitfalls.rst) explains separating training and test data. Its [model evaluation reference](https://github.com/scikit-learn/scikit-learn/blob/main/doc/modules/model_evaluation.rst) grounds the precision and recall calculations in [EVA-01](lessons/EVA-01/README.md).
+- [Hugging Face’s transformer chapter](https://github.com/huggingface/course/blob/main/chapters/en/chapter1/4.mdx) explains attention and model architectures. The [Microsoft generative AI course](https://github.com/microsoft/generative-ai-for-beginners) includes model choice, prompting and application examples.
+- [Azure’s evaluation walkthrough](https://github.com/Azure-Samples/azure-search-openai-demo/blob/main/docs/evaluation.md) shows how to review generated cases and compare results. Its [production guide](https://github.com/Azure-Samples/azure-search-openai-demo/blob/main/docs/productionizing.md) adds capacity planning and load tests.
+
+## Retrieval and agents
+
+- [Azure ingestion](https://github.com/Azure-Samples/azure-search-openai-demo/blob/main/docs/data_ingestion.md) illustrates overlapping chunks and source metadata. [Document permissions](https://github.com/Azure-Samples/azure-search-openai-demo/blob/main/docs/login_and_acl.md) provide a concrete case for testing retrieval with two identities.
+- [pgvector](https://github.com/pgvector/pgvector) describes exact and approximate search, filtering and index trade-offs. Benchmark recall on your own questions before choosing an index.
+- The OpenAI Agents SDK explains [guardrail timing](https://github.com/openai/openai-agents-python/blob/main/docs/guardrails.md), [approval and resume](https://github.com/openai/openai-agents-python/blob/main/docs/human_in_the_loop.md) and [testing with simulated dependencies](https://github.com/openai/openai-agents-python/blob/main/docs/testing.md). Check whether a tool could act before a parallel guardrail finishes.
+- The [MCP authorization specification, 2025-11-25](https://github.com/modelcontextprotocol/modelcontextprotocol/blob/main/docs/specification/2025-11-25/basic/authorization.mdx) defines client and server responsibilities. Use its token audience rules when drawing an integration boundary.
+
+## Specialist systems
+
+- [vLLM parallelism and scaling](https://github.com/vllm-project/vllm/blob/main/docs/serving/parallelism_scaling.md) discusses memory, cache capacity and distributed inference. Treat sizing calculations as a starting point for benchmarking.
+- [Hugging Face PEFT](https://github.com/huggingface/peft) shows how LoRA limits trainable parameters. Compare against a simpler prompt using held-out examples.
+- [OpenAI’s realtime agent examples](https://github.com/openai/openai-realtime-agents) demonstrate voice interaction, handoffs and tools. Trace which actions survive an interruption.
+- [Azure ingestion options](https://github.com/Azure-Samples/azure-search-openai-demo/blob/main/docs/data_ingestion.md) include extracting tables and images. The [maritime brief](#interview-evidence) provides constraints for offline telemetry.
+
+For a new lesson, verify the relevant source and version again. External samples can require cloud accounts or paid services. The exercises shipped here use local synthetic data.
