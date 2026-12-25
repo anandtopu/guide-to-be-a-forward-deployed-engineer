@@ -64,8 +64,8 @@ For a focused list, run `python3 tools/roadmap.py path CAP-01` from the reposito
 | INT-03 | [Retry a support ticket import safely](lessons/INT-03/README.md) | INT-02, DAT-03 | Lose the response after a commit and retry. Prove one ticket per account and event, even after reopening the database. |
 | INT-04 | [Webhooks and message queues](lessons/INT-04/README.md) | INT-03 | Acknowledge after durable receipt. Replay a duplicate, an out-of-order update and a permanently invalid event. Show where each ended up. |
 | INT-05 | [Synchronization and reconciliation](lessons/INT-05/README.md) | INT-03, DAT-07 | Compare a customer export with local rows. Repair one missing record without overwriting a newer edit. Log your conflict policy. |
-| INT-06 | Legacy connectors and offline transfer | DAT-06, INT-03 | Simulate a nightly file drop with a partial upload and a network outage. Resume from a checkpoint with matching counts. |
-| INT-07 | Long-running jobs and compensation | INT-04 | Model a two-system update as states. Fail the second write and demonstrate resume, compensation or manual review without duplicating the first. |
+| INT-06 | [Legacy connectors and offline transfer](lessons/INT-06/README.md) | DAT-06, INT-03 | Simulate a nightly file drop with a partial upload and a network outage. Resume from a checkpoint with matching counts. |
+| INT-07 | [Long-running jobs and compensation](lessons/INT-07/README.md) | INT-04 | Model a two-system update as states. Fail the second write and demonstrate resume, compensation or manual review without duplicating the first. |
 
 ## APP Customer applications
 
@@ -73,10 +73,10 @@ For a focused list, run `python3 tools/roadmap.py path CAP-01` from the reposito
 
 | ID | Skill | Needs | Practice and pass check |
 | --- | --- | --- | --- |
-| APP-01 | Backend service and persistence | INT-01, DAT-03 | Expose create and read operations on a local store. Restart the service and retrieve the same ticket by ID. |
-| APP-02 | Frontend state and accessible interaction | APP-01 | Build a review queue with loading, empty, error and retry states. Complete an assignment with only the keyboard and announce the result. |
-| APP-03 | Concurrent edits and optimistic UI | APP-02 | Open a ticket in two tabs. Reject the stale second change with a version check and keep the operator’s draft available. |
-| APP-04 | Streaming and cancellation | APP-02, ENG-07 | Stream a long result, interrupt it and retry. Show that the old stream cannot overwrite the new result. |
+| APP-01 | [Backend service and persistence](lessons/APP-01/README.md) | INT-01, DAT-03 | Expose create and read operations on a local store. Restart the service and retrieve the same ticket by ID. |
+| APP-02 | [Frontend state and accessible interaction](lessons/APP-02/README.md) | APP-01 | Build a review queue with loading, empty, error and retry states. Complete an assignment with only the keyboard and announce the result. |
+| APP-03 | [Concurrent edits and optimistic UI](lessons/APP-03/README.md) | APP-02 | Open a ticket in two tabs. Reject the stale second change with a version check and keep the operator’s draft available. |
+| APP-04 | [Streaming and cancellation](lessons/APP-04/README.md) | APP-02, ENG-07 | Stream a long result, interrupt it and retry. Show that the old stream cannot overwrite the new result. |
 
 ## SYS Systems design
 
