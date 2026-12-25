@@ -33,13 +33,15 @@ npm run build
 
 Use `npm run serve` to check a topic and a lesson, a diagram and a practice answer. Search with `/`, open a result with Enter, bookmark it, complete a quiz and mark the lesson complete. Reload and confirm that **My progress** shows the completion and the quiz score separately. Check the menu at a phone width too.
 
-GitHub Pages serves the root of the `gh-pages` branch. After reviewing and pushing the source changes to `main`, a maintainer with push access can publish from the same clean checkout.
+### Automatic publishing
 
-```sh
-npm run deploy
-```
+Each push or merge to `main` starts the [Pages workflow](https://github.com/anandtopu/guide-to-be-a-forward-deployed-engineer/actions/workflows/pages.yml). No separate deployment command is needed.
 
-This rebuilds the site and publishes the generated files to `gh-pages` on `origin`. A push to `main` alone leaves the deployed edition unchanged. Check the [Pages deployment](https://github.com/anandtopu/guide-to-be-a-forward-deployed-engineer/actions) before sharing an update. Deep links such as [the first lesson](https://anandtopu.github.io/guide-to-be-a-forward-deployed-engineer/#/lesson/DSC-01) use the URL fragment and work without server redirects.
+1. **Test and build** checks the lessons, offline quiz and examples, runs the website tests and builds `dist/`. If a check fails, the published site stays unchanged.
+2. **Publish the tested site** copies that build to `gh-pages` if the source commit is still the latest on `main`. GitHub Pages serves the root of this branch. Keep edits on the source branch because publishing replaces the generated files.
+3. The workflow requests a Pages build, waits for it to succeed and checks that the live [revision.txt](https://anandtopu.github.io/guide-to-be-a-forward-deployed-engineer/revision.txt) matches the source commit on `main`. You can also open [the first lesson](https://anandtopu.github.io/guide-to-be-a-forward-deployed-engineer/#/lesson/DSC-01) to check the guide.
+
+If a run fails, open the failed step in Actions. For a stale quiz, run `python3 tools/quiz.py` and commit the refreshed `quiz.html` with your changes. To retry a temporary failure, select **Run workflow** on `main`. Maintainers with an authenticated [GitHub CLI](https://cli.github.com/) can also run `npm run deploy` to start this same workflow on GitHub’s copy of `main`. Local edits stay local.
 
 ## Learner data
 

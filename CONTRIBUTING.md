@@ -75,7 +75,7 @@ Capture the decision with the change using the note below. Fix any failures, rer
 
 ## 5. Update the website
 
-The [learning website](https://anandtopu.github.io/guide-to-be-a-forward-deployed-engineer/) reads these same lessons at build time. Check the [site build and publishing instructions](web/README.md) before merging a lesson change. After merging, publish a fresh build from the updated main branch to refresh the live guide.
+The [learning website](https://anandtopu.github.io/guide-to-be-a-forward-deployed-engineer/) reads these same lessons at build time. Follow the [local site checks](web/README.md#check-and-publish) before merging. Every push to `main` automatically tests, builds and publishes the guide. Check the [workflow run](https://github.com/anandtopu/guide-to-be-a-forward-deployed-engineer/actions/workflows/pages.yml) for your commit, then open the changed lesson on the live site.
 
 ## Continue in a later session
 

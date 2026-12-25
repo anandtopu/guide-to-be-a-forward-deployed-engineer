@@ -73,7 +73,8 @@ jobs:
         run: |
           test -s "$RUNNER_TEMP/site/index.html"
           test "$(cat "$RUNNER_TEMP/site/revision.txt")" = "$GITHUB_SHA"
-          if [[ "$(git ls-remote origin refs/heads/main | cut -f1)" != "$GITHUB_SHA" ]]; then
+          head=$(git ls-remote --exit-code origin refs/heads/main)
+          if [[ "${head%%[[:space:]]*}" != "$GITHUB_SHA" ]]; then
             echo "Skipping a superseded revision."
             exit 0
           fi
@@ -94,10 +95,11 @@ jobs:
         run: |
           # A push made with GITHUB_TOKEN does not itself trigger a Pages build.
           api="repos/$GITHUB_REPOSITORY/pages/builds"
+          previous=$(gh api "$api/latest" --jq .url)
           gh api --method POST "$api"
           for attempt in {1..60}; do
-            build=$(gh api "$api/latest")
-            if [[ $(jq -r .commit <<< "$build") == "$COMMIT" ]]; then
+            if build=$(gh api "$api/latest") &&
+              [[ $(jq -r .url <<< "$build") != "$previous" && $(jq -r .commit <<< "$build") == "$COMMIT" ]]; then
               case $(jq -r .status <<< "$build") in
                 built) echo "Published $COMMIT"; exit 0 ;;
                 errored) jq -r .error.message <<< "$build"; exit 1 ;;
@@ -106,4 +108,20 @@ jobs:
             sleep 5
           done
           echo "::error::Timed out waiting for Pages to publish $COMMIT"
+          exit 1
+      - name: Confirm the live site serves this main revision
+        if: steps.publish.outputs.commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          site=$(gh api "repos/$GITHUB_REPOSITORY/pages" --jq .html_url)
+          for attempt in {1..24}; do
+            if revision=$(curl --fail --silent --show-error --max-time 5 "${site%/}/revision.txt?sha=$GITHUB_SHA") &&
+              [[ "$revision" == "$GITHUB_SHA" ]]; then
+              echo "Verified $GITHUB_SHA at $site"
+              exit 0
+            fi
+            sleep 5
+          done
+          echo "::error::Could not verify $GITHUB_SHA at $site"
           exit 1

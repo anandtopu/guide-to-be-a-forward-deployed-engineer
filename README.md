@@ -133,4 +133,4 @@ Look for three callback rows, one stored ticket after two deliveries and `NO SHI
 
 ## Sources and contributions
 
-See the [research notes](SOURCES.md) for the public roadmaps, role descriptions and technical references. Each lesson links to its own sources. To add or improve a lesson, follow the [writing and review guide](CONTRIBUTING.md). See [website development and publishing](web/README.md) to build and update GitHub Pages.
+See the [research notes](SOURCES.md) for the public roadmaps, role descriptions and technical references. Each lesson links to its own sources. To add or improve a lesson, follow the [writing and review guide](CONTRIBUTING.md) and [preview the website locally](web/README.md). [GitHub Actions](https://github.com/anandtopu/guide-to-be-a-forward-deployed-engineer/actions/workflows/pages.yml) tests each push to `main` and publishes the guide to GitHub Pages after the checks and build pass.
