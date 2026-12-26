@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 328.546 638.1166666666668" width="328.546" height="638.1166666666668" style="--bg:#f5f8ff;--fg:#172d55;--line:#58729f;--accent:#245fe6;--muted:#344f79;--surface:#ffffff;--border:#728bb5;background:var(--bg)">
+<style>
+  
+  text { font-family: 'Arial', system-ui, sans-serif; }
+  svg {
+    /* Derived from --bg and --fg (overridable via --line, --accent, etc.) */
+    --_text:          var(--fg);
+    --_text-sec:      var(--muted, color-mix(in srgb, var(--fg) 60%, var(--bg)));
+    --_text-muted:    var(--muted, color-mix(in srgb, var(--fg) 40%, var(--bg)));
+    --_text-faint:    color-mix(in srgb, var(--fg) 25%, var(--bg));
+    --_line:          var(--line, color-mix(in srgb, var(--fg) 50%, var(--bg)));
+    --_arrow:         var(--accent, color-mix(in srgb, var(--fg) 85%, var(--bg)));
+    --_node-fill:     var(--surface, color-mix(in srgb, var(--fg) 3%, var(--bg)));
+    --_node-stroke:   var(--border, color-mix(in srgb, var(--fg) 20%, var(--bg)));
+    --_group-fill:    var(--bg);
+    --_group-hdr:     color-mix(in srgb, var(--fg) 5%, var(--bg));
+    --_inner-stroke:  color-mix(in srgb, var(--fg) 12%, var(--bg));
+    --_key-badge:     color-mix(in srgb, var(--fg) 10%, var(--bg));
+  }
+</style>
+<defs>
+  <marker id="arrowhead" markerWidth="8" markerHeight="5" refX="7" refY="2.5" orient="auto">
+    <polygon points="0 0, 8 2.5, 0 5" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+  <marker id="arrowhead-start" markerWidth="8" markerHeight="5" refX="1" refY="2.5" orient="auto-start-reverse">
+    <polygon points="8 0, 0 2.5, 8 5" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+</defs>
+<polyline class="edge" data-from="AIM06" data-to="SPC01" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="108.41000000000003,40.45 134.633,40.45 134.633,72.9 157.151,72.9" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="OPS05" data-to="SPC01" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="112.11500000000001,105.35 134.633,105.35 134.633,72.9 157.151,72.9" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="AIM04" data-to="SPC02" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="108.41000000000003,170.25 132.78050000000002,170.25 132.78050000000002,199.62499999999997 157.151,199.62499999999997" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="EVA02" data-to="SPC02" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="112.11500000000001,235.14999999999998 145.151,235.14999999999998 145.151,211.4083333333333 157.151,211.4083333333333" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="APP04" data-to="SPC03" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="112.11500000000001,395.41666666666663 134.633,395.41666666666663 134.633,427.8666666666667 157.151,427.8666666666667" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="AIM05" data-to="SPC03" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="108.41000000000003,460.31666666666666 134.633,460.31666666666666 134.633,427.8666666666667 157.151,427.8666666666667" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="RET01" data-to="SPC04" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="107.66900000000001,322.58333333333326 157.151,322.5833333333333" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="AIM04" data-to="SPC04" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="108.41000000000003,170.25 132.78050000000002,170.25 132.78050000000002,307.9833333333333 157.151,307.9833333333333" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="INT06" data-to="SPC05" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="106.18700000000001,525.2166666666667 134.633,525.2166666666667 134.633,557.6666666666666 157.151,557.6666666666666" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="OPS07" data-to="SPC05" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="112.11500000000001,590.1166666666668 134.633,590.1166666666668 134.633,557.6666666666666 157.151,557.6666666666666" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<g class="node" data-id="AIM06" data-label="AIM-06" data-shape="rectangle">
+  <rect x="24.96400000000002" y="22" width="83.446" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="66.68700000000001" y="40.45" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">AIM-06</text>
+</g>
+<g class="node" data-id="OPS05" data-label="OPS-05" data-shape="rectangle">
+  <rect x="24.96400000000002" y="86.89999999999999" width="87.151" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="68.53950000000002" y="105.35" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">OPS-05</text>
+</g>
+<g class="node" data-id="AIM04" data-label="AIM-04" data-shape="rectangle">
+  <rect x="24.96400000000002" y="151.79999999999998" width="83.446" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="66.68700000000001" y="170.25" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">AIM-04</text>
+</g>
+<g class="node" data-id="EVA02" data-label="EVA-02" data-shape="rectangle">
+  <rect x="24.96400000000002" y="216.7" width="87.151" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="68.53950000000002" y="235.14999999999998" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">EVA-02</text>
+</g>
+<g class="node" data-id="APP04" data-label="APP-04" data-shape="rectangle">
+  <rect x="24.96400000000002" y="376.96666666666664" width="87.151" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="68.53950000000002" y="395.41666666666663" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">APP-04</text>
+</g>
+<g class="node" data-id="AIM05" data-label="AIM-05" data-shape="rectangle">
+  <rect x="24.96400000000002" y="441.8666666666667" width="83.446" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="66.68700000000001" y="460.31666666666666" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">AIM-05</text>
+</g>
+<g class="node" data-id="RET01" data-label="RET-01" data-shape="rectangle">
+  <rect x="24.96400000000002" y="304.13333333333327" width="82.705" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="66.31650000000002" y="322.58333333333326" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">RET-01</text>
+</g>
+<g class="node" data-id="INT06" data-label="INT-06" data-shape="rectangle">
+  <rect x="24.96400000000002" y="506.7666666666667" width="81.22299999999998" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="65.5755" y="525.2166666666667" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">INT-06</text>
+</g>
+<g class="node" data-id="OPS07" data-label="OPS-07" data-shape="rectangle">
+  <rect x="24.96400000000002" y="571.6666666666667" width="87.151" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="68.53950000000002" y="590.1166666666668" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">OPS-07</text>
+</g>
+<g class="node" data-id="SPC01" data-label="SPC-01
+Inference
+performance and
+GPU sizing" data-shape="rectangle">
+  <rect x="157.151" y="29.099999999999994" width="141.985" height="87.60000000000001" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="228.14350000000002" y="72.9" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)"><tspan x="228.14350000000002" dy="-20.8">SPC-01</tspan><tspan x="228.14350000000002" dy="16.900000000000002">Inference</tspan><tspan x="228.14350000000002" dy="16.900000000000002">performance and</tspan><tspan x="228.14350000000002" dy="16.900000000000002">GPU sizing</tspan></text>
+</g>
+<g class="node" data-id="SPC02" data-label="SPC-02
+Model adaptation
+and fine-tuning" data-shape="rectangle">
+  <rect x="157.151" y="164.27499999999998" width="141.244" height="70.7" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="227.77300000000002" y="199.62499999999997" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)"><tspan x="227.77300000000002" dy="-12.350000000000001">SPC-02</tspan><tspan x="227.77300000000002" dy="16.900000000000002">Model adaptation</tspan><tspan x="227.77300000000002" dy="16.900000000000002">and fine-tuning</tspan></text>
+</g>
+<g class="node" data-id="SPC03" data-label="SPC-03
+Voice and real-
+time interaction" data-shape="rectangle">
+  <rect x="157.151" y="392.51666666666665" width="130.12900000000002" height="70.7" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="222.21550000000002" y="427.8666666666667" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)"><tspan x="222.21550000000002" dy="-12.350000000000001">SPC-03</tspan><tspan x="222.21550000000002" dy="16.900000000000002">Voice and real-</tspan><tspan x="222.21550000000002" dy="16.900000000000002">time interaction</tspan></text>
+</g>
+<g class="node" data-id="SPC04" data-label="SPC-04
+Multimodal
+document
+processing" data-shape="rectangle">
+  <rect x="157.151" y="264.1833333333333" width="110.122" height="87.60000000000001" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="212.21200000000002" y="307.9833333333333" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)"><tspan x="212.21200000000002" dy="-20.8">SPC-04</tspan><tspan x="212.21200000000002" dy="16.900000000000002">Multimodal</tspan><tspan x="212.21200000000002" dy="16.900000000000002">document</tspan><tspan x="212.21200000000002" dy="16.900000000000002">processing</tspan></text>
+</g>
+<g class="node" data-id="SPC05" data-label="SPC-05
+Edge deployments
+and disconnected
+sites" data-shape="rectangle">
+  <rect x="157.151" y="513.8666666666667" width="149.39499999999998" height="87.60000000000001" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="231.8485" y="557.6666666666666" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)"><tspan x="231.8485" dy="-20.8">SPC-05</tspan><tspan x="231.8485" dy="16.900000000000002">Edge deployments</tspan><tspan x="231.8485" dy="16.900000000000002">and disconnected</tspan><tspan x="231.8485" dy="16.900000000000002">sites</tspan></text>
+</g>
+</svg>

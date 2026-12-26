@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 578.0065 520" width="578.0065" height="520" style="--bg:#f5f8ff;--fg:#172d55;--line:#58729f;--accent:#245fe6;--muted:#344f79;--surface:#ffffff;--border:#728bb5;background:var(--bg)">
+<style>
+  
+  text { font-family: 'Arial', system-ui, sans-serif; }
+  svg {
+    /* Derived from --bg and --fg (overridable via --line, --accent, etc.) */
+    --_text:          var(--fg);
+    --_text-sec:      var(--muted, color-mix(in srgb, var(--fg) 60%, var(--bg)));
+    --_text-muted:    var(--muted, color-mix(in srgb, var(--fg) 40%, var(--bg)));
+    --_text-faint:    color-mix(in srgb, var(--fg) 25%, var(--bg));
+    --_line:          var(--line, color-mix(in srgb, var(--fg) 50%, var(--bg)));
+    --_arrow:         var(--accent, color-mix(in srgb, var(--fg) 85%, var(--bg)));
+    --_node-fill:     var(--surface, color-mix(in srgb, var(--fg) 3%, var(--bg)));
+    --_node-stroke:   var(--border, color-mix(in srgb, var(--fg) 20%, var(--bg)));
+    --_group-fill:    var(--bg);
+    --_group-hdr:     color-mix(in srgb, var(--fg) 5%, var(--bg));
+    --_inner-stroke:  color-mix(in srgb, var(--fg) 12%, var(--bg));
+    --_key-badge:     color-mix(in srgb, var(--fg) 10%, var(--bg));
+  }
+
+      .message text { paint-order: stroke; stroke: var(--bg); stroke-width: 4px; }
+    </style>
+<defs>
+  <marker id="seq-arrow" markerWidth="8" markerHeight="5" refX="8" refY="2.5" orient="auto-start-reverse">
+    <polygon points="0 0, 8 2.5, 0 5" fill="var(--_arrow)" />
+  </marker>
+  <marker id="seq-arrow-open" markerWidth="8" markerHeight="5" refX="8" refY="2.5" orient="auto-start-reverse">
+    <polyline points="0 0, 8 2.5, 0 5" fill="none" stroke="var(--_arrow)" stroke-width="1" />
+  </marker>
+</defs>
+<line class="lifeline" data-actor="A" x1="70" y1="70" x2="70" y2="490" stroke="var(--_line)" stroke-width="0.75" stroke-dasharray="6 4" />
+<line class="lifeline" data-actor="D" x1="210" y1="70" x2="210" y2="490" stroke="var(--_line)" stroke-width="0.75" stroke-dasharray="6 4" />
+<line class="lifeline" data-actor="L" x1="367.683" y1="70" x2="367.683" y2="490" stroke="var(--_line)" stroke-width="0.75" stroke-dasharray="6 4" />
+<line class="lifeline" data-actor="W" x1="508.00649999999996" y1="70" x2="508.00649999999996" y2="490" stroke="var(--_line)" stroke-width="0.75" stroke-dasharray="6 4" />
+<g class="message" data-from="A" data-to="D" data-label="Address of api.warehouse.example" data-line-style="solid" data-arrow-head="filled" data-self="false">
+  <line x1="70" y1="90" x2="210" y2="90" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" />
+  <text x="140" y="80" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">Address of api.warehouse.example</text>
+</g>
+<g class="message" data-from="D" data-to="A" data-label="203.0.113.10" data-line-style="dashed" data-arrow-head="filled" data-self="false">
+  <line x1="210" y1="130" x2="70" y2="130" stroke="var(--_line)" stroke-width="1" stroke-dasharray="6 4" marker-end="url(#seq-arrow)" />
+  <text x="140" y="120" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">203.0.113.10</text>
+</g>
+<g class="message" data-from="A" data-to="L" data-label="TCP hello on port 443" data-line-style="solid" data-arrow-head="filled" data-self="false">
+  <line x1="70" y1="170" x2="367.683" y2="170" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" />
+  <text x="218.8415" y="160" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">TCP hello on port 443</text>
+</g>
+<g class="message" data-from="L" data-to="A" data-label="TCP hello back" data-line-style="dashed" data-arrow-head="filled" data-self="false">
+  <line x1="367.683" y1="210" x2="70" y2="210" stroke="var(--_line)" stroke-width="1" stroke-dasharray="6 4" marker-end="url(#seq-arrow)" />
+  <text x="218.8415" y="200" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">TCP hello back</text>
+</g>
+<g class="message" data-from="A" data-to="L" data-label="TLS hello for this name" data-line-style="solid" data-arrow-head="filled" data-self="false">
+  <line x1="70" y1="250" x2="367.683" y2="250" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" />
+  <text x="218.8415" y="240" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">TLS hello for this name</text>
+</g>
+<g class="message" data-from="L" data-to="A" data-label="Certificate" data-line-style="dashed" data-arrow-head="filled" data-self="false">
+  <line x1="367.683" y1="290" x2="70" y2="290" stroke="var(--_line)" stroke-width="1" stroke-dasharray="6 4" marker-end="url(#seq-arrow)" />
+  <text x="218.8415" y="280" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">Certificate</text>
+</g>
+<g class="message" data-from="A" data-to="L" data-label="POST stock adjustment" data-line-style="solid" data-arrow-head="filled" data-self="false">
+  <line x1="70" y1="330" x2="367.683" y2="330" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" />
+  <text x="218.8415" y="320" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">POST stock adjustment</text>
+</g>
+<g class="message" data-from="L" data-to="W" data-label="Forward to a healthy worker" data-line-style="solid" data-arrow-head="filled" data-self="false">
+  <line x1="367.683" y1="370" x2="508.00649999999996" y2="370" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" />
+  <text x="437.84475" y="360" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">Forward to a healthy worker</text>
+</g>
+<g class="message" data-from="W" data-to="L" data-label="201 Created" data-line-style="dashed" data-arrow-head="filled" data-self="false">
+  <line x1="508.00649999999996" y1="410" x2="367.683" y2="410" stroke="var(--_line)" stroke-width="1" stroke-dasharray="6 4" marker-end="url(#seq-arrow)" />
+  <text x="437.84475" y="400" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">201 Created</text>
+</g>
+<g class="message" data-from="L" data-to="A" data-label="201 Created" data-line-style="dashed" data-arrow-head="filled" data-self="false">
+  <line x1="367.683" y1="450" x2="70" y2="450" stroke="var(--_line)" stroke-width="1" stroke-dasharray="6 4" marker-end="url(#seq-arrow)" />
+  <text x="218.8415" y="440" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">201 Created</text>
+</g>
+<g class="actor" data-id="A" data-label="App" data-type="participant">
+  <rect x="30" y="30" width="80" height="40" rx="4" ry="4" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="70" y="50" font-size="13" text-anchor="middle" font-weight="500" fill="var(--_text)" dy="4.55">App</text>
+</g>
+<g class="actor" data-id="D" data-label="DNS resolver" data-type="participant">
+  <rect x="152.6405" y="30" width="114.71900000000001" height="40" rx="4" ry="4" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="210" y="50" font-size="13" text-anchor="middle" font-weight="500" fill="var(--_text)" dy="4.55">DNS resolver</text>
+</g>
+<g class="actor" data-id="L" data-label="Load balancer" data-type="participant">
+  <rect x="307.35949999999997" y="30" width="120.647" height="40" rx="4" ry="4" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="367.683" y="50" font-size="13" text-anchor="middle" font-weight="500" fill="var(--_text)" dy="4.55">Load balancer</text>
+</g>
+<g class="actor" data-id="W" data-label="Worker" data-type="participant">
+  <rect x="468.00649999999996" y="30" width="80" height="40" rx="4" ry="4" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="508.00649999999996" y="50" font-size="13" text-anchor="middle" font-weight="500" fill="var(--_text)" dy="4.55">Worker</text>
+</g>
+</svg>

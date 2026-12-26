@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 382.73600000000005 616.5" width="382.73600000000005" height="616.5" style="--bg:#f5f8ff;--fg:#172d55;--line:#58729f;--accent:#245fe6;--muted:#344f79;--surface:#ffffff;--border:#728bb5;background:var(--bg)">
+<style>
+  
+  text { font-family: 'Arial', system-ui, sans-serif; }
+  svg {
+    /* Derived from --bg and --fg (overridable via --line, --accent, etc.) */
+    --_text:          var(--fg);
+    --_text-sec:      var(--muted, color-mix(in srgb, var(--fg) 60%, var(--bg)));
+    --_text-muted:    var(--muted, color-mix(in srgb, var(--fg) 40%, var(--bg)));
+    --_text-faint:    color-mix(in srgb, var(--fg) 25%, var(--bg));
+    --_line:          var(--line, color-mix(in srgb, var(--fg) 50%, var(--bg)));
+    --_arrow:         var(--accent, color-mix(in srgb, var(--fg) 85%, var(--bg)));
+    --_node-fill:     var(--surface, color-mix(in srgb, var(--fg) 3%, var(--bg)));
+    --_node-stroke:   var(--border, color-mix(in srgb, var(--fg) 20%, var(--bg)));
+    --_group-fill:    var(--bg);
+    --_group-hdr:     color-mix(in srgb, var(--fg) 5%, var(--bg));
+    --_inner-stroke:  color-mix(in srgb, var(--fg) 12%, var(--bg));
+    --_key-badge:     color-mix(in srgb, var(--fg) 10%, var(--bg));
+  }
+</style>
+<defs>
+  <marker id="arrowhead" markerWidth="8" markerHeight="5" refX="7" refY="2.5" orient="auto">
+    <polygon points="0 0, 8 2.5, 0 5" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+  <marker id="arrowhead-start" markerWidth="8" markerHeight="5" refX="1" refY="2.5" orient="auto-start-reverse">
+    <polygon points="8 0, 0 2.5, 8 5" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+</defs>
+<polyline class="edge" data-from="_start" data-to="Closed" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="334.73600000000005,304.40000000000003 334.73600000000005,316.40000000000003 216.72480000000002,316.40000000000003 216.72480000000002,328.40000000000003" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Closed" data-to="Requested" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="ticket and reason" points="166.65720000000002,328.40000000000003 166.65720000000002,316.40000000000003 67.5,316.40000000000003 67.5,272.1 113.85789999999999,272.1 113.85789999999999,58.900000000000006" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Requested" data-to="Closed" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="refused" points="140.27689999999998,58.900000000000006 140.27689999999998,215.8 147.934,215.8 147.934,304.40000000000003 183.34640000000002,304.40000000000003 183.34640000000002,328.40000000000003" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Requested" data-to="Open" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="second person approves" points="166.6959,58.900000000000006 166.6959,94.9 235.448,94.9 235.448,175.2" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Open" data-to="Closed" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="work done or time is up" points="235.448,212.10000000000002 235.448,304.40000000000003 200.03560000000002,304.40000000000003 200.03560000000002,328.40000000000003" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Closed" data-to="Reviewed" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="log checked next day" points="191.69100000000003,365.3 191.691,481.6000000000001" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Reviewed" data-to="_end" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="191.691,518.5 191.69100000000003,566.5" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<g class="edge-label" data-from="Closed" data-to="Requested" data-label="ticket and reason">
+  <rect x="18.000000000000007" y="279.1" width="98.43400000000001" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="67.21700000000001" y="294.25" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">ticket and reason</text>
+</g>
+<g class="edge-label" data-from="Requested" data-to="Closed" data-label="refused">
+  <rect x="120.434" y="222.8" width="54.478" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="147.673" y="237.95000000000002" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">refused</text>
+</g>
+<g class="edge-label" data-from="Requested" data-to="Open" data-label="second person approves">
+  <rect x="166.448" y="101.9" width="137.63800000000003" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="235.26700000000002" y="117.05000000000001" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">second person approves</text>
+</g>
+<g class="edge-label" data-from="Open" data-to="Closed" data-label="work done or time is up">
+  <rect x="173.94800000000004" y="255.1" width="122.78800000000004" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="235.34200000000004" y="270.25" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">work done or time is up</text>
+</g>
+<g class="edge-label" data-from="Closed" data-to="Reviewed" data-label="log checked next day">
+  <rect x="133.19100000000003" y="408.30000000000007" width="116.84800000000004" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="191.61500000000007" y="423.45000000000005" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">log checked next day</text>
+</g>
+<g class="node" data-id="_start" data-label="" data-shape="state-start">
+  <circle cx="334.73600000000005" cy="290.40000000000003" r="12" fill="var(--_text)" stroke="none" />
+</g>
+<g class="node" data-id="Closed" data-label="Closed" data-shape="rounded">
+  <rect x="149.96800000000002" y="328.40000000000003" width="83.446" height="36.900000000000006" rx="6" ry="6" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="191.69100000000003" y="346.85" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Closed</text>
+</g>
+<g class="node" data-id="Requested" data-label="Requested" data-shape="rounded">
+  <rect x="87.43889999999999" y="22" width="105.676" height="36.900000000000006" rx="6" ry="6" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="140.27689999999998" y="40.45" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Requested</text>
+</g>
+<g class="node" data-id="Open" data-label="Open" data-shape="rounded">
+  <rect x="198.912" y="175.2" width="73.072" height="36.900000000000006" rx="6" ry="6" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="235.448" y="193.64999999999998" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Open</text>
+</g>
+<g class="node" data-id="Reviewed" data-label="Reviewed" data-shape="rounded">
+  <rect x="141.817" y="481.6000000000001" width="99.74799999999999" height="36.900000000000006" rx="6" ry="6" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="191.691" y="500.05000000000007" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Reviewed</text>
+</g>
+<g class="node" data-id="_end" data-label="" data-shape="state-end">
+  <circle cx="191.69100000000003" cy="580.5" r="12" fill="none" stroke="var(--_text)" stroke-width="1.5" />
+  <circle cx="191.69100000000003" cy="580.5" r="8" fill="var(--_text)" stroke="none" />
+</g>
+</svg>

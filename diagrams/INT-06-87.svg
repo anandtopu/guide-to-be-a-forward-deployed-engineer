@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 471.9364999999999 656.4169999999999" width="471.9364999999999" height="656.4169999999999" style="--bg:#f5f8ff;--fg:#172d55;--line:#58729f;--accent:#245fe6;--muted:#344f79;--surface:#ffffff;--border:#728bb5;background:var(--bg)">
+<style>
+  
+  text { font-family: 'Arial', system-ui, sans-serif; }
+  svg {
+    /* Derived from --bg and --fg (overridable via --line, --accent, etc.) */
+    --_text:          var(--fg);
+    --_text-sec:      var(--muted, color-mix(in srgb, var(--fg) 60%, var(--bg)));
+    --_text-muted:    var(--muted, color-mix(in srgb, var(--fg) 40%, var(--bg)));
+    --_text-faint:    color-mix(in srgb, var(--fg) 25%, var(--bg));
+    --_line:          var(--line, color-mix(in srgb, var(--fg) 50%, var(--bg)));
+    --_arrow:         var(--accent, color-mix(in srgb, var(--fg) 85%, var(--bg)));
+    --_node-fill:     var(--surface, color-mix(in srgb, var(--fg) 3%, var(--bg)));
+    --_node-stroke:   var(--border, color-mix(in srgb, var(--fg) 20%, var(--bg)));
+    --_group-fill:    var(--bg);
+    --_group-hdr:     color-mix(in srgb, var(--fg) 5%, var(--bg));
+    --_inner-stroke:  color-mix(in srgb, var(--fg) 12%, var(--bg));
+    --_key-badge:     color-mix(in srgb, var(--fg) 10%, var(--bg));
+  }
+</style>
+<defs>
+  <marker id="arrowhead" markerWidth="8" markerHeight="5" refX="7" refY="2.5" orient="auto">
+    <polygon points="0 0, 8 2.5, 0 5" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+  <marker id="arrowhead-start" markerWidth="8" markerHeight="5" refX="1" refY="2.5" orient="auto-start-reverse">
+    <polygon points="8 0, 0 2.5, 8 5" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+</defs>
+<polyline class="edge" data-from="A" data-to="B" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="227.44674999999995,58.900000000000006 227.44674999999995,106.90000000000003" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="B" data-to="C" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="Sent by mistake" points="193.3605833333333,277.3308333333333 193.3605833333333,347.417 114.48149999999998,347.417 114.48149999999998,427.717" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="B" data-to="D" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="Real correction" points="261.5329166666666,277.3308333333334 261.5329166666666,347.417 340.4119999999999,347.417 340.4119999999999,427.717" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="D" data-to="E" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="340.4119999999999,464.61699999999996 340.4119999999999,512.617" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="E" data-to="F" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="340.4119999999999,549.5169999999999 340.4119999999999,597.5169999999999" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<g class="edge-label" data-from="B" data-to="C" data-label="Sent by mistake">
+  <rect x="68.98149999999998" y="354.417" width="90.11800000000002" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="114.0405" y="369.56699999999995" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">Sent by mistake</text>
+</g>
+<g class="edge-label" data-from="B" data-to="D" data-label="Real correction">
+  <rect x="294.9119999999999" y="354.417" width="90.71200000000002" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="340.2679999999999" y="369.56699999999995" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">Real correction</text>
+</g>
+<g class="node" data-id="A" data-label="Conflict on night 7" data-shape="rectangle">
+  <rect x="156.45424999999994" y="22" width="141.985" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="227.44674999999995" y="40.45" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Conflict on night 7</text>
+</g>
+<g class="node" data-id="B" data-label="Clerk checks with depot" data-shape="diamond">
+  <polygon points="227.44674999999998,106.90000000000002 329.70525,209.1585 227.44674999999998,311.417 125.18825,209.1585" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="227.44674999999998" y="209.1585" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Clerk checks with depot</text>
+</g>
+<g class="node" data-id="C" data-label="Keep the accepted batch" data-shape="rectangle">
+  <rect x="22" y="427.717" width="184.96299999999997" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="114.48149999999998" y="446.167" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Keep the accepted batch</text>
+</g>
+<g class="node" data-id="D" data-label="Depot sends batch night 7 fix 1" data-shape="rectangle">
+  <rect x="234.96299999999997" y="427.717" width="210.89799999999997" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="340.4119999999999" y="446.167" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Depot sends batch night 7 fix 1</text>
+</g>
+<g class="node" data-id="E" data-label="Same checks as any batch" data-shape="rectangle">
+  <rect x="241.63199999999995" y="512.617" width="197.55999999999997" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="340.4119999999999" y="531.067" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Same checks as any batch</text>
+</g>
+<g class="node" data-id="F" data-label="Both batches stay in the ledger" data-shape="rectangle">
+  <rect x="230.88749999999993" y="597.5169999999999" width="219.049" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="340.4119999999999" y="615.967" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Both batches stay in the ledger</text>
+</g>
+</svg>

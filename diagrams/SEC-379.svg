@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 552.384 521.5" width="552.384" height="521.5" style="--bg:#f5f8ff;--fg:#172d55;--line:#58729f;--accent:#245fe6;--muted:#344f79;--surface:#ffffff;--border:#728bb5;background:var(--bg)">
+<style>
+  
+  text { font-family: 'Arial', system-ui, sans-serif; }
+  svg {
+    /* Derived from --bg and --fg (overridable via --line, --accent, etc.) */
+    --_text:          var(--fg);
+    --_text-sec:      var(--muted, color-mix(in srgb, var(--fg) 60%, var(--bg)));
+    --_text-muted:    var(--muted, color-mix(in srgb, var(--fg) 40%, var(--bg)));
+    --_text-faint:    color-mix(in srgb, var(--fg) 25%, var(--bg));
+    --_line:          var(--line, color-mix(in srgb, var(--fg) 50%, var(--bg)));
+    --_arrow:         var(--accent, color-mix(in srgb, var(--fg) 85%, var(--bg)));
+    --_node-fill:     var(--surface, color-mix(in srgb, var(--fg) 3%, var(--bg)));
+    --_node-stroke:   var(--border, color-mix(in srgb, var(--fg) 20%, var(--bg)));
+    --_group-fill:    var(--bg);
+    --_group-hdr:     color-mix(in srgb, var(--fg) 5%, var(--bg));
+    --_inner-stroke:  color-mix(in srgb, var(--fg) 12%, var(--bg));
+    --_key-badge:     color-mix(in srgb, var(--fg) 10%, var(--bg));
+  }
+</style>
+<defs>
+  <marker id="arrowhead" markerWidth="8" markerHeight="5" refX="7" refY="2.5" orient="auto">
+    <polygon points="0 0, 8 2.5, 0 5" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+  <marker id="arrowhead-start" markerWidth="8" markerHeight="5" refX="1" refY="2.5" orient="auto-start-reverse">
+    <polygon points="8 0, 0 2.5, 8 5" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+</defs>
+<polyline class="edge" data-from="SEC01" data-to="SEC02" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="360.32,109.60000000000001 360.32,133.60000000000002 268.288,133.60000000000002 268.288,157.60000000000002" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="SEC02" data-to="SEC03" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="268.288,228.3 268.288,252.3 171.21641666666665,252.3 171.21641666666665,276.3" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="SEC02" data-to="SEC04" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="268.288,228.3 268.288,252.3 367.3355833333334,252.3 367.3355833333334,276.3" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="SEC01" data-to="SEC05" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="360.32,109.60000000000001 360.32,133.60000000000002 452.352,133.60000000000002 452.352,157.60000000000002" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="SEC03" data-to="SEC06" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="171.21641666666665,347 171.21641666666665,375.225 270.75800000000004,375.225 270.75800000000004,403.45000000000005" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="SEC04" data-to="SEC06" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="367.3355833333334,363.90000000000003 367.3355833333334,383.67500000000007 270.75800000000004,383.67500000000007 270.75800000000004,403.45000000000005" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="SEC04" data-to="SEC07" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="367.3355833333334,363.90000000000003 367.3355833333334,383.67500000000007 439.6315,383.67500000000007 439.6315,403.45000000000005" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="SEC03" data-to="SEC08" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="171.21641666666665,347 171.21641666666665,375.225 95.9565,375.225 95.9565,403.45000000000005" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<g class="node" data-id="SEC01" data-label="SEC-01
+Data
+classification and
+trust boundaries" data-shape="rectangle">
+  <rect x="288.5865" y="22" width="143.467" height="87.60000000000001" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="360.32" y="65.80000000000001" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)"><tspan x="360.32" dy="-20.8">SEC-01</tspan><tspan x="360.32" dy="16.900000000000002">Data</tspan><tspan x="360.32" dy="16.900000000000002">classification and</tspan><tspan x="360.32" dy="16.900000000000002">trust boundaries</tspan></text>
+</g>
+<g class="node" data-id="SEC02" data-label="SEC-02
+Authentication,
+SSO and delegation" data-shape="rectangle">
+  <rect x="190.25599999999997" y="157.60000000000002" width="156.06400000000002" height="70.7" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="268.288" y="192.95000000000002" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)"><tspan x="268.288" dy="-12.350000000000001">SEC-02</tspan><tspan x="268.288" dy="16.900000000000002">Authentication,</tspan><tspan x="268.288" dy="16.900000000000002">SSO and delegation</tspan></text>
+</g>
+<g class="node" data-id="SEC03" data-label="SEC-03
+Authorization and
+tenant isolation" data-shape="rectangle">
+  <rect x="98.74191666666665" y="276.3" width="144.949" height="70.7" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="171.21641666666665" y="311.65000000000003" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)"><tspan x="171.21641666666665" dy="-12.350000000000001">SEC-03</tspan><tspan x="171.21641666666665" dy="16.900000000000002">Authorization and</tspan><tspan x="171.21641666666665" dy="16.900000000000002">tenant isolation</tspan></text>
+</g>
+<g class="node" data-id="SEC04" data-label="SEC-04
+Service
+permissions and
+secret rotation" data-shape="rectangle">
+  <rect x="297.82508333333334" y="276.3" width="139.02100000000002" height="87.60000000000001" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="367.3355833333334" y="320.1" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)"><tspan x="367.3355833333334" dy="-20.8">SEC-04</tspan><tspan x="367.3355833333334" dy="16.900000000000002">Service</tspan><tspan x="367.3355833333334" dy="16.900000000000002">permissions and</tspan><tspan x="367.3355833333334" dy="16.900000000000002">secret rotation</tspan></text>
+</g>
+<g class="node" data-id="SEC05" data-label="SEC-05
+Privacy review and
+auditability" data-shape="rectangle">
+  <rect x="374.32" y="157.60000000000002" width="156.06400000000002" height="70.7" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="452.352" y="192.95000000000002" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)"><tspan x="452.352" dy="-12.350000000000001">SEC-05</tspan><tspan x="452.352" dy="16.900000000000002">Privacy review and</tspan><tspan x="452.352" dy="16.900000000000002">auditability</tspan></text>
+</g>
+<g class="node" data-id="SEC06" data-label="SEC-06
+Threat modeling a
+customer
+deployment" data-shape="rectangle">
+  <rect x="197.913" y="403.45000000000005" width="145.69" height="87.60000000000001" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="270.75800000000004" y="447.25000000000006" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)"><tspan x="270.75800000000004" dy="-20.8">SEC-06</tspan><tspan x="270.75800000000004" dy="16.900000000000002">Threat modeling a</tspan><tspan x="270.75800000000004" dy="16.900000000000002">customer</tspan><tspan x="270.75800000000004" dy="16.900000000000002">deployment</tspan></text>
+</g>
+<g class="node" data-id="SEC07" data-label="SEC-07
+Software supply
+chain evidence" data-shape="rectangle">
+  <rect x="371.603" y="403.45000000000005" width="136.05700000000002" height="70.7" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="439.6315" y="438.80000000000007" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)"><tspan x="439.6315" dy="-12.350000000000001">SEC-07</tspan><tspan x="439.6315" dy="16.900000000000002">Software supply</tspan><tspan x="439.6315" dy="16.900000000000002">chain evidence</tspan></text>
+</g>
+<g class="node" data-id="SEC08" data-label="SEC-08
+User provisioning
+and offboarding" data-shape="rectangle">
+  <rect x="22" y="403.45000000000005" width="147.913" height="70.7" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="95.9565" y="438.80000000000007" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)"><tspan x="95.9565" dy="-12.350000000000001">SEC-08</tspan><tspan x="95.9565" dy="16.900000000000002">User provisioning</tspan><tspan x="95.9565" dy="16.900000000000002">and offboarding</tspan></text>
+</g>
+</svg>

@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 732.581 454.4" width="732.581" height="454.4" style="--bg:#f5f8ff;--fg:#172d55;--line:#58729f;--accent:#245fe6;--muted:#344f79;--surface:#ffffff;--border:#728bb5;background:var(--bg)">
+<style>
+  
+  text { font-family: 'Arial', system-ui, sans-serif; }
+  svg {
+    /* Derived from --bg and --fg (overridable via --line, --accent, etc.) */
+    --_text:          var(--fg);
+    --_text-sec:      var(--muted, color-mix(in srgb, var(--fg) 60%, var(--bg)));
+    --_text-muted:    var(--muted, color-mix(in srgb, var(--fg) 40%, var(--bg)));
+    --_text-faint:    color-mix(in srgb, var(--fg) 25%, var(--bg));
+    --_line:          var(--line, color-mix(in srgb, var(--fg) 50%, var(--bg)));
+    --_arrow:         var(--accent, color-mix(in srgb, var(--fg) 85%, var(--bg)));
+    --_node-fill:     var(--surface, color-mix(in srgb, var(--fg) 3%, var(--bg)));
+    --_node-stroke:   var(--border, color-mix(in srgb, var(--fg) 20%, var(--bg)));
+    --_group-fill:    var(--bg);
+    --_group-hdr:     color-mix(in srgb, var(--fg) 5%, var(--bg));
+    --_inner-stroke:  color-mix(in srgb, var(--fg) 12%, var(--bg));
+    --_key-badge:     color-mix(in srgb, var(--fg) 10%, var(--bg));
+  }
+</style>
+<defs>
+  <marker id="arrowhead" markerWidth="8" markerHeight="5" refX="7" refY="2.5" orient="auto">
+    <polygon points="0 0, 8 2.5, 0 5" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+  <marker id="arrowhead-start" markerWidth="8" markerHeight="5" refX="1" refY="2.5" orient="auto-start-reverse">
+    <polygon points="8 0, 0 2.5, 8 5" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+</defs>
+<polyline class="edge" data-from="_start" data-to="Enabled" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="operator adds it" points="557.533,50 557.533,154.3" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Enabled" data-to="Current" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="every consumer proved on it" points="542.3903333333334,191.2 542.3903333333334,239.2 482.086,239.2 482.086,283.5 188.727,283.5 188.727,307.5" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Current" data-to="Overlap" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="next version enabled" points="144.781,307.5 144.781,283.5 76.5,283.5 76.5,215.2 144.41049999999998,215.2 144.41049999999998,191.2" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Overlap" data-to="Current" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="rollback" points="166.75399999999996,191.2 166.75400000000002,307.5" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Overlap" data-to="Revoked" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="every consumer proved on the next one" points="189.09749999999997,191.2 189.09749999999997,215.2 300.60799999999995,215.2 300.60799999999995,307.5 450.91033333333337,307.5 450.91033333333337,307.5" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Enabled" data-to="Revoked" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="its own change rolled back" points="572.6756666666666,191.2 572.6756666666666,263.2 632.98,263.2 632.98,307.5 482.6776666666667,307.5 482.6776666666667,307.5" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Revoked" data-to="_end" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="466.79400000000004,344.4 466.79400000000004,404.4" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<g class="edge-label" data-from="_start" data-to="Enabled" data-label="operator adds it">
+  <rect x="511.533" y="93" width="91.30600000000003" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="557.186" y="108.15" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">operator adds it</text>
+</g>
+<g class="edge-label" data-from="Enabled" data-to="Current" data-label="every consumer proved on it">
+  <rect x="406.086" y="246.19999999999996" width="151.89400000000003" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="482.033" y="261.34999999999997" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">every consumer proved on it</text>
+</g>
+<g class="edge-label" data-from="Current" data-to="Overlap" data-label="next version enabled">
+  <rect x="18" y="222.2" width="116.25400000000002" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="76.12700000000001" y="237.35" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">next version enabled</text>
+</g>
+<g class="edge-label" data-from="Overlap" data-to="Current" data-label="rollback">
+  <rect x="138.25400000000002" y="222.2" width="56.854" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="166.681" y="237.35" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">rollback</text>
+</g>
+<g class="edge-label" data-from="Overlap" data-to="Revoked" data-label="every consumer proved on the next one">
+  <rect x="199.10799999999995" y="222.2" width="202.97800000000004" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="300.597" y="237.35" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">every consumer proved on the next one</text>
+</g>
+<g class="edge-label" data-from="Enabled" data-to="Revoked" data-label="its own change rolled back">
+  <rect x="561.98" y="270.2" width="141.20200000000003" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="632.581" y="285.34999999999997" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">its own change rolled back</text>
+</g>
+<g class="node" data-id="_start" data-label="" data-shape="state-start">
+  <circle cx="557.533" cy="36" r="12" fill="var(--_text)" stroke="none" />
+</g>
+<g class="node" data-id="Enabled" data-label="Enabled" data-shape="rounded">
+  <rect x="512.105" y="154.3" width="90.856" height="36.900000000000006" rx="6" ry="6" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="557.533" y="172.75" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Enabled</text>
+</g>
+<g class="node" data-id="Current" data-label="Current" data-shape="rounded">
+  <rect x="122.808" y="307.5" width="87.892" height="36.900000000000006" rx="6" ry="6" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="166.75400000000002" y="325.95" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Current</text>
+</g>
+<g class="node" data-id="Overlap" data-label="Overlap" data-shape="rounded">
+  <rect x="122.06699999999998" y="154.3" width="89.374" height="36.900000000000006" rx="6" ry="6" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="166.75399999999996" y="172.75" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Overlap</text>
+</g>
+<g class="node" data-id="Revoked" data-label="Revoked" data-shape="rounded">
+  <rect x="419.14300000000003" y="307.5" width="95.30199999999999" height="36.900000000000006" rx="6" ry="6" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="466.79400000000004" y="325.95" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Revoked</text>
+</g>
+<g class="node" data-id="_end" data-label="" data-shape="state-end">
+  <circle cx="466.79400000000004" cy="418.4" r="12" fill="none" stroke="var(--_text)" stroke-width="1.5" />
+  <circle cx="466.79400000000004" cy="418.4" r="8" fill="var(--_text)" stroke="none" />
+</g>
+</svg>

@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 632.9479999999999 480" width="632.9479999999999" height="480" style="--bg:#f5f8ff;--fg:#172d55;--line:#58729f;--accent:#245fe6;--muted:#344f79;--surface:#ffffff;--border:#728bb5;background:var(--bg)">
+<style>
+  
+  text { font-family: 'Arial', system-ui, sans-serif; }
+  svg {
+    /* Derived from --bg and --fg (overridable via --line, --accent, etc.) */
+    --_text:          var(--fg);
+    --_text-sec:      var(--muted, color-mix(in srgb, var(--fg) 60%, var(--bg)));
+    --_text-muted:    var(--muted, color-mix(in srgb, var(--fg) 40%, var(--bg)));
+    --_text-faint:    color-mix(in srgb, var(--fg) 25%, var(--bg));
+    --_line:          var(--line, color-mix(in srgb, var(--fg) 50%, var(--bg)));
+    --_arrow:         var(--accent, color-mix(in srgb, var(--fg) 85%, var(--bg)));
+    --_node-fill:     var(--surface, color-mix(in srgb, var(--fg) 3%, var(--bg)));
+    --_node-stroke:   var(--border, color-mix(in srgb, var(--fg) 20%, var(--bg)));
+    --_group-fill:    var(--bg);
+    --_group-hdr:     color-mix(in srgb, var(--fg) 5%, var(--bg));
+    --_inner-stroke:  color-mix(in srgb, var(--fg) 12%, var(--bg));
+    --_key-badge:     color-mix(in srgb, var(--fg) 10%, var(--bg));
+  }
+
+      .message text { paint-order: stroke; stroke: var(--bg); stroke-width: 4px; }
+    </style>
+<defs>
+  <marker id="seq-arrow" markerWidth="8" markerHeight="5" refX="8" refY="2.5" orient="auto-start-reverse">
+    <polygon points="0 0, 8 2.5, 0 5" fill="var(--_arrow)" />
+  </marker>
+  <marker id="seq-arrow-open" markerWidth="8" markerHeight="5" refX="8" refY="2.5" orient="auto-start-reverse">
+    <polyline points="0 0, 8 2.5, 0 5" fill="none" stroke="var(--_arrow)" stroke-width="1" />
+  </marker>
+</defs>
+<line class="lifeline" data-actor="U" x1="89.5825" y1="70" x2="89.5825" y2="450" stroke="var(--_line)" stroke-width="0.75" stroke-dasharray="6 4" />
+<line class="lifeline" data-actor="C" x1="236.15049999999997" y1="70" x2="236.15049999999997" y2="450" stroke="var(--_line)" stroke-width="0.75" stroke-dasharray="6 4" />
+<line class="lifeline" data-actor="P" x1="387.90549999999996" y1="70" x2="387.90549999999996" y2="450" stroke="var(--_line)" stroke-width="0.75" stroke-dasharray="6 4" />
+<line class="lifeline" data-actor="S" x1="547.8114999999999" y1="70" x2="547.8114999999999" y2="450" stroke="var(--_line)" stroke-width="0.75" stroke-dasharray="6 4" />
+<g class="message" data-from="U" data-to="C" data-label="1 Open the order screen" data-line-style="solid" data-arrow-head="filled" data-self="false">
+  <line x1="89.5825" y1="90" x2="236.15049999999997" y2="90" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" />
+  <text x="162.86649999999997" y="80" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">1 Open the order screen</text>
+</g>
+<g class="message" data-from="C" data-to="U" data-label="2 Redirect to sign in with a code challenge" data-line-style="dashed" data-arrow-head="filled" data-self="false">
+  <line x1="236.15049999999997" y1="130" x2="89.5825" y2="130" stroke="var(--_line)" stroke-width="1" stroke-dasharray="6 4" marker-end="url(#seq-arrow)" />
+  <text x="162.86649999999997" y="120" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">2 Redirect to sign in with a code challenge</text>
+</g>
+<g class="message" data-from="U" data-to="P" data-label="3 Sign in with password" data-line-style="solid" data-arrow-head="filled" data-self="false">
+  <line x1="89.5825" y1="170" x2="387.90549999999996" y2="170" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" />
+  <text x="238.74399999999997" y="160" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">3 Sign in with password</text>
+</g>
+<g class="message" data-from="P" data-to="U" data-label="4 Redirect back with a one-time code" data-line-style="dashed" data-arrow-head="filled" data-self="false">
+  <line x1="387.90549999999996" y1="210" x2="89.5825" y2="210" stroke="var(--_line)" stroke-width="1" stroke-dasharray="6 4" marker-end="url(#seq-arrow)" />
+  <text x="238.74399999999997" y="200" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">4 Redirect back with a one-time code</text>
+</g>
+<g class="message" data-from="U" data-to="C" data-label="5 Deliver the code" data-line-style="solid" data-arrow-head="filled" data-self="false">
+  <line x1="89.5825" y1="250" x2="236.15049999999997" y2="250" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" />
+  <text x="162.86649999999997" y="240" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">5 Deliver the code</text>
+</g>
+<g class="message" data-from="C" data-to="P" data-label="6 Exchange the code and the code verifier" data-line-style="solid" data-arrow-head="filled" data-self="false">
+  <line x1="236.15049999999997" y1="290" x2="387.90549999999996" y2="290" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" />
+  <text x="312.02799999999996" y="280" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">6 Exchange the code and the code verifier</text>
+</g>
+<g class="message" data-from="P" data-to="C" data-label="7 ID token and access token" data-line-style="dashed" data-arrow-head="filled" data-self="false">
+  <line x1="387.90549999999996" y1="330" x2="236.15049999999997" y2="330" stroke="var(--_line)" stroke-width="1" stroke-dasharray="6 4" marker-end="url(#seq-arrow)" />
+  <text x="312.02799999999996" y="320" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">7 ID token and access token</text>
+</g>
+<g class="message" data-from="C" data-to="S" data-label="8 Request with the access token" data-line-style="solid" data-arrow-head="filled" data-self="false">
+  <line x1="236.15049999999997" y1="370" x2="547.8114999999999" y2="370" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" />
+  <text x="391.98099999999994" y="360" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">8 Request with the access token</text>
+</g>
+<g class="message" data-from="S" data-to="C" data-label="9 Shipment data" data-line-style="dashed" data-arrow-head="filled" data-self="false">
+  <line x1="547.8114999999999" y1="410" x2="236.15049999999997" y2="410" stroke="var(--_line)" stroke-width="1" stroke-dasharray="6 4" marker-end="url(#seq-arrow)" />
+  <text x="391.98099999999994" y="400" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">9 Shipment data</text>
+</g>
+<g class="actor" data-id="U" data-label="Clerk browser" data-type="participant">
+  <rect x="30" y="30" width="119.16499999999999" height="40" rx="4" ry="4" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="89.5825" y="50" font-size="13" text-anchor="middle" font-weight="500" fill="var(--_text)" dy="4.55">Clerk browser</text>
+</g>
+<g class="actor" data-id="C" data-label="Order app" data-type="participant">
+  <rect x="189.16499999999996" y="30" width="93.971" height="40" rx="4" ry="4" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="236.15049999999997" y="50" font-size="13" text-anchor="middle" font-weight="500" fill="var(--_text)" dy="4.55">Order app</text>
+</g>
+<g class="actor" data-id="P" data-label="Identity provider" data-type="participant">
+  <rect x="323.13599999999997" y="30" width="129.539" height="40" rx="4" ry="4" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="387.90549999999996" y="50" font-size="13" text-anchor="middle" font-weight="500" fill="var(--_text)" dy="4.55">Identity provider</text>
+</g>
+<g class="actor" data-id="S" data-label="Shipment API" data-type="participant">
+  <rect x="492.6749999999999" y="30" width="110.27299999999998" height="40" rx="4" ry="4" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="547.8114999999999" y="50" font-size="13" text-anchor="middle" font-weight="500" fill="var(--_text)" dy="4.55">Shipment API</text>
+</g>
+</svg>

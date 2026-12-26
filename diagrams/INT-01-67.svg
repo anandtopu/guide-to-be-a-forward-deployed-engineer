@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 597.104 1072.388" width="597.104" height="1072.388" style="--bg:#f5f8ff;--fg:#172d55;--line:#58729f;--accent:#245fe6;--muted:#344f79;--surface:#ffffff;--border:#728bb5;background:var(--bg)">
+<style>
+  
+  text { font-family: 'Arial', system-ui, sans-serif; }
+  svg {
+    /* Derived from --bg and --fg (overridable via --line, --accent, etc.) */
+    --_text:          var(--fg);
+    --_text-sec:      var(--muted, color-mix(in srgb, var(--fg) 60%, var(--bg)));
+    --_text-muted:    var(--muted, color-mix(in srgb, var(--fg) 40%, var(--bg)));
+    --_text-faint:    color-mix(in srgb, var(--fg) 25%, var(--bg));
+    --_line:          var(--line, color-mix(in srgb, var(--fg) 50%, var(--bg)));
+    --_arrow:         var(--accent, color-mix(in srgb, var(--fg) 85%, var(--bg)));
+    --_node-fill:     var(--surface, color-mix(in srgb, var(--fg) 3%, var(--bg)));
+    --_node-stroke:   var(--border, color-mix(in srgb, var(--fg) 20%, var(--bg)));
+    --_group-fill:    var(--bg);
+    --_group-hdr:     color-mix(in srgb, var(--fg) 5%, var(--bg));
+    --_inner-stroke:  color-mix(in srgb, var(--fg) 12%, var(--bg));
+    --_key-badge:     color-mix(in srgb, var(--fg) 10%, var(--bg));
+  }
+</style>
+<defs>
+  <marker id="arrowhead" markerWidth="8" markerHeight="5" refX="7" refY="2.5" orient="auto">
+    <polygon points="0 0, 8 2.5, 0 5" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+  <marker id="arrowhead-start" markerWidth="8" markerHeight="5" refX="1" refY="2.5" orient="auto-start-reverse">
+    <polygon points="8 0, 0 2.5, 8 5" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+</defs>
+<polyline class="edge" data-from="Post" data-to="Route" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="201.02800000000002,58.900000000000006 201.028,106.9" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Route" data-to="Missing" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="No" points="177.56283333333332,224.22583333333333 177.56283333333332,695.088 101.1435,695.088 101.1435,775.3879999999999" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Route" data-to="Parse" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="Yes" points="224.49316666666664,224.22583333333336 224.49316666666664,259.69100000000003 300.9125,259.69100000000003 300.9125,339.991" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Parse" data-to="Broken" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="No" points="270.0373333333333,494.36683333333326 270.0373333333333,848.2879999999999 188.61624999999998,848.2879999999999 188.61624999999998,928.5879999999999" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Parse" data-to="Validate" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="Yes" points="331.78766666666667,494.3668333333333 331.78766666666667,561.242 413.20875,561.242 413.20875,641.5419999999999" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Validate" data-to="Invalid" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="No" points="370.60108333333335,854.5803333333333 370.60108333333335,933.1879999999999 329.1425,933.1879999999999 329.1425,1013.4879999999998" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Validate" data-to="Create" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="Yes" points="455.81641666666667,854.5803333333332 455.81641666666667,933.1879999999999 497.275,933.1879999999999 497.275,1013.4879999999998" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<g class="edge-label" data-from="Route" data-to="Missing" data-label="No">
+  <rect x="85.64349999999999" y="702.088" width="30.718000000000004" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="101.0025" y="717.2379999999999" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">No</text>
+</g>
+<g class="edge-label" data-from="Route" data-to="Parse" data-label="Yes">
+  <rect x="282.4125" y="266.69100000000003" width="36.658" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="300.74150000000003" y="281.841" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">Yes</text>
+</g>
+<g class="edge-label" data-from="Parse" data-to="Broken" data-label="No">
+  <rect x="173.11624999999998" y="855.2879999999999" width="30.718000000000004" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="188.47525" y="870.4379999999999" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">No</text>
+</g>
+<g class="edge-label" data-from="Parse" data-to="Validate" data-label="Yes">
+  <rect x="394.70875" y="568.242" width="36.658" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="413.03775" y="583.3919999999999" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">Yes</text>
+</g>
+<g class="edge-label" data-from="Validate" data-to="Invalid" data-label="No">
+  <rect x="313.6425" y="940.1879999999999" width="30.718000000000004" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="329.00149999999996" y="955.3379999999999" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">No</text>
+</g>
+<g class="edge-label" data-from="Validate" data-to="Create" data-label="Yes">
+  <rect x="478.775" y="940.1879999999999" width="36.658" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="497.104" y="955.3379999999999" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">Yes</text>
+</g>
+<g class="node" data-id="Post" data-label="POST with a body" data-shape="rectangle">
+  <rect x="129.2945" y="22" width="143.467" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="201.02800000000002" y="40.45" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">POST with a body</text>
+</g>
+<g class="node" data-id="Route" data-label="Known path?" data-shape="diamond">
+  <polygon points="201.028,106.9 271.4235,177.2955 201.028,247.691 130.6325,177.2955" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="201.028" y="177.2955" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Known path?</text>
+</g>
+<g class="node" data-id="Missing" data-label="404 unknown_route" data-shape="rectangle">
+  <rect x="22" y="775.3879999999999" width="158.287" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="101.1435" y="793.838" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">404 unknown_route</text>
+</g>
+<g class="node" data-id="Parse" data-label="Body is valid JSON?" data-shape="diamond">
+  <polygon points="300.9125,339.991 393.538,432.6165 300.9125,525.242 208.28700000000003,432.6165" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="300.9125" y="432.6165" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Body is valid JSON?</text>
+</g>
+<g class="node" data-id="Broken" data-label="400 invalid_json" data-shape="rectangle">
+  <rect x="119.84675" y="928.5879999999999" width="137.539" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="188.61624999999998" y="947.0379999999999" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">400 invalid_json</text>
+</g>
+<g class="node" data-id="Validate" data-label="Text field present and nonblank?" data-shape="diamond">
+  <polygon points="413.20874999999995,641.5419999999999 541.03175,769.3649999999999 413.20874999999995,897.1879999999999 285.38575,769.3649999999999" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="413.20874999999995" y="769.3649999999999" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Text field present and nonblank?</text>
+</g>
+<g class="node" data-id="Invalid" data-label="400 required_text" data-shape="rectangle">
+  <rect x="255.92700000000002" y="1013.4879999999998" width="146.43099999999998" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="329.14250000000004" y="1031.9379999999999" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">400 required_text</text>
+</g>
+<g class="node" data-id="Create" data-label="201 with a new ID" data-shape="rectangle">
+  <rect x="430.358" y="1013.4879999999998" width="133.834" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="497.275" y="1031.9379999999999" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">201 with a new ID</text>
+</g>
+</svg>

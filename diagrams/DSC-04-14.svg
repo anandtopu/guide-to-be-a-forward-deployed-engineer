@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 702.906 1097.591" width="702.906" height="1097.591" style="--bg:#f5f8ff;--fg:#172d55;--line:#58729f;--accent:#245fe6;--muted:#344f79;--surface:#ffffff;--border:#728bb5;background:var(--bg)">
+<style>
+  
+  text { font-family: 'Arial', system-ui, sans-serif; }
+  svg {
+    /* Derived from --bg and --fg (overridable via --line, --accent, etc.) */
+    --_text:          var(--fg);
+    --_text-sec:      var(--muted, color-mix(in srgb, var(--fg) 60%, var(--bg)));
+    --_text-muted:    var(--muted, color-mix(in srgb, var(--fg) 40%, var(--bg)));
+    --_text-faint:    color-mix(in srgb, var(--fg) 25%, var(--bg));
+    --_line:          var(--line, color-mix(in srgb, var(--fg) 50%, var(--bg)));
+    --_arrow:         var(--accent, color-mix(in srgb, var(--fg) 85%, var(--bg)));
+    --_node-fill:     var(--surface, color-mix(in srgb, var(--fg) 3%, var(--bg)));
+    --_node-stroke:   var(--border, color-mix(in srgb, var(--fg) 20%, var(--bg)));
+    --_group-fill:    var(--bg);
+    --_group-hdr:     color-mix(in srgb, var(--fg) 5%, var(--bg));
+    --_inner-stroke:  color-mix(in srgb, var(--fg) 12%, var(--bg));
+    --_key-badge:     color-mix(in srgb, var(--fg) 10%, var(--bg));
+  }
+</style>
+<defs>
+  <marker id="arrowhead" markerWidth="8" markerHeight="5" refX="7" refY="2.5" orient="auto">
+    <polygon points="0 0, 8 2.5, 0 5" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+  <marker id="arrowhead-start" markerWidth="8" markerHeight="5" refX="1" refY="2.5" orient="auto-start-reverse">
+    <polygon points="8 0, 0 2.5, 8 5" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+</defs>
+<polyline class="edge" data-from="A" data-to="B" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="265.0525,58.900000000000006 265.0525,106.9" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="B" data-to="C" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="No" points="209.72433333333333,383.54083333333335 209.72433333333333,474.869 138.9345,474.869 138.9345,555.169" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="B" data-to="D" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="Yes" points="320.3806666666667,383.54083333333335 320.3806666666667,474.869 391.1705,474.869 391.1705,555.169" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="D" data-to="E" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="391.1705,592.069 391.1705,640.069" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="E" data-to="F" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="Yes" points="344.1168333333333,875.3373333333332 344.1168333333333,958.391 236.89450000000005,958.391 236.89450000000002,1038.691" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="E" data-to="G" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="No" points="438.22416666666663,875.3373333333332 438.22416666666663,958.391 545.4465,958.391 545.4465,1038.691" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<g class="edge-label" data-from="B" data-to="C" data-label="No">
+  <rect x="123.43449999999999" y="481.869" width="30.718000000000004" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="138.7935" y="497.019" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">No</text>
+</g>
+<g class="edge-label" data-from="B" data-to="D" data-label="Yes">
+  <rect x="372.6705" y="481.869" width="36.658" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="390.9995" y="497.019" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">Yes</text>
+</g>
+<g class="edge-label" data-from="E" data-to="F" data-label="Yes">
+  <rect x="218.39450000000005" y="965.391" width="36.658" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="236.72350000000006" y="980.5409999999999" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">Yes</text>
+</g>
+<g class="edge-label" data-from="E" data-to="G" data-label="No">
+  <rect x="529.9465" y="965.391" width="30.718000000000004" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="545.3055" y="980.5409999999999" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">No</text>
+</g>
+<g class="node" data-id="A" data-label="Estimate with a low and a high value" data-shape="rectangle">
+  <rect x="143.672" y="22" width="242.76099999999997" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="265.0525" y="40.45" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Estimate with a low and a high value</text>
+</g>
+<g class="node" data-id="B" data-label="Does the best option change across the range" data-shape="diamond">
+  <polygon points="265.0525,106.9 431.03700000000003,272.8845 265.0525,438.869 99.06800000000001,272.8845" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="265.0525" y="272.8845" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Does the best option change across the range</text>
+</g>
+<g class="node" data-id="C" data-label="Recommend it and state the range" data-shape="rectangle">
+  <rect x="22" y="555.169" width="233.869" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="138.9345" y="573.619" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Recommend it and state the range</text>
+</g>
+<g class="node" data-id="D" data-label="Find the assumption that flips it" data-shape="rectangle">
+  <rect x="283.869" y="555.169" width="214.60299999999992" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="391.1705" y="573.619" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Find the assumption that flips it</text>
+</g>
+<g class="node" data-id="E" data-label="Can you measure it cheaply this week" data-shape="diamond">
+  <polygon points="391.17049999999995,640.069 532.3314999999999,781.2299999999999 391.17049999999995,922.3909999999998 250.00949999999997,781.2299999999999" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="391.17049999999995" y="781.2299999999999" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Can you measure it cheaply this week</text>
+</g>
+<g class="node" data-id="F" data-label="Measure a small sample and estimate again" data-shape="rectangle">
+  <rect x="91.80200000000008" y="1038.691" width="290.1849999999999" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="236.89450000000002" y="1057.141" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Measure a small sample and estimate again</text>
+</g>
+<g class="node" data-id="G" data-label="Choose the option that is easiest to undo" data-shape="rectangle">
+  <rect x="409.98699999999997" y="1038.691" width="270.919" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="545.4465" y="1057.141" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Choose the option that is easiest to undo</text>
+</g>
+</svg>

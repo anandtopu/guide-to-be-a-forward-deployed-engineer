@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 339.596 547" width="339.596" height="547" style="--bg:#f5f8ff;--fg:#172d55;--line:#58729f;--accent:#245fe6;--muted:#344f79;--surface:#ffffff;--border:#728bb5;background:var(--bg)">
+<style>
+  
+  text { font-family: 'Arial', system-ui, sans-serif; }
+  svg {
+    /* Derived from --bg and --fg (overridable via --line, --accent, etc.) */
+    --_text:          var(--fg);
+    --_text-sec:      var(--muted, color-mix(in srgb, var(--fg) 60%, var(--bg)));
+    --_text-muted:    var(--muted, color-mix(in srgb, var(--fg) 40%, var(--bg)));
+    --_text-faint:    color-mix(in srgb, var(--fg) 25%, var(--bg));
+    --_line:          var(--line, color-mix(in srgb, var(--fg) 50%, var(--bg)));
+    --_arrow:         var(--accent, color-mix(in srgb, var(--fg) 85%, var(--bg)));
+    --_node-fill:     var(--surface, color-mix(in srgb, var(--fg) 3%, var(--bg)));
+    --_node-stroke:   var(--border, color-mix(in srgb, var(--fg) 20%, var(--bg)));
+    --_group-fill:    var(--bg);
+    --_group-hdr:     color-mix(in srgb, var(--fg) 5%, var(--bg));
+    --_inner-stroke:  color-mix(in srgb, var(--fg) 12%, var(--bg));
+    --_key-badge:     color-mix(in srgb, var(--fg) 10%, var(--bg));
+  }
+</style>
+<defs>
+  <marker id="arrowhead" markerWidth="8" markerHeight="5" refX="7" refY="2.5" orient="auto">
+    <polygon points="0 0, 8 2.5, 0 5" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+  <marker id="arrowhead-start" markerWidth="8" markerHeight="5" refX="1" refY="2.5" orient="auto-start-reverse">
+    <polygon points="8 0, 0 2.5, 8 5" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+</defs>
+<polyline class="edge" data-from="_start" data-to="Pending" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="177.0525,50 177.0525,98" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Pending" data-to="Rejected" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="reviewer says no" points="161.90983333333335,134.9 161.90983333333335,170.9 114.29000000000003,170.9 114.29000000000003,255.05" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Pending" data-to="Approved" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="reviewer says yes" points="192.1951666666667,134.9 192.1951666666667,178.6 239.81500000000005,178.6 239.81500000000005,255.05" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Approved" data-to="Recorded" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="worker writes one ledger entry" points="239.81500000000005,291.95000000000005 239.81500000000005,412.1" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Recorded" data-to="Recorded" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="resume again, nothing changes" points="189.20000000000005,424.40000000000003 179.20000000000005,424.40000000000003 179.20000000000005,436.70000000000005 189.20000000000005,436.70000000000005" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Rejected" data-to="_end" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="114.29000000000003,291.95000000000005 114.29000000000003,336.1" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Recorded" data-to="_end2" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="239.81500000000005,449 239.81500000000005,497" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<g class="edge-label" data-from="Pending" data-to="Rejected" data-label="reviewer says no">
+  <rect x="64.29000000000003" y="177.9" width="99.62200000000001" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="114.10100000000004" y="193.05" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">reviewer says no</text>
+</g>
+<g class="edge-label" data-from="Pending" data-to="Approved" data-label="reviewer says yes">
+  <rect x="186.81500000000003" y="185.6" width="105.56200000000001" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="239.59600000000003" y="200.75" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">reviewer says yes</text>
+</g>
+<g class="edge-label" data-from="Approved" data-to="Recorded" data-label="worker writes one ledger entry">
+  <rect x="158.81500000000005" y="338.8" width="161.39800000000005" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="239.51400000000007" y="353.95" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">worker writes one ledger entry</text>
+</g>
+<g class="edge-label" data-from="Recorded" data-to="Recorded" data-label="resume again, nothing changes">
+  <rect x="18.019999999999996" y="415.40000000000003" width="163.18000000000004" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="99.61000000000001" y="430.55" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">resume again, nothing changes</text>
+</g>
+<g class="node" data-id="_start" data-label="" data-shape="state-start">
+  <circle cx="177.0525" cy="36" r="12" fill="var(--_text)" stroke="none" />
+</g>
+<g class="node" data-id="Pending" data-label="Pending" data-shape="rounded">
+  <rect x="131.6245" y="98" width="90.856" height="36.900000000000006" rx="6" ry="6" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="177.0525" y="116.45" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Pending</text>
+</g>
+<g class="node" data-id="Rejected" data-label="Rejected" data-shape="rounded">
+  <rect x="67.38000000000004" y="255.05" width="93.82" height="36.900000000000006" rx="6" ry="6" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="114.29000000000003" y="273.5" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Rejected</text>
+</g>
+<g class="node" data-id="Approved" data-label="Approved" data-shape="rounded">
+  <rect x="189.20000000000005" y="255.05" width="101.22999999999999" height="36.900000000000006" rx="6" ry="6" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="239.81500000000005" y="273.5" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Approved</text>
+</g>
+<g class="node" data-id="Recorded" data-label="Recorded" data-shape="rounded">
+  <rect x="189.20000000000005" y="412.1" width="101.22999999999999" height="36.900000000000006" rx="6" ry="6" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="239.81500000000005" y="430.55" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Recorded</text>
+</g>
+<g class="node" data-id="_end" data-label="" data-shape="state-end">
+  <circle cx="114.29000000000003" cy="350.1" r="12" fill="none" stroke="var(--_text)" stroke-width="1.5" />
+  <circle cx="114.29000000000003" cy="350.1" r="8" fill="var(--_text)" stroke="none" />
+</g>
+<g class="node" data-id="_end2" data-label="" data-shape="state-end">
+  <circle cx="239.81500000000005" cy="511" r="12" fill="none" stroke="var(--_text)" stroke-width="1.5" />
+  <circle cx="239.81500000000005" cy="511" r="8" fill="var(--_text)" stroke="none" />
+</g>
+</svg>

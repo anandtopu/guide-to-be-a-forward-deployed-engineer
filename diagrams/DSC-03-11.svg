@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 597.383 845.7" width="597.383" height="845.7" style="--bg:#f5f8ff;--fg:#172d55;--line:#58729f;--accent:#245fe6;--muted:#344f79;--surface:#ffffff;--border:#728bb5;background:var(--bg)">
+<style>
+  
+  text { font-family: 'Arial', system-ui, sans-serif; }
+  svg {
+    /* Derived from --bg and --fg (overridable via --line, --accent, etc.) */
+    --_text:          var(--fg);
+    --_text-sec:      var(--muted, color-mix(in srgb, var(--fg) 60%, var(--bg)));
+    --_text-muted:    var(--muted, color-mix(in srgb, var(--fg) 40%, var(--bg)));
+    --_text-faint:    color-mix(in srgb, var(--fg) 25%, var(--bg));
+    --_line:          var(--line, color-mix(in srgb, var(--fg) 50%, var(--bg)));
+    --_arrow:         var(--accent, color-mix(in srgb, var(--fg) 85%, var(--bg)));
+    --_node-fill:     var(--surface, color-mix(in srgb, var(--fg) 3%, var(--bg)));
+    --_node-stroke:   var(--border, color-mix(in srgb, var(--fg) 20%, var(--bg)));
+    --_group-fill:    var(--bg);
+    --_group-hdr:     color-mix(in srgb, var(--fg) 5%, var(--bg));
+    --_inner-stroke:  color-mix(in srgb, var(--fg) 12%, var(--bg));
+    --_key-badge:     color-mix(in srgb, var(--fg) 10%, var(--bg));
+  }
+</style>
+<defs>
+  <marker id="arrowhead" markerWidth="8" markerHeight="5" refX="7" refY="2.5" orient="auto">
+    <polygon points="0 0, 8 2.5, 0 5" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+  <marker id="arrowhead-start" markerWidth="8" markerHeight="5" refX="1" refY="2.5" orient="auto-start-reverse">
+    <polygon points="8 0, 0 2.5, 8 5" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+</defs>
+<polyline class="edge" data-from="_start" data-to="InInbox" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="228.776,50 228.776,98" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="InInbox" data-to="BeingHandled" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="Operator opens it" points="228.776,134.9 228.776,251.20000000000002" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="BeingHandled" data-to="Owned" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="Ordinary ticket is assigned" points="207.95233333333334,288.1 207.95233333333334,477.30000000000007 89.5,477.30000000000007 89.5,698.8 143.83133333333336,698.8 143.83133333333336,710.8" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="BeingHandled" data-to="AwaitingApproval" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="Exception needs a supervisor" points="249.59966666666668,288.1 249.59966666666668,324.1 368.052,324.1 368.052,404.40000000000003" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="AwaitingApproval" data-to="Returned" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="Supervisor asks a question" points="368.052,441.3 368.052,557.6000000000001" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Returned" data-to="BeingReworked" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="Operator picks it up again" points="368.052,594.5 368.052,698.8 409.9483333333334,698.8 409.9483333333334,710.8" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="BeingReworked" data-to="AwaitingApproval" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="Operator asks again" points="455.5476666666667,710.8 455.5476666666667,698.8 497.4440000000001,698.8 497.4440000000001,477.30000000000007 404.47450000000003,477.30000000000007 404.47450000000003,441.3" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="AwaitingApproval" data-to="BeingAssigned" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="Supervisor approves" points="331.6295,441.3 331.6295,477.30000000000007 225.48400000000004,477.30000000000007 225.48400000000004,557.6000000000001" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="BeingAssigned" data-to="Owned" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="Operator assigns it" points="225.48400000000004,594.5 225.48400000000004,698.8 171.15266666666668,698.8 171.15266666666668,710.8" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Owned" data-to="_end" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="157.49200000000002,747.7 157.49200000000002,795.7" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<g class="edge-label" data-from="InInbox" data-to="BeingHandled" data-label="Operator opens it">
+  <rect x="179.276" y="177.9" width="98.43400000000003" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="228.49300000000002" y="193.05" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">Operator opens it</text>
+</g>
+<g class="edge-label" data-from="BeingHandled" data-to="Owned" data-label="Ordinary ticket is assigned">
+  <rect x="18" y="484.30000000000007" width="142.98400000000004" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="89.49200000000002" y="499.45000000000005" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">Ordinary ticket is assigned</text>
+</g>
+<g class="edge-label" data-from="BeingHandled" data-to="AwaitingApproval" data-label="Exception needs a supervisor">
+  <rect x="288.052" y="331.1" width="159.61600000000004" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="367.86" y="346.25" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">Exception needs a supervisor</text>
+</g>
+<g class="edge-label" data-from="AwaitingApproval" data-to="Returned" data-label="Supervisor asks a question">
+  <rect x="294.052" y="484.30000000000007" width="147.736" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="367.92" y="499.45000000000005" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">Supervisor asks a question</text>
+</g>
+<g class="edge-label" data-from="Returned" data-to="BeingReworked" data-label="Operator picks it up again">
+  <rect x="299.552" y="637.5" width="136.45000000000002" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="367.77700000000004" y="652.65" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">Operator picks it up again</text>
+</g>
+<g class="edge-label" data-from="BeingReworked" data-to="AwaitingApproval" data-label="Operator asks again">
+  <rect x="440.4440000000001" y="637.5" width="113.87800000000004" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="497.3830000000001" y="652.65" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">Operator asks again</text>
+</g>
+<g class="edge-label" data-from="AwaitingApproval" data-to="BeingAssigned" data-label="Supervisor approves">
+  <rect x="164.98400000000004" y="484.30000000000007" width="120.41200000000003" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="225.19000000000005" y="499.45000000000005" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">Supervisor approves</text>
+</g>
+<g class="edge-label" data-from="BeingAssigned" data-to="Owned" data-label="Operator assigns it">
+  <rect x="171.98400000000004" y="637.5" width="106.75000000000003" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="225.35900000000004" y="652.65" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">Operator assigns it</text>
+</g>
+<g class="node" data-id="_start" data-label="" data-shape="state-start">
+  <circle cx="228.776" cy="36" r="12" fill="var(--_text)" stroke="none" />
+</g>
+<g class="node" data-id="InInbox" data-label="InInbox" data-shape="rounded">
+  <rect x="186.312" y="98" width="84.928" height="36.900000000000006" rx="6" ry="6" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="228.776" y="116.45" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">InInbox</text>
+</g>
+<g class="node" data-id="BeingHandled" data-label="BeingHandled" data-shape="rounded">
+  <rect x="166.305" y="251.20000000000002" width="124.94200000000001" height="36.900000000000006" rx="6" ry="6" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="228.776" y="269.65000000000003" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">BeingHandled</text>
+</g>
+<g class="node" data-id="Owned" data-label="Owned" data-shape="rounded">
+  <rect x="116.51000000000002" y="710.8" width="81.964" height="36.900000000000006" rx="6" ry="6" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="157.49200000000002" y="729.25" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Owned</text>
+</g>
+<g class="node" data-id="AwaitingApproval" data-label="AwaitingApproval" data-shape="rounded">
+  <rect x="295.207" y="404.40000000000003" width="145.69" height="36.900000000000006" rx="6" ry="6" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="368.052" y="422.85" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">AwaitingApproval</text>
+</g>
+<g class="node" data-id="Returned" data-label="Returned" data-shape="rounded">
+  <rect x="319.6600000000001" y="557.6000000000001" width="96.78399999999999" height="36.900000000000006" rx="6" ry="6" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="368.0520000000001" y="576.0500000000002" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Returned</text>
+</g>
+<g class="node" data-id="BeingReworked" data-label="BeingReworked" data-shape="rounded">
+  <rect x="364.34900000000005" y="710.8" width="136.798" height="36.900000000000006" rx="6" ry="6" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="432.74800000000005" y="729.25" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">BeingReworked</text>
+</g>
+<g class="node" data-id="BeingAssigned" data-label="BeingAssigned" data-shape="rounded">
+  <rect x="159.30800000000005" y="557.6000000000001" width="132.35199999999998" height="36.900000000000006" rx="6" ry="6" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="225.48400000000004" y="576.0500000000002" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">BeingAssigned</text>
+</g>
+<g class="node" data-id="_end" data-label="" data-shape="state-end">
+  <circle cx="157.49200000000002" cy="809.7" r="12" fill="none" stroke="var(--_text)" stroke-width="1.5" />
+  <circle cx="157.49200000000002" cy="809.7" r="8" fill="var(--_text)" stroke="none" />
+</g>
+</svg>

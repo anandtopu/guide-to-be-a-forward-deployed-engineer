@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 328.546 867.25" width="328.546" height="867.25" style="--bg:#f5f8ff;--fg:#172d55;--line:#58729f;--accent:#245fe6;--muted:#344f79;--surface:#ffffff;--border:#728bb5;background:var(--bg)">
+<style>
+  
+  text { font-family: 'Arial', system-ui, sans-serif; }
+  svg {
+    /* Derived from --bg and --fg (overridable via --line, --accent, etc.) */
+    --_text:          var(--fg);
+    --_text-sec:      var(--muted, color-mix(in srgb, var(--fg) 60%, var(--bg)));
+    --_text-muted:    var(--muted, color-mix(in srgb, var(--fg) 40%, var(--bg)));
+    --_text-faint:    color-mix(in srgb, var(--fg) 25%, var(--bg));
+    --_line:          var(--line, color-mix(in srgb, var(--fg) 50%, var(--bg)));
+    --_arrow:         var(--accent, color-mix(in srgb, var(--fg) 85%, var(--bg)));
+    --_node-fill:     var(--surface, color-mix(in srgb, var(--fg) 3%, var(--bg)));
+    --_node-stroke:   var(--border, color-mix(in srgb, var(--fg) 20%, var(--bg)));
+    --_group-fill:    var(--bg);
+    --_group-hdr:     color-mix(in srgb, var(--fg) 5%, var(--bg));
+    --_inner-stroke:  color-mix(in srgb, var(--fg) 12%, var(--bg));
+    --_key-badge:     color-mix(in srgb, var(--fg) 10%, var(--bg));
+  }
+</style>
+<defs>
+  <marker id="arrowhead" markerWidth="8" markerHeight="5" refX="7" refY="2.5" orient="auto">
+    <polygon points="0 0, 8 2.5, 0 5" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+  <marker id="arrowhead-start" markerWidth="8" markerHeight="5" refX="1" refY="2.5" orient="auto-start-reverse">
+    <polygon points="8 0, 0 2.5, 8 5" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+</defs>
+<polyline class="edge" data-from="INT03" data-to="CAP01" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="115.964,40.45 138.41,40.45 138.41,105.35 154.928,105.35" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="EVA01" data-to="CAP01" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="117.446,105.35 138.41,105.35 138.41,105.35 154.928,105.35" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="DAT06" data-to="CAP01" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="121.892,170.25 138.41,170.25 138.41,105.35 154.928,105.35" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="EVA03" data-to="CAP02" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="121.892,624.55 138.41,624.55 138.41,624.5499999999998 154.928,624.5499999999998" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="RET05" data-to="CAP02" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="121.892,689.4499999999999 138.41,689.4499999999999 138.41,624.5499999999998 154.928,624.5499999999998" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="AGT04" data-to="CAP02" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="121.892,494.7499999999999 138.41,494.7499999999999 138.41,624.5499999999998 154.928,624.5499999999998" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="SPC05" data-to="CAP03" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="121.892,754.3499999999999 138.41,754.3499999999999 138.41,786.7999999999998 154.928,786.7999999999998" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="FLD04" data-to="CAP03" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="121.892,819.25 138.41,819.25 138.41,786.7999999999998 154.928,786.7999999999998" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="ENV06" data-to="CAP04" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="121.892,364.94999999999993 138.41,364.94999999999993 138.41,429.84999999999997 154.928,429.84999999999997" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="ENV05" data-to="CAP04" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="121.892,429.8499999999999 138.41,429.8499999999999 138.41,429.84999999999997 154.928,429.84999999999997" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="SEC07" data-to="CAP04" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="121.892,559.6499999999999 138.41,559.6499999999999 138.41,429.84999999999997 154.928,429.84999999999997" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="AGT07" data-to="CAP05" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="121.892,235.14999999999998 138.41,235.14999999999998 138.41,300.05 154.928,300.05" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="EVA07" data-to="CAP05" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="121.892,300.04999999999995 138.41,300.04999999999995 138.41,300.05 154.928,300.05" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="AGT04" data-to="CAP05" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="121.892,494.7499999999999 138.41,494.7499999999999 138.41,300.05 154.928,300.05" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<g class="node" data-id="INT03" data-label="INT-03" data-shape="rectangle">
+  <rect x="34.74100000000001" y="22" width="81.22299999999998" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="75.35249999999999" y="40.45" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">INT-03</text>
+</g>
+<g class="node" data-id="EVA01" data-label="EVA-01" data-shape="rectangle">
+  <rect x="34.74100000000001" y="86.89999999999999" width="82.705" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="76.0935" y="105.35" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">EVA-01</text>
+</g>
+<g class="node" data-id="DAT06" data-label="DAT-06" data-shape="rectangle">
+  <rect x="34.74100000000001" y="151.79999999999998" width="87.151" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="78.3165" y="170.25" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">DAT-06</text>
+</g>
+<g class="node" data-id="EVA03" data-label="EVA-03" data-shape="rectangle">
+  <rect x="34.74100000000001" y="606.0999999999999" width="87.151" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="78.3165" y="624.55" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">EVA-03</text>
+</g>
+<g class="node" data-id="RET05" data-label="RET-05" data-shape="rectangle">
+  <rect x="34.74100000000001" y="670.9999999999999" width="87.151" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="78.3165" y="689.4499999999999" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">RET-05</text>
+</g>
+<g class="node" data-id="AGT04" data-label="AGT-04" data-shape="rectangle">
+  <rect x="34.74100000000001" y="476.2999999999999" width="87.151" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="78.3165" y="494.7499999999999" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">AGT-04</text>
+</g>
+<g class="node" data-id="SPC05" data-label="SPC-05" data-shape="rectangle">
+  <rect x="34.74100000000001" y="735.8999999999999" width="87.151" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="78.3165" y="754.3499999999999" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">SPC-05</text>
+</g>
+<g class="node" data-id="FLD04" data-label="FLD-04" data-shape="rectangle">
+  <rect x="34.74100000000001" y="800.8" width="87.151" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="78.3165" y="819.25" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">FLD-04</text>
+</g>
+<g class="node" data-id="ENV06" data-label="ENV-06" data-shape="rectangle">
+  <rect x="34.74100000000001" y="346.49999999999994" width="87.151" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="78.3165" y="364.94999999999993" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">ENV-06</text>
+</g>
+<g class="node" data-id="ENV05" data-label="ENV-05" data-shape="rectangle">
+  <rect x="34.74100000000001" y="411.3999999999999" width="87.151" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="78.3165" y="429.8499999999999" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">ENV-05</text>
+</g>
+<g class="node" data-id="SEC07" data-label="SEC-07" data-shape="rectangle">
+  <rect x="34.74100000000001" y="541.1999999999998" width="87.151" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="78.3165" y="559.6499999999999" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">SEC-07</text>
+</g>
+<g class="node" data-id="AGT07" data-label="AGT-07" data-shape="rectangle">
+  <rect x="34.74100000000001" y="216.7" width="87.151" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="78.3165" y="235.14999999999998" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">AGT-07</text>
+</g>
+<g class="node" data-id="EVA07" data-label="EVA-07" data-shape="rectangle">
+  <rect x="34.74100000000001" y="281.59999999999997" width="87.151" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="78.3165" y="300.04999999999995" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">EVA-07</text>
+</g>
+<g class="node" data-id="CAP01" data-label="CAP-01
+Support ticket
+integration" data-shape="rectangle">
+  <rect x="154.928" y="70" width="122.71900000000001" height="70.7" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="216.2875" y="105.35" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)"><tspan x="216.2875" dy="-12.350000000000001">CAP-01</tspan><tspan x="216.2875" dy="16.900000000000002">Support ticket</tspan><tspan x="216.2875" dy="16.900000000000002">integration</tspan></text>
+</g>
+<g class="node" data-id="CAP02" data-label="CAP-02
+Permission-aware
+knowledge
+assistant" data-shape="rectangle">
+  <rect x="154.928" y="580.7499999999999" width="149.39499999999998" height="87.60000000000001" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="229.6255" y="624.5499999999998" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)"><tspan x="229.6255" dy="-20.8">CAP-02</tspan><tspan x="229.6255" dy="16.900000000000002">Permission-aware</tspan><tspan x="229.6255" dy="16.900000000000002">knowledge</tspan><tspan x="229.6255" dy="16.900000000000002">assistant</tspan></text>
+</g>
+<g class="node" data-id="CAP03" data-label="CAP-03
+Reliable remote-
+site telemetry" data-shape="rectangle">
+  <rect x="154.928" y="751.4499999999998" width="135.31599999999997" height="70.7" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="222.58599999999998" y="786.7999999999998" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)"><tspan x="222.58599999999998" dy="-12.350000000000001">CAP-03</tspan><tspan x="222.58599999999998" dy="16.900000000000002">Reliable remote-</tspan><tspan x="222.58599999999998" dy="16.900000000000002">site telemetry</tspan></text>
+</g>
+<g class="node" data-id="CAP04" data-label="CAP-04
+Customer-hosted
+release bundle" data-shape="rectangle">
+  <rect x="154.928" y="394.49999999999994" width="141.985" height="70.7" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="225.9205" y="429.84999999999997" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)"><tspan x="225.9205" dy="-12.350000000000001">CAP-04</tspan><tspan x="225.9205" dy="16.900000000000002">Customer-hosted</tspan><tspan x="225.9205" dy="16.900000000000002">release bundle</tspan></text>
+</g>
+<g class="node" data-id="CAP05" data-label="CAP-05
+Approval-gated
+exceptions agent" data-shape="rectangle">
+  <rect x="154.928" y="264.7" width="141.985" height="70.7" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="225.9205" y="300.05" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)"><tspan x="225.9205" dy="-12.350000000000001">CAP-05</tspan><tspan x="225.9205" dy="16.900000000000002">Approval-gated</tspan><tspan x="225.9205" dy="16.900000000000002">exceptions agent</tspan></text>
+</g>
+</svg>

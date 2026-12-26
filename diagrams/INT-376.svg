@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 550.7785 633.1000000000001" width="550.7785" height="633.1000000000001" style="--bg:#f5f8ff;--fg:#172d55;--line:#58729f;--accent:#245fe6;--muted:#344f79;--surface:#ffffff;--border:#728bb5;background:var(--bg)">
+<style>
+  
+  text { font-family: 'Arial', system-ui, sans-serif; }
+  svg {
+    /* Derived from --bg and --fg (overridable via --line, --accent, etc.) */
+    --_text:          var(--fg);
+    --_text-sec:      var(--muted, color-mix(in srgb, var(--fg) 60%, var(--bg)));
+    --_text-muted:    var(--muted, color-mix(in srgb, var(--fg) 40%, var(--bg)));
+    --_text-faint:    color-mix(in srgb, var(--fg) 25%, var(--bg));
+    --_line:          var(--line, color-mix(in srgb, var(--fg) 50%, var(--bg)));
+    --_arrow:         var(--accent, color-mix(in srgb, var(--fg) 85%, var(--bg)));
+    --_node-fill:     var(--surface, color-mix(in srgb, var(--fg) 3%, var(--bg)));
+    --_node-stroke:   var(--border, color-mix(in srgb, var(--fg) 20%, var(--bg)));
+    --_group-fill:    var(--bg);
+    --_group-hdr:     color-mix(in srgb, var(--fg) 5%, var(--bg));
+    --_inner-stroke:  color-mix(in srgb, var(--fg) 12%, var(--bg));
+    --_key-badge:     color-mix(in srgb, var(--fg) 10%, var(--bg));
+  }
+</style>
+<defs>
+  <marker id="arrowhead" markerWidth="8" markerHeight="5" refX="7" refY="2.5" orient="auto">
+    <polygon points="0 0, 8 2.5, 0 5" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+  <marker id="arrowhead-start" markerWidth="8" markerHeight="5" refX="1" refY="2.5" orient="auto-start-reverse">
+    <polygon points="8 0, 0 2.5, 8 5" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+</defs>
+<polyline class="edge" data-from="INT01" data-to="INT02" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="269.27599999999995,92.7 269.27599999999995,140.7" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="INT02" data-to="INT03" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="269.27599999999995,228.3 269.27599999999995,276.3" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="INT03" data-to="INT04" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="269.27599999999995,363.90000000000003 269.27599999999995,381.9000000000001 97.06799999999998,381.9000000000001 97.06799999999998,399.9000000000001" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="INT03" data-to="INT05" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="269.27599999999995,363.90000000000003 269.27599999999995,381.9000000000001 269.27599999999995,381.9000000000001 269.27599999999995,399.9000000000001" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="INT03" data-to="INT06" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="269.27599999999995,363.90000000000003 269.27599999999995,381.9000000000001 449.635,381.9000000000001 449.635,399.9000000000001" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="INT04" data-to="INT07" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="97.06799999999998,470.6000000000001 97.068,515.0500000000001" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="INT06" data-to="INT08" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="449.635,487.5000000000001 449.635,515.0500000000001" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<g class="node" data-id="INT01" data-label="INT-01
+HTTP, REST and API
+contracts" data-shape="rectangle">
+  <rect x="186.42749999999998" y="22" width="165.697" height="70.7" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="269.27599999999995" y="57.35" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)"><tspan x="269.27599999999995" dy="-12.350000000000001">INT-01</tspan><tspan x="269.27599999999995" dy="16.900000000000002">HTTP, REST and API</tspan><tspan x="269.27599999999995" dy="16.900000000000002">contracts</tspan></text>
+</g>
+<g class="node" data-id="INT02" data-label="INT-02
+Pagination, rate
+limits and retry
+budgets" data-shape="rectangle">
+  <rect x="202.72949999999997" y="140.7" width="133.09300000000002" height="87.60000000000001" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="269.27599999999995" y="184.5" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)"><tspan x="269.27599999999995" dy="-20.8">INT-02</tspan><tspan x="269.27599999999995" dy="16.900000000000002">Pagination, rate</tspan><tspan x="269.27599999999995" dy="16.900000000000002">limits and retry</tspan><tspan x="269.27599999999995" dy="16.900000000000002">budgets</tspan></text>
+</g>
+<g class="node" data-id="INT03" data-label="INT-03
+Retry a support
+ticket import
+safely" data-shape="rectangle">
+  <rect x="203.09999999999997" y="276.3" width="132.352" height="87.60000000000001" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="269.27599999999995" y="320.1" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)"><tspan x="269.27599999999995" dy="-20.8">INT-03</tspan><tspan x="269.27599999999995" dy="16.900000000000002">Retry a support</tspan><tspan x="269.27599999999995" dy="16.900000000000002">ticket import</tspan><tspan x="269.27599999999995" dy="16.900000000000002">safely</tspan></text>
+</g>
+<g class="node" data-id="INT04" data-label="INT-04
+Webhooks and
+message queues" data-shape="rectangle">
+  <rect x="26.075499999999984" y="399.9000000000001" width="141.985" height="70.7" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="97.06799999999998" y="435.2500000000001" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)"><tspan x="97.06799999999998" dy="-12.350000000000001">INT-04</tspan><tspan x="97.06799999999998" dy="16.900000000000002">Webhooks and</tspan><tspan x="97.06799999999998" dy="16.900000000000002">message queues</tspan></text>
+</g>
+<g class="node" data-id="INT05" data-label="INT-05
+Synchronization
+and reconciliation" data-shape="rectangle">
+  <rect x="196.0605" y="399.9000000000001" width="146.43099999999998" height="70.7" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="269.27599999999995" y="435.2500000000001" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)"><tspan x="269.27599999999995" dy="-12.350000000000001">INT-05</tspan><tspan x="269.27599999999995" dy="16.900000000000002">Synchronization</tspan><tspan x="269.27599999999995" dy="16.900000000000002">and reconciliation</tspan></text>
+</g>
+<g class="node" data-id="INT06" data-label="INT-06
+Legacy connectors
+and offline
+transfer" data-shape="rectangle">
+  <rect x="370.4915" y="399.9000000000001" width="158.287" height="87.60000000000001" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="449.635" y="443.7000000000001" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)"><tspan x="449.635" dy="-20.8">INT-06</tspan><tspan x="449.635" dy="16.900000000000002">Legacy connectors</tspan><tspan x="449.635" dy="16.900000000000002">and offline</tspan><tspan x="449.635" dy="16.900000000000002">transfer</tspan></text>
+</g>
+<g class="node" data-id="INT07" data-label="INT-07
+Long-running jobs
+and compensation" data-shape="rectangle">
+  <rect x="22" y="515.0500000000001" width="150.136" height="70.7" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="97.068" y="550.4000000000001" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)"><tspan x="97.068" dy="-12.350000000000001">INT-07</tspan><tspan x="97.068" dy="16.900000000000002">Long-running jobs</tspan><tspan x="97.068" dy="16.900000000000002">and compensation</tspan></text>
+</g>
+<g class="node" data-id="INT08" data-label="INT-08
+Fixed-width,
+mainframe and EDI
+files" data-shape="rectangle">
+  <rect x="375.308" y="515.0500000000001" width="148.654" height="87.60000000000001" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="449.635" y="558.85" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)"><tspan x="449.635" dy="-20.8">INT-08</tspan><tspan x="449.635" dy="16.900000000000002">Fixed-width,</tspan><tspan x="449.635" dy="16.900000000000002">mainframe and EDI</tspan><tspan x="449.635" dy="16.900000000000002">files</tspan></text>
+</g>
+</svg>

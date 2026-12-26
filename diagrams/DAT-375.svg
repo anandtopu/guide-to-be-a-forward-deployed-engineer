@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 614.7280000000001 657.1" width="614.7280000000001" height="657.1" style="--bg:#f5f8ff;--fg:#172d55;--line:#58729f;--accent:#245fe6;--muted:#344f79;--surface:#ffffff;--border:#728bb5;background:var(--bg)">
+<style>
+  
+  text { font-family: 'Arial', system-ui, sans-serif; }
+  svg {
+    /* Derived from --bg and --fg (overridable via --line, --accent, etc.) */
+    --_text:          var(--fg);
+    --_text-sec:      var(--muted, color-mix(in srgb, var(--fg) 60%, var(--bg)));
+    --_text-muted:    var(--muted, color-mix(in srgb, var(--fg) 40%, var(--bg)));
+    --_text-faint:    color-mix(in srgb, var(--fg) 25%, var(--bg));
+    --_line:          var(--line, color-mix(in srgb, var(--fg) 50%, var(--bg)));
+    --_arrow:         var(--accent, color-mix(in srgb, var(--fg) 85%, var(--bg)));
+    --_node-fill:     var(--surface, color-mix(in srgb, var(--fg) 3%, var(--bg)));
+    --_node-stroke:   var(--border, color-mix(in srgb, var(--fg) 20%, var(--bg)));
+    --_group-fill:    var(--bg);
+    --_group-hdr:     color-mix(in srgb, var(--fg) 5%, var(--bg));
+    --_inner-stroke:  color-mix(in srgb, var(--fg) 12%, var(--bg));
+    --_key-badge:     color-mix(in srgb, var(--fg) 10%, var(--bg));
+  }
+</style>
+<defs>
+  <marker id="arrowhead" markerWidth="8" markerHeight="5" refX="7" refY="2.5" orient="auto">
+    <polygon points="0 0, 8 2.5, 0 5" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+  <marker id="arrowhead-start" markerWidth="8" markerHeight="5" refX="1" refY="2.5" orient="auto-start-reverse">
+    <polygon points="8 0, 0 2.5, 8 5" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+</defs>
+<polyline class="edge" data-from="DAT01" data-to="DAT02" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="342.59775,109.60000000000001 342.59775,157.60000000000002" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="DAT02" data-to="DAT03" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="342.59775,245.20000000000005 342.59775,264.975 88.54650000000001,264.975 88.54650000000001,284.75000000000006" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="DAT02" data-to="DAT04" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="342.59775,245.20000000000005 342.59775,264.975 516.1780000000001,264.975 516.1780000000001,411.9000000000001" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="DAT02" data-to="DAT05" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="342.59775,245.20000000000005 342.59775,264.975 430.369,264.975 430.369,284.75000000000006" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="DAT02" data-to="DAT06" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="342.59775,245.20000000000005 342.59775,264.975 254.8265,264.975 254.8265,284.75000000000006" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="DAT06" data-to="DAT07" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="254.8265,355.45000000000005 254.8265,411.90000000000003" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="DAT03" data-to="DAT07" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="88.54650000000001,372.3500000000001 88.54650000000001,392.12500000000006 232.39733333333334,392.12500000000006 232.39733333333334,411.90000000000003" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="DAT04" data-to="DAT08" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="516.1780000000001,482.6000000000001 516.1780000000001,518.6 405.7084166666667,518.6 405.7084166666667,539.05" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="DAT07" data-to="DAT08" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="232.39733333333334,499.50000000000006 232.39733333333334,519.275 385.50225,519.275 385.50225,539.05" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="DAT07" data-to="DAT09" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="232.39733333333334,499.50000000000006 232.39733333333334,519.275 138.16625,519.275 138.16625,539.05" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="DAT03" data-to="DAT09" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="88.54650000000001,372.3500000000001 88.54650000000001,392.12500000000006 138.16625,392.12500000000006 138.16625,539.05" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<g class="node" data-id="DAT01" data-label="DAT-01
+Relational models
+and business
+objects" data-shape="rectangle">
+  <rect x="270.86425" y="22" width="143.467" height="87.60000000000001" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="342.59775" y="65.80000000000001" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)"><tspan x="342.59775" dy="-20.8">DAT-01</tspan><tspan x="342.59775" dy="16.900000000000002">Relational models</tspan><tspan x="342.59775" dy="16.900000000000002">and business</tspan><tspan x="342.59775" dy="16.900000000000002">objects</tspan></text>
+</g>
+<g class="node" data-id="DAT02" data-label="DAT-02
+SQL joins,
+aggregation and
+nulls" data-shape="rectangle">
+  <rect x="273.82825" y="157.60000000000002" width="137.539" height="87.60000000000001" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="342.59775" y="201.40000000000003" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)"><tspan x="342.59775" dy="-20.8">DAT-02</tspan><tspan x="342.59775" dy="16.900000000000002">SQL joins,</tspan><tspan x="342.59775" dy="16.900000000000002">aggregation and</tspan><tspan x="342.59775" dy="16.900000000000002">nulls</tspan></text>
+</g>
+<g class="node" data-id="DAT03" data-label="DAT-03
+Transactions,
+constraints and
+isolation" data-shape="rectangle">
+  <rect x="22" y="284.75000000000006" width="133.09300000000002" height="87.60000000000001" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="88.54650000000001" y="328.55000000000007" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)"><tspan x="88.54650000000001" dy="-20.8">DAT-03</tspan><tspan x="88.54650000000001" dy="16.900000000000002">Transactions,</tspan><tspan x="88.54650000000001" dy="16.900000000000002">constraints and</tspan><tspan x="88.54650000000001" dy="16.900000000000002">isolation</tspan></text>
+</g>
+<g class="node" data-id="DAT04" data-label="DAT-04
+Windows, time
+series and cohorts" data-shape="rectangle">
+  <rect x="439.62800000000004" y="411.9000000000001" width="153.10000000000002" height="70.7" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="516.1780000000001" y="447.2500000000001" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)"><tspan x="516.1780000000001" dy="-12.350000000000001">DAT-04</tspan><tspan x="516.1780000000001" dy="16.900000000000002">Windows, time</tspan><tspan x="516.1780000000001" dy="16.900000000000002">series and cohorts</tspan></text>
+</g>
+<g class="node" data-id="DAT05" data-label="DAT-05
+Indexes and query
+plans" data-shape="rectangle">
+  <rect x="354.56000000000006" y="284.75000000000006" width="151.618" height="70.7" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="430.369" y="320.1000000000001" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)"><tspan x="430.369" dy="-12.350000000000001">DAT-05</tspan><tspan x="430.369" dy="16.900000000000002">Indexes and query</tspan><tspan x="430.369" dy="16.900000000000002">plans</tspan></text>
+</g>
+<g class="node" data-id="DAT06" data-label="DAT-06
+Data quality and
+schema evolution" data-shape="rectangle">
+  <rect x="183.09300000000002" y="284.75000000000006" width="143.467" height="70.7" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="254.8265" y="320.1000000000001" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)"><tspan x="254.8265" dy="-12.350000000000001">DAT-06</tspan><tspan x="254.8265" dy="16.900000000000002">Data quality and</tspan><tspan x="254.8265" dy="16.900000000000002">schema evolution</tspan></text>
+</g>
+<g class="node" data-id="DAT07" data-label="DAT-07
+Pipelines,
+backfills and
+change capture" data-shape="rectangle">
+  <rect x="165.10983333333334" y="411.90000000000003" width="134.57500000000002" height="87.60000000000001" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="232.39733333333334" y="455.70000000000005" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)"><tspan x="232.39733333333334" dy="-20.8">DAT-07</tspan><tspan x="232.39733333333334" dy="16.900000000000002">Pipelines,</tspan><tspan x="232.39733333333334" dy="16.900000000000002">backfills and</tspan><tspan x="232.39733333333334" dy="16.900000000000002">change capture</tspan></text>
+</g>
+<g class="node" data-id="DAT08" data-label="DAT-08
+Warehouses,
+lineage and
+operational
+analytics" data-shape="rectangle">
+  <rect x="324.88375" y="539.05" width="121.23700000000001" height="104.50000000000001" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="385.50225" y="591.3" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)"><tspan x="385.50225" dy="-29.250000000000004">DAT-08</tspan><tspan x="385.50225" dy="16.900000000000002">Warehouses,</tspan><tspan x="385.50225" dy="16.900000000000002">lineage and</tspan><tspan x="385.50225" dy="16.900000000000002">operational</tspan><tspan x="385.50225" dy="16.900000000000002">analytics</tspan></text>
+</g>
+<g class="node" data-id="DAT09" data-label="DAT-09
+Live schema
+changes and
+cutover" data-shape="rectangle">
+  <rect x="79.02975" y="539.05" width="118.273" height="87.60000000000001" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="138.16625" y="582.8499999999999" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)"><tspan x="138.16625" dy="-20.8">DAT-09</tspan><tspan x="138.16625" dy="16.900000000000002">Live schema</tspan><tspan x="138.16625" dy="16.900000000000002">changes and</tspan><tspan x="138.16625" dy="16.900000000000002">cutover</tspan></text>
+</g>
+</svg>

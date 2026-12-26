@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 657.112 250.70000000000002" width="657.112" height="250.70000000000002" style="--bg:#f5f8ff;--fg:#172d55;--line:#58729f;--accent:#245fe6;--muted:#344f79;--surface:#ffffff;--border:#728bb5;background:var(--bg)">
+<style>
+  
+  text { font-family: 'Arial', system-ui, sans-serif; }
+  svg {
+    /* Derived from --bg and --fg (overridable via --line, --accent, etc.) */
+    --_text:          var(--fg);
+    --_text-sec:      var(--muted, color-mix(in srgb, var(--fg) 60%, var(--bg)));
+    --_text-muted:    var(--muted, color-mix(in srgb, var(--fg) 40%, var(--bg)));
+    --_text-faint:    color-mix(in srgb, var(--fg) 25%, var(--bg));
+    --_line:          var(--line, color-mix(in srgb, var(--fg) 50%, var(--bg)));
+    --_arrow:         var(--accent, color-mix(in srgb, var(--fg) 85%, var(--bg)));
+    --_node-fill:     var(--surface, color-mix(in srgb, var(--fg) 3%, var(--bg)));
+    --_node-stroke:   var(--border, color-mix(in srgb, var(--fg) 20%, var(--bg)));
+    --_group-fill:    var(--bg);
+    --_group-hdr:     color-mix(in srgb, var(--fg) 5%, var(--bg));
+    --_inner-stroke:  color-mix(in srgb, var(--fg) 12%, var(--bg));
+    --_key-badge:     color-mix(in srgb, var(--fg) 10%, var(--bg));
+  }
+</style>
+<defs>
+  <marker id="arrowhead" markerWidth="8" markerHeight="5" refX="7" refY="2.5" orient="auto">
+    <polygon points="0 0, 8 2.5, 0 5" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+  <marker id="arrowhead-start" markerWidth="8" markerHeight="5" refX="1" refY="2.5" orient="auto-start-reverse">
+    <polygon points="8 0, 0 2.5, 8 5" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+</defs>
+<polyline class="edge" data-from="Top" data-to="A" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="328.556,58.900000000000006 328.556,76.9 114.85199999999999,76.9 114.85199999999999,94.9" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Top" data-to="B" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="328.556,58.900000000000006 328.556,76.9 328.556,76.9 328.556,94.9" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Top" data-to="C" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="328.556,58.900000000000006 328.556,76.9 542.26,76.9 542.26,94.9" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="B" data-to="Row8" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="328.556,131.8 328.556,161.8 268.01649999999995,161.8 268.01649999999995,191.8" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="B" data-to="Row6" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="328.556,131.8 328.556,161.8 389.0955,161.8 389.0955,191.8" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<g class="node" data-id="Top" data-label="Start page lists the ranges" data-shape="rectangle">
+  <rect x="231.999" y="22" width="193.114" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="328.556" y="40.45" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Start page lists the ranges</text>
+</g>
+<g class="node" data-id="A" data-label="Page with depot 3 entries" data-shape="rectangle">
+  <rect x="22" y="94.9" width="185.70399999999998" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="114.85199999999999" y="113.35000000000001" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Page with depot 3 entries</text>
+</g>
+<g class="node" data-id="B" data-label="Page with depot 7 entries" data-shape="rectangle">
+  <rect x="235.704" y="94.9" width="185.70399999999998" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="328.556" y="113.35000000000001" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Page with depot 7 entries</text>
+</g>
+<g class="node" data-id="C" data-label="Page with depot 9 entries" data-shape="rectangle">
+  <rect x="449.40799999999996" y="94.9" width="185.70399999999998" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="542.26" y="113.35000000000001" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Page with depot 9 entries</text>
+</g>
+<g class="node" data-id="Row8" data-label="Read 170" data-shape="rectangle">
+  <rect x="221.47699999999998" y="191.8" width="93.07900000000001" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="268.01649999999995" y="210.25" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Read 170</text>
+</g>
+<g class="node" data-id="Row6" data-label="Read 150" data-shape="rectangle">
+  <rect x="342.556" y="191.8" width="93.07900000000001" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="389.0955" y="210.25" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Read 150</text>
+</g>
+</svg>

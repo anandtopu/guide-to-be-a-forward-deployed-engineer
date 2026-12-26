@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 425.47300000000007 310.1" width="425.47300000000007" height="310.1" style="--bg:#f5f8ff;--fg:#172d55;--line:#58729f;--accent:#245fe6;--muted:#344f79;--surface:#ffffff;--border:#728bb5;background:var(--bg)">
+<style>
+  
+  text { font-family: 'Arial', system-ui, sans-serif; }
+  svg {
+    /* Derived from --bg and --fg (overridable via --line, --accent, etc.) */
+    --_text:          var(--fg);
+    --_text-sec:      var(--muted, color-mix(in srgb, var(--fg) 60%, var(--bg)));
+    --_text-muted:    var(--muted, color-mix(in srgb, var(--fg) 40%, var(--bg)));
+    --_text-faint:    color-mix(in srgb, var(--fg) 25%, var(--bg));
+    --_line:          var(--line, color-mix(in srgb, var(--fg) 50%, var(--bg)));
+    --_arrow:         var(--accent, color-mix(in srgb, var(--fg) 85%, var(--bg)));
+    --_node-fill:     var(--surface, color-mix(in srgb, var(--fg) 3%, var(--bg)));
+    --_node-stroke:   var(--border, color-mix(in srgb, var(--fg) 20%, var(--bg)));
+    --_group-fill:    var(--bg);
+    --_group-hdr:     color-mix(in srgb, var(--fg) 5%, var(--bg));
+    --_inner-stroke:  color-mix(in srgb, var(--fg) 12%, var(--bg));
+    --_key-badge:     color-mix(in srgb, var(--fg) 10%, var(--bg));
+  }
+</style>
+<defs>
+  <marker id="arrowhead" markerWidth="8" markerHeight="5" refX="7" refY="2.5" orient="auto">
+    <polygon points="0 0, 8 2.5, 0 5" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+  <marker id="arrowhead-start" markerWidth="8" markerHeight="5" refX="1" refY="2.5" orient="auto-start-reverse">
+    <polygon points="8 0, 0 2.5, 8 5" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+</defs>
+<polyline class="edge" data-from="_start" data-to="Aware" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="62.240999999999985,50 62.240999999999985,98" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Aware" data-to="Investigating" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="Impact verified" points="62.240999999999985,134.9 62.240999999999985,239.20000000000002 120.88875000000002,239.20000000000002 120.88875000000002,255.65000000000003" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Investigating" data-to="Deploying" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="Fix chosen" points="149.90125000000003,255.65000000000003 149.90125000000003,239.20000000000002 144.01300000000003,239.20000000000002 144.01300000000003,94.90000000000002 197.97275000000005,94.90000000000002 197.97275000000005,58.90000000000002" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Deploying" data-to="Investigating" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="Fix did not hold" points="223.28025000000002,58.90000000000002 223.28025000000002,94.90000000000002 227.02900000000005,94.90000000000002 227.02900000000005,239.20000000000002 178.91375000000005,239.20000000000002 178.91375000000005,255.65000000000003" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Deploying" data-to="Resolved" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="Recovery verified" points="248.58775000000003,58.90000000000002 248.58775000000003,94.90000000000002 325.6770000000001,94.90000000000002 325.6770000000001,175.20000000000002" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Resolved" data-to="_end" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="325.6770000000001,212.10000000000002 325.6770000000001,255.65000000000003" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<g class="edge-label" data-from="Aware" data-to="Investigating" data-label="Impact verified">
+  <rect x="19.740999999999985" y="177.9" width="84.77200000000002" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="62.126999999999995" y="193.05" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">Impact verified</text>
+</g>
+<g class="edge-label" data-from="Investigating" data-to="Deploying" data-label="Fix chosen">
+  <rect x="108.51300000000003" y="177.9" width="70.516" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="143.77100000000004" y="193.05" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">Fix chosen</text>
+</g>
+<g class="edge-label" data-from="Deploying" data-to="Investigating" data-label="Fix did not hold">
+  <rect x="183.02900000000005" y="101.90000000000002" width="87.14800000000002" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="226.60300000000007" y="117.05000000000003" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">Fix did not hold</text>
+</g>
+<g class="edge-label" data-from="Deploying" data-to="Resolved" data-label="Recovery verified">
+  <rect x="274.1770000000001" y="101.90000000000002" width="102.59200000000003" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="325.47300000000007" y="117.05000000000003" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">Recovery verified</text>
+</g>
+<g class="node" data-id="_start" data-label="" data-shape="state-start">
+  <circle cx="62.240999999999985" cy="36" r="12" fill="var(--_text)" stroke="none" />
+</g>
+<g class="node" data-id="Aware" data-label="Aware" data-shape="rounded">
+  <rect x="22" y="98" width="80.482" height="36.900000000000006" rx="6" ry="6" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="62.241" y="116.45" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Aware</text>
+</g>
+<g class="node" data-id="Investigating" data-label="Investigating" data-shape="rounded">
+  <rect x="91.87625000000003" y="255.65000000000003" width="116.05000000000001" height="36.900000000000006" rx="6" ry="6" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="149.90125000000003" y="274.1" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Investigating</text>
+</g>
+<g class="node" data-id="Deploying" data-label="Deploying" data-shape="rounded">
+  <rect x="172.66525000000004" y="22.000000000000014" width="101.22999999999999" height="36.900000000000006" rx="6" ry="6" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="223.28025000000002" y="40.45000000000002" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Deploying</text>
+</g>
+<g class="node" data-id="Resolved" data-label="Resolved" data-shape="rounded">
+  <rect x="276.54400000000004" y="175.20000000000002" width="98.266" height="36.900000000000006" rx="6" ry="6" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="325.677" y="193.65000000000003" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Resolved</text>
+</g>
+<g class="node" data-id="_end" data-label="" data-shape="state-end">
+  <circle cx="325.6770000000001" cy="269.65000000000003" r="12" fill="none" stroke="var(--_text)" stroke-width="1.5" />
+  <circle cx="325.6770000000001" cy="269.65000000000003" r="8" fill="var(--_text)" stroke="none" />
+</g>
+</svg>

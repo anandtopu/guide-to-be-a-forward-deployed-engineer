@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 505.5079999999999 721.7" width="505.5079999999999" height="721.7" style="--bg:#f5f8ff;--fg:#172d55;--line:#58729f;--accent:#245fe6;--muted:#344f79;--surface:#ffffff;--border:#728bb5;background:var(--bg)">
+<style>
+  
+  text { font-family: 'Arial', system-ui, sans-serif; }
+  svg {
+    /* Derived from --bg and --fg (overridable via --line, --accent, etc.) */
+    --_text:          var(--fg);
+    --_text-sec:      var(--muted, color-mix(in srgb, var(--fg) 60%, var(--bg)));
+    --_text-muted:    var(--muted, color-mix(in srgb, var(--fg) 40%, var(--bg)));
+    --_text-faint:    color-mix(in srgb, var(--fg) 25%, var(--bg));
+    --_line:          var(--line, color-mix(in srgb, var(--fg) 50%, var(--bg)));
+    --_arrow:         var(--accent, color-mix(in srgb, var(--fg) 85%, var(--bg)));
+    --_node-fill:     var(--surface, color-mix(in srgb, var(--fg) 3%, var(--bg)));
+    --_node-stroke:   var(--border, color-mix(in srgb, var(--fg) 20%, var(--bg)));
+    --_group-fill:    var(--bg);
+    --_group-hdr:     color-mix(in srgb, var(--fg) 5%, var(--bg));
+    --_inner-stroke:  color-mix(in srgb, var(--fg) 12%, var(--bg));
+    --_key-badge:     color-mix(in srgb, var(--fg) 10%, var(--bg));
+  }
+</style>
+<defs>
+  <marker id="arrowhead" markerWidth="8" markerHeight="5" refX="7" refY="2.5" orient="auto">
+    <polygon points="0 0, 8 2.5, 0 5" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+  <marker id="arrowhead-start" markerWidth="8" markerHeight="5" refX="1" refY="2.5" orient="auto-start-reverse">
+    <polygon points="8 0, 0 2.5, 8 5" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+</defs>
+<polyline class="edge" data-from="_start" data-to="Proposed" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="405.63699999999994,103.2 405.63699999999994,151.2" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Proposed" data-to="Agreed" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="Card signed off" points="405.63699999999994,188.10000000000002 405.63699999999994,292.40000000000003 358.01716666666664,292.40000000000003 358.01716666666664,300.55000000000007" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Agreed" data-to="Running" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="Baseline counted" points="343.6155,337.45000000000005 343.6155,421.6000000000001 245.01033333333334,421.6000000000001 245.01033333333334,433.6000000000001" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Running" data-to="Stopped" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="Stop rule hit" points="229.86766666666668,470.50000000000006 229.86766666666668,586.8000000000001" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Running" data-to="Reviewed" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="End date reached" points="214.72500000000002,433.6000000000001 214.72500000000002,421.6000000000001 68.5,421.6000000000001 68.5,216.4000000000001 131.873,216.4000000000001 131.873,58.900000000000006" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Reviewed" data-to="Expanded" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="Target met" points="156.81,58.900000000000006 156.81,300.55000000000007" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Reviewed" data-to="Revised" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="Target missed" points="181.74699999999999,58.900000000000006 181.74699999999999,70.9 281.59399999999994,70.9 281.59399999999994,151.2" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Revised" data-to="Agreed" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="New card signed off" points="281.59399999999994,188.10000000000002 281.59399999999994,292.40000000000003 329.21383333333335,292.40000000000003 329.21383333333335,300.55000000000007" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Stopped" data-to="_end" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="229.86766666666668,623.7 229.86766666666668,671.7" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Expanded" data-to="_end2" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="156.81,337.45000000000005 156.81,381.6000000000001" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<g class="edge-label" data-from="Proposed" data-to="Agreed" data-label="Card signed off">
+  <rect x="361.63699999999994" y="231.10000000000002" width="87.74200000000002" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="405.5079999999999" y="246.25000000000003" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">Card signed off</text>
+</g>
+<g class="edge-label" data-from="Agreed" data-to="Running" data-label="Baseline counted">
+  <rect x="293.6155" y="384.30000000000007" width="99.02800000000002" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="343.1295" y="399.45000000000005" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">Baseline counted</text>
+</g>
+<g class="edge-label" data-from="Running" data-to="Stopped" data-label="Stop rule hit">
+  <rect x="193.36766666666668" y="513.5000000000001" width="72.298" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="229.51666666666668" y="528.6500000000001" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">Stop rule hit</text>
+</g>
+<g class="edge-label" data-from="Running" data-to="Reviewed" data-label="End date reached">
+  <rect x="17.999999999999993" y="384.30000000000007" width="100.81000000000002" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="68.405" y="399.45000000000005" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">End date reached</text>
+</g>
+<g class="edge-label" data-from="Reviewed" data-to="Expanded" data-label="Target met">
+  <rect x="123.31" y="223.4000000000001" width="66.952" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="156.786" y="238.5500000000001" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">Target met</text>
+</g>
+<g class="edge-label" data-from="Reviewed" data-to="Revised" data-label="Target missed">
+  <rect x="239.094" y="77.9" width="84.77200000000002" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="281.48" y="93.05000000000001" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">Target missed</text>
+</g>
+<g class="edge-label" data-from="Revised" data-to="Agreed" data-label="New card signed off">
+  <rect x="227.094" y="231.10000000000002" width="108.53200000000004" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="281.36" y="246.25000000000003" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">New card signed off</text>
+</g>
+<g class="node" data-id="_start" data-label="" data-shape="state-start">
+  <circle cx="405.63699999999994" cy="89.2" r="12" fill="var(--_text)" stroke="none" />
+</g>
+<g class="node" data-id="Proposed" data-label="Proposed" data-shape="rounded">
+  <rect x="355.02199999999993" y="151.2" width="101.22999999999999" height="36.900000000000006" rx="6" ry="6" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="405.63699999999994" y="169.64999999999998" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Proposed</text>
+</g>
+<g class="node" data-id="Agreed" data-label="Agreed" data-shape="rounded">
+  <rect x="300.41049999999996" y="300.55000000000007" width="86.41" height="36.900000000000006" rx="6" ry="6" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="343.61549999999994" y="319.00000000000006" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Agreed</text>
+</g>
+<g class="node" data-id="Running" data-label="Running" data-shape="rounded">
+  <rect x="184.43966666666668" y="433.6000000000001" width="90.856" height="36.900000000000006" rx="6" ry="6" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="229.86766666666668" y="452.05000000000007" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Running</text>
+</g>
+<g class="node" data-id="Stopped" data-label="Stopped" data-shape="rounded">
+  <rect x="184.43966666666668" y="586.8000000000001" width="90.856" height="36.900000000000006" rx="6" ry="6" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="229.86766666666668" y="605.2500000000001" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Stopped</text>
+</g>
+<g class="node" data-id="Reviewed" data-label="Reviewed" data-shape="rounded">
+  <rect x="106.936" y="22" width="99.74799999999999" height="36.900000000000006" rx="6" ry="6" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="156.81" y="40.45" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Reviewed</text>
+</g>
+<g class="node" data-id="Expanded" data-label="Expanded" data-shape="rounded">
+  <rect x="105.45400000000001" y="300.55000000000007" width="102.71199999999999" height="36.900000000000006" rx="6" ry="6" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="156.81" y="319.00000000000006" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Expanded</text>
+</g>
+<g class="node" data-id="Revised" data-label="Revised" data-shape="rounded">
+  <rect x="236.166" y="151.2" width="90.856" height="36.900000000000006" rx="6" ry="6" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="281.594" y="169.64999999999998" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Revised</text>
+</g>
+<g class="node" data-id="_end" data-label="" data-shape="state-end">
+  <circle cx="229.86766666666668" cy="685.7" r="12" fill="none" stroke="var(--_text)" stroke-width="1.5" />
+  <circle cx="229.86766666666668" cy="685.7" r="8" fill="var(--_text)" stroke="none" />
+</g>
+<g class="node" data-id="_end2" data-label="" data-shape="state-end">
+  <circle cx="156.81" cy="395.6000000000001" r="12" fill="none" stroke="var(--_text)" stroke-width="1.5" />
+  <circle cx="156.81" cy="395.6000000000001" r="8" fill="var(--_text)" stroke="none" />
+</g>
+</svg>

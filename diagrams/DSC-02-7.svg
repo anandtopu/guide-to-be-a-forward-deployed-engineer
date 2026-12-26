@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 727.9696666666666 439.3" width="727.9696666666666" height="439.3" style="--bg:#f5f8ff;--fg:#172d55;--line:#58729f;--accent:#245fe6;--muted:#344f79;--surface:#ffffff;--border:#728bb5;background:var(--bg)">
+<style>
+  
+  text { font-family: 'Arial', system-ui, sans-serif; }
+  svg {
+    /* Derived from --bg and --fg (overridable via --line, --accent, etc.) */
+    --_text:          var(--fg);
+    --_text-sec:      var(--muted, color-mix(in srgb, var(--fg) 60%, var(--bg)));
+    --_text-muted:    var(--muted, color-mix(in srgb, var(--fg) 40%, var(--bg)));
+    --_text-faint:    color-mix(in srgb, var(--fg) 25%, var(--bg));
+    --_line:          var(--line, color-mix(in srgb, var(--fg) 50%, var(--bg)));
+    --_arrow:         var(--accent, color-mix(in srgb, var(--fg) 85%, var(--bg)));
+    --_node-fill:     var(--surface, color-mix(in srgb, var(--fg) 3%, var(--bg)));
+    --_node-stroke:   var(--border, color-mix(in srgb, var(--fg) 20%, var(--bg)));
+    --_group-fill:    var(--bg);
+    --_group-hdr:     color-mix(in srgb, var(--fg) 5%, var(--bg));
+    --_inner-stroke:  color-mix(in srgb, var(--fg) 12%, var(--bg));
+    --_key-badge:     color-mix(in srgb, var(--fg) 10%, var(--bg));
+  }
+</style>
+<defs>
+  <marker id="arrowhead" markerWidth="8" markerHeight="5" refX="7" refY="2.5" orient="auto">
+    <polygon points="0 0, 8 2.5, 0 5" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+  <marker id="arrowhead-start" markerWidth="8" markerHeight="5" refX="1" refY="2.5" orient="auto-start-reverse">
+    <polygon points="8 0, 0 2.5, 8 5" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+</defs>
+<polyline class="edge" data-from="_start" data-to="Requested" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="421.15566666666666,256.40000000000003 421.15566666666666,268.40000000000003 260.107,268.40000000000003 260.107,292.40000000000003" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Requested" data-to="Granted" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="Yes in writing" points="189.65633333333335,292.40000000000003 189.65633333333335,268.40000000000003 58,268.40000000000003 58,115.2 258.1293333333333,115.2 258.1293333333333,58.900000000000006" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Requested" data-to="Refused" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="No with a reason" points="207.269,292.40000000000003 207.269,256.40000000000003 132.1056666666667,256.40000000000003 132.1056666666667,200.10000000000002 161.45116666666667,200.10000000000002 161.45116666666667,176.10000000000002" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Granted" data-to="InUse" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="Work starts" points="287.92066666666665,58.900000000000006 287.92066666666665,70.9 507.65566666666666,70.9 507.65566666666666,139.2" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="InUse" data-to="Requested" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="A condition changes" points="488.64666666666665,176.10000000000002 488.64666666666665,200.10000000000002 326.9656666666667,200.10000000000002 326.9656666666667,256.40000000000003 242.49433333333337,256.40000000000003 242.49433333333337,292.40000000000003" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="InUse" data-to="Expired" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="End date passes" points="507.65566666666666,176.10000000000002 507.65566666666666,292.40000000000003" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="InUse" data-to="Revoked" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="Withdrawn" points="526.6646666666667,176.10000000000002 526.6646666666667,200.10000000000002 627.9936666666666,200.10000000000002 627.9936666666667,292.40000000000003" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Refused" data-to="Requested" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="New evidence" points="191.73650000000004,176.10000000000002 191.73650000000004,200.10000000000002 224.88166666666666,200.10000000000002 224.88166666666666,292.40000000000003" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Expired" data-to="_end" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="507.65566666666666,329.3 507.65566666666666,377.3" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Revoked" data-to="_end2" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="627.9936666666667,329.3 627.9936666666666,377.3" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<g class="edge-label" data-from="Requested" data-to="Granted" data-label="Yes in writing">
+  <rect x="18" y="174.8" width="79.42600000000002" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="57.71300000000001" y="189.95000000000002" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">Yes in writing</text>
+</g>
+<g class="edge-label" data-from="Requested" data-to="Refused" data-label="No with a reason">
+  <rect x="84.6056666666667" y="207.10000000000002" width="94.27600000000001" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="131.7436666666667" y="222.25000000000003" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">No with a reason</text>
+</g>
+<g class="edge-label" data-from="Granted" data-to="InUse" data-label="Work starts">
+  <rect x="471.15566666666666" y="77.9" width="72.298" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="507.30466666666666" y="93.05000000000001" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">Work starts</text>
+</g>
+<g class="edge-label" data-from="InUse" data-to="Requested" data-label="A condition changes">
+  <rect x="270.4656666666667" y="207.10000000000002" width="112.69000000000001" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="326.81066666666675" y="222.25000000000003" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">A condition changes</text>
+</g>
+<g class="edge-label" data-from="InUse" data-to="Expired" data-label="End date passes">
+  <rect x="459.15566666666666" y="231.10000000000002" width="96.058" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="507.18466666666666" y="246.25000000000003" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">End date passes</text>
+</g>
+<g class="edge-label" data-from="InUse" data-to="Revoked" data-label="Withdrawn">
+  <rect x="594.4936666666666" y="207.10000000000002" width="66.952" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="627.9696666666666" y="222.25000000000003" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">Withdrawn</text>
+</g>
+<g class="edge-label" data-from="Refused" data-to="Requested" data-label="New evidence">
+  <rect x="182.88166666666666" y="207.10000000000002" width="83.58400000000002" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="224.67366666666666" y="222.25000000000003" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">New evidence</text>
+</g>
+<g class="node" data-id="_start" data-label="" data-shape="state-start">
+  <circle cx="421.15566666666666" cy="242.40000000000003" r="12" fill="var(--_text)" stroke="none" />
+</g>
+<g class="node" data-id="Requested" data-label="Requested" data-shape="rounded">
+  <rect x="172.0436666666667" y="292.40000000000003" width="105.676" height="36.900000000000006" rx="6" ry="6" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="224.8816666666667" y="310.85" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Requested</text>
+</g>
+<g class="node" data-id="Granted" data-label="Granted" data-shape="rounded">
+  <rect x="228.33799999999997" y="22" width="89.374" height="36.900000000000006" rx="6" ry="6" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="273.025" y="40.45" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Granted</text>
+</g>
+<g class="node" data-id="Refused" data-label="Refused" data-shape="rounded">
+  <rect x="131.16583333333335" y="139.2" width="90.856" height="36.900000000000006" rx="6" ry="6" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="176.59383333333335" y="157.64999999999998" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Refused</text>
+</g>
+<g class="node" data-id="InUse" data-label="InUse" data-shape="rounded">
+  <rect x="469.63766666666663" y="139.2" width="76.036" height="36.900000000000006" rx="6" ry="6" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="507.65566666666666" y="157.64999999999998" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">InUse</text>
+</g>
+<g class="node" data-id="Expired" data-label="Expired" data-shape="rounded">
+  <rect x="462.96866666666665" y="292.40000000000003" width="89.374" height="36.900000000000006" rx="6" ry="6" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="507.65566666666666" y="310.85" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Expired</text>
+</g>
+<g class="node" data-id="Revoked" data-label="Revoked" data-shape="rounded">
+  <rect x="580.3426666666667" y="292.40000000000003" width="95.30199999999999" height="36.900000000000006" rx="6" ry="6" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="627.9936666666666" y="310.85" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Revoked</text>
+</g>
+<g class="node" data-id="_end" data-label="" data-shape="state-end">
+  <circle cx="507.65566666666666" cy="391.3" r="12" fill="none" stroke="var(--_text)" stroke-width="1.5" />
+  <circle cx="507.65566666666666" cy="391.3" r="8" fill="var(--_text)" stroke="none" />
+</g>
+<g class="node" data-id="_end2" data-label="" data-shape="state-end">
+  <circle cx="627.9936666666666" cy="391.3" r="12" fill="none" stroke="var(--_text)" stroke-width="1.5" />
+  <circle cx="627.9936666666666" cy="391.3" r="8" fill="var(--_text)" stroke="none" />
+</g>
+</svg>

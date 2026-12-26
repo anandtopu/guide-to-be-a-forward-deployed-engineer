@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 211.92 540.5" width="211.92" height="540.5" style="--bg:#f5f8ff;--fg:#172d55;--line:#58729f;--accent:#245fe6;--muted:#344f79;--surface:#ffffff;--border:#728bb5;background:var(--bg)">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 506.53900000000004 1080.77" width="506.53900000000004" height="1080.77" style="--bg:#f5f8ff;--fg:#172d55;--line:#58729f;--accent:#245fe6;--muted:#344f79;--surface:#ffffff;--border:#728bb5;background:var(--bg)">
 <style>
   
   text { font-family: 'Arial', system-ui, sans-serif; }
@@ -26,35 +26,74 @@
     <polygon points="8 0, 0 2.5, 8 5" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
   </marker>
 </defs>
-<polyline class="edge" data-from="A" data-to="B" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="12 min waiting" points="105.96,58.900000000000006 105.96,175.2" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
-<polyline class="edge" data-from="B" data-to="C" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="2 min triage" points="105.96,212.10000000000002 105.96,328.40000000000003" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
-<polyline class="edge" data-from="C" data-to="D" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="2 min" points="105.96,365.3 105.96,481.6000000000001" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
-<g class="edge-label" data-from="A" data-to="B" data-label="12 min waiting">
-  <rect x="66.96" y="101.9" width="77.05000000000001" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
-  <text x="105.485" y="117.05000000000001" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">12 min waiting</text>
+<polyline class="edge" data-from="A" data-to="B" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="223.6285,58.900000000000006 223.6285,106.9" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="B" data-to="C" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="223.6285,143.8 223.62849999999997,191.8" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="C" data-to="D" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="223.62849999999997,228.70000000000002 223.62849999999997,276.70000000000005" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="D" data-to="E" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="223.62849999999997,313.6 223.6285,361.6" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="E" data-to="F" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="223.6285,398.5 223.62849999999997,446.5" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="F" data-to="T" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="223.62849999999997,483.4 223.6285,531.4000000000001" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="T" data-to="J" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="Stop rule hit" points="202.88033333333334,635.1408333333335 202.88033333333334,788.37 124.85549999999999,788.37 124.85549999999999,868.67" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="T" data-to="G" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="End date reached" points="244.37666666666667,635.1408333333335 244.37666666666667,691.889 322.4015,691.889 322.4015,772.189" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="G" data-to="H" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="Target met and safe" points="300.17133333333334,883.3398333333333 300.17133333333334,941.5699999999999 238.14999999999998,941.5699999999999 238.14999999999998,1021.8699999999999" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="G" data-to="I" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="Target missed" points="344.63166666666666,883.3398333333333 344.63166666666666,941.5699999999999 406.653,941.5699999999999 406.653,1021.8699999999999" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<g class="edge-label" data-from="T" data-to="J" data-label="Stop rule hit">
+  <rect x="88.35549999999999" y="795.37" width="72.298" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="124.5045" y="810.52" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">Stop rule hit</text>
 </g>
-<g class="edge-label" data-from="B" data-to="C" data-label="2 min triage">
-  <rect x="70.95999999999998" y="255.1" width="69.92200000000001" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
-  <text x="105.92099999999999" y="270.25" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">2 min triage</text>
+<g class="edge-label" data-from="T" data-to="G" data-label="End date reached">
+  <rect x="271.9015" y="698.889" width="100.81000000000002" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="322.3065" y="714.039" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">End date reached</text>
 </g>
-<g class="edge-label" data-from="C" data-to="D" data-label="2 min">
-  <rect x="85.46" y="408.30000000000007" width="40.816" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
-  <text x="105.868" y="423.45000000000005" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">2 min</text>
+<g class="edge-label" data-from="G" data-to="H" data-label="Target met and safe">
+  <rect x="183.64999999999998" y="948.5699999999999" width="108.53200000000004" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="237.916" y="963.7199999999999" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">Target met and safe</text>
 </g>
-<g class="node" data-id="A" data-label="09:00 Ticket arrives" data-shape="rectangle">
-  <rect x="25.704999999999984" y="22" width="160.51000000000002" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
-  <text x="105.96" y="40.45" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">09:00 Ticket arrives</text>
+<g class="edge-label" data-from="G" data-to="I" data-label="Target missed">
+  <rect x="364.153" y="948.5699999999999" width="84.77200000000002" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="406.53900000000004" y="963.7199999999999" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">Target missed</text>
 </g>
-<g class="node" data-id="B" data-label="09:12 Operator opens" data-shape="rectangle">
-  <rect x="23.481999999999985" y="175.2" width="164.95600000000002" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
-  <text x="105.96" y="193.64999999999998" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">09:12 Operator opens</text>
+<g class="node" data-id="A" data-label="Vague request" data-shape="rectangle">
+  <rect x="159.305" y="22" width="128.647" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="223.6285" y="40.45" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Vague request</text>
 </g>
-<g class="node" data-id="C" data-label="09:14 Owner assigned" data-shape="rectangle">
-  <rect x="22" y="328.40000000000003" width="167.92" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
-  <text x="105.96" y="346.85" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">09:14 Owner assigned</text>
+<g class="node" data-id="B" data-label="Ask for one real case" data-shape="rectangle">
+  <rect x="140.40949999999998" y="106.9" width="166.43800000000005" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="223.6285" y="125.35000000000001" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Ask for one real case</text>
 </g>
-<g class="node" data-id="D" data-label="09:16 First response" data-shape="rectangle">
-  <rect x="25.705" y="481.6000000000001" width="160.51" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
-  <text x="105.96" y="500.05000000000007" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">09:16 First response</text>
+<g class="node" data-id="C" data-label="Draw the timeline" data-shape="rectangle">
+  <rect x="154.4885" y="191.8" width="138.28" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="223.62849999999997" y="210.25" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Draw the timeline</text>
+</g>
+<g class="node" data-id="D" data-label="Count a baseline" data-shape="rectangle">
+  <rect x="154.4885" y="276.70000000000005" width="138.28" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="223.62849999999997" y="295.15000000000003" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Count a baseline</text>
+</g>
+<g class="node" data-id="E" data-label="Pick the smallest change" data-shape="rectangle">
+  <rect x="131.14700000000002" y="361.6" width="184.96299999999997" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="223.6285" y="380.05" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Pick the smallest change</text>
+</g>
+<g class="node" data-id="F" data-label="Agree target and stop rule" data-shape="rectangle">
+  <rect x="127.07149999999999" y="446.5" width="193.114" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="223.62849999999997" y="464.95" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Agree target and stop rule</text>
+</g>
+<g class="node" data-id="T" data-label="Trial runs" data-shape="diamond">
+  <polygon points="223.6285,531.4000000000001 285.873,593.6445000000001 223.6285,655.8890000000001 161.38400000000001,593.6445000000001" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="223.6285" y="593.6445000000001" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Trial runs</text>
+</g>
+<g class="node" data-id="J" data-label="Stop and restore the old way" data-shape="rectangle">
+  <rect x="22" y="868.67" width="205.71099999999998" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="124.85549999999999" y="887.12" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Stop and restore the old way</text>
+</g>
+<g class="node" data-id="G" data-label="Review day" data-shape="diamond">
+  <polygon points="322.4015,772.189 389.092,838.8795 322.4015,905.57 255.711,838.8795" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="322.4015" y="838.8795" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Review day</text>
+</g>
+<g class="node" data-id="H" data-label="Ask for a larger trial" data-shape="rectangle">
+  <rect x="159.37699999999995" y="1021.8699999999999" width="157.54600000000002" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="238.14999999999998" y="1040.32" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Ask for a larger trial</text>
+</g>
+<g class="node" data-id="I" data-label="Revise or end" data-shape="rectangle">
+  <rect x="344.923" y="1021.8699999999999" width="123.46" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="406.653" y="1040.32" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Revise or end</text>
 </g>
 </svg>

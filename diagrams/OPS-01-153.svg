@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 413.4337500000001 539.3" width="413.4337500000001" height="539.3" style="--bg:#f5f8ff;--fg:#172d55;--line:#58729f;--accent:#245fe6;--muted:#344f79;--surface:#ffffff;--border:#728bb5;background:var(--bg)">
+<style>
+  
+  text { font-family: 'Arial', system-ui, sans-serif; }
+  svg {
+    /* Derived from --bg and --fg (overridable via --line, --accent, etc.) */
+    --_text:          var(--fg);
+    --_text-sec:      var(--muted, color-mix(in srgb, var(--fg) 60%, var(--bg)));
+    --_text-muted:    var(--muted, color-mix(in srgb, var(--fg) 40%, var(--bg)));
+    --_text-faint:    color-mix(in srgb, var(--fg) 25%, var(--bg));
+    --_line:          var(--line, color-mix(in srgb, var(--fg) 50%, var(--bg)));
+    --_arrow:         var(--accent, color-mix(in srgb, var(--fg) 85%, var(--bg)));
+    --_node-fill:     var(--surface, color-mix(in srgb, var(--fg) 3%, var(--bg)));
+    --_node-stroke:   var(--border, color-mix(in srgb, var(--fg) 20%, var(--bg)));
+    --_group-fill:    var(--bg);
+    --_group-hdr:     color-mix(in srgb, var(--fg) 5%, var(--bg));
+    --_inner-stroke:  color-mix(in srgb, var(--fg) 12%, var(--bg));
+    --_key-badge:     color-mix(in srgb, var(--fg) 10%, var(--bg));
+  }
+</style>
+<defs>
+  <marker id="arrowhead" markerWidth="8" markerHeight="5" refX="7" refY="2.5" orient="auto">
+    <polygon points="0 0, 8 2.5, 0 5" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+  <marker id="arrowhead-start" markerWidth="8" markerHeight="5" refX="1" refY="2.5" orient="auto-start-reverse">
+    <polygon points="8 0, 0 2.5, 8 5" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+</defs>
+<polyline class="edge" data-from="_start" data-to="Starting" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="77.48941666666668,50 77.48941666666668,98" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Starting" data-to="Exited" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="setting missing" points="62.840750000000014,134.9 62.840750000000014,348.1 61,348.1 61,392.40000000000003 172.33,392.40000000000003 172.33,404.40000000000003" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Starting" data-to="Listening" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="port opened" points="92.13808333333336,134.9 92.13808333333336,170.9 105.5,170.9 105.5,239.20000000000002 167.88400000000001,239.20000000000002 167.88400000000001,251.20000000000002" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Listening" data-to="Serving" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="request arrives" points="192.08,251.20000000000002 192.08,170.9 242.64875000000006,170.9 242.64875000000006,134.9" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Serving" data-to="Listening" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="reply sent" points="264.99225000000007,134.9 264.99225000000007,170.9 274.48,170.9 274.48,239.20000000000002 216.276,239.20000000000002 216.276,251.20000000000002" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Serving" data-to="Exited" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="crash" points="287.33575,134.9 287.33575,170.9 313.85275000000007,170.9 313.85275000000007,392.40000000000003 211.83,392.40000000000003 211.83,404.40000000000003" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Listening" data-to="Exited" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="stopped" points="192.08,288.1 192.08,404.40000000000003" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Exited" data-to="_end" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="192.08,441.3 192.08,489.3" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<g class="edge-label" data-from="Starting" data-to="Exited" data-label="setting missing">
+  <rect x="18" y="355.1" width="85.96000000000001" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="60.980000000000004" y="370.25" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">setting missing</text>
+</g>
+<g class="edge-label" data-from="Starting" data-to="Listening" data-label="port opened">
+  <rect x="68" y="177.9" width="74.08000000000001" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="105.04" y="193.05" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">port opened</text>
+</g>
+<g class="edge-label" data-from="Listening" data-to="Serving" data-label="request arrives">
+  <rect x="146.08" y="177.9" width="91.90000000000002" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="192.03000000000003" y="193.05" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">request arrives</text>
+</g>
+<g class="edge-label" data-from="Serving" data-to="Listening" data-label="reply sent">
+  <rect x="241.98000000000002" y="177.9" width="64.576" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="274.26800000000003" y="193.05" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">reply sent</text>
+</g>
+<g class="edge-label" data-from="Serving" data-to="Exited" data-label="crash">
+  <rect x="290.35275000000007" y="355.1" width="46.162" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="313.4337500000001" y="370.25" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">crash</text>
+</g>
+<g class="edge-label" data-from="Listening" data-to="Exited" data-label="stopped">
+  <rect x="164.08" y="331.1" width="55.666000000000004" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="191.913" y="346.25" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">stopped</text>
+</g>
+<g class="node" data-id="_start" data-label="" data-shape="state-start">
+  <circle cx="77.48941666666668" cy="36" r="12" fill="var(--_text)" stroke="none" />
+</g>
+<g class="node" data-id="Starting" data-label="Starting" data-shape="rounded">
+  <rect x="33.54341666666669" y="98" width="87.892" height="36.900000000000006" rx="6" ry="6" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="77.48941666666668" y="116.45" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Starting</text>
+</g>
+<g class="node" data-id="Exited" data-label="Exited" data-shape="rounded">
+  <rect x="152.58" y="404.40000000000003" width="79" height="36.900000000000006" rx="6" ry="6" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="192.08" y="422.85" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Exited</text>
+</g>
+<g class="node" data-id="Listening" data-label="Listening" data-shape="rounded">
+  <rect x="143.68800000000002" y="251.20000000000002" width="96.78399999999999" height="36.900000000000006" rx="6" ry="6" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="192.08" y="269.65000000000003" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Listening</text>
+</g>
+<g class="node" data-id="Serving" data-label="Serving" data-shape="rounded">
+  <rect x="220.30525000000006" y="98" width="89.374" height="36.900000000000006" rx="6" ry="6" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="264.99225000000007" y="116.45" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Serving</text>
+</g>
+<g class="node" data-id="_end" data-label="" data-shape="state-end">
+  <circle cx="192.08" cy="503.3" r="12" fill="none" stroke="var(--_text)" stroke-width="1.5" />
+  <circle cx="192.08" cy="503.3" r="8" fill="var(--_text)" stroke="none" />
+</g>
+</svg>

@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 773.868 164.5" width="773.868" height="164.5" style="--bg:#f5f8ff;--fg:#172d55;--line:#58729f;--accent:#245fe6;--muted:#344f79;--surface:#ffffff;--border:#728bb5;background:var(--bg)">
+<style>
+  
+  text { font-family: 'Arial', system-ui, sans-serif; }
+  svg {
+    /* Derived from --bg and --fg (overridable via --line, --accent, etc.) */
+    --_text:          var(--fg);
+    --_text-sec:      var(--muted, color-mix(in srgb, var(--fg) 60%, var(--bg)));
+    --_text-muted:    var(--muted, color-mix(in srgb, var(--fg) 40%, var(--bg)));
+    --_text-faint:    color-mix(in srgb, var(--fg) 25%, var(--bg));
+    --_line:          var(--line, color-mix(in srgb, var(--fg) 50%, var(--bg)));
+    --_arrow:         var(--accent, color-mix(in srgb, var(--fg) 85%, var(--bg)));
+    --_node-fill:     var(--surface, color-mix(in srgb, var(--fg) 3%, var(--bg)));
+    --_node-stroke:   var(--border, color-mix(in srgb, var(--fg) 20%, var(--bg)));
+    --_group-fill:    var(--bg);
+    --_group-hdr:     color-mix(in srgb, var(--fg) 5%, var(--bg));
+    --_inner-stroke:  color-mix(in srgb, var(--fg) 12%, var(--bg));
+    --_key-badge:     color-mix(in srgb, var(--fg) 10%, var(--bg));
+  }
+</style>
+<defs>
+  <marker id="arrowhead" markerWidth="8" markerHeight="5" refX="7" refY="2.5" orient="auto">
+    <polygon points="0 0, 8 2.5, 0 5" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+  <marker id="arrowhead-start" markerWidth="8" markerHeight="5" refX="1" refY="2.5" orient="auto-start-reverse">
+    <polygon points="8 0, 0 2.5, 8 5" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+</defs>
+<polyline class="edge" data-from="Kiosk" data-to="A" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="POST tickets" points="98.036,66.75 134.036,66.75 134.036,40.45 264.868,40.45" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="A" data-to="File" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="insert and commit" points="437.234,40.45 610.48,40.45 610.48,64.41666666666667 622.48,64.41666666666667" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Kiosk" data-to="B" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="GET ticket 1" points="98.036,79.05000000000001 205.8859999999999,79.05000000000001 205.8859999999999,105.35000000000001 327.80799999999994,105.35000000000001" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="B" data-to="File" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="select" points="488.3179999999999,105.35000000000001 610.48,105.35000000000001 610.48,81.38333333333334 622.48,81.38333333333334" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<g class="edge-label" data-from="Kiosk" data-to="A" data-label="POST tickets">
+  <rect x="142.036" y="24.450000000000003" width="78.83200000000001" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="181.452" y="39.6" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">POST tickets</text>
+</g>
+<g class="edge-label" data-from="A" data-to="File" data-label="insert and commit">
+  <rect x="481.234" y="24.450000000000003" width="97.24600000000001" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="529.857" y="39.6" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">insert and commit</text>
+</g>
+<g class="edge-label" data-from="Kiosk" data-to="B" data-label="GET ticket 1">
+  <rect x="213.8859999999999" y="89.35000000000001" width="69.92200000000001" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="248.84699999999992" y="104.50000000000001" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">GET ticket 1</text>
+</g>
+<g class="edge-label" data-from="B" data-to="File" data-label="select">
+  <rect x="532.318" y="89.35000000000001" width="46.162000000000006" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="555.399" y="104.50000000000001" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">select</text>
+</g>
+<g class="node" data-id="Kiosk" data-label="Kiosk" data-shape="rectangle">
+  <rect x="22" y="54.45" width="76.036" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="60.018" y="72.9" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Kiosk</text>
+</g>
+<g class="node" data-id="A" data-label="Service before restart" data-shape="rectangle">
+  <rect x="264.868" y="22" width="172.36599999999999" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="351.051" y="40.45" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Service before restart</text>
+</g>
+<g class="node" data-id="File" data-label="jobs.db on disk" data-shape="cylinder">
+  <rect x="622.48" y="54.45" width="129.388" height="36.900000000000006" fill="var(--_node-fill)" stroke="none" />
+  <line x1="622.48" y1="54.45" x2="622.48" y2="91.35000000000001" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <line x1="751.868" y1="54.45" x2="751.868" y2="91.35000000000001" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <ellipse cx="687.174" cy="91.35000000000001" rx="64.694" ry="7" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <ellipse cx="687.174" cy="54.45" rx="64.694" ry="7" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="687.174" y="72.9" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">jobs.db on disk</text>
+</g>
+<g class="node" data-id="B" data-label="Service after restart" data-shape="rectangle">
+  <rect x="327.80799999999994" y="86.9" width="160.51000000000002" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="408.06299999999993" y="105.35000000000001" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Service after restart</text>
+</g>
+</svg>

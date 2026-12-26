@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 590.9508333333333 621.7" width="590.9508333333333" height="621.7" style="--bg:#f5f8ff;--fg:#172d55;--line:#58729f;--accent:#245fe6;--muted:#344f79;--surface:#ffffff;--border:#728bb5;background:var(--bg)">
+<style>
+  
+  text { font-family: 'Arial', system-ui, sans-serif; }
+  svg {
+    /* Derived from --bg and --fg (overridable via --line, --accent, etc.) */
+    --_text:          var(--fg);
+    --_text-sec:      var(--muted, color-mix(in srgb, var(--fg) 60%, var(--bg)));
+    --_text-muted:    var(--muted, color-mix(in srgb, var(--fg) 40%, var(--bg)));
+    --_text-faint:    color-mix(in srgb, var(--fg) 25%, var(--bg));
+    --_line:          var(--line, color-mix(in srgb, var(--fg) 50%, var(--bg)));
+    --_arrow:         var(--accent, color-mix(in srgb, var(--fg) 85%, var(--bg)));
+    --_node-fill:     var(--surface, color-mix(in srgb, var(--fg) 3%, var(--bg)));
+    --_node-stroke:   var(--border, color-mix(in srgb, var(--fg) 20%, var(--bg)));
+    --_group-fill:    var(--bg);
+    --_group-hdr:     color-mix(in srgb, var(--fg) 5%, var(--bg));
+    --_inner-stroke:  color-mix(in srgb, var(--fg) 12%, var(--bg));
+    --_key-badge:     color-mix(in srgb, var(--fg) 10%, var(--bg));
+  }
+</style>
+<defs>
+  <marker id="arrowhead" markerWidth="8" markerHeight="5" refX="7" refY="2.5" orient="auto">
+    <polygon points="0 0, 8 2.5, 0 5" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+  <marker id="arrowhead-start" markerWidth="8" markerHeight="5" refX="1" refY="2.5" orient="auto-start-reverse">
+    <polygon points="8 0, 0 2.5, 8 5" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+</defs>
+<polyline class="edge" data-from="_start" data-to="Shadow" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="531.39625,538.8000000000001 531.39625,550.8000000000001 468.1315,550.8000000000001 468.1315,552.6500000000001" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Shadow" data-to="Trial" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="Owner approves" points="423.44450000000006,552.6500000000001 423.44450000000006,550.8000000000001 374.025,550.8000000000001 374.025,385.6000000000001 379.72700000000003,385.6000000000001 379.72700000000003,329.30000000000007 374.02500000000003,329.30000000000007 374.02500000000003,212.10000000000002" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Trial" data-to="Held" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="Mix shift or uneven groups" points="362.3403333333334,175.2 362.3403333333334,163.2 286.6806666666666,163.2 286.6806666666666,82.9 411.31791666666663,82.9 411.31791666666663,58.900000000000006" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Held" data-to="Trial" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="Cause explained" points="428.4744166666666,58.900000000000006 428.4744166666666,94.9 409.97666666666663,94.9 409.97666666666663,163.2 385.70966666666675,163.2 385.70966666666675,175.2" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Held" data-to="RolledBack" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="Safety miss" points="445.6309166666666,58.900000000000006 445.6309166666666,94.9 491.19283333333334,94.9 491.19283333333334,397.6000000000001 469.14675,397.6000000000001 469.14675,409.6000000000001" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Trial" data-to="RolledBack" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="Safety miss" points="391.5520000000001,212.10000000000002 391.5520000000001,297.00000000000006 439.8335,297.00000000000006 439.8335,397.6000000000001 441.61625,397.6000000000001 441.61625,409.6000000000001" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Trial" data-to="Wider" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="Review passed" points="356.49800000000005,212.10000000000002 356.49800000000005,224.10000000000002 179.841,224.10000000000002 179.84099999999998,304.40000000000003" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Wider" data-to="RolledBack" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="Safety miss" points="199.03525,341.3 199.03525,353.30000000000007 292.21100000000007,353.30000000000007 292.21100000000007,397.6000000000001 414.08575,397.6000000000001 414.08575,409.6000000000001" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Wider" data-to="Complete" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="Benefit shown" points="160.64675,341.3 160.64675,377.3000000000002 69.65100000000001,377.3000000000002 69.651,457.6000000000002" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Wider" data-to="Ended" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="No benefit by the end date" points="179.84099999999998,341.3 179.84099999999998,377.3000000000002 185.543,377.3000000000002 185.543,457.6000000000002" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="RolledBack" data-to="Shadow" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="Fix and start again" points="441.61625,446.50000000000006 441.61625,550.8000000000001 445.78800000000007,550.8000000000001 445.78800000000007,552.6500000000001" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Complete" data-to="_end" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="69.651,494.50000000000017 69.65100000000001,552.6500000000001" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Ended" data-to="_end2" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="185.543,494.50000000000017 185.543,552.6500000000001" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<g class="edge-label" data-from="Shadow" data-to="Trial" data-label="Owner approves">
+  <rect x="331.22700000000003" y="336.30000000000007" width="96.65200000000002" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="379.55300000000005" y="351.45000000000005" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">Owner approves</text>
+</g>
+<g class="edge-label" data-from="Trial" data-to="Held" data-label="Mix shift or uneven groups">
+  <rect x="215.68066666666664" y="101.9" width="141.79600000000005" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="286.57866666666666" y="117.05000000000001" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">Mix shift or uneven groups</text>
+</g>
+<g class="edge-label" data-from="Held" data-to="Trial" data-label="Cause explained">
+  <rect x="361.47666666666663" y="101.9" width="96.65200000000002" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="409.80266666666665" y="117.05000000000001" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">Cause explained</text>
+</g>
+<g class="edge-label" data-from="Held" data-to="RolledBack" data-label="Safety miss">
+  <rect x="455.69283333333334" y="271.70000000000005" width="70.516" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="490.9508333333333" y="286.85" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">Safety miss</text>
+</g>
+<g class="edge-label" data-from="Trial" data-to="RolledBack" data-label="Safety miss">
+  <rect x="404.3335" y="304.00000000000006" width="70.516" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="439.5915" y="319.15000000000003" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">Safety miss</text>
+</g>
+<g class="edge-label" data-from="Trial" data-to="Wider" data-label="Review passed">
+  <rect x="134.841" y="231.10000000000002" width="89.524" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="179.603" y="246.25000000000003" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">Review passed</text>
+</g>
+<g class="edge-label" data-from="Wider" data-to="RolledBack" data-label="Safety miss">
+  <rect x="256.711" y="360.30000000000007" width="70.516" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="291.969" y="375.45000000000005" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">Safety miss</text>
+</g>
+<g class="edge-label" data-from="Wider" data-to="Complete" data-label="Benefit shown">
+  <rect x="28.15100000000001" y="384.3000000000002" width="82.39600000000002" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="69.34900000000002" y="399.45000000000016" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">Benefit shown</text>
+</g>
+<g class="edge-label" data-from="Wider" data-to="Ended" data-label="No benefit by the end date">
+  <rect x="118.04299999999999" y="384.3000000000002" width="134.66800000000003" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="185.377" y="399.45000000000016" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">No benefit by the end date</text>
+</g>
+<g class="edge-label" data-from="RolledBack" data-to="Shadow" data-label="Fix and start again">
+  <rect x="389.61625000000004" y="489.5000000000001" width="103.78000000000003" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="441.50625" y="504.6500000000001" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">Fix and start again</text>
+</g>
+<g class="node" data-id="_start" data-label="" data-shape="state-start">
+  <circle cx="531.39625" cy="524.8000000000002" r="12" fill="var(--_text)" stroke="none" />
+</g>
+<g class="node" data-id="Shadow" data-label="Shadow" data-shape="rounded">
+  <rect x="401.10100000000006" y="552.6500000000001" width="89.374" height="36.900000000000006" rx="6" ry="6" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="445.78800000000007" y="571.1000000000001" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Shadow</text>
+</g>
+<g class="node" data-id="Trial" data-label="Trial" data-shape="rounded">
+  <rect x="338.97100000000006" y="175.2" width="70.108" height="36.900000000000006" rx="6" ry="6" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="374.0250000000001" y="193.64999999999998" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Trial</text>
+</g>
+<g class="node" data-id="Held" data-label="Held" data-shape="rounded">
+  <rect x="394.16141666666664" y="22" width="68.626" height="36.900000000000006" rx="6" ry="6" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="428.4744166666666" y="40.45" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Held</text>
+</g>
+<g class="node" data-id="RolledBack" data-label="RolledBack" data-shape="rounded">
+  <rect x="386.55525" y="409.6000000000001" width="110.122" height="36.900000000000006" rx="6" ry="6" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="441.61625" y="428.05000000000007" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">RolledBack</text>
+</g>
+<g class="node" data-id="Wider" data-label="Wider" data-shape="rounded">
+  <rect x="141.4525" y="304.40000000000003" width="76.777" height="36.900000000000006" rx="6" ry="6" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="179.84099999999998" y="322.85" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Wider</text>
+</g>
+<g class="node" data-id="Complete" data-label="Complete" data-shape="rounded">
+  <rect x="22" y="457.6000000000002" width="95.30199999999999" height="36.900000000000006" rx="6" ry="6" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="69.651" y="476.0500000000002" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Complete</text>
+</g>
+<g class="node" data-id="Ended" data-label="Ended" data-shape="rounded">
+  <rect x="145.30200000000002" y="457.6000000000002" width="80.482" height="36.900000000000006" rx="6" ry="6" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="185.543" y="476.0500000000002" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Ended</text>
+</g>
+<g class="node" data-id="_end" data-label="" data-shape="state-end">
+  <circle cx="69.65100000000001" cy="566.6500000000001" r="12" fill="none" stroke="var(--_text)" stroke-width="1.5" />
+  <circle cx="69.65100000000001" cy="566.6500000000001" r="8" fill="var(--_text)" stroke="none" />
+</g>
+<g class="node" data-id="_end2" data-label="" data-shape="state-end">
+  <circle cx="185.543" cy="566.6500000000001" r="12" fill="none" stroke="var(--_text)" stroke-width="1.5" />
+  <circle cx="185.543" cy="566.6500000000001" r="8" fill="var(--_text)" stroke="none" />
+</g>
+</svg>

@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 698.4165833333334 557.731" width="698.4165833333334" height="557.731" style="--bg:#f5f8ff;--fg:#172d55;--line:#58729f;--accent:#245fe6;--muted:#344f79;--surface:#ffffff;--border:#728bb5;background:var(--bg)">
+<style>
+  
+  text { font-family: 'Arial', system-ui, sans-serif; }
+  svg {
+    /* Derived from --bg and --fg (overridable via --line, --accent, etc.) */
+    --_text:          var(--fg);
+    --_text-sec:      var(--muted, color-mix(in srgb, var(--fg) 60%, var(--bg)));
+    --_text-muted:    var(--muted, color-mix(in srgb, var(--fg) 40%, var(--bg)));
+    --_text-faint:    color-mix(in srgb, var(--fg) 25%, var(--bg));
+    --_line:          var(--line, color-mix(in srgb, var(--fg) 50%, var(--bg)));
+    --_arrow:         var(--accent, color-mix(in srgb, var(--fg) 85%, var(--bg)));
+    --_node-fill:     var(--surface, color-mix(in srgb, var(--fg) 3%, var(--bg)));
+    --_node-stroke:   var(--border, color-mix(in srgb, var(--fg) 20%, var(--bg)));
+    --_group-fill:    var(--bg);
+    --_group-hdr:     color-mix(in srgb, var(--fg) 5%, var(--bg));
+    --_inner-stroke:  color-mix(in srgb, var(--fg) 12%, var(--bg));
+    --_key-badge:     color-mix(in srgb, var(--fg) 10%, var(--bg));
+  }
+</style>
+<defs>
+  <marker id="arrowhead" markerWidth="8" markerHeight="5" refX="7" refY="2.5" orient="auto">
+    <polygon points="0 0, 8 2.5, 0 5" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+  <marker id="arrowhead-start" markerWidth="8" markerHeight="5" refX="1" refY="2.5" orient="auto-start-reverse">
+    <polygon points="8 0, 0 2.5, 8 5" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+</defs>
+<polyline class="edge" data-from="A" data-to="B" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="67.35233333333332,498.831 67.35233333333332,486.831 29.984083333333388,486.831 29.984083333333388,301.331 68.85637500000007,301.331 68.85637500000007,149.82325" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="B" data-to="C" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="Failures reach threshold" points="111.46412500000008,192.43099999999995 111.46412500000008,301.331 104.98408333333339,301.331 104.98408333333339,401.93100000000004 115.5729166666668,401.93100000000004 115.5729166666668,425.93100000000004" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="C" data-to="A" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="139.48408333333344,462.831 139.48408333333344,486.831 112.7046666666667,486.831 112.7046666666667,498.831" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="B" data-to="D" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="Yes" points="154.07187500000003,149.82325 154.07187500000003,204.43099999999998 421.0997500000001,204.43099999999998 421.0997500000001,284.731" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="D" data-to="C" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="Liveness keeps failing" points="354.9404500000001,321.631 354.9404500000001,333.63100000000003 173.9840833333334,333.63100000000003 173.9840833333334,401.93100000000004 163.39525000000015,401.93100000000004 163.39525000000015,425.93100000000004" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="D" data-to="E" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="Ready" points="399.0466500000001,321.631 399.0466500000001,357.63100000000003 324.65958333333344,357.63100000000003 324.65958333333344,425.93100000000004" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="D" data-to="F" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="Not ready" points="443.15285000000006,321.631 443.15285000000006,357.63100000000003 535.2059833333334,357.63100000000003 535.2059833333334,425.93100000000004 517.5399166666667,425.93100000000004 517.5399166666667,425.93100000000004" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="F" data-to="D" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="596.9782500000001,425.93100000000004 596.9782500000001,425.93100000000004 584.8909166666667,425.93100000000004 584.8909166666667,345.63100000000003 487.25905000000006,345.63100000000003 487.25905000000006,321.631" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<g class="edge-label" data-from="B" data-to="C" data-label="Failures reach threshold">
+  <rect x="36.98408333333339" y="308.331" width="135.262" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="104.61508333333339" y="323.481" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">Failures reach threshold</text>
+</g>
+<g class="edge-label" data-from="B" data-to="D" data-label="Yes">
+  <rect x="402.5997500000001" y="211.43099999999998" width="36.658" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="420.9287500000001" y="226.581" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">Yes</text>
+</g>
+<g class="edge-label" data-from="D" data-to="C" data-label="Liveness keeps failing">
+  <rect x="111.98408333333339" y="340.63100000000003" width="123.38200000000002" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="173.6750833333334" y="355.781" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">Liveness keeps failing</text>
+</g>
+<g class="edge-label" data-from="D" data-to="E" data-label="Ready">
+  <rect x="300.15958333333344" y="364.63100000000003" width="48.538000000000004" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="324.42858333333345" y="379.781" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">Ready</text>
+</g>
+<g class="edge-label" data-from="D" data-to="F" data-label="Not ready">
+  <rect x="503.20598333333334" y="364.63100000000003" width="63.388000000000005" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="534.8999833333334" y="379.781" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">Not ready</text>
+</g>
+<g class="node" data-id="A" data-label="Container starts" data-shape="rectangle">
+  <rect x="22" y="498.831" width="136.05700000000002" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="90.02850000000001" y="517.2810000000001" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Container starts</text>
+</g>
+<g class="node" data-id="B" data-label="Startup complete?" data-shape="diamond">
+  <polygon points="111.46412500000005,22 196.67962500000004,107.21549999999999 111.46412500000005,192.43099999999998 26.24862500000006,107.21549999999999" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="111.46412500000005" y="107.21549999999999" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Startup complete?</text>
+</g>
+<g class="node" data-id="C" data-label="Restart container" data-shape="rectangle">
+  <rect x="67.75058333333345" y="425.93100000000004" width="143.467" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="139.48408333333344" y="444.38100000000003" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Restart container</text>
+</g>
+<g class="node" data-id="D" data-label="Check liveness and readiness" data-shape="rectangle">
+  <rect x="310.8342500000001" y="284.731" width="220.53099999999998" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="421.0997500000001" y="303.181" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Check liveness and readiness</text>
+</g>
+<g class="node" data-id="E" data-label="Route traffic to this pod" data-shape="rectangle">
+  <rect x="239.2175833333334" y="425.93100000000004" width="170.88400000000001" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="324.65958333333344" y="444.38100000000003" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Route traffic to this pod</text>
+</g>
+<g class="node" data-id="F" data-label="Send no traffic and keep checking" data-shape="rectangle">
+  <rect x="438.10158333333345" y="425.93100000000004" width="238.315" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="557.2590833333335" y="444.38100000000003" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Send no traffic and keep checking</text>
+</g>
+</svg>
