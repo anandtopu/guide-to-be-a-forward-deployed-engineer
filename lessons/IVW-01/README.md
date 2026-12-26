@@ -73,8 +73,8 @@ xychart-beta
     title "Requests waiting over 16 working days"
     x-axis "Working day" [0, 4, 8, 12, 16]
     y-axis "Requests waiting" 0 --> 90
-    line [80, 60, 40, 20, 0]
-    line [80, 80, 80, 80, 80]
+    line "Five more finished than arrive" [80, 60, 40, 20, 0]
+    line "As many finished as arrive" [80, 80, 80, 80, 80]
 ```
 
 The chart has two lines that both start at 80 requests on day 0. The falling line shows five more completions than arrivals each day. It loses 20 every four days and reaches zero on day 16. The flat line shows arrivals equal to completions, so it stays at 80.
@@ -151,7 +151,7 @@ flowchart LR
     B --> E[Duplicate review]
 ```
 
-The diagram reads from left to right. New requests reach intake, where someone validates them. A valid request waits for a technician and then becomes a completed repair. A request that looks like a repeat goes to duplicate review instead. A second submission can inflate demand. A shortage of technicians can slow completion. Ask which stage contributes to the delay before choosing a remedy.
+Follow the arrows from New requests. They reach intake, where someone validates them. A valid request waits for a technician and then becomes a completed repair. A request that looks like a repeat goes to duplicate review instead. A second submission can inflate demand. A shortage of technicians can slow completion. Ask which stage contributes to the delay before choosing a remedy.
 
 You can now **decompose** “fix our backlog” into smaller questions. Each one has a number for an answer.
 

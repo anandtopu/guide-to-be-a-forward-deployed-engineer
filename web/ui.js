@@ -3,8 +3,8 @@ import {
   Bot, BrainCircuit, BriefcaseBusiness, Building2, CalendarDays, ChartNoAxesColumn, Check,
   ChevronDown, ChevronRight, Circle, CircleCheck, ClipboardCheck, Clock3,
   CloudCog, CodeXml, Compass, Copy, Cpu, Database,
-  Layers, LayoutGrid, List, ListChecks, Map, Menu, MessagesSquare, Moon, Network,
-  PanelsTopLeft, Presentation, Scale, ScanSearch, Search, ShieldCheck, Sun, Target,
+  Layers, LayoutGrid, List, ListChecks, Map, Menu, MessagesSquare, Minus, Moon, Network,
+  PanelsTopLeft, Plus, Presentation, Scale, ScanSearch, Search, ShieldCheck, Sun, Target,
   Unplug, X,
 } from "lucide";
 
@@ -13,8 +13,8 @@ const icons = {
   Bot, BrainCircuit, BriefcaseBusiness, Building2, CalendarDays, ChartNoAxesColumn, Check,
   ChevronDown, ChevronRight, Circle, CircleCheck, ClipboardCheck, Clock3,
   CloudCog, CodeXml, Compass, Copy, Cpu, Database,
-  Layers, LayoutGrid, List, ListChecks, Map, Menu, MessagesSquare, Moon, Network,
-  PanelsTopLeft, Presentation, Scale, ScanSearch, Search, ShieldCheck, Sun, Target,
+  Layers, LayoutGrid, List, ListChecks, Map, Menu, MessagesSquare, Minus, Moon, Network,
+  PanelsTopLeft, Plus, Presentation, Scale, ScanSearch, Search, ShieldCheck, Sun, Target,
   Unplug, X,
 };
 

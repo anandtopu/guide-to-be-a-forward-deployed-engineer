@@ -144,8 +144,8 @@ xychart-beta
     title "Memory with 8-bit weights in GiB"
     x-axis "Live requests" [0, 4, 8, 12, 16, 20]
     y-axis "GiB" 0 --> 26
-    line [11.45, 13.45, 15.45, 17.45, 19.45, 21.45]
-    line [24, 24, 24, 24, 24, 24]
+    line "Memory used" [11.45, 13.45, 15.45, 17.45, 19.45, 21.45]
+    line "24 GiB limit" [24, 24, 24, 24, 24, 24]
 ```
 
 The chart plots the last column of the table as a rising line, with the 24 GiB limit as a flat line above it. The rising line starts at 11.45 GiB before a single request arrives. Each extra request adds the same half GiB. The gap between the lines is the room you have left.

@@ -171,8 +171,8 @@ xychart-beta
     title "Estimated steps to pick the top three queues"
     x-axis "Distinct queues in one account" [100, 200, 400, 800, 1600]
     y-axis "Estimated comparison steps" 0 --> 18000
-    line [664, 1529, 3458, 7715, 17030]
-    line [158, 317, 634, 1268, 2536]
+    line "Full sort" [664, 1529, 3458, 7715, 17030]
+    line "Heap" [158, 317, 634, 1268, 2536]
 ```
 
 The chart has two lines. The upper line is a full sort, which climbs from about 664 steps at 100 queues to about 17,030 at 1,600. The lower line is the heap, which climbs from about 158 to about 2,536. Both grow as queues are added. The gap widens because the sort’s cost depends on how many queues there are, while the heap’s extra factor depends only on the three places on the whiteboard.

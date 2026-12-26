@@ -609,8 +609,8 @@ xychart-beta
     title "Fictional router at four thresholds"
     x-axis "Alert when the score is at least" [0.2, 0.4, 0.6, 0.8]
     y-axis "Percent" 0 --> 100
-    line [100, 95, 80, 55]
-    line [16, 38, 64, 92]
+    line "Recall" [100, 95, 80, 55]
+    line "Precision" [16, 38, 64, 92]
 ```
 
 The chart plots the last two columns. The line that starts at 100 and falls to 55 is recall. The line that starts at 16 and rises to 92 is precision. As the threshold rises, the router alerts less often. More of its alerts are justified, and more emergencies slip past. The router is the same in all four rows. Only the cutoff moved. The customer chooses the point, because the customer pays for both kinds of mistake.

@@ -188,8 +188,8 @@ xychart-beta
     title "Requests waiting at the end of the tick"
     x-axis "Tick" [10, 20, 30, 40, 50, 60, 70, 80, 90, 100]
     y-axis "Waiting" 0 --> 12000
-    line [0, 80, 1820, 3220, 4620, 6020, 7420, 8820, 10220, 11620]
-    line [0, 80, 916, 796, 676, 556, 436, 316, 196, 41]
+    line "No control" [0, 80, 1820, 3220, 4620, 6020, 7420, 8820, 10220, 11620]
+    line "Budget and jitter" [0, 80, 916, 796, 676, 556, 436, 316, 196, 41]
 ```
 
 The chart draws both rows of the table. The upper line has no control. It climbs by 140 per tick from tick 30, although the stop is over. The lower line has the budget and jitter. It peaks near 900 and sinks slowly toward zero.

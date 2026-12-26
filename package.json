@@ -8,7 +8,7 @@
     "deploy": "gh workflow run pages.yml --ref main"
   },
   "engines": {
-    "node": ">=22"
+    "node": ">=22.15"
   },
   "devDependencies": {
     "@fontsource-variable/inter": "6.0.0",

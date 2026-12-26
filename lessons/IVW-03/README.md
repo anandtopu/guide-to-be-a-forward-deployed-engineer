@@ -224,7 +224,7 @@ flowchart LR
     C[Run 3 is North with 1 row] --> D
 ```
 
-The diagram shows three runs on the left and two dictionary keys on the right. Runs 1 and 3 both point at the key North, and the dictionary keeps only the value from the last one.
+The diagram shows three runs and the two dictionary keys they point at. Runs 1 and 3 both point at the key North, and the dictionary keeps only the value from the last one.
 
 </details>
 

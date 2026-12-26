@@ -165,8 +165,8 @@ xychart-beta
     title "Hours released a month by adoption"
     x-axis ["0%", "25%", "50%", "75%", "100%"]
     y-axis "Hours" 0 --> 60
-    line [0, 10, 20, 30, 40]
-    line [0, 15, 30, 45, 60]
+    line "Rule or form" [0, 10, 20, 30, 40]
+    line "Model suggestion" [0, 15, 30, 45, 60]
 ```
 
 The chart plots hours released against adoption. The lower line is the rule and the form, which share the same numbers: 0, 10, 20, 30 and 40 hours at 0%, 25%, 50%, 75% and 100% adoption. The upper line is the model suggestion: 0, 15, 30, 45 and 60 hours. Both lines start at zero, because a change nobody uses saves nothing. Each line rises steadily, and the steeper one is the change that saves more per case.

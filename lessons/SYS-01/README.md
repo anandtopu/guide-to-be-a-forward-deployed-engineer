@@ -144,8 +144,8 @@ xychart-beta
     title "Fictional arrivals around opening time"
     x-axis ["07:57", "07:58", "07:59", "08:00", "08:01", "08:02", "08:03", "08:04", "08:05"]
     y-axis "Events per second" 0 --> 22
-    line [1, 1, 2, 20, 16, 9, 4, 2, 1]
-    line [1, 1, 1, 1, 1, 1, 1, 1, 1]
+    line "Arrivals" [1, 1, 2, 20, 16, 9, 4, 2, 1]
+    line "Daily average" [1, 1, 1, 1, 1, 1, 1, 1, 1]
 ```
 
 | Minute | 07:57 | 07:58 | 07:59 | 08:00 | 08:01 | 08:02 | 08:03 | 08:04 | 08:05 |

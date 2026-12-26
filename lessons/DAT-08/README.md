@@ -90,7 +90,7 @@ flowchart LR
     Daily --> Tile[Dispatch dashboard]
 ```
 
-The diagram shows four stages in a row. Raw event revisions feed a table with one current fact per shipment. That table feeds the daily totals, and the totals feed the dashboard. Data flows to the right. An investigation walks to the left. The six steps below do both.
+The diagram shows four stages in a row. Raw event revisions feed a table with one current fact per shipment. That table feeds the daily totals, and the totals feed the dashboard. Data flows along the arrows. An investigation walks back against them. The six steps below do both.
 
 #### Step 1. Keep every revision
 

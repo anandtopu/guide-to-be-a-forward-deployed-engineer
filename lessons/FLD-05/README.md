@@ -159,8 +159,8 @@ xychart-beta
     title "Total effort for three customers"
     x-axis "Months after release" [0, 1, 2, 3, 4]
     y-axis "Engineer-days" 0 --> 20
-    line [10, 11, 12, 13, 14]
-    line [6, 9, 12, 15, 18]
+    line "Shared" [10, 11, 12, 13, 14]
+    line "Separate" [6, 9, 12, 15, 18]
 ```
 
 The chart plots the table. The shared line starts at 10 days and climbs by 1 a month. The separate line starts at 6 and climbs by 3. They meet at month 2, at 12 days each, and the gap grows after that. The month where the lines meet tells you how long the feature must stay in use before sharing pays off.

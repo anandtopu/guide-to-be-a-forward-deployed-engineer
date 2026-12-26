@@ -236,8 +236,8 @@ xychart-beta
     title "Mean minutes per case"
     x-axis ["Week before", "Week one"]
     y-axis "Minutes" 0 --> 10
-    line [9, 6]
-    line [8, 7]
+    line "Offered group" [9, 6]
+    line "Holdout" [8, 7]
 ```
 
 The chart has two lines across two points in time. The offered group’s line falls from 9 minutes to 6. The holdout’s line falls from 8 minutes to 7. Both slope down, and the offered line is steeper. The relative gain is the extra steepness: 3 minutes of fall against 1.

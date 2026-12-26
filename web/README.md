@@ -4,7 +4,7 @@
 
 ## Run locally
 
-Use Node.js 22 or newer, npm, and Python 3.10+ with SQLite. From the repository root, install the locked build dependencies and start the static site.
+Use Node.js 22.15 or newer, npm, and Python 3.10+ with SQLite. From the repository root, install the locked build dependencies and start the static site.
 
 ```sh
 npm ci
@@ -19,7 +19,13 @@ Open [localhost on port 3000](http://localhost:3000/). Rebuild after editing the
 - Edit the Markdown in `lessons/`, `topics/`, [CATALOG.md](../CATALOG.md), [PLAN.md](../PLAN.md) and [CHECKPOINTS.md](../CHECKPOINTS.md). Follow [the lesson template](../templates/lesson.md) to preserve section headings, exercise disclosures and quiz formatting.
 - [The Python exporter](../tools/site_data.py) uses the same quiz parser as the [standalone quiz](../quiz.html). Run `python3 tools/quiz.py` after changing quiz content, introductions or titles to refresh the standalone file. Run `python3 tools/maps.py` after changing the catalog to redraw the topic maps, `python3 tools/levels.py` to regroup lessons by level and `python3 tools/glossary.py` to rebuild the glossary.
 - To introduce a new topic, add its section to the catalog and create its Markdown guide. Set a short card description, color and icon in [ui.js](ui.js). A generic book icon is used until you do.
-- [The build script](build.mjs) converts Markdown, highlights code and renders diagrams as local SVGs. It writes the text of each lesson, topic guide and study page to its own file in `dist/content/`, with a word list for search, so the site loads only the page a reader opens. The output is regenerated on every build.
+- [The build script](build.mjs) converts Markdown, highlights code and draws every diagram twice as a local SVG, once for the reading column and once for a phone. It writes the text of each lesson, topic guide and study page to its own file in `dist/content/`, with a word list for search, so the site loads only the page a reader opens. The output is regenerated on every build.
+
+### How diagrams are drawn
+
+[charts.mjs](charts.mjs) reads the Mermaid source and keeps the text at 16px in boxes and 14px on arrows and axes. It wraps labels and changes the layout until the drawing fits 700px for the column and 360px for a phone. [sequence.mjs](sequence.mjs) draws the sequence diagrams. [outline.mjs](outline.mjs) turns a wide flowchart into an indented outline on a phone. Readers can select any diagram to zoom in, which [viewer.js](viewer.js) handles.
+
+The build stops with an explanation if a diagram has text that is too small, is far too wide, or has unrelated arrows on the same line. Split the diagram or shorten its labels to fix it. A few settings inside `beautiful-mermaid` are changed as it loads, so its version is pinned. The build also stops if an update moves one of those settings.
 
 ## Check and publish
 
@@ -31,7 +37,7 @@ npm test
 npm run build
 ```
 
-Use `npm run serve` to check a topic and a lesson, a diagram and a practice answer. Search with `/`, open a result with Enter, bookmark it, complete a quiz and mark the lesson complete. Reload and confirm that **My progress** shows the completion and the quiz score separately. Check the menu at a phone width too.
+Use `npm run serve` to check a topic and a lesson, a diagram and a practice answer. Search with `/`, open a result with Enter, bookmark it, complete a quiz and mark the lesson complete. Reload and confirm that **My progress** shows the completion and the quiz score separately. Open a diagram in the zoom view and close it with Escape. Check the menu and a diagram at a phone width too.
 
 ### Automatic publishing
 

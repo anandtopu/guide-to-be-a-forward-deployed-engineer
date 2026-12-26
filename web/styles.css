@@ -264,10 +264,13 @@ table { border-collapse: collapse; width: 100%; font-size: 14px; line-height: 1.
 th, td { padding: 12px 15px; vertical-align: top; min-width: 105px }
 td { border-top: 1px solid var(--line) }
 th { background: var(--soft); font-weight: 610; color: var(--ink) }
-.diagram { display: flex; align-items: center; justify-content: center; background: #f5f8ff; overflow: auto; border-radius: 12px; border: 1px solid var(--line); cursor: zoom-in }
+/* A diagram never shrinks below 86% of its drawn size, which keeps its smallest text at 12px. It scrolls instead. */
+.diagram { display: block; background: #f5f8ff; border-radius: 12px; border: 1px solid var(--line); cursor: zoom-in; overflow: hidden }
 .diagram:hover { border-color: var(--accent) }
-.diagram img { max-width: 100%; height: auto; max-height: 600px; object-fit: contain }
-[data-theme="dark"] .diagram { filter: invert(1) hue-rotate(170deg) }
+.diagram picture { display: block; overflow: auto }
+.diagram img { display: block; margin: 0 auto; max-width: 100%; min-width: calc(var(--wide) * .86); height: auto }
+.diagram::after { content: "Select to enlarge"; display: block; padding: 5px 12px 7px; text-align: center; color: #4a6592; font-size: 12px; line-height: 1.4 }
+[data-theme="dark"] :is(.diagram, .viewer-page img) { filter: invert(1) hue-rotate(170deg) }
 code { font: .89em/1.65 ui-monospace, "SFMono-Regular", Consolas, "Liberation Mono", monospace }
 :not(pre) > code { border-radius: 5px; background: var(--soft); border: 1px solid var(--line); color: var(--ink); padding: 1px 4px }
 .code-tools { display: flex; justify-content: space-between; padding: 10px 18px; align-items: center;
@@ -300,6 +303,16 @@ dialog::backdrop, #backdrop { background: #0f1a326b; backdrop-filter: blur(3px) 
 #results a[aria-selected="true"] { background: var(--tint) }
 .no-results { padding: 16px 14px; color: var(--muted) }
 #search footer { padding: 12px 20px; background: var(--soft); font-size: 12px; border-top: 1px solid var(--line) }
+#viewer { width: calc(100vw - 30px); height: calc(100dvh - 30px); max-height: none; overflow: hidden }
+#viewer[open] { display: flex; flex-direction: column }
+.viewer-bar { display: flex; align-items: center; gap: 8px; padding: 8px 12px; border-bottom: 1px solid var(--line); font-size: 14px }
+.viewer-bar output { min-width: 48px; text-align: center; font-variant-numeric: tabular-nums }
+.viewer-bar button:disabled { opacity: .4; cursor: default }
+.viewer-fit { padding: 8px 12px; border: 1px solid var(--line); border-radius: 9px; color: var(--ink); background: none }
+.viewer-bar a { display: inline-flex; align-items: center; gap: 4px; margin-left: auto; color: var(--accent) }
+.viewer-page { flex: 1; min-height: 0; overflow: auto; padding: 12px; display: flex; cursor: grab; background: var(--soft) }
+.viewer-page:active { cursor: grabbing }
+.viewer-page img { margin: auto; flex: none; height: auto; max-width: none; background: #f5f8ff; border-radius: 8px; user-select: none; -webkit-user-drag: none }
 #reset { padding: 26px; width: 435px }
 #reset p { color: var(--muted); margin: 15px 0 23px }
 #reset .tools { justify-content: flex-end }
@@ -317,11 +330,13 @@ dialog::backdrop, #backdrop { background: #0f1a326b; backdrop-filter: blur(3px) 
   .lesson-grid { gap: 30px; grid-template-columns: minmax(0, 1fr) 175px }
   .hero .meta { column-gap: 16px; font-size: 13.5px }
 }
-@media(max-width:1090px) {
-  #topics { grid-template-columns: repeat(2, minmax(0,1fr)) }
+@media(max-width:1180px) {
   .lesson-grid { display: block; max-width: 780px; margin-inline: auto }
   #outline { display: none }
   .mobile-jumps { display: block; margin-top: 18px }
+}
+@media(max-width:1090px) {
+  #topics { grid-template-columns: repeat(2, minmax(0,1fr)) }
   .hero-content { padding-block: 28px }
   .hero .meta { gap: 13px; font-size: 13px }
   .hero-action { margin-top: 22px }
@@ -389,6 +404,10 @@ dialog::backdrop, #backdrop { background: #0f1a326b; backdrop-filter: blur(3px) 
   #search { margin-top: 14px }
   #results { max-height: 55dvh }
   #search footer { display: none }
+}
+@media(max-width:640px) {
+  .diagram img { min-width: calc(var(--phone) * .86) }
+  #viewer { width: 100vw; height: 100dvh; max-width: none; border: 0; border-radius: 0 }
 }
 @media(max-width:590px) {
   :root { --bar: 60px; --gutter: 16px }

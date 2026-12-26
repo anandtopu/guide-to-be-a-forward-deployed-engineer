@@ -237,8 +237,8 @@ xychart-beta
     title "Minutes until first owner"
     x-axis [A, B, C, D, E, F]
     y-axis "Minutes" 0 --> 20
-    bar [14, 6, 10, 18, 8, 20]
-    line [10, 10, 10, 10, 10, 10]
+    bar "Each ticket" [14, 6, 10, 18, 8, 20]
+    line "10-minute target" [10, 10, 10, 10, 10, 10]
 ```
 
 The chart has one bar for each ticket and a flat line at the 10-minute target. The bars for B at 6, E at 8 and C at 10 reach no higher than the line, so they pass. The bars for A at 14 and D at 18 rise above it. The bar for F is drawn at 20 because that is how long it had waited when the sample was taken. F has no owner yet, so its real bar is still growing.

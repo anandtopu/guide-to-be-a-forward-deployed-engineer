@@ -245,7 +245,7 @@ flowchart TD
 
 The diagram shows one change entering the review. If it adds a connection that is not on the approved list, it is rejected as exposure. If it removes a connection that is still required, it is rejected as lost access. Approved additions and harmless removals are accepted. Anything else, such as a replacement, gets its own check.
 
-Steps 4 and 5 walked the left side of that diagram. The right side, removals, is the second exercise, so it is left for you.
+Steps 4 and 5 walked the part of that diagram about added connections. The part about removed connections is the second exercise, so it is left for you.
 
 The program does steps 1 to 5 with Python sets. Subtracting one set from another keeps the items that are only in the first. Save the block as `plan.py` and run `python3 plan.py`. These fictional rules stand in for a reviewed plan.
 

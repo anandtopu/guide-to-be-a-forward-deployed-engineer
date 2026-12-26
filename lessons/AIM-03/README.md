@@ -289,8 +289,8 @@ xychart-beta
     title "Reply time with one worker"
     x-axis "Claim" [A, B, C]
     y-axis "Milliseconds after submission" 0 --> 1000
-    bar [320, 640, 960]
-    line [800, 800, 800]
+    bar "Reply time" [320, 640, 960]
+    line "800 ms limit" [800, 800, 800]
 ```
 
 The chart shows one bar per claim and a flat line at the 800 ms limit. Claim A’s bar reaches 320 and claim B’s reaches 640, both under the line. Claim C’s bar reaches 960 and crosses it.

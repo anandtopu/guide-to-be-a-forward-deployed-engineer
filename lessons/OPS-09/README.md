@@ -171,8 +171,8 @@ xychart-beta
     title "Luck score at each look, in percent"
     x-axis "Minute" ["2", "10", "20", "30", "40", "50"]
     y-axis "Luck score" 0 --> 30
-    line [25.0, 18.8, 9.0, 4.6, 2.5, 0.6]
-    line [1, 1, 1, 1, 1, 1]
+    line "Luck score" [25.0, 18.8, 9.0, 4.6, 2.5, 0.6]
+    line "1% limit" [1, 1, 1, 1, 1, 1]
 ```
 
 The chart plots the luck score from the table. It falls from 25% at minute 2 to 0.6% at minute 50. The flat line is the 1% limit, and the score crosses it only at the last look. Evidence builds up. The canary failed about three to four times as often as the baseline from minute 10 onward, but early on there were too few failures to rule out luck.

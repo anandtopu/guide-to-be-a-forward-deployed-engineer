@@ -162,8 +162,8 @@ xychart-beta
     title "Invented training run"
     x-axis "Passes over the training examples" [1, 2, 3, 4, 5, 6]
     y-axis "Errors in percent" 0 --> 50
-    line [40, 22, 12, 6, 3, 1]
-    line [42, 28, 20, 18, 23, 29]
+    line "Training examples" [40, 22, 12, 6, 3, 1]
+    line "Unseen examples" [42, 28, 20, 18, 23, 29]
 ```
 
 The chart plots both columns. The two lines fall together at first. After the fourth pass the training line keeps falling toward zero, and the unseen line turns upward. The fourth pass is the one to keep. The training score alone would have told you to continue.

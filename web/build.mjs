@@ -9,7 +9,7 @@ import { slug } from "github-slugger";
 import sanitize from "sanitize-html";
 import hljs from "highlight.js";
 import { createHash } from "node:crypto";
-import { renderChart } from "./charts.mjs";
+import { renderChart, COLUMN, PHONE, SMALL_LABEL } from "./charts.mjs";
 import { searchWords } from "./study.js";
 
 process.chdir(fileURLToPath(new URL("..", import.meta.url)));
@@ -58,12 +58,22 @@ function markdown(source, file, id) {
       },
       code({ text, lang }) {
         if (lang === "mermaid") {
-          const filename = "diagrams/" + id + "-" + (++charts) + ".svg";
-          const diagram = renderChart(text);
-          if (!diagram.includes("<text")) throw new Error("Empty diagram in " + file);
-          const [, w, h] = diagram.match(/viewBox="0 0 ([.\d]+) ([.\d]+)"/);
-          writeFileSync(out + "/" + filename, diagram);
-          return `<a class="diagram" target="_blank" rel="noopener" href="${filename}" title="Open full-size diagram"><img width="${Math.ceil(+w)}" height="${Math.ceil(+h)}" loading="lazy" alt="${id} diagram. Open full size in a new tab." src="${filename}"></a>`;
+          const name = "diagrams/" + id + "-" + (++charts);
+          const [column, phone] = [["", COLUMN], ["-phone", PHONE]].map(([suffix, size]) => {
+            const svg = renderChart(text, size);
+            const sizes = [...svg.matchAll(/<(?:text|tspan)\b[^>]*font-size="([\d.]+)/g)].map(match => +match[1]);
+            if (!sizes.length) throw new Error("Empty diagram in " + file);
+            if (Math.min(...sizes) < SMALL_LABEL) throw new Error("Text too small to read in a diagram in " + file);
+            writeFileSync(out + "/" + name + suffix + ".svg", svg);
+            const [width, height] = svg.match(/viewBox="0 0 ([.\d]+) ([.\d]+)"/).slice(1).map(Math.ceil);
+            // Wider than this, a phone or a small laptop would have to scroll a long way sideways.
+            if (width > size.width * 1.2) throw new Error("Diagram too wide in " + file + ": " + width + "px");
+            return { file: name + suffix + ".svg", width, height };
+          });
+          // The style gives each version's natural width. The page never shrinks a label below 12px.
+          return `<a class="diagram" target="_blank" rel="noopener" href="${column.file}" title="Open a larger view" style="--wide:${column.width}px;--phone:${phone.width}px">` +
+            `<picture><source media="(max-width: 640px)" srcset="${phone.file}" width="${phone.width}" height="${phone.height}">` +
+            `<img width="${column.width}" height="${column.height}" loading="lazy" alt="${id} diagram. Open a larger view." src="${column.file}"></picture></a>`;
         }
         const language = hljs.getLanguage(lang || "") ? lang : "plaintext";
         return `<pre><code class="language-${language}">${hljs.highlight(text, {language}).value}</code></pre>`;
@@ -71,12 +81,13 @@ function markdown(source, file, id) {
     },
   });
   return sanitize(parser.parse(source), {
-    allowedTags: [...sanitize.defaults.allowedTags, "img", "details", "summary"],
+    allowedTags: [...sanitize.defaults.allowedTags, "img", "picture", "source", "details", "summary"],
     allowedAttributes: {
-      a: ["href", "class", "target", "rel", "title"], img: ["src", "alt", "loading", "width", "height"],
+      a: ["href", "class", "target", "rel", "title", "style"], source: ["media", "srcset", "width", "height"], img: ["src", "alt", "loading", "width", "height"],
       h2: ["id"], h3: ["id"], h4: ["id"], code: ["class"], span: ["class"],
       td: ["align"], th: ["align"], ol: ["start"],
     },
+    allowedStyles: { a: { "--wide": [/^\d+px$/], "--phone": [/^\d+px$/] } },
     allowedClasses: { div: ["callout", "note", "tip", "important", "warning", "caution"], p: ["callout-title"] },
     transformTags: {
       a(tagName, attribs) {

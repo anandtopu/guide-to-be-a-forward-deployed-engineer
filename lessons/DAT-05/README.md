@@ -83,7 +83,7 @@ flowchart LR
     Scan --> Five
 ```
 
-The diagram shows two routes to the same five rows. The upper route inspects the whole table and then sorts what it kept. The lower route goes straight to one depot in an ordered index and reads the newest entries first. The six steps below follow both routes on a table small enough to check by hand.
+The diagram shows two routes to the same five rows. One route inspects the whole table and then sorts what it kept. The other goes straight to one depot in an ordered index and reads the newest entries first. The six steps below follow both routes on a table small enough to check by hand.
 
 `tickets`. One row means one request. SQLite gives each row a hidden number called the `rowid`, which works as its address.
 

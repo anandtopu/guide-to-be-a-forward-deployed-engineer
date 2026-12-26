@@ -157,7 +157,7 @@ flowchart LR
     V --> R[Vector ranking]
 ```
 
-The diagram shows one query taking two paths. On the upper path the query is split into terms, the terms are looked up in the inverted index and the passages are ranked by shared terms. On the lower path an embedding model turns the query into a vector, the vector is compared with every passage vector and the passages are ranked by cosine similarity. Both paths rank the same five passages and can disagree.
+The diagram shows one query taking two paths. On the first path the query is split into terms, the terms are looked up in the inverted index and the passages are ranked by shared terms. On the second path an embedding model turns the query into a vector, the vector is compared with every passage vector and the passages are ranked by cosine similarity. Both paths rank the same five passages and can disagree.
 
 #### Step 3. An approximate index trades recall for speed
 

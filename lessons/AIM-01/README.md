@@ -98,7 +98,7 @@ flowchart LR
     C --> E[Prediction]
 ```
 
-The diagram shows two phases. On the left, labeled examples go into training, and training produces a model. On the right, a new message with no label goes into the finished model, and the model returns a prediction. Training happens once, ahead of time. Prediction happens every time a message arrives.
+The diagram shows two phases. In the first, labeled examples go into training, and training produces a model. In the second, a new message with no label goes into the finished model, and the model returns a prediction. Training happens once, ahead of time. Prediction happens every time a message arrives.
 
 A **feature** is an input the model can use. Here the features are the words of the first message, such as “cannot” and “ship”. Choosing features is a decision. You could also have used the time of day or the length of the message.
 
@@ -162,9 +162,9 @@ flowchart LR
     D --> E[Incident closed]
 ```
 
-The diagram shows the life of one incident from left to right. The message arrives. The model must make its decision at that moment. Afterward a dispatcher routes the incident, the queue it ended up in is recorded, and later the incident is closed. Everything to the right of the decision point did not exist when the model had to decide.
+The diagram shows the life of one incident, in the order things happen. The message arrives. The model must make its decision at that moment. Afterward a dispatcher routes the incident, the queue it ended up in is recorded, and later the incident is closed. Everything after the decision point did not exist when the model had to decide.
 
-A feature is safe only if it sits to the left of the decision point. The first message is safe. The queue the incident ended up in is unsafe, because a person chose that queue after reading the message. An export file hides this. It shows every column side by side, as if all of them existed at the same time.
+A feature is safe only if it comes before the decision point. The first message is safe. The queue the incident ended up in is unsafe, because a person chose that queue after reading the message. An export file hides this. It shows every column side by side, as if all of them existed at the same time.
 
 Leakage comes in three common forms.
 

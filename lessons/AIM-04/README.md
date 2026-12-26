@@ -333,7 +333,7 @@ flowchart LR
     H --> W[Sees 2 first]
 ```
 
-The diagram shows one raw reply taking two paths. On the upper path the Python decoder keeps the last count, so the checker sees 12 and accepts. On the lower path a person reads the same text from left to right and sees 2 first. The same reply now has two meanings, depending on who reads it.
+The diagram shows one raw reply taking two paths. On one path the Python decoder keeps the last count, so the checker sees 12 and accepts. On the other a person reads the same text from left to right and sees 2 first. The same reply now has two meanings, depending on who reads it.
 
 Put a check at the point where the decoder still has the ordered pairs. Python’s `object_pairs_hook` lets a function see those pairs before they become a dictionary.
 

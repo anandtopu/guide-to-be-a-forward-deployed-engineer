@@ -180,8 +180,8 @@ xychart-beta
     title "Handbook cost in credits"
     x-axis "Questions so far" [1, 2, 3, 4, 5]
     y-axis "Credits" 0 --> 45
-    line [8, 16, 24, 32, 40]
-    line [20, 22, 24, 26, 28]
+    line "Without caching" [8, 16, 24, 32, 40]
+    line "With caching" [20, 22, 24, 26, 28]
 ```
 
 The chart draws the two middle columns of the table. The line without caching starts at 8 and climbs steeply to 40. The line with caching starts higher, at 20, and climbs gently to 28. They cross at the third question. A store whose entries keep expiring never moves along the gentle line. It goes back to paying 20 each time.

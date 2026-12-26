@@ -150,7 +150,7 @@ Each box is a request and its working days. An arrow means the second box waits 
 
 #### 4. Work out finish days
 
-A request finishes on the latest finish day among the things it waits for, plus its own lead time. You do this for every box, from left to right.
+A request finishes on the latest finish day among the things it waits for, plus its own lead time. You do this for every box, starting from the agreement and following the arrows.
 
 #### 5. Test each one before you call it done
 

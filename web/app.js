@@ -3,6 +3,7 @@ import { icon, badge, descriptions, stats, meter, levels, levelTag, escape as es
 import { createStudy, storageKey } from "./study.js";
 import { setupSearch } from "./search.js";
 import { renderQuiz } from "./quiz.js";
+import { setupViewer } from "./viewer.js";
 import { createLoader } from "./content.js";
 
 const { lessons, topics, repo } = course;
@@ -565,5 +566,6 @@ window.addEventListener("storage", event => {
   }
 });
 setupSearch(lessons, topics, study, load);
+setupViewer();
 window.addEventListener("hashchange", route);
 route();
