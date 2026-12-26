@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 309.3948 265.4" width="309.3948" height="265.4" style="--bg:#f5f8ff;--fg:#172d55;--line:#4a6592;--accent:#245fe6;--muted:#2b456f;--surface:#ffffff;--border:#5f7ba8;background:var(--bg)">
+<style>
+  
+  text { font-family: 'Arial', system-ui, sans-serif; }
+  svg {
+    /* Derived from --bg and --fg (overridable via --line, --accent, etc.) */
+    --_text:          var(--fg);
+    --_text-sec:      var(--muted, color-mix(in srgb, var(--fg) 60%, var(--bg)));
+    --_text-muted:    var(--muted, color-mix(in srgb, var(--fg) 40%, var(--bg)));
+    --_text-faint:    color-mix(in srgb, var(--fg) 25%, var(--bg));
+    --_line:          var(--line, color-mix(in srgb, var(--fg) 50%, var(--bg)));
+    --_arrow:         var(--accent, color-mix(in srgb, var(--fg) 85%, var(--bg)));
+    --_node-fill:     var(--surface, color-mix(in srgb, var(--fg) 3%, var(--bg)));
+    --_node-stroke:   var(--border, color-mix(in srgb, var(--fg) 20%, var(--bg)));
+    --_group-fill:    var(--bg);
+    --_group-hdr:     color-mix(in srgb, var(--fg) 5%, var(--bg));
+    --_inner-stroke:  color-mix(in srgb, var(--fg) 12%, var(--bg));
+    --_key-badge:     color-mix(in srgb, var(--fg) 10%, var(--bg));
+  }
+</style>
+<defs>
+  <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+    <polygon points="0 0, 10 3.5, 0 7" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+  <marker id="arrowhead-start" markerWidth="10" markerHeight="7" refX="1" refY="3.5" orient="auto-start-reverse">
+    <polygon points="10 0, 0 3.5, 10 7" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+</defs>
+<polyline class="edge" data-from="Sender" data-to="Store" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="108.21999999999997,44.8 108.21999999999998,74.8" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Store" data-to="Ack" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="108.21999999999998,113.6 108.21999999999998,128.6 77.8808,128.6 77.8808,143.6" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Store" data-to="Worker" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="108.21999999999998,113.6 108.21999999999998,128.6 204.77759999999998,128.6 204.77759999999998,143.6" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Worker" data-to="Apply" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="204.77759999999998,182.39999999999998 204.77759999999998,198.89999999999998 89.41399999999999,198.89999999999998 89.41399999999999,215.4" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Worker" data-to="Stale" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="204.77759999999998,182.39999999999998 204.77759999999998,198.89999999999998 171.66839999999996,198.89999999999998 171.66839999999996,215.4" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Worker" data-to="Review" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="204.77759999999998,182.39999999999998 204.77759999999998,198.89999999999998 259.3948,198.89999999999998 259.3948,215.4" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<g class="node" data-id="Sender" data-label="Sender" data-shape="rectangle">
+  <rect x="65.65999999999997" y="6" width="85.12" height="38.8" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="108.21999999999997" y="25.4" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)" dy="5.6">Sender</text>
+</g>
+<g class="node" data-id="Store" data-label="Commit inbox" data-shape="rectangle">
+  <rect x="46.32559999999998" y="74.8" width="123.78880000000001" height="38.8" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="108.21999999999998" y="94.19999999999999" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)" dy="5.6">Commit inbox</text>
+</g>
+<g class="node" data-id="Ack" data-label="Reply accepted" data-shape="rectangle">
+  <rect x="6" y="143.6" width="143.7616" height="38.8" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="77.8808" y="163" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)" dy="5.6">Reply accepted</text>
+</g>
+<g class="node" data-id="Worker" data-label="Worker" data-shape="rectangle">
+  <rect x="161.7616" y="143.6" width="86.03199999999998" height="38.8" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="204.77759999999998" y="163" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)" dy="5.6">Worker</text>
+</g>
+<g class="node" data-id="Apply" data-label="Apply" data-shape="rectangle">
+  <rect x="53.19239999999999" y="215.4" width="72.44319999999999" height="38.8" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="89.41399999999999" y="234.8" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)" dy="5.6">Apply</text>
+</g>
+<g class="node" data-id="Stale" data-label="Stale" data-shape="rectangle">
+  <rect x="137.63559999999998" y="215.4" width="68.06559999999999" height="38.8" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="171.66839999999996" y="234.8" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)" dy="5.6">Stale</text>
+</g>
+<g class="node" data-id="Review" data-label="Review" data-shape="rectangle">
+  <rect x="217.70119999999997" y="215.4" width="83.3872" height="38.8" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="259.3948" y="234.8" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)" dy="5.6">Review</text>
+</g>
+</svg>

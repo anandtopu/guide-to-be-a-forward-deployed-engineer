@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 333.0784 311.9" width="333.0784" height="311.9" style="--bg:#f5f8ff;--fg:#172d55;--line:#4a6592;--accent:#245fe6;--muted:#2b456f;--surface:#ffffff;--border:#5f7ba8;background:var(--bg)">
+<style>
+  
+  text { font-family: 'Arial', system-ui, sans-serif; }
+  svg {
+    /* Derived from --bg and --fg (overridable via --line, --accent, etc.) */
+    --_text:          var(--fg);
+    --_text-sec:      var(--muted, color-mix(in srgb, var(--fg) 60%, var(--bg)));
+    --_text-muted:    var(--muted, color-mix(in srgb, var(--fg) 40%, var(--bg)));
+    --_text-faint:    color-mix(in srgb, var(--fg) 25%, var(--bg));
+    --_line:          var(--line, color-mix(in srgb, var(--fg) 50%, var(--bg)));
+    --_arrow:         var(--accent, color-mix(in srgb, var(--fg) 85%, var(--bg)));
+    --_node-fill:     var(--surface, color-mix(in srgb, var(--fg) 3%, var(--bg)));
+    --_node-stroke:   var(--border, color-mix(in srgb, var(--fg) 20%, var(--bg)));
+    --_group-fill:    var(--bg);
+    --_group-hdr:     color-mix(in srgb, var(--fg) 5%, var(--bg));
+    --_inner-stroke:  color-mix(in srgb, var(--fg) 12%, var(--bg));
+    --_key-badge:     color-mix(in srgb, var(--fg) 10%, var(--bg));
+  }
+</style>
+<defs>
+  <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+    <polygon points="0 0, 10 3.5, 0 7" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+  <marker id="arrowhead-start" markerWidth="10" markerHeight="7" refX="1" refY="3.5" orient="auto-start-reverse">
+    <polygon points="10 0, 0 3.5, 10 7" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+</defs>
+<polyline class="edge" data-from="_start" data-to="Active" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="137.3988,34 137.3988,64" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Active" data-to="Active" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="text arrives" points="98.80600000000001,76.93333333333334 88.80600000000001,76.93333333333334 88.80600000000001,89.86666666666666 98.80600000000001,89.86666666666666" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Active" data-to="Done" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="completion
+arrives" points="118.10240000000002,102.8 118.10240000000002,120.8 49.2364,120.8 49.236399999999996,193.1" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Active" data-to="Failed" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="error or
+early close" points="137.3988,102.8 137.3988,193.1" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Active" data-to="Stopped" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="Stop clicked" points="156.6952,102.8 156.6952,114.80000000000001 233.3332,114.80000000000001 233.3332,193.1" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Done" data-to="_end" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="49.236399999999996,231.9 49.2364,261.9" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Failed" data-to="_end2" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="137.3988,231.9 137.3988,261.9" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Stopped" data-to="_end3" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="233.3332,231.9 233.3332,261.9" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<g class="edge-label" data-from="Active" data-to="Active" data-label="text arrives">
+  <rect x="2.0200000000000102" y="66.29999999999998" width="88.786" height="34.2" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="46.41300000000001" y="83.39999999999999" text-anchor="middle" font-size="14" font-weight="400" fill="var(--_text-sec)" dy="4.8999999999999995">text arrives</text>
+</g>
+<g class="edge-label" data-from="Active" data-to="Done" data-label="completion
+arrives">
+  <rect x="7.736400000000003" y="127.8" width="82.6624" height="52.4" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="49.067600000000006" y="154" text-anchor="middle" font-size="14" font-weight="400" fill="var(--_text-sec)"><tspan x="49.067600000000006" dy="-4.2">completion</tspan><tspan x="49.067600000000006" dy="18.2">arrives</tspan></text>
+</g>
+<g class="edge-label" data-from="Active" data-to="Failed" data-label="error or
+early close">
+  <rect x="94.39880000000001" y="127.8" width="85.5352" height="52.4" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="137.1664" y="154" text-anchor="middle" font-size="14" font-weight="400" fill="var(--_text-sec)"><tspan x="137.1664" dy="-4.2">error or</tspan><tspan x="137.1664" dy="18.2">early close</tspan></text>
+</g>
+<g class="edge-label" data-from="Active" data-to="Stopped" data-label="Stop clicked">
+  <rect x="186.83319999999998" y="121.80000000000001" width="92.4904" height="34.2" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="233.0784" y="138.9" text-anchor="middle" font-size="14" font-weight="400" fill="var(--_text-sec)" dy="4.8999999999999995">Stop clicked</text>
+</g>
+<g class="node" data-id="_start" data-label="" data-shape="state-start">
+  <circle cx="137.3988" cy="20" r="12" fill="var(--_text)" stroke="none" />
+</g>
+<g class="node" data-id="Active" data-label="Active" data-shape="rounded">
+  <rect x="98.80600000000001" y="64" width="77.1856" height="38.8" rx="6" ry="6" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="137.3988" y="83.4" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)" dy="5.6">Active</text>
+</g>
+<g class="node" data-id="Done" data-label="Done" data-shape="rounded">
+  <rect x="14.8844" y="193.1" width="68.704" height="38.8" rx="6" ry="6" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="49.236399999999996" y="212.5" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)" dy="5.6">Done</text>
+</g>
+<g class="node" data-id="Failed" data-label="Failed" data-shape="rounded">
+  <rect x="99.30760000000001" y="193.1" width="76.1824" height="38.8" rx="6" ry="6" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="137.3988" y="212.5" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)" dy="5.6">Failed</text>
+</g>
+<g class="node" data-id="Stopped" data-label="Stopped" data-shape="rounded">
+  <rect x="187.49" y="193.1" width="91.68639999999999" height="38.8" rx="6" ry="6" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="233.3332" y="212.5" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)" dy="5.6">Stopped</text>
+</g>
+<g class="node" data-id="_end" data-label="" data-shape="state-end">
+  <circle cx="49.2364" cy="275.9" r="12" fill="none" stroke="var(--_text)" stroke-width="2.2" />
+  <circle cx="49.2364" cy="275.9" r="8" fill="var(--_text)" stroke="none" />
+</g>
+<g class="node" data-id="_end2" data-label="" data-shape="state-end">
+  <circle cx="137.3988" cy="275.9" r="12" fill="none" stroke="var(--_text)" stroke-width="2.2" />
+  <circle cx="137.3988" cy="275.9" r="8" fill="var(--_text)" stroke="none" />
+</g>
+<g class="node" data-id="_end3" data-label="" data-shape="state-end">
+  <circle cx="233.3332" cy="275.9" r="12" fill="none" stroke="var(--_text)" stroke-width="2.2" />
+  <circle cx="233.3332" cy="275.9" r="8" fill="var(--_text)" stroke="none" />
+</g>
+</svg>

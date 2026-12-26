@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360.00000000000006 439.99999999999994" width="360.00000000000006" height="439.99999999999994" style="background:#f5f8ff">
+<style>text { font-family: Arial, Helvetica, sans-serif } .message text { paint-order: stroke; stroke: #f5f8ff; stroke-width: 5px; stroke-linejoin: round }</style>
+<defs>
+  <marker id="seq-arrow" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="9" refX="10" refY="4.5" orient="auto"><path d="M0 0L11 4.5L0 9Z" fill="#245fe6"/></marker>
+  <marker id="seq-arrow-open" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="10" refX="10" refY="5" orient="auto"><path d="M1 1L10 5L1 9" fill="none" stroke="#245fe6" stroke-width="1.6"/></marker>
+  <marker id="seq-cross" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" refX="14" refY="8"><path d="M2 2L14 14M2 14L14 2" stroke="#c0342b" stroke-width="2.4"/></marker>
+</defs>
+
+<line class="lifeline" x1="32.3096" y1="61.6" x2="32.3096" y2="433.99999999999994" stroke="#5f7ba8" stroke-width="1" stroke-dasharray="5 5"/>
+<line class="lifeline" x1="128.6049530707104" y1="61.6" x2="128.6049530707104" y2="433.99999999999994" stroke="#5f7ba8" stroke-width="1" stroke-dasharray="5 5"/>
+<line class="lifeline" x1="232.84024997190443" y1="61.6" x2="232.84024997190443" y2="433.99999999999994" stroke="#5f7ba8" stroke-width="1" stroke-dasharray="5 5"/>
+<line class="lifeline" x1="320.80480000000006" y1="61.6" x2="320.80480000000006" y2="433.99999999999994" stroke="#5f7ba8" stroke-width="1" stroke-dasharray="5 5"/>
+<g class="message"><text x="80.45727653535519" y="94.8" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f"><tspan x="80.45727653535519" dy="-4.2">Create ticket</tspan><tspan x="80.45727653535519" dy="18.2">with key K</tspan></text>
+        <line x1="32.3096" y1="119" x2="128.6049530707104" y2="119" fill="none" stroke="#4a6592" stroke-width="1.6" marker-end="url(#seq-arrow)"/></g>
+<g class="message"><text x="180.7226015213074" y="154.2" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f"><tspan x="180.7226015213074" dy="-4.2">Save ticket and</tspan><tspan x="180.7226015213074" dy="18.2">outbox row</tspan></text>
+        <line x1="128.6049530707104" y1="178.4" x2="232.84024997190443" y2="178.4" fill="none" stroke="#4a6592" stroke-width="1.6" marker-end="url(#seq-arrow)"/></g>
+<g class="message"><text x="276.8225249859522" y="213.6" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f"><tspan x="276.8225249859522" dy="-4.2">Copy</tspan><tspan x="276.8225249859522" dy="18.2">both rows</tspan></text>
+        <line x1="232.84024997190443" y1="237.8" x2="320.80480000000006" y2="237.8" fill="none" stroke="#4a6592" stroke-width="1.6" marker-end="url(#seq-arrow)"/></g>
+<g class="message"><text x="276.8225249859522" y="273" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f"><tspan x="276.8225249859522" dy="-4.2">Stored</tspan><tspan x="276.8225249859522" dy="18.2">durably</tspan></text>
+        <line x1="320.80480000000006" y1="297.2" x2="232.84024997190443" y2="297.2" fill="none" stroke="#4a6592" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#seq-arrow)"/></g>
+<g class="message"><text x="180.7226015213074" y="332.4" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f"><tspan x="180.7226015213074" dy="-4.2">Both copies</tspan><tspan x="180.7226015213074" dy="18.2">are safe</tspan></text>
+        <line x1="232.84024997190443" y1="356.59999999999997" x2="128.6049530707104" y2="356.59999999999997" fill="none" stroke="#4a6592" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#seq-arrow)"/></g>
+<g class="message"><text x="80.45727653535519" y="391.79999999999995" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f"><tspan x="80.45727653535519" dy="-4.2">Receipt</tspan><tspan x="80.45727653535519" dy="18.2">for key K</tspan></text>
+        <line x1="128.6049530707104" y1="415.99999999999994" x2="32.3096" y2="415.99999999999994" fill="none" stroke="#4a6592" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#seq-arrow)"/></g>
+<g class="actor"><rect x="6.0000000000000036" y="6" width="52.6192" height="55.6"
+    rx="5" fill="#ffffff" stroke="#5f7ba8" stroke-width="1.4"/>
+    <text x="32.3096" y="33.8" font-size="16" text-anchor="middle" font-weight="500" fill="#172d55" dy="5.6">Clerk</text></g>
+<g class="actor"><rect x="106.6049530707104" y="6" width="44" height="55.6"
+    rx="5" fill="#ffffff" stroke="#5f7ba8" stroke-width="1.4"/>
+    <text x="128.6049530707104" y="33.8" font-size="16" text-anchor="middle" font-weight="500" fill="#172d55" dy="5.6">API</text></g>
+<g class="actor"><rect x="203.70344997190443" y="6" width="58.273599999999995" height="55.6"
+    rx="5" fill="#ffffff" stroke="#5f7ba8" stroke-width="1.4"/>
+    <text x="232.84024997190443" y="33.8" font-size="16" text-anchor="middle" font-weight="500" fill="#172d55"><tspan x="232.84024997190443" dy="-4.800000000000001">Writer</tspan><tspan x="232.84024997190443" dy="20.8">store</tspan></text></g>
+<g class="actor"><rect x="287.60960000000006" y="6" width="66.3904" height="55.6"
+    rx="5" fill="#ffffff" stroke="#5f7ba8" stroke-width="1.4"/>
+    <text x="320.80480000000006" y="33.8" font-size="16" text-anchor="middle" font-weight="500" fill="#172d55"><tspan x="320.80480000000006" dy="-4.800000000000001">Remote</tspan><tspan x="320.80480000000006" dy="20.8">copy</tspan></text></g>
+
+</svg>

@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360.00000000000006 609.6" width="360.00000000000006" height="609.6" style="background:#f5f8ff">
+<style>text { font-family: Arial, Helvetica, sans-serif } .message text { paint-order: stroke; stroke: #f5f8ff; stroke-width: 5px; stroke-linejoin: round }</style>
+<defs>
+  <marker id="seq-arrow" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="9" refX="10" refY="4.5" orient="auto"><path d="M0 0L11 4.5L0 9Z" fill="#245fe6"/></marker>
+  <marker id="seq-arrow-open" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="10" refX="10" refY="5" orient="auto"><path d="M1 1L10 5L1 9" fill="none" stroke="#245fe6" stroke-width="1.6"/></marker>
+  <marker id="seq-cross" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" refX="14" refY="8"><path d="M2 2L14 14M2 14L14 2" stroke="#c0342b" stroke-width="2.4"/></marker>
+</defs>
+
+<line class="lifeline" x1="45.5792" y1="61.6" x2="45.5792" y2="603.6" stroke="#5f7ba8" stroke-width="1" stroke-dasharray="5 5"/>
+<line class="lifeline" x1="145.69218209844368" y1="61.6" x2="145.69218209844368" y2="603.6" stroke="#5f7ba8" stroke-width="1" stroke-dasharray="5 5"/>
+<line class="lifeline" x1="235.28160000000003" y1="61.6" x2="235.28160000000003" y2="603.6" stroke="#5f7ba8" stroke-width="1" stroke-dasharray="5 5"/>
+<line class="lifeline" x1="312.59680000000003" y1="61.6" x2="312.59680000000003" y2="603.6" stroke="#5f7ba8" stroke-width="1" stroke-dasharray="5 5"/>
+<g class="message"><text x="95.63569104922183" y="94.8" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f"><tspan x="95.63569104922183" dy="-4.2">Show Alder</tspan><tspan x="95.63569104922183" dy="18.2">ticket 42</tspan></text>
+        <line x1="45.5792" y1="119" x2="145.69218209844368" y2="119" fill="none" stroke="#4a6592" stroke-width="1.6" marker-end="url(#seq-arrow)"/></g>
+<g class="message"><text x="190.48689104922187" y="145.1" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f" dy="4.8999999999999995">Get alder 42</text>
+        <line x1="145.69218209844368" y1="160.2" x2="235.28160000000003" y2="160.2" fill="none" stroke="#4a6592" stroke-width="1.6" marker-end="url(#seq-arrow)"/></g>
+<g class="message"><text x="190.48689104922187" y="186.29999999999998" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f" dy="4.8999999999999995">Miss</text>
+        <line x1="235.28160000000003" y1="201.39999999999998" x2="145.69218209844368" y2="201.39999999999998" fill="none" stroke="#4a6592" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#seq-arrow)"/></g>
+<g class="message"><text x="229.14449104922187" y="227.49999999999997" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f" dy="4.8999999999999995">Read owner</text>
+        <line x1="145.69218209844368" y1="242.59999999999997" x2="312.59680000000003" y2="242.59999999999997" fill="none" stroke="#4a6592" stroke-width="1.6" marker-end="url(#seq-arrow)"/></g>
+<g class="message"><text x="229.14449104922187" y="268.7" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f" dy="4.8999999999999995">Mei</text>
+        <line x1="312.59680000000003" y1="283.79999999999995" x2="145.69218209844368" y2="283.79999999999995" fill="none" stroke="#4a6592" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#seq-arrow)"/></g>
+<g class="message"><text x="190.48689104922187" y="328.09999999999997" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f"><tspan x="190.48689104922187" dy="-13.3">Store</tspan><tspan x="190.48689104922187" dy="18.2">Mei until</tspan><tspan x="190.48689104922187" dy="18.2">second 5</tspan></text>
+        <line x1="145.69218209844368" y1="361.4" x2="235.28160000000003" y2="361.4" fill="none" stroke="#4a6592" stroke-width="1.6" marker-end="url(#seq-arrow)"/></g>
+<g class="message"><text x="95.63569104922183" y="387.5" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f" dy="4.8999999999999995">Mei</text>
+        <line x1="145.69218209844368" y1="402.59999999999997" x2="45.5792" y2="402.59999999999997" fill="none" stroke="#4a6592" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#seq-arrow)"/></g>
+<g class="message"><text x="95.63569104922183" y="437.79999999999995" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f"><tspan x="95.63569104922183" dy="-4.2">Show Alder</tspan><tspan x="95.63569104922183" dy="18.2">ticket 42 again</tspan></text>
+        <line x1="45.5792" y1="461.99999999999994" x2="145.69218209844368" y2="461.99999999999994" fill="none" stroke="#4a6592" stroke-width="1.6" marker-end="url(#seq-arrow)"/></g>
+<g class="message"><text x="190.48689104922187" y="488.09999999999997" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f" dy="4.8999999999999995">Get alder 42</text>
+        <line x1="145.69218209844368" y1="503.19999999999993" x2="235.28160000000003" y2="503.19999999999993" fill="none" stroke="#4a6592" stroke-width="1.6" marker-end="url(#seq-arrow)"/></g>
+<g class="message"><text x="190.48689104922187" y="529.3" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f" dy="4.8999999999999995">Hit with Mei</text>
+        <line x1="235.28160000000003" y1="544.4" x2="145.69218209844368" y2="544.4" fill="none" stroke="#4a6592" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#seq-arrow)"/></g>
+<g class="message"><text x="95.63569104922183" y="570.5" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f" dy="4.8999999999999995">Mei</text>
+        <line x1="145.69218209844368" y1="585.6" x2="45.5792" y2="585.6" fill="none" stroke="#4a6592" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#seq-arrow)"/></g>
+<g class="actor"><rect x="6" y="6" width="79.1584" height="55.6"
+    rx="5" fill="#ffffff" stroke="#5f7ba8" stroke-width="1.4"/>
+    <text x="45.5792" y="33.8" font-size="16" text-anchor="middle" font-weight="500" fill="#172d55" dy="5.6">Operator</text></g>
+<g class="actor"><rect x="111.17458209844368" y="6" width="69.0352" height="55.6"
+    rx="5" fill="#ffffff" stroke="#5f7ba8" stroke-width="1.4"/>
+    <text x="145.69218209844368" y="33.8" font-size="16" text-anchor="middle" font-weight="500" fill="#172d55"><tspan x="145.69218209844368" dy="-4.800000000000001">Ticket</tspan><tspan x="145.69218209844368" dy="20.8">service</tspan></text></g>
+<g class="actor"><rect x="205.36960000000002" y="6" width="59.824" height="55.6"
+    rx="5" fill="#ffffff" stroke="#5f7ba8" stroke-width="1.4"/>
+    <text x="235.28160000000003" y="33.8" font-size="16" text-anchor="middle" font-weight="500" fill="#172d55" dy="5.6">Cache</text></g>
+<g class="actor"><rect x="271.1936" y="6" width="82.80640000000001" height="55.6"
+    rx="5" fill="#ffffff" stroke="#5f7ba8" stroke-width="1.4"/>
+    <text x="312.59680000000003" y="33.8" font-size="16" text-anchor="middle" font-weight="500" fill="#172d55" dy="5.6">Database</text></g>
+
+</svg>

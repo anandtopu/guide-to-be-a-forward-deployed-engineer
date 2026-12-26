@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 366.46560000000005 425.40000000000003" width="366.46560000000005" height="425.40000000000003" style="--bg:#f5f8ff;--fg:#172d55;--line:#4a6592;--accent:#245fe6;--muted:#2b456f;--surface:#ffffff;--border:#5f7ba8;background:var(--bg)">
+<style>
+  
+  text { font-family: 'Arial', system-ui, sans-serif; }
+  svg {
+    /* Derived from --bg and --fg (overridable via --line, --accent, etc.) */
+    --_text:          var(--fg);
+    --_text-sec:      var(--muted, color-mix(in srgb, var(--fg) 60%, var(--bg)));
+    --_text-muted:    var(--muted, color-mix(in srgb, var(--fg) 40%, var(--bg)));
+    --_text-faint:    color-mix(in srgb, var(--fg) 25%, var(--bg));
+    --_line:          var(--line, color-mix(in srgb, var(--fg) 50%, var(--bg)));
+    --_arrow:         var(--accent, color-mix(in srgb, var(--fg) 85%, var(--bg)));
+    --_node-fill:     var(--surface, color-mix(in srgb, var(--fg) 3%, var(--bg)));
+    --_node-stroke:   var(--border, color-mix(in srgb, var(--fg) 20%, var(--bg)));
+    --_group-fill:    var(--bg);
+    --_group-hdr:     color-mix(in srgb, var(--fg) 5%, var(--bg));
+    --_inner-stroke:  color-mix(in srgb, var(--fg) 12%, var(--bg));
+    --_key-badge:     color-mix(in srgb, var(--fg) 10%, var(--bg));
+  }
+</style>
+<defs>
+  <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+    <polygon points="0 0, 10 3.5, 0 7" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+  <marker id="arrowhead-start" markerWidth="10" markerHeight="7" refX="1" refY="3.5" orient="auto-start-reverse">
+    <polygon points="10 0, 0 3.5, 10 7" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+</defs>
+<polyline class="edge" data-from="A" data-to="B" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="103.1584,210.8 120.41560000000001,210.8 120.41560000000001,46.2 137.67280000000002,46.2" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="A" data-to="C" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="103.1584,210.8 120.41560000000001,210.8 120.41560000000001,149.00000000000003 137.67280000000002,149.00000000000003" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="A" data-to="D" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="103.1584,210.8 120.41560000000001,210.8 120.41560000000001,272.6 137.67280000000002,272.6" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="A" data-to="E" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="103.1584,210.8 120.41560000000001,210.8 120.41560000000001,375.40000000000003 137.67280000000002,375.40000000000003" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="C" data-to="F" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="232.91600000000003,149.00000000000003 248.65880000000004,149.00000000000003 248.65880000000004,210.8 264.40160000000003,210.8" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="D" data-to="F" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="223.8872,272.6 248.65880000000004,272.6 248.65880000000004,210.8 264.40160000000003,210.8" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<g class="node" data-id="A" data-label="50 claims
+run
+through
+both
+prompts" data-shape="rectangle">
+  <rect x="6" y="149.8" width="97.1584" height="122" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="54.5792" y="210.8" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)"><tspan x="54.5792" dy="-36">50 claims</tspan><tspan x="54.5792" dy="20.8">run</tspan><tspan x="54.5792" dy="20.8">through</tspan><tspan x="54.5792" dy="20.8">both</tspan><tspan x="54.5792" dy="20.8">prompts</tspan></text>
+</g>
+<g class="node" data-id="B" data-label="Both
+correct
+on 42" data-shape="rectangle">
+  <rect x="137.67280000000002" y="6" width="86.21439999999998" height="80.4" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="180.78000000000003" y="46.2" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)"><tspan x="180.78000000000003" dy="-15.200000000000001">Both</tspan><tspan x="180.78000000000003" dy="20.8">correct</tspan><tspan x="180.78000000000003" dy="20.8">on 42</tspan></text>
+</g>
+<g class="node" data-id="C" data-label="Only new
+prompt
+correct
+on 4" data-shape="rectangle">
+  <rect x="137.67280000000002" y="98.40000000000002" width="95.2432" height="101.2" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="185.29440000000002" y="149.00000000000003" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)"><tspan x="185.29440000000002" dy="-25.6">Only new</tspan><tspan x="185.29440000000002" dy="20.8">prompt</tspan><tspan x="185.29440000000002" dy="20.8">correct</tspan><tspan x="185.29440000000002" dy="20.8">on 4</tspan></text>
+</g>
+<g class="node" data-id="D" data-label="Only
+current
+prompt
+correct
+on 1" data-shape="rectangle">
+  <rect x="137.67280000000002" y="211.60000000000002" width="86.21439999999998" height="122" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="180.78000000000003" y="272.6" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)"><tspan x="180.78000000000003" dy="-36">Only</tspan><tspan x="180.78000000000003" dy="20.8">current</tspan><tspan x="180.78000000000003" dy="20.8">prompt</tspan><tspan x="180.78000000000003" dy="20.8">correct</tspan><tspan x="180.78000000000003" dy="20.8">on 1</tspan></text>
+</g>
+<g class="node" data-id="E" data-label="Both
+wrong on 3" data-shape="rectangle">
+  <rect x="137.67280000000002" y="345.6" width="108.832" height="59.6" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="192.08880000000002" y="375.40000000000003" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)"><tspan x="192.08880000000002" dy="-4.800000000000001">Both</tspan><tspan x="192.08880000000002" dy="20.8">wrong on 3</tspan></text>
+</g>
+<g class="node" data-id="F" data-label="Compare
+4 with 1" data-shape="rectangle">
+  <rect x="264.40160000000003" y="181" width="96.06400000000001" height="59.6" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="312.4336" y="210.8" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)"><tspan x="312.4336" dy="-4.800000000000001">Compare</tspan><tspan x="312.4336" dy="20.8">4 with 1</tspan></text>
+</g>
+</svg>

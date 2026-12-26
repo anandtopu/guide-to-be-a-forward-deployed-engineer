@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 707.5999999999999" width="360" height="707.5999999999999" style="background:#f5f8ff">
+<style>text { font-family: Arial, Helvetica, sans-serif } .message text { paint-order: stroke; stroke: #f5f8ff; stroke-width: 5px; stroke-linejoin: round }</style>
+<defs>
+  <marker id="seq-arrow" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="9" refX="10" refY="4.5" orient="auto"><path d="M0 0L11 4.5L0 9Z" fill="#245fe6"/></marker>
+  <marker id="seq-arrow-open" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="10" refX="10" refY="5" orient="auto"><path d="M1 1L10 5L1 9" fill="none" stroke="#245fe6" stroke-width="1.6"/></marker>
+  <marker id="seq-cross" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" refX="14" refY="8"><path d="M2 2L14 14M2 14L14 2" stroke="#c0342b" stroke-width="2.4"/></marker>
+</defs>
+
+<line class="lifeline" x1="52.51040000000003" y1="61.6" x2="52.51040000000003" y2="645.9999999999999" stroke="#5f7ba8" stroke-width="1" stroke-dasharray="5 5"/>
+<line class="lifeline" x1="135.50439262103527" y1="61.6" x2="135.50439262103527" y2="645.9999999999999" stroke="#5f7ba8" stroke-width="1" stroke-dasharray="5 5"/>
+<line class="lifeline" x1="206.4574403022719" y1="61.6" x2="206.4574403022719" y2="645.9999999999999" stroke="#5f7ba8" stroke-width="1" stroke-dasharray="5 5"/>
+<line class="lifeline" x1="300.46719999999993" y1="61.6" x2="300.46719999999993" y2="645.9999999999999" stroke="#5f7ba8" stroke-width="1" stroke-dasharray="5 5"/>
+<g class="message"><text x="94.00739631051765" y="103.89999999999999" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f"><tspan x="94.00739631051765" dy="-13.3">What is the</tspan><tspan x="94.00739631051765" dy="18.2">weekend</tspan><tspan x="94.00739631051765" dy="18.2">fare</tspan></text>
+        <line x1="52.51040000000003" y1="137.2" x2="135.50439262103527" y2="137.2" fill="none" stroke="#4a6592" stroke-width="1.6" marker-end="url(#seq-arrow)"/></g>
+<g class="message"><text x="170.98091646165358" y="181.5" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f"><tspan x="170.98091646165358" dy="-13.3">Look up</tspan><tspan x="170.98091646165358" dy="18.2">saved</tspan><tspan x="170.98091646165358" dy="18.2">answer</tspan></text>
+        <line x1="135.50439262103527" y1="214.79999999999998" x2="206.4574403022719" y2="214.79999999999998" fill="none" stroke="#4a6592" stroke-width="1.6" marker-end="url(#seq-arrow)"/></g>
+<g class="message"><text x="170.98091646165358" y="268.2" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f"><tspan x="170.98091646165358" dy="-22.4">Answer</tspan><tspan x="170.98091646165358" dy="18.2">written</tspan><tspan x="170.98091646165358" dy="18.2">from P1</tspan><tspan x="170.98091646165358" dy="18.2">version 2</tspan></text>
+        <line x1="206.4574403022719" y1="310.59999999999997" x2="135.50439262103527" y2="310.59999999999997" fill="none" stroke="#4a6592" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#seq-arrow)"/></g>
+<g class="message"><text x="217.9857963105176" y="345.79999999999995" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f"><tspan x="217.9857963105176" dy="-4.2">Is P1 version 2 current,</tspan><tspan x="217.9857963105176" dy="18.2">may this person read it</tspan></text>
+        <line x1="135.50439262103527" y1="369.99999999999994" x2="300.46719999999993" y2="369.99999999999994" fill="none" stroke="#4a6592" stroke-width="1.6" marker-end="url(#seq-arrow)"/></g>
+<g class="message"><text x="217.9857963105176" y="414.29999999999995" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f"><tspan x="217.9857963105176" dy="-13.3">Version is current,</tspan><tspan x="217.9857963105176" dy="18.2">access ended 10</tspan><tspan x="217.9857963105176" dy="18.2">seconds ago</tspan></text>
+        <line x1="300.46719999999993" y1="447.5999999999999" x2="135.50439262103527" y2="447.5999999999999" fill="none" stroke="#4a6592" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#seq-arrow)"/></g>
+<g class="message"><text x="94.00739631051765" y="510.0999999999999" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f"><tspan x="94.00739631051765" dy="-31.5">I cannot</tspan><tspan x="94.00739631051765" dy="18.2">answer</tspan><tspan x="94.00739631051765" dy="18.2">that, please</tspan><tspan x="94.00739631051765" dy="18.2">contact</tspan><tspan x="94.00739631051765" dy="18.2">support</tspan></text>
+        <line x1="135.50439262103527" y1="561.5999999999999" x2="52.51040000000003" y2="561.5999999999999" fill="none" stroke="#4a6592" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#seq-arrow)"/></g>
+<g class="note"><rect x="139.4634403022719" y="577.5999999999999" width="133.988" height="50.4" rx="3" fill="#fff6d8" stroke="#b08a2e" stroke-width="1.2"/>
+      <text x="206.4574403022719" y="602.8" font-size="14" text-anchor="middle" font-weight="400" fill="#172d55"><tspan x="206.4574403022719" dy="-4.2">The saved answer</tspan><tspan x="206.4574403022719" dy="18.2">is still stored</tspan></text></g>
+<g class="actor"><rect x="6.000000000000028" y="6" width="93.02080000000001" height="55.6"
+    rx="5" fill="#ffffff" stroke="#5f7ba8" stroke-width="1.4"/>
+    <text x="52.51040000000003" y="33.8" font-size="16" text-anchor="middle" font-weight="500" fill="#172d55" dy="5.6">Contractor</text></g>
+<g class="actor"><rect x="105.04519262103527" y="6" width="60.91839999999999" height="55.6"
+    rx="5" fill="#ffffff" stroke="#5f7ba8" stroke-width="1.4"/>
+    <text x="135.50439262103527" y="33.8" font-size="16" text-anchor="middle" font-weight="500" fill="#172d55"><tspan x="135.50439262103527" dy="-4.800000000000001">Help</tspan><tspan x="135.50439262103527" dy="20.8">center</tspan></text></g>
+<g class="actor"><rect x="171.9854403022719" y="6" width="68.94399999999999" height="55.6"
+    rx="5" fill="#ffffff" stroke="#5f7ba8" stroke-width="1.4"/>
+    <text x="206.4574403022719" y="33.8" font-size="16" text-anchor="middle" font-weight="500" fill="#172d55"><tspan x="206.4574403022719" dy="-4.800000000000001">Answer</tspan><tspan x="206.4574403022719" dy="20.8">cache</tspan></text></g>
+<g class="actor"><rect x="246.93439999999993" y="6" width="107.0656" height="55.6"
+    rx="5" fill="#ffffff" stroke="#5f7ba8" stroke-width="1.4"/>
+    <text x="300.46719999999993" y="33.8" font-size="16" text-anchor="middle" font-weight="500" fill="#172d55"><tspan x="300.46719999999993" dy="-4.800000000000001">Authoritative</tspan><tspan x="300.46719999999993" dy="20.8">record</tspan></text></g>
+<g class="actor"><rect x="6.000000000000028" y="645.9999999999999" width="93.02080000000001" height="55.6"
+    rx="5" fill="#ffffff" stroke="#5f7ba8" stroke-width="1.4"/>
+    <text x="52.51040000000003" y="673.7999999999998" font-size="16" text-anchor="middle" font-weight="500" fill="#172d55" dy="5.6">Contractor</text></g>
+<g class="actor"><rect x="105.04519262103527" y="645.9999999999999" width="60.91839999999999" height="55.6"
+    rx="5" fill="#ffffff" stroke="#5f7ba8" stroke-width="1.4"/>
+    <text x="135.50439262103527" y="673.7999999999998" font-size="16" text-anchor="middle" font-weight="500" fill="#172d55"><tspan x="135.50439262103527" dy="-4.800000000000001">Help</tspan><tspan x="135.50439262103527" dy="20.8">center</tspan></text></g>
+<g class="actor"><rect x="171.9854403022719" y="645.9999999999999" width="68.94399999999999" height="55.6"
+    rx="5" fill="#ffffff" stroke="#5f7ba8" stroke-width="1.4"/>
+    <text x="206.4574403022719" y="673.7999999999998" font-size="16" text-anchor="middle" font-weight="500" fill="#172d55"><tspan x="206.4574403022719" dy="-4.800000000000001">Answer</tspan><tspan x="206.4574403022719" dy="20.8">cache</tspan></text></g>
+<g class="actor"><rect x="246.93439999999993" y="645.9999999999999" width="107.0656" height="55.6"
+    rx="5" fill="#ffffff" stroke="#5f7ba8" stroke-width="1.4"/>
+    <text x="300.46719999999993" y="673.7999999999998" font-size="16" text-anchor="middle" font-weight="500" fill="#172d55"><tspan x="300.46719999999993" dy="-4.800000000000001">Authoritative</tspan><tspan x="300.46719999999993" dy="20.8">record</tspan></text></g>
+</svg>

@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 602.8" width="360" height="602.8" style="background:#f5f8ff">
+<style>text { font-family: Arial, Helvetica, sans-serif } .message text { paint-order: stroke; stroke: #f5f8ff; stroke-width: 5px; stroke-linejoin: round }</style>
+<defs>
+  <marker id="seq-arrow" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="9" refX="10" refY="4.5" orient="auto"><path d="M0 0L11 4.5L0 9Z" fill="#245fe6"/></marker>
+  <marker id="seq-arrow-open" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="10" refX="10" refY="5" orient="auto"><path d="M1 1L10 5L1 9" fill="none" stroke="#245fe6" stroke-width="1.6"/></marker>
+  <marker id="seq-cross" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" refX="14" refY="8"><path d="M2 2L14 14M2 14L14 2" stroke="#c0342b" stroke-width="2.4"/></marker>
+</defs>
+
+<line class="lifeline" x1="53.24" y1="40.8" x2="53.24" y2="596.8" stroke="#5f7ba8" stroke-width="1" stroke-dasharray="5 5"/>
+<line class="lifeline" x1="179.59981175082072" y1="40.8" x2="179.59981175082072" y2="596.8" stroke="#5f7ba8" stroke-width="1" stroke-dasharray="5 5"/>
+<line class="lifeline" x1="246.77279999999996" y1="40.8" x2="246.77279999999996" y2="596.8" stroke="#5f7ba8" stroke-width="1" stroke-dasharray="5 5"/>
+<line class="lifeline" x1="320.212" y1="40.8" x2="320.212" y2="596.8" stroke="#5f7ba8" stroke-width="1" stroke-dasharray="5 5"/>
+<g class="message"><text x="116.41990587541036" y="74" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f"><tspan x="116.41990587541036" dy="-4.2">Poll 0 asks</tspan><tspan x="116.41990587541036" dy="18.2">for a permit</tspan></text>
+        <line x1="53.24" y1="98.19999999999999" x2="179.59981175082072" y2="98.19999999999999" fill="none" stroke="#4a6592" stroke-width="1.6" marker-end="url(#seq-arrow)"/></g>
+<g class="message"><text x="116.41990587541036" y="124.29999999999998" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f" dy="4.8999999999999995">Permit granted</text>
+        <line x1="179.59981175082072" y1="139.39999999999998" x2="53.24" y2="139.39999999999998" fill="none" stroke="#4a6592" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#seq-arrow)"/></g>
+<g class="message"><text x="150.00639999999999" y="165.49999999999997" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f" dy="4.8999999999999995">Request a reading</text>
+        <line x1="53.24" y1="180.59999999999997" x2="246.77279999999996" y2="180.59999999999997" fill="none" stroke="#4a6592" stroke-width="1.6" marker-end="url(#seq-arrow)"/></g>
+<g class="message"><text x="116.41990587541036" y="215.79999999999995" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f"><tspan x="116.41990587541036" dy="-4.2">Poll 1 asks</tspan><tspan x="116.41990587541036" dy="18.2">for a permit</tspan></text>
+        <line x1="53.24" y1="239.99999999999997" x2="179.59981175082072" y2="239.99999999999997" fill="none" stroke="#4a6592" stroke-width="1.6" marker-end="url(#seq-arrow)"/></g>
+<g class="message"><text x="116.41990587541036" y="266.1" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f" dy="4.8999999999999995">Permit granted</text>
+        <line x1="179.59981175082072" y1="281.2" x2="53.24" y2="281.2" fill="none" stroke="#4a6592" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#seq-arrow)"/></g>
+<g class="message"><text x="186.726" y="307.3" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f" dy="4.8999999999999995">Request a reading</text>
+        <line x1="53.24" y1="322.4" x2="320.212" y2="322.4" fill="none" stroke="#4a6592" stroke-width="1.6" marker-end="url(#seq-arrow)"/></g>
+<g class="message"><text x="186.726" y="348.5" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f" dy="4.8999999999999995">Reading 10</text>
+        <line x1="320.212" y1="363.59999999999997" x2="53.24" y2="363.59999999999997" fill="none" stroke="#4a6592" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#seq-arrow)"/></g>
+<g class="message"><text x="116.41990587541036" y="398.79999999999995" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f"><tspan x="116.41990587541036" dy="-4.2">Poll 1 returns</tspan><tspan x="116.41990587541036" dy="18.2">its permit</tspan></text>
+        <line x1="53.24" y1="422.99999999999994" x2="179.59981175082072" y2="422.99999999999994" fill="none" stroke="#4a6592" stroke-width="1.6" marker-end="url(#seq-arrow)"/></g>
+<g class="note"><rect x="210.35899999999995" y="438.99999999999994" width="72.8276" height="32.2" rx="3" fill="#fff6d8" stroke="#b08a2e" stroke-width="1.2"/>
+      <text x="246.77279999999996" y="455.09999999999997" font-size="14" text-anchor="middle" font-weight="400" fill="#172d55" dy="4.8999999999999995">No reply</text></g>
+<g class="note"><rect x="6" y="487.19999999999993" width="117.58279999999999" height="32.2" rx="3" fill="#fff6d8" stroke="#b08a2e" stroke-width="1.2"/>
+      <text x="64.7914" y="503.29999999999995" font-size="14" text-anchor="middle" font-weight="400" fill="#172d55" dy="4.8999999999999995">Timeout passes</text></g>
+<g class="message"><text x="116.41990587541036" y="554.6" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f"><tspan x="116.41990587541036" dy="-4.2">Poll 0 returns</tspan><tspan x="116.41990587541036" dy="18.2">its permit</tspan></text>
+        <line x1="53.24" y1="578.8" x2="179.59981175082072" y2="578.8" fill="none" stroke="#4a6592" stroke-width="1.6" marker-end="url(#seq-arrow)"/></g>
+<g class="actor"><rect x="6" y="6" width="94.48" height="34.8"
+    rx="5" fill="#ffffff" stroke="#5f7ba8" stroke-width="1.4"/>
+    <text x="53.24" y="23.4" font-size="16" text-anchor="middle" font-weight="500" fill="#172d55" dy="5.6">Dashboard</text></g>
+<g class="actor"><rect x="156.43661175082073" y="6" width="46.3264" height="34.8"
+    rx="5" fill="#ffffff" stroke="#5f7ba8" stroke-width="1.4"/>
+    <text x="179.59981175082072" y="23.4" font-size="16" text-anchor="middle" font-weight="500" fill="#172d55" dy="5.6">Gate</text></g>
+<g class="actor"><rect x="213.12159999999994" y="6" width="67.3024" height="34.8"
+    rx="5" fill="#ffffff" stroke="#5f7ba8" stroke-width="1.4"/>
+    <text x="246.77279999999996" y="23.4" font-size="16" text-anchor="middle" font-weight="500" fill="#172d55" dy="5.6">Depot 0</text></g>
+<g class="actor"><rect x="286.424" y="6" width="67.576" height="34.8"
+    rx="5" fill="#ffffff" stroke="#5f7ba8" stroke-width="1.4"/>
+    <text x="320.212" y="23.4" font-size="16" text-anchor="middle" font-weight="500" fill="#172d55" dy="5.6">Depot 1</text></g>
+
+</svg>

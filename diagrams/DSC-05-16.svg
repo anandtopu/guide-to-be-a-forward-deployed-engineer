@@ -1,80 +1,42 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 776.3365 360" width="776.3365" height="360" style="--bg:#f5f8ff;--fg:#172d55;--line:#58729f;--accent:#245fe6;--muted:#344f79;--surface:#ffffff;--border:#728bb5;background:var(--bg)">
-<style>
-  
-  text { font-family: 'Arial', system-ui, sans-serif; }
-  svg {
-    /* Derived from --bg and --fg (overridable via --line, --accent, etc.) */
-    --_text:          var(--fg);
-    --_text-sec:      var(--muted, color-mix(in srgb, var(--fg) 60%, var(--bg)));
-    --_text-muted:    var(--muted, color-mix(in srgb, var(--fg) 40%, var(--bg)));
-    --_text-faint:    color-mix(in srgb, var(--fg) 25%, var(--bg));
-    --_line:          var(--line, color-mix(in srgb, var(--fg) 50%, var(--bg)));
-    --_arrow:         var(--accent, color-mix(in srgb, var(--fg) 85%, var(--bg)));
-    --_node-fill:     var(--surface, color-mix(in srgb, var(--fg) 3%, var(--bg)));
-    --_node-stroke:   var(--border, color-mix(in srgb, var(--fg) 20%, var(--bg)));
-    --_group-fill:    var(--bg);
-    --_group-hdr:     color-mix(in srgb, var(--fg) 5%, var(--bg));
-    --_inner-stroke:  color-mix(in srgb, var(--fg) 12%, var(--bg));
-    --_key-badge:     color-mix(in srgb, var(--fg) 10%, var(--bg));
-  }
-
-      .message text { paint-order: stroke; stroke: var(--bg); stroke-width: 4px; }
-    </style>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 472.59999999999997" width="700" height="472.59999999999997" style="background:#f5f8ff">
+<style>text { font-family: Arial, Helvetica, sans-serif } .message text { paint-order: stroke; stroke: #f5f8ff; stroke-width: 5px; stroke-linejoin: round }</style>
 <defs>
-  <marker id="seq-arrow" markerWidth="8" markerHeight="5" refX="8" refY="2.5" orient="auto-start-reverse">
-    <polygon points="0 0, 8 2.5, 0 5" fill="var(--_arrow)" />
-  </marker>
-  <marker id="seq-arrow-open" markerWidth="8" markerHeight="5" refX="8" refY="2.5" orient="auto-start-reverse">
-    <polyline points="0 0, 8 2.5, 0 5" fill="none" stroke="var(--_arrow)" stroke-width="1" />
-  </marker>
+  <marker id="seq-arrow" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="9" refX="10" refY="4.5" orient="auto"><path d="M0 0L11 4.5L0 9Z" fill="#245fe6"/></marker>
+  <marker id="seq-arrow-open" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="10" refX="10" refY="5" orient="auto"><path d="M1 1L10 5L1 9" fill="none" stroke="#245fe6" stroke-width="1.6"/></marker>
+  <marker id="seq-cross" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" refX="14" refY="8"><path d="M2 2L14 14M2 14L14 2" stroke="#c0342b" stroke-width="2.4"/></marker>
 </defs>
-<line class="lifeline" data-actor="L" x1="92.17599999999999" y1="70" x2="92.17599999999999" y2="330" stroke="var(--_line)" stroke-width="0.75" stroke-dasharray="6 4" />
-<line class="lifeline" data-actor="Y" x1="234.35199999999998" y1="70" x2="234.35199999999998" y2="330" stroke="var(--_line)" stroke-width="0.75" stroke-dasharray="6 4" />
-<line class="lifeline" data-actor="J" x1="374.352" y1="70" x2="374.352" y2="330" stroke="var(--_line)" stroke-width="0.75" stroke-dasharray="6 4" />
-<line class="lifeline" data-actor="K" x1="520.179" y1="70" x2="520.179" y2="330" stroke="var(--_line)" stroke-width="0.75" stroke-dasharray="6 4" />
-<line class="lifeline" data-actor="N" x1="680.085" y1="70" x2="680.085" y2="330" stroke="var(--_line)" stroke-width="0.75" stroke-dasharray="6 4" />
-<g class="message" data-from="L" data-to="Y" data-label="Tuesday 20 approved cases" data-line-style="solid" data-arrow-head="filled" data-self="false">
-  <line x1="92.17599999999999" y1="90" x2="234.35199999999998" y2="90" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" />
-  <text x="163.26399999999998" y="80" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">Tuesday 20 approved cases</text>
-</g>
-<g class="message" data-from="Y" data-to="J" data-label="Run both views on the same cases" data-line-style="solid" data-arrow-head="filled" data-self="false">
-  <line x1="234.35199999999998" y1="130" x2="374.352" y2="130" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" />
-  <text x="304.352" y="120" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">Run both views on the same cases</text>
-</g>
-<g class="message" data-from="J" data-to="Y" data-label="Timings and any duplicates" data-line-style="dashed" data-arrow-head="filled" data-self="false">
-  <line x1="374.352" y1="170" x2="234.35199999999998" y2="170" stroke="var(--_line)" stroke-width="1" stroke-dasharray="6 4" marker-end="url(#seq-arrow)" />
-  <text x="304.352" y="160" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">Timings and any duplicates</text>
-</g>
-<g class="message" data-from="Y" data-to="K" data-label="Friday results against the agreed tests" data-line-style="solid" data-arrow-head="filled" data-self="false">
-  <line x1="234.35199999999998" y1="210" x2="520.179" y2="210" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" />
-  <text x="377.2655" y="200" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">Friday results against the agreed tests</text>
-</g>
-<g class="message" data-from="K" data-to="N" data-label="Request for a supervised trial" data-line-style="solid" data-arrow-head="filled" data-self="false">
-  <line x1="520.179" y1="250" x2="680.085" y2="250" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" />
-  <text x="600.1320000000001" y="240" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">Request for a supervised trial</text>
-</g>
-<g class="message" data-from="N" data-to="K" data-label="Decision on the live step" data-line-style="dashed" data-arrow-head="filled" data-self="false">
-  <line x1="680.085" y1="290" x2="520.179" y2="290" stroke="var(--_line)" stroke-width="1" stroke-dasharray="6 4" marker-end="url(#seq-arrow)" />
-  <text x="600.1320000000001" y="280" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">Decision on the live step</text>
-</g>
-<g class="actor" data-id="L" data-label="Lee data owner" data-type="participant">
-  <rect x="29.999999999999993" y="30" width="124.35199999999999" height="40" rx="4" ry="4" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
-  <text x="92.17599999999999" y="50" font-size="13" text-anchor="middle" font-weight="500" fill="var(--_text)" dy="4.55">Lee data owner</text>
-</g>
-<g class="actor" data-id="Y" data-label="You" data-type="participant">
-  <rect x="194.35199999999998" y="30" width="80" height="40" rx="4" ry="4" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
-  <text x="234.35199999999998" y="50" font-size="13" text-anchor="middle" font-weight="500" fill="var(--_text)" dy="4.55">You</text>
-</g>
-<g class="actor" data-id="J" data-label="Jo operator" data-type="participant">
-  <rect x="322.17949999999996" y="30" width="104.345" height="40" rx="4" ry="4" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
-  <text x="374.352" y="50" font-size="13" text-anchor="middle" font-weight="500" fill="var(--_text)" dy="4.55">Jo operator</text>
-</g>
-<g class="actor" data-id="K" data-label="Kim sponsor" data-type="participant">
-  <rect x="466.5245" y="30" width="107.30900000000001" height="40" rx="4" ry="4" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
-  <text x="520.179" y="50" font-size="13" text-anchor="middle" font-weight="500" fill="var(--_text)" dy="4.55">Kim sponsor</text>
-</g>
-<g class="actor" data-id="N" data-label="Noor on-call lead" data-type="participant">
-  <rect x="613.8335000000001" y="30" width="132.50300000000001" height="40" rx="4" ry="4" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
-  <text x="680.085" y="50" font-size="13" text-anchor="middle" font-weight="500" fill="var(--_text)" dy="4.55">Noor on-call lead</text>
-</g>
+
+<line class="lifeline" x1="65.21119999999999" y1="100.4" x2="65.21119999999999" y2="454.59999999999997" stroke="#5f7ba8" stroke-width="1" stroke-dasharray="5 5"/>
+<line class="lifeline" x1="211.72767044708363" y1="100.4" x2="211.72767044708363" y2="454.59999999999997" stroke="#5f7ba8" stroke-width="1" stroke-dasharray="5 5"/>
+<line class="lifeline" x1="368.92716174861175" y1="100.4" x2="368.92716174861175" y2="454.59999999999997" stroke="#5f7ba8" stroke-width="1" stroke-dasharray="5 5"/>
+<line class="lifeline" x1="492.3236343034332" y1="100.4" x2="492.3236343034332" y2="454.59999999999997" stroke="#5f7ba8" stroke-width="1" stroke-dasharray="5 5"/>
+<line class="lifeline" x1="640" y1="100.4" x2="640" y2="454.59999999999997" stroke="#5f7ba8" stroke-width="1" stroke-dasharray="5 5"/>
+<g class="message"><text x="138.4694352235418" y="133.6" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f"><tspan x="138.4694352235418" dy="-4.2">Tuesday 20</tspan><tspan x="138.4694352235418" dy="18.2">approved cases</tspan></text>
+        <line x1="65.21119999999999" y1="157.8" x2="211.72767044708363" y2="157.8" fill="none" stroke="#4a6592" stroke-width="1.6" marker-end="url(#seq-arrow)"/></g>
+<g class="message"><text x="290.3274160978477" y="193" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f"><tspan x="290.3274160978477" dy="-4.2">Run both views on</tspan><tspan x="290.3274160978477" dy="18.2">the same cases</tspan></text>
+        <line x1="211.72767044708363" y1="217.20000000000002" x2="368.92716174861175" y2="217.20000000000002" fill="none" stroke="#4a6592" stroke-width="1.6" marker-end="url(#seq-arrow)"/></g>
+<g class="message"><text x="290.3274160978477" y="252.4" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f"><tspan x="290.3274160978477" dy="-4.2">Timings and</tspan><tspan x="290.3274160978477" dy="18.2">any duplicates</tspan></text>
+        <line x1="368.92716174861175" y1="276.6" x2="211.72767044708363" y2="276.6" fill="none" stroke="#4a6592" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#seq-arrow)"/></g>
+<g class="message"><text x="352.0256523752584" y="302.70000000000005" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f" dy="4.8999999999999995">Friday results against the agreed tests</text>
+        <line x1="211.72767044708363" y1="317.8" x2="492.3236343034332" y2="317.8" fill="none" stroke="#4a6592" stroke-width="1.6" marker-end="url(#seq-arrow)"/></g>
+<g class="message"><text x="566.1618171517166" y="353" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f"><tspan x="566.1618171517166" dy="-4.2">Request for a</tspan><tspan x="566.1618171517166" dy="18.2">supervised trial</tspan></text>
+        <line x1="492.3236343034332" y1="377.2" x2="640" y2="377.2" fill="none" stroke="#4a6592" stroke-width="1.6" marker-end="url(#seq-arrow)"/></g>
+<g class="message"><text x="566.1618171517166" y="412.4" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f"><tspan x="566.1618171517166" dy="-4.2">Decision on</tspan><tspan x="566.1618171517166" dy="18.2">the live step</tspan></text>
+        <line x1="640" y1="436.59999999999997" x2="492.3236343034332" y2="436.59999999999997" fill="none" stroke="#4a6592" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#seq-arrow)"/></g>
+<g class="actor"><rect x="17.999999999999993" y="18" width="94.4224" height="82.4"
+    rx="5" fill="#ffffff" stroke="#5f7ba8" stroke-width="1.4"/>
+    <text x="65.21119999999999" y="59.2" font-size="16" text-anchor="middle" font-weight="500" fill="#172d55"><tspan x="65.21119999999999" dy="-4.800000000000001">Lee data</tspan><tspan x="65.21119999999999" dy="20.8">owner</tspan></text></g>
+<g class="actor"><rect x="169.72767044708363" y="18" width="84" height="82.4"
+    rx="5" fill="#ffffff" stroke="#5f7ba8" stroke-width="1.4"/>
+    <text x="211.72767044708363" y="59.2" font-size="16" text-anchor="middle" font-weight="500" fill="#172d55" dy="5.6">You</text></g>
+<g class="actor"><rect x="321.2599617486118" y="18" width="95.3344" height="82.4"
+    rx="5" fill="#ffffff" stroke="#5f7ba8" stroke-width="1.4"/>
+    <text x="368.92716174861175" y="59.2" font-size="16" text-anchor="middle" font-weight="500" fill="#172d55"><tspan x="368.92716174861175" dy="-4.800000000000001">Jo</tspan><tspan x="368.92716174861175" dy="20.8">operator</tspan></text></g>
+<g class="actor"><rect x="446.11563430343324" y="18" width="92.416" height="82.4"
+    rx="5" fill="#ffffff" stroke="#5f7ba8" stroke-width="1.4"/>
+    <text x="492.3236343034332" y="59.2" font-size="16" text-anchor="middle" font-weight="500" fill="#172d55"><tspan x="492.3236343034332" dy="-4.800000000000001">Kim</tspan><tspan x="492.3236343034332" dy="20.8">sponsor</tspan></text></g>
+<g class="actor"><rect x="598" y="18" width="84" height="82.4"
+    rx="5" fill="#ffffff" stroke="#5f7ba8" stroke-width="1.4"/>
+    <text x="640" y="59.2" font-size="16" text-anchor="middle" font-weight="500" fill="#172d55"><tspan x="640" dy="-15.200000000000001">Noor</tspan><tspan x="640" dy="20.8">on-call</tspan><tspan x="640" dy="20.8">lead</tspan></text></g>
+
 </svg>

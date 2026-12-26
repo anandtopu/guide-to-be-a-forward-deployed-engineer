@@ -1,96 +1,50 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 749.876 520" width="749.876" height="520" style="--bg:#f5f8ff;--fg:#172d55;--line:#58729f;--accent:#245fe6;--muted:#344f79;--surface:#ffffff;--border:#728bb5;background:var(--bg)">
-<style>
-  
-  text { font-family: 'Arial', system-ui, sans-serif; }
-  svg {
-    /* Derived from --bg and --fg (overridable via --line, --accent, etc.) */
-    --_text:          var(--fg);
-    --_text-sec:      var(--muted, color-mix(in srgb, var(--fg) 60%, var(--bg)));
-    --_text-muted:    var(--muted, color-mix(in srgb, var(--fg) 40%, var(--bg)));
-    --_text-faint:    color-mix(in srgb, var(--fg) 25%, var(--bg));
-    --_line:          var(--line, color-mix(in srgb, var(--fg) 50%, var(--bg)));
-    --_arrow:         var(--accent, color-mix(in srgb, var(--fg) 85%, var(--bg)));
-    --_node-fill:     var(--surface, color-mix(in srgb, var(--fg) 3%, var(--bg)));
-    --_node-stroke:   var(--border, color-mix(in srgb, var(--fg) 20%, var(--bg)));
-    --_group-fill:    var(--bg);
-    --_group-hdr:     color-mix(in srgb, var(--fg) 5%, var(--bg));
-    --_inner-stroke:  color-mix(in srgb, var(--fg) 12%, var(--bg));
-    --_key-badge:     color-mix(in srgb, var(--fg) 10%, var(--bg));
-  }
-
-      .message text { paint-order: stroke; stroke: var(--bg); stroke-width: 4px; }
-    </style>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 525.5999999999999" width="700" height="525.5999999999999" style="background:#f5f8ff">
+<style>text { font-family: Arial, Helvetica, sans-serif } .message text { paint-order: stroke; stroke: #f5f8ff; stroke-width: 5px; stroke-linejoin: round }</style>
 <defs>
-  <marker id="seq-arrow" markerWidth="8" markerHeight="5" refX="8" refY="2.5" orient="auto-start-reverse">
-    <polygon points="0 0, 8 2.5, 0 5" fill="var(--_arrow)" />
-  </marker>
-  <marker id="seq-arrow-open" markerWidth="8" markerHeight="5" refX="8" refY="2.5" orient="auto-start-reverse">
-    <polyline points="0 0, 8 2.5, 0 5" fill="none" stroke="var(--_arrow)" stroke-width="1" />
-  </marker>
+  <marker id="seq-arrow" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="9" refX="10" refY="4.5" orient="auto"><path d="M0 0L11 4.5L0 9Z" fill="#245fe6"/></marker>
+  <marker id="seq-arrow-open" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="10" refX="10" refY="5" orient="auto"><path d="M1 1L10 5L1 9" fill="none" stroke="#245fe6" stroke-width="1.6"/></marker>
+  <marker id="seq-cross" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" refX="14" refY="8"><path d="M2 2L14 14M2 14L14 2" stroke="#c0342b" stroke-width="2.4"/></marker>
 </defs>
-<line class="lifeline" data-actor="A" x1="80.6905" y1="70" x2="80.6905" y2="490" stroke="var(--_line)" stroke-width="0.75" stroke-dasharray="6 4" />
-<line class="lifeline" data-actor="B" x1="222.07150000000001" y1="70" x2="222.07150000000001" y2="490" stroke="var(--_line)" stroke-width="0.75" stroke-dasharray="6 4" />
-<line class="lifeline" data-actor="S" x1="372.34450000000004" y1="70" x2="372.34450000000004" y2="490" stroke="var(--_line)" stroke-width="0.75" stroke-dasharray="6 4" />
-<line class="lifeline" data-actor="C" x1="530.7685" y1="70" x2="530.7685" y2="490" stroke="var(--_line)" stroke-width="0.75" stroke-dasharray="6 4" />
-<line class="lifeline" data-actor="D" x1="674.7429999999999" y1="70" x2="674.7429999999999" y2="490" stroke="var(--_line)" stroke-width="0.75" stroke-dasharray="6 4" />
-<g class="message" data-from="A" data-to="S" data-label="Read ticket 42" data-line-style="solid" data-arrow-head="filled" data-self="false">
-  <line x1="80.6905" y1="90" x2="372.34450000000004" y2="90" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" />
-  <text x="226.5175" y="80" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">Read ticket 42</text>
-</g>
-<g class="message" data-from="S" data-to="C" data-label="Look up key 42" data-line-style="solid" data-arrow-head="filled" data-self="false">
-  <line x1="372.34450000000004" y1="130" x2="530.7685" y2="130" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" />
-  <text x="451.5565" y="120" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">Look up key 42</text>
-</g>
-<g class="message" data-from="C" data-to="S" data-label="Nothing saved" data-line-style="dashed" data-arrow-head="filled" data-self="false">
-  <line x1="530.7685" y1="170" x2="372.34450000000004" y2="170" stroke="var(--_line)" stroke-width="1" stroke-dasharray="6 4" marker-end="url(#seq-arrow)" />
-  <text x="451.5565" y="160" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">Nothing saved</text>
-</g>
-<g class="message" data-from="S" data-to="D" data-label="Fetch Alder ticket 42" data-line-style="solid" data-arrow-head="filled" data-self="false">
-  <line x1="372.34450000000004" y1="210" x2="674.7429999999999" y2="210" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" />
-  <text x="523.54375" y="200" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">Fetch Alder ticket 42</text>
-</g>
-<g class="message" data-from="S" data-to="C" data-label="Save under key 42" data-line-style="solid" data-arrow-head="filled" data-self="false">
-  <line x1="372.34450000000004" y1="250" x2="530.7685" y2="250" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" />
-  <text x="451.5565" y="240" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">Save under key 42</text>
-</g>
-<g class="message" data-from="S" data-to="A" data-label="Alder ticket" data-line-style="dashed" data-arrow-head="filled" data-self="false">
-  <line x1="372.34450000000004" y1="290" x2="80.6905" y2="290" stroke="var(--_line)" stroke-width="1" stroke-dasharray="6 4" marker-end="url(#seq-arrow)" />
-  <text x="226.5175" y="280" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">Alder ticket</text>
-</g>
-<g class="message" data-from="B" data-to="S" data-label="Read ticket 42" data-line-style="solid" data-arrow-head="filled" data-self="false">
-  <line x1="222.07150000000001" y1="330" x2="372.34450000000004" y2="330" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" />
-  <text x="297.208" y="320" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">Read ticket 42</text>
-</g>
-<g class="message" data-from="S" data-to="C" data-label="Look up key 42" data-line-style="solid" data-arrow-head="filled" data-self="false">
-  <line x1="372.34450000000004" y1="370" x2="530.7685" y2="370" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" />
-  <text x="451.5565" y="360" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">Look up key 42</text>
-</g>
-<g class="message" data-from="C" data-to="S" data-label="Alder ticket" data-line-style="dashed" data-arrow-head="filled" data-self="false">
-  <line x1="530.7685" y1="410" x2="372.34450000000004" y2="410" stroke="var(--_line)" stroke-width="1" stroke-dasharray="6 4" marker-end="url(#seq-arrow)" />
-  <text x="451.5565" y="400" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">Alder ticket</text>
-</g>
-<g class="message" data-from="S" data-to="B" data-label="Alder ticket shown to Birch" data-line-style="dashed" data-arrow-head="filled" data-self="false">
-  <line x1="372.34450000000004" y1="450" x2="222.07150000000001" y2="450" stroke="var(--_line)" stroke-width="1" stroke-dasharray="6 4" marker-end="url(#seq-arrow)" />
-  <text x="297.208" y="440" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">Alder ticket shown to Birch</text>
-</g>
-<g class="actor" data-id="A" data-label="Alder agent" data-type="participant">
-  <rect x="30" y="30" width="101.381" height="40" rx="4" ry="4" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
-  <text x="80.6905" y="50" font-size="13" text-anchor="middle" font-weight="500" fill="var(--_text)" dy="4.55">Alder agent</text>
-</g>
-<g class="actor" data-id="B" data-label="Birch agent" data-type="participant">
-  <rect x="171.38100000000003" y="30" width="101.381" height="40" rx="4" ry="4" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
-  <text x="222.07150000000001" y="50" font-size="13" text-anchor="middle" font-weight="500" fill="var(--_text)" dy="4.55">Birch agent</text>
-</g>
-<g class="actor" data-id="S" data-label="Ticket service" data-type="participant">
-  <rect x="312.76200000000006" y="30" width="119.16499999999999" height="40" rx="4" ry="4" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
-  <text x="372.34450000000004" y="50" font-size="13" text-anchor="middle" font-weight="500" fill="var(--_text)" dy="4.55">Ticket service</text>
-</g>
-<g class="actor" data-id="C" data-label="Shared cache" data-type="participant">
-  <rect x="471.927" y="30" width="117.68299999999999" height="40" rx="4" ry="4" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
-  <text x="530.7685" y="50" font-size="13" text-anchor="middle" font-weight="500" fill="var(--_text)" dy="4.55">Shared cache</text>
-</g>
-<g class="actor" data-id="D" data-label="Database" data-type="participant">
-  <rect x="629.6099999999999" y="30" width="90.26599999999999" height="40" rx="4" ry="4" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
-  <text x="674.7429999999999" y="50" font-size="13" text-anchor="middle" font-weight="500" fill="var(--_text)" dy="4.55">Database</text>
-</g>
+
+<line class="lifeline" x1="60" y1="79.6" x2="60" y2="507.5999999999999" stroke="#5f7ba8" stroke-width="1" stroke-dasharray="5 5"/>
+<line class="lifeline" x1="186.4779557315098" y1="79.6" x2="186.4779557315098" y2="507.5999999999999" stroke="#5f7ba8" stroke-width="1" stroke-dasharray="5 5"/>
+<line class="lifeline" x1="364.54903025373403" y1="79.6" x2="364.54903025373403" y2="507.5999999999999" stroke="#5f7ba8" stroke-width="1" stroke-dasharray="5 5"/>
+<line class="lifeline" x1="503.54040490912365" y1="79.6" x2="503.54040490912365" y2="507.5999999999999" stroke="#5f7ba8" stroke-width="1" stroke-dasharray="5 5"/>
+<line class="lifeline" x1="631.5968" y1="79.6" x2="631.5968" y2="507.5999999999999" stroke="#5f7ba8" stroke-width="1" stroke-dasharray="5 5"/>
+<g class="message"><text x="212.27451512686702" y="103.69999999999999" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f" dy="4.8999999999999995">Read ticket 42</text>
+        <line x1="60" y1="118.8" x2="364.54903025373403" y2="118.8" fill="none" stroke="#4a6592" stroke-width="1.6" marker-end="url(#seq-arrow)"/></g>
+<g class="message"><text x="434.0447175814288" y="144.9" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f" dy="4.8999999999999995">Look up key 42</text>
+        <line x1="364.54903025373403" y1="160" x2="503.54040490912365" y2="160" fill="none" stroke="#4a6592" stroke-width="1.6" marker-end="url(#seq-arrow)"/></g>
+<g class="message"><text x="434.0447175814288" y="186.1" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f" dy="4.8999999999999995">Nothing saved</text>
+        <line x1="503.54040490912365" y1="201.2" x2="364.54903025373403" y2="201.2" fill="none" stroke="#4a6592" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#seq-arrow)"/></g>
+<g class="message"><text x="498.07291512686703" y="227.29999999999998" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f" dy="4.8999999999999995">Fetch Alder ticket 42</text>
+        <line x1="364.54903025373403" y1="242.39999999999998" x2="631.5968" y2="242.39999999999998" fill="none" stroke="#4a6592" stroke-width="1.6" marker-end="url(#seq-arrow)"/></g>
+<g class="message"><text x="434.0447175814288" y="268.5" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f" dy="4.8999999999999995">Save under key 42</text>
+        <line x1="364.54903025373403" y1="283.59999999999997" x2="503.54040490912365" y2="283.59999999999997" fill="none" stroke="#4a6592" stroke-width="1.6" marker-end="url(#seq-arrow)"/></g>
+<g class="message"><text x="212.27451512686702" y="309.7" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f" dy="4.8999999999999995">Alder ticket</text>
+        <line x1="364.54903025373403" y1="324.79999999999995" x2="60" y2="324.79999999999995" fill="none" stroke="#4a6592" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#seq-arrow)"/></g>
+<g class="message"><text x="275.51349299262193" y="350.9" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f" dy="4.8999999999999995">Read ticket 42</text>
+        <line x1="186.4779557315098" y1="365.99999999999994" x2="364.54903025373403" y2="365.99999999999994" fill="none" stroke="#4a6592" stroke-width="1.6" marker-end="url(#seq-arrow)"/></g>
+<g class="message"><text x="434.0447175814288" y="392.09999999999997" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f" dy="4.8999999999999995">Look up key 42</text>
+        <line x1="364.54903025373403" y1="407.19999999999993" x2="503.54040490912365" y2="407.19999999999993" fill="none" stroke="#4a6592" stroke-width="1.6" marker-end="url(#seq-arrow)"/></g>
+<g class="message"><text x="434.0447175814288" y="433.29999999999995" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f" dy="4.8999999999999995">Alder ticket</text>
+        <line x1="503.54040490912365" y1="448.3999999999999" x2="364.54903025373403" y2="448.3999999999999" fill="none" stroke="#4a6592" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#seq-arrow)"/></g>
+<g class="message"><text x="275.51349299262193" y="474.49999999999994" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f" dy="4.8999999999999995">Alder ticket shown to Birch</text>
+        <line x1="364.54903025373403" y1="489.5999999999999" x2="186.4779557315098" y2="489.5999999999999" fill="none" stroke="#4a6592" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#seq-arrow)"/></g>
+<g class="actor"><rect x="18" y="18" width="84" height="61.6"
+    rx="5" fill="#ffffff" stroke="#5f7ba8" stroke-width="1.4"/>
+    <text x="60" y="48.8" font-size="16" text-anchor="middle" font-weight="500" fill="#172d55"><tspan x="60" dy="-4.800000000000001">Alder</tspan><tspan x="60" dy="20.8">agent</tspan></text></g>
+<g class="actor"><rect x="144.4779557315098" y="18" width="84" height="61.6"
+    rx="5" fill="#ffffff" stroke="#5f7ba8" stroke-width="1.4"/>
+    <text x="186.4779557315098" y="48.8" font-size="16" text-anchor="middle" font-weight="500" fill="#172d55"><tspan x="186.4779557315098" dy="-4.800000000000001">Birch</tspan><tspan x="186.4779557315098" dy="20.8">agent</tspan></text></g>
+<g class="actor"><rect x="321.031430253734" y="18" width="87.0352" height="61.6"
+    rx="5" fill="#ffffff" stroke="#5f7ba8" stroke-width="1.4"/>
+    <text x="364.54903025373403" y="48.8" font-size="16" text-anchor="middle" font-weight="500" fill="#172d55"><tspan x="364.54903025373403" dy="-4.800000000000001">Ticket</tspan><tspan x="364.54903025373403" dy="20.8">service</tspan></text></g>
+<g class="actor"><rect x="460.98040490912365" y="18" width="85.12" height="61.6"
+    rx="5" fill="#ffffff" stroke="#5f7ba8" stroke-width="1.4"/>
+    <text x="503.54040490912365" y="48.8" font-size="16" text-anchor="middle" font-weight="500" fill="#172d55"><tspan x="503.54040490912365" dy="-4.800000000000001">Shared</tspan><tspan x="503.54040490912365" dy="20.8">cache</tspan></text></g>
+<g class="actor"><rect x="581.1936000000001" y="18" width="100.80640000000001" height="61.6"
+    rx="5" fill="#ffffff" stroke="#5f7ba8" stroke-width="1.4"/>
+    <text x="631.5968" y="48.8" font-size="16" text-anchor="middle" font-weight="500" fill="#172d55" dy="5.6">Database</text></g>
+
 </svg>

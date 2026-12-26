@@ -1,97 +1,48 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 570.3199999999999 522" width="570.3199999999999" height="522" style="--bg:#f5f8ff;--fg:#172d55;--line:#58729f;--accent:#245fe6;--muted:#344f79;--surface:#ffffff;--border:#728bb5;background:var(--bg)">
-<style>
-  
-  text { font-family: 'Arial', system-ui, sans-serif; }
-  svg {
-    /* Derived from --bg and --fg (overridable via --line, --accent, etc.) */
-    --_text:          var(--fg);
-    --_text-sec:      var(--muted, color-mix(in srgb, var(--fg) 60%, var(--bg)));
-    --_text-muted:    var(--muted, color-mix(in srgb, var(--fg) 40%, var(--bg)));
-    --_text-faint:    color-mix(in srgb, var(--fg) 25%, var(--bg));
-    --_line:          var(--line, color-mix(in srgb, var(--fg) 50%, var(--bg)));
-    --_arrow:         var(--accent, color-mix(in srgb, var(--fg) 85%, var(--bg)));
-    --_node-fill:     var(--surface, color-mix(in srgb, var(--fg) 3%, var(--bg)));
-    --_node-stroke:   var(--border, color-mix(in srgb, var(--fg) 20%, var(--bg)));
-    --_group-fill:    var(--bg);
-    --_group-hdr:     color-mix(in srgb, var(--fg) 5%, var(--bg));
-    --_inner-stroke:  color-mix(in srgb, var(--fg) 12%, var(--bg));
-    --_key-badge:     color-mix(in srgb, var(--fg) 10%, var(--bg));
-  }
-
-      .message text { paint-order: stroke; stroke: var(--bg); stroke-width: 4px; }
-    </style>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 564.9468 559.9999999999999" width="564.9468" height="559.9999999999999" style="background:#f5f8ff">
+<style>text { font-family: Arial, Helvetica, sans-serif } .message text { paint-order: stroke; stroke: #f5f8ff; stroke-width: 5px; stroke-linejoin: round }</style>
 <defs>
-  <marker id="seq-arrow" markerWidth="8" markerHeight="5" refX="8" refY="2.5" orient="auto-start-reverse">
-    <polygon points="0 0, 8 2.5, 0 5" fill="var(--_arrow)" />
-  </marker>
-  <marker id="seq-arrow-open" markerWidth="8" markerHeight="5" refX="8" refY="2.5" orient="auto-start-reverse">
-    <polyline points="0 0, 8 2.5, 0 5" fill="none" stroke="var(--_arrow)" stroke-width="1" />
-  </marker>
+  <marker id="seq-arrow" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="9" refX="10" refY="4.5" orient="auto"><path d="M0 0L11 4.5L0 9Z" fill="#245fe6"/></marker>
+  <marker id="seq-arrow-open" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="10" refX="10" refY="5" orient="auto"><path d="M1 1L10 5L1 9" fill="none" stroke="#245fe6" stroke-width="1.6"/></marker>
+  <marker id="seq-cross" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" refX="14" refY="8"><path d="M2 2L14 14M2 14L14 2" stroke="#c0342b" stroke-width="2.4"/></marker>
 </defs>
-<line class="lifeline" data-actor="D" x1="80.32" y1="70" x2="80.32" y2="492" stroke="var(--_line)" stroke-width="0.75" stroke-dasharray="6 4" />
-<line class="lifeline" data-actor="G" x1="220.32" y1="70" x2="220.32" y2="492" stroke="var(--_line)" stroke-width="0.75" stroke-dasharray="6 4" />
-<line class="lifeline" data-actor="A" x1="360.32" y1="70" x2="360.32" y2="492" stroke="var(--_line)" stroke-width="0.75" stroke-dasharray="6 4" />
-<line class="lifeline" data-actor="B" x1="500.32" y1="70" x2="500.32" y2="492" stroke="var(--_line)" stroke-width="0.75" stroke-dasharray="6 4" />
-<g class="message" data-from="D" data-to="G" data-label="Poll 0 asks for a permit" data-line-style="solid" data-arrow-head="filled" data-self="false">
-  <line x1="80.32" y1="90" x2="220.32" y2="90" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" />
-  <text x="150.32" y="80" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">Poll 0 asks for a permit</text>
-</g>
-<g class="message" data-from="G" data-to="D" data-label="Permit granted" data-line-style="dashed" data-arrow-head="filled" data-self="false">
-  <line x1="220.32" y1="130" x2="80.32" y2="130" stroke="var(--_line)" stroke-width="1" stroke-dasharray="6 4" marker-end="url(#seq-arrow)" />
-  <text x="150.32" y="120" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">Permit granted</text>
-</g>
-<g class="message" data-from="D" data-to="A" data-label="Request a reading" data-line-style="solid" data-arrow-head="filled" data-self="false">
-  <line x1="80.32" y1="170" x2="360.32" y2="170" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" />
-  <text x="220.32" y="160" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">Request a reading</text>
-</g>
-<g class="message" data-from="D" data-to="G" data-label="Poll 1 asks for a permit" data-line-style="solid" data-arrow-head="filled" data-self="false">
-  <line x1="80.32" y1="210" x2="220.32" y2="210" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" />
-  <text x="150.32" y="200" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">Poll 1 asks for a permit</text>
-</g>
-<g class="message" data-from="G" data-to="D" data-label="Permit granted" data-line-style="dashed" data-arrow-head="filled" data-self="false">
-  <line x1="220.32" y1="250" x2="80.32" y2="250" stroke="var(--_line)" stroke-width="1" stroke-dasharray="6 4" marker-end="url(#seq-arrow)" />
-  <text x="150.32" y="240" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">Permit granted</text>
-</g>
-<g class="message" data-from="D" data-to="B" data-label="Request a reading" data-line-style="solid" data-arrow-head="filled" data-self="false">
-  <line x1="80.32" y1="290" x2="500.32" y2="290" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" />
-  <text x="290.32" y="280" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">Request a reading</text>
-</g>
-<g class="message" data-from="B" data-to="D" data-label="Reading 10" data-line-style="dashed" data-arrow-head="filled" data-self="false">
-  <line x1="500.32" y1="330" x2="80.32" y2="330" stroke="var(--_line)" stroke-width="1" stroke-dasharray="6 4" marker-end="url(#seq-arrow)" />
-  <text x="290.32" y="320" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">Reading 10</text>
-</g>
-<g class="message" data-from="D" data-to="G" data-label="Poll 1 returns its permit" data-line-style="solid" data-arrow-head="filled" data-self="false">
-  <line x1="80.32" y1="370" x2="220.32" y2="370" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" />
-  <text x="150.32" y="360" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">Poll 1 returns its permit</text>
-</g>
-<g class="message" data-from="D" data-to="G" data-label="Poll 0 returns its permit" data-line-style="solid" data-arrow-head="filled" data-self="false">
-  <line x1="80.32" y1="452" x2="220.32" y2="452" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" />
-  <text x="150.32" y="442" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">Poll 0 returns its permit</text>
-</g>
-<g class="note" data-position="over" data-actors="A">
-  <polygon points="327.596,378 387.044,378 393.044,384 393.044,401 327.596,401" fill="var(--bg)" stroke="var(--_node-stroke)" stroke-width="0.75" />
-  <polygon points="387.044,378 393.044,384 387.044,384" fill="var(--_inner-stroke)" stroke="var(--_node-stroke)" stroke-width="0.75" />
-  <text x="360.32" y="389.5" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">No reply</text>
-</g>
-<g class="note" data-position="over" data-actors="D">
-  <polygon points="30.369999999999997,405 124.27000000000001,405 130.27,411 130.27,428 30.369999999999997,428" fill="var(--bg)" stroke="var(--_node-stroke)" stroke-width="0.75" />
-  <polygon points="124.27000000000001,405 130.27,411 124.27000000000001,411" fill="var(--_inner-stroke)" stroke="var(--_node-stroke)" stroke-width="0.75" />
-  <text x="80.32" y="416.5" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">Timeout passes</text>
-</g>
-<g class="actor" data-id="D" data-label="Dashboard" data-type="participant">
-  <rect x="29.999999999999993" y="30" width="100.64" height="40" rx="4" ry="4" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
-  <text x="80.32" y="50" font-size="13" text-anchor="middle" font-weight="500" fill="var(--_text)" dy="4.55">Dashboard</text>
-</g>
-<g class="actor" data-id="G" data-label="Gate" data-type="participant">
-  <rect x="180.32" y="30" width="80" height="40" rx="4" ry="4" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
-  <text x="220.32" y="50" font-size="13" text-anchor="middle" font-weight="500" fill="var(--_text)" dy="4.55">Gate</text>
-</g>
-<g class="actor" data-id="A" data-label="Depot 0" data-type="participant">
-  <rect x="320.32" y="30" width="80" height="40" rx="4" ry="4" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
-  <text x="360.32" y="50" font-size="13" text-anchor="middle" font-weight="500" fill="var(--_text)" dy="4.55">Depot 0</text>
-</g>
-<g class="actor" data-id="B" data-label="Depot 1" data-type="participant">
-  <rect x="460.32" y="30" width="80" height="40" rx="4" ry="4" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
-  <text x="500.32" y="50" font-size="13" text-anchor="middle" font-weight="500" fill="var(--_text)" dy="4.55">Depot 1</text>
-</g>
+
+<line class="lifeline" x1="74.24000000000001" y1="58.8" x2="74.24000000000001" y2="541.9999999999999" stroke="#5f7ba8" stroke-width="1" stroke-dasharray="5 5"/>
+<line class="lifeline" x1="244.1588" y1="58.8" x2="244.1588" y2="541.9999999999999" stroke="#5f7ba8" stroke-width="1" stroke-dasharray="5 5"/>
+<line class="lifeline" x1="374.15880000000004" y1="58.8" x2="374.15880000000004" y2="541.9999999999999" stroke="#5f7ba8" stroke-width="1" stroke-dasharray="5 5"/>
+<line class="lifeline" x1="504.15880000000004" y1="58.8" x2="504.15880000000004" y2="541.9999999999999" stroke="#5f7ba8" stroke-width="1" stroke-dasharray="5 5"/>
+<g class="message"><text x="159.19940000000003" y="82.89999999999999" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f" dy="4.8999999999999995">Poll 0 asks for a permit</text>
+        <line x1="74.24000000000001" y1="98" x2="244.1588" y2="98" fill="none" stroke="#4a6592" stroke-width="1.6" marker-end="url(#seq-arrow)"/></g>
+<g class="message"><text x="159.19940000000003" y="124.1" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f" dy="4.8999999999999995">Permit granted</text>
+        <line x1="244.1588" y1="139.2" x2="74.24000000000001" y2="139.2" fill="none" stroke="#4a6592" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#seq-arrow)"/></g>
+<g class="message"><text x="224.19940000000003" y="165.29999999999998" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f" dy="4.8999999999999995">Request a reading</text>
+        <line x1="74.24000000000001" y1="180.39999999999998" x2="374.15880000000004" y2="180.39999999999998" fill="none" stroke="#4a6592" stroke-width="1.6" marker-end="url(#seq-arrow)"/></g>
+<g class="message"><text x="159.19940000000003" y="206.49999999999997" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f" dy="4.8999999999999995">Poll 1 asks for a permit</text>
+        <line x1="74.24000000000001" y1="221.59999999999997" x2="244.1588" y2="221.59999999999997" fill="none" stroke="#4a6592" stroke-width="1.6" marker-end="url(#seq-arrow)"/></g>
+<g class="message"><text x="159.19940000000003" y="247.69999999999996" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f" dy="4.8999999999999995">Permit granted</text>
+        <line x1="244.1588" y1="262.79999999999995" x2="74.24000000000001" y2="262.79999999999995" fill="none" stroke="#4a6592" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#seq-arrow)"/></g>
+<g class="message"><text x="289.1994" y="288.9" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f" dy="4.8999999999999995">Request a reading</text>
+        <line x1="74.24000000000001" y1="303.99999999999994" x2="504.15880000000004" y2="303.99999999999994" fill="none" stroke="#4a6592" stroke-width="1.6" marker-end="url(#seq-arrow)"/></g>
+<g class="message"><text x="289.1994" y="330.09999999999997" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f" dy="4.8999999999999995">Reading 10</text>
+        <line x1="504.15880000000004" y1="345.19999999999993" x2="74.24000000000001" y2="345.19999999999993" fill="none" stroke="#4a6592" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#seq-arrow)"/></g>
+<g class="message"><text x="159.19940000000003" y="371.29999999999995" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f" dy="4.8999999999999995">Poll 1 returns its permit</text>
+        <line x1="74.24000000000001" y1="386.3999999999999" x2="244.1588" y2="386.3999999999999" fill="none" stroke="#4a6592" stroke-width="1.6" marker-end="url(#seq-arrow)"/></g>
+<g class="note"><rect x="337.74500000000006" y="402.3999999999999" width="72.8276" height="32.2" rx="3" fill="#fff6d8" stroke="#b08a2e" stroke-width="1.2"/>
+      <text x="374.15880000000004" y="418.49999999999994" font-size="14" text-anchor="middle" font-weight="400" fill="#172d55" dy="4.8999999999999995">No reply</text></g>
+<g class="note"><rect x="18" y="450.5999999999999" width="117.58279999999999" height="32.2" rx="3" fill="#fff6d8" stroke="#b08a2e" stroke-width="1.2"/>
+      <text x="76.7914" y="466.69999999999993" font-size="14" text-anchor="middle" font-weight="400" fill="#172d55" dy="4.8999999999999995">Timeout passes</text></g>
+<g class="message"><text x="159.19940000000003" y="508.8999999999999" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f" dy="4.8999999999999995">Poll 0 returns its permit</text>
+        <line x1="74.24000000000001" y1="523.9999999999999" x2="244.1588" y2="523.9999999999999" fill="none" stroke="#4a6592" stroke-width="1.6" marker-end="url(#seq-arrow)"/></g>
+<g class="actor"><rect x="18.000000000000007" y="18" width="112.48" height="40.8"
+    rx="5" fill="#ffffff" stroke="#5f7ba8" stroke-width="1.4"/>
+    <text x="74.24000000000001" y="38.4" font-size="16" text-anchor="middle" font-weight="500" fill="#172d55" dy="5.6">Dashboard</text></g>
+<g class="actor"><rect x="202.1588" y="18" width="84" height="40.8"
+    rx="5" fill="#ffffff" stroke="#5f7ba8" stroke-width="1.4"/>
+    <text x="244.1588" y="38.4" font-size="16" text-anchor="middle" font-weight="500" fill="#172d55" dy="5.6">Gate</text></g>
+<g class="actor"><rect x="331.5076" y="18" width="85.3024" height="40.8"
+    rx="5" fill="#ffffff" stroke="#5f7ba8" stroke-width="1.4"/>
+    <text x="374.15880000000004" y="38.4" font-size="16" text-anchor="middle" font-weight="500" fill="#172d55" dy="5.6">Depot 0</text></g>
+<g class="actor"><rect x="461.37080000000003" y="18" width="85.576" height="40.8"
+    rx="5" fill="#ffffff" stroke="#5f7ba8" stroke-width="1.4"/>
+    <text x="504.15880000000004" y="38.4" font-size="16" text-anchor="middle" font-weight="500" fill="#172d55" dy="5.6">Depot 1</text></g>
+
 </svg>

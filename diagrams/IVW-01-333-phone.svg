@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 306.41600000000005 283.2" width="306.41600000000005" height="283.2" style="--bg:#f5f8ff;--fg:#172d55;--line:#4a6592;--accent:#245fe6;--muted:#2b456f;--surface:#ffffff;--border:#5f7ba8;background:var(--bg)">
+<style>
+  
+  text { font-family: 'Arial', system-ui, sans-serif; }
+  svg {
+    /* Derived from --bg and --fg (overridable via --line, --accent, etc.) */
+    --_text:          var(--fg);
+    --_text-sec:      var(--muted, color-mix(in srgb, var(--fg) 60%, var(--bg)));
+    --_text-muted:    var(--muted, color-mix(in srgb, var(--fg) 40%, var(--bg)));
+    --_text-faint:    color-mix(in srgb, var(--fg) 25%, var(--bg));
+    --_line:          var(--line, color-mix(in srgb, var(--fg) 50%, var(--bg)));
+    --_arrow:         var(--accent, color-mix(in srgb, var(--fg) 85%, var(--bg)));
+    --_node-fill:     var(--surface, color-mix(in srgb, var(--fg) 3%, var(--bg)));
+    --_node-stroke:   var(--border, color-mix(in srgb, var(--fg) 20%, var(--bg)));
+    --_group-fill:    var(--bg);
+    --_group-hdr:     color-mix(in srgb, var(--fg) 5%, var(--bg));
+    --_inner-stroke:  color-mix(in srgb, var(--fg) 12%, var(--bg));
+    --_key-badge:     color-mix(in srgb, var(--fg) 10%, var(--bg));
+  }
+</style>
+<defs>
+  <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+    <polygon points="0 0, 10 3.5, 0 7" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+  <marker id="arrowhead-start" markerWidth="10" markerHeight="7" refX="1" refY="3.5" orient="auto-start-reverse">
+    <polygon points="10 0, 0 3.5, 10 7" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+</defs>
+<polyline class="edge" data-from="A" data-to="B" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="154.09720000000004,44.8 154.09720000000004,74.8" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="B" data-to="C" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="154.09720000000002,113.6 154.09720000000002,133.8 83.39840000000001,133.8 83.39840000000001,154" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="C" data-to="D" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="83.39840000000001,213.6 83.39840000000001,233.2" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="B" data-to="E" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="154.09720000000002,113.6 154.09720000000002,133.8 224.79600000000005,133.8 224.79600000000005,154" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<g class="node" data-id="A" data-label="New requests" data-shape="rectangle">
+  <rect x="88.64600000000002" y="6" width="130.9024" height="38.8" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="154.09720000000002" y="25.4" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)" dy="5.6">New requests</text>
+</g>
+<g class="node" data-id="B" data-label="Validate at intake" data-shape="rectangle">
+  <rect x="76.92680000000001" y="74.8" width="154.3408" height="38.8" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="154.09720000000002" y="94.19999999999999" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)" dy="5.6">Validate at intake</text>
+</g>
+<g class="node" data-id="C" data-label="Waiting for
+technician" data-shape="rectangle">
+  <rect x="29.620800000000003" y="154" width="107.55520000000001" height="59.6" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="83.39840000000001" y="183.8" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)"><tspan x="83.39840000000001" dy="-4.800000000000001">Waiting for</tspan><tspan x="83.39840000000001" dy="20.8">technician</tspan></text>
+</g>
+<g class="node" data-id="D" data-label="Completed repair" data-shape="rectangle">
+  <rect x="6" y="233.2" width="154.79680000000002" height="38.8" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="83.39840000000001" y="252.6" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)" dy="5.6">Completed repair</text>
+</g>
+<g class="node" data-id="E" data-label="Duplicate review" data-shape="rectangle">
+  <rect x="149.17600000000004" y="154" width="151.24" height="38.8" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="224.79600000000005" y="173.4" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)" dy="5.6">Duplicate review</text>
+</g>
+</svg>

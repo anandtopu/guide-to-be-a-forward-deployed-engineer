@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 455.3999999999999" width="360" height="455.3999999999999" style="background:#f5f8ff">
+<style>text { font-family: Arial, Helvetica, sans-serif } .message text { paint-order: stroke; stroke: #f5f8ff; stroke-width: 5px; stroke-linejoin: round }</style>
+<defs>
+  <marker id="seq-arrow" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="9" refX="10" refY="4.5" orient="auto"><path d="M0 0L11 4.5L0 9Z" fill="#245fe6"/></marker>
+  <marker id="seq-arrow-open" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="10" refX="10" refY="5" orient="auto"><path d="M1 1L10 5L1 9" fill="none" stroke="#245fe6" stroke-width="1.6"/></marker>
+  <marker id="seq-cross" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" refX="14" refY="8"><path d="M2 2L14 14M2 14L14 2" stroke="#c0342b" stroke-width="2.4"/></marker>
+</defs>
+
+<line class="lifeline" x1="35" y1="40.8" x2="35" y2="449.3999999999999" stroke="#5f7ba8" stroke-width="1" stroke-dasharray="5 5"/>
+<line class="lifeline" x1="179.82051558186924" y1="40.8" x2="179.82051558186924" y2="449.3999999999999" stroke="#5f7ba8" stroke-width="1" stroke-dasharray="5 5"/>
+<line class="lifeline" x1="317.9776" y1="40.8" x2="317.9776" y2="449.3999999999999" stroke="#5f7ba8" stroke-width="1" stroke-dasharray="5 5"/>
+<g class="message"><text x="107.41025779093462" y="74" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f"><tspan x="107.41025779093462" dy="-4.2">Can I say six</tspan><tspan x="107.41025779093462" dy="18.2">points better</tspan></text>
+        <line x1="35" y1="98.19999999999999" x2="179.82051558186924" y2="98.19999999999999" fill="none" stroke="#4a6592" stroke-width="1.6" marker-end="url(#seq-arrow)"/></g>
+<g class="message"><text x="248.89905779093462" y="133.39999999999998" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f"><tspan x="248.89905779093462" dy="-4.2">Run both prompts</tspan><tspan x="248.89905779093462" dy="18.2">on the same 50</tspan></text>
+        <line x1="179.82051558186924" y1="157.6" x2="317.9776" y2="157.6" fill="none" stroke="#4a6592" stroke-width="1.6" marker-end="url(#seq-arrow)"/></g>
+<g class="message"><text x="248.89905779093462" y="192.79999999999998" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f"><tspan x="248.89905779093462" dy="-4.2">Four boxes</tspan><tspan x="248.89905779093462" dy="18.2">42, 4, 1 and 3</tspan></text>
+        <line x1="317.9776" y1="217" x2="179.82051558186924" y2="217" fill="none" stroke="#4a6592" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#seq-arrow)"/></g>
+<g class="message"><polyline points="179.82051558186924,242.2 197.82051558186924,242.2 197.82051558186924,264.2 179.82051558186924,264.2" fill="none" stroke="#4a6592" stroke-width="1.6" marker-end="url(#seq-arrow)"/>
+        <text x="204.82051558186924" y="253.2" font-size="14" text-anchor="start" font-weight="400" fill="#2b456f"><tspan x="204.82051558186924" dy="-4.2">Test 4 against 1</tspan><tspan x="204.82051558186924" dy="18.2">as coin tosses</tspan></text></g>
+<g class="message"><text x="107.41025779093462" y="297.5" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f" dy="4.8999999999999995">Not yet, p-value 0.375</text>
+        <line x1="179.82051558186924" y1="312.59999999999997" x2="35" y2="312.59999999999997" fill="none" stroke="#4a6592" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#seq-arrow)"/></g>
+<g class="message"><text x="107.41025779093462" y="347.79999999999995" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f"><tspan x="107.41025779093462" dy="-4.2">How many claims</tspan><tspan x="107.41025779093462" dy="18.2">would settle it</tspan></text>
+        <line x1="35" y1="371.99999999999994" x2="179.82051558186924" y2="371.99999999999994" fill="none" stroke="#4a6592" stroke-width="1.6" marker-end="url(#seq-arrow)"/></g>
+<g class="message"><text x="107.41025779093462" y="407.19999999999993" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f"><tspan x="107.41025779093462" dy="-4.2">About 240, with</tspan><tspan x="107.41025779093462" dy="18.2">assumptions</tspan></text>
+        <line x1="179.82051558186924" y1="431.3999999999999" x2="35" y2="431.3999999999999" fill="none" stroke="#4a6592" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#seq-arrow)"/></g>
+<g class="actor"><rect x="6.0000000000000036" y="6" width="57.99999999999999" height="34.8"
+    rx="5" fill="#ffffff" stroke="#5f7ba8" stroke-width="1.4"/>
+    <text x="35" y="23.4" font-size="16" text-anchor="middle" font-weight="500" fill="#172d55" dy="5.6">Farah</text></g>
+<g class="actor"><rect x="157.82051558186924" y="6" width="44" height="34.8"
+    rx="5" fill="#ffffff" stroke="#5f7ba8" stroke-width="1.4"/>
+    <text x="179.82051558186924" y="23.4" font-size="16" text-anchor="middle" font-weight="500" fill="#172d55" dy="5.6">You</text></g>
+<g class="actor"><rect x="281.9552" y="6" width="72.04480000000001" height="34.8"
+    rx="5" fill="#ffffff" stroke="#5f7ba8" stroke-width="1.4"/>
+    <text x="317.9776" y="23.4" font-size="16" text-anchor="middle" font-weight="500" fill="#172d55" dy="5.6">Test set</text></g>
+
+</svg>

@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 440.59999999999997" width="360" height="440.59999999999997" style="background:#f5f8ff">
+<style>text { font-family: Arial, Helvetica, sans-serif } .message text { paint-order: stroke; stroke: #f5f8ff; stroke-width: 5px; stroke-linejoin: round }</style>
+<defs>
+  <marker id="seq-arrow" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="9" refX="10" refY="4.5" orient="auto"><path d="M0 0L11 4.5L0 9Z" fill="#245fe6"/></marker>
+  <marker id="seq-arrow-open" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="10" refX="10" refY="5" orient="auto"><path d="M1 1L10 5L1 9" fill="none" stroke="#245fe6" stroke-width="1.6"/></marker>
+  <marker id="seq-cross" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" refX="14" refY="8"><path d="M2 2L14 14M2 14L14 2" stroke="#c0342b" stroke-width="2.4"/></marker>
+</defs>
+
+<line class="lifeline" x1="34.68079999999999" y1="61.6" x2="34.68079999999999" y2="434.59999999999997" stroke="#5f7ba8" stroke-width="1" stroke-dasharray="5 5"/>
+<line class="lifeline" x1="136.7832553011039" y1="61.6" x2="136.7832553011039" y2="434.59999999999997" stroke="#5f7ba8" stroke-width="1" stroke-dasharray="5 5"/>
+<line class="lifeline" x1="206.8297407846168" y1="61.6" x2="206.8297407846168" y2="434.59999999999997" stroke="#5f7ba8" stroke-width="1" stroke-dasharray="5 5"/>
+<line class="lifeline" x1="313.5088" y1="61.6" x2="313.5088" y2="434.59999999999997" stroke="#5f7ba8" stroke-width="1" stroke-dasharray="5 5"/>
+<g class="message"><text x="85.73202765055194" y="94.8" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f"><tspan x="85.73202765055194" dy="-4.2">Sign in with</tspan><tspan x="85.73202765055194" dy="18.2">staff account</tspan></text>
+        <line x1="34.68079999999999" y1="119" x2="136.7832553011039" y2="119" fill="none" stroke="#4a6592" stroke-width="1.6" marker-end="url(#seq-arrow)"/></g>
+<g class="message"><text x="85.73202765055194" y="154.2" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f"><tspan x="85.73202765055194" dy="-4.2">You are on the</tspan><tspan x="85.73202765055194" dy="18.2">inside network</tspan></text>
+        <line x1="136.7832553011039" y1="178.4" x2="34.68079999999999" y2="178.4" fill="none" stroke="#4a6592" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#seq-arrow)"/></g>
+<g class="message"><text x="120.7552703923084" y="204.5" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f" dy="4.8999999999999995">Connect to the jump host</text>
+        <line x1="34.68079999999999" y1="219.6" x2="206.8297407846168" y2="219.6" fill="none" stroke="#4a6592" stroke-width="1.6" marker-end="url(#seq-arrow)"/></g>
+<g class="message"><polyline points="206.8297407846168,244.8 188.8297407846168,244.8 188.8297407846168,266.8 206.8297407846168,266.8" fill="none" stroke="#4a6592" stroke-width="1.6" marker-end="url(#seq-arrow)"/>
+        <text x="181.8297407846168" y="255.8" font-size="14" text-anchor="end" font-weight="400" fill="#2b456f"><tspan x="181.8297407846168" dy="-4.2">Check account and</tspan><tspan x="181.8297407846168" dy="18.2">record the session</tspan></text></g>
+<g class="message"><text x="260.1692703923084" y="309.2" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f"><tspan x="260.1692703923084" dy="-4.2">Open the</tspan><tspan x="260.1692703923084" dy="18.2">database port</tspan></text>
+        <line x1="206.8297407846168" y1="333.4" x2="313.5088" y2="333.4" fill="none" stroke="#4a6592" stroke-width="1.6" marker-end="url(#seq-arrow)"/></g>
+<g class="message"><polyline points="313.5088,352.4 295.5088,352.4 295.5088,374.4 313.5088,374.4" fill="none" stroke="#4a6592" stroke-width="1.6" marker-end="url(#seq-arrow)"/>
+        <text x="288.5088" y="363.4" font-size="14" text-anchor="end" font-weight="400" fill="#2b456f" dy="4.8999999999999995">Check the role</text></g>
+<g class="message"><text x="174.0948" y="401.5" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f" dy="4.8999999999999995">Rows from two views</text>
+        <line x1="313.5088" y1="416.59999999999997" x2="34.68079999999999" y2="416.59999999999997" fill="none" stroke="#4a6592" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#seq-arrow)"/></g>
+<g class="actor"><rect x="5.9999999999999964" y="6" width="57.36159999999999" height="55.6"
+    rx="5" fill="#ffffff" stroke="#5f7ba8" stroke-width="1.4"/>
+    <text x="34.68079999999999" y="33.8" font-size="16" text-anchor="middle" font-weight="500" fill="#172d55"><tspan x="34.68079999999999" dy="-4.800000000000001">Your</tspan><tspan x="34.68079999999999" dy="20.8">laptop</tspan></text></g>
+<g class="actor"><rect x="114.1672553011039" y="6" width="45.23199999999999" height="55.6"
+    rx="5" fill="#ffffff" stroke="#5f7ba8" stroke-width="1.4"/>
+    <text x="136.7832553011039" y="33.8" font-size="16" text-anchor="middle" font-weight="500" fill="#172d55" dy="5.6">VPN</text></g>
+<g class="actor"><rect x="172.67694078461682" y="6" width="68.3056" height="55.6"
+    rx="5" fill="#ffffff" stroke="#5f7ba8" stroke-width="1.4"/>
+    <text x="206.8297407846168" y="33.8" font-size="16" text-anchor="middle" font-weight="500" fill="#172d55" dy="5.6">Bastion</text></g>
+<g class="actor"><rect x="273.0176" y="6" width="80.9824" height="55.6"
+    rx="5" fill="#ffffff" stroke="#5f7ba8" stroke-width="1.4"/>
+    <text x="313.5088" y="33.8" font-size="16" text-anchor="middle" font-weight="500" fill="#172d55"><tspan x="313.5088" dy="-4.800000000000001">Sales</tspan><tspan x="313.5088" dy="20.8">database</tspan></text></g>
+
+</svg>

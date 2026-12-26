@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 331 986" width="331" height="986" style="--bg:#f5f8ff;--fg:#172d55;--line:#4a6592;--accent:#245fe6;--muted:#2b456f;--surface:#ffffff;--border:#5f7ba8;background:var(--bg)">
+<style>
+  
+  text { font-family: 'Arial', system-ui, sans-serif; }
+  svg {
+    /* Derived from --bg and --fg (overridable via --line, --accent, etc.) */
+    --_text:          var(--fg);
+    --_text-sec:      var(--muted, color-mix(in srgb, var(--fg) 60%, var(--bg)));
+    --_text-muted:    var(--muted, color-mix(in srgb, var(--fg) 40%, var(--bg)));
+    --_text-faint:    color-mix(in srgb, var(--fg) 25%, var(--bg));
+    --_line:          var(--line, color-mix(in srgb, var(--fg) 50%, var(--bg)));
+    --_arrow:         var(--accent, color-mix(in srgb, var(--fg) 85%, var(--bg)));
+    --_node-fill:     var(--surface, color-mix(in srgb, var(--fg) 3%, var(--bg)));
+    --_node-stroke:   var(--border, color-mix(in srgb, var(--fg) 20%, var(--bg)));
+    --_group-fill:    var(--bg);
+    --_group-hdr:     color-mix(in srgb, var(--fg) 5%, var(--bg));
+    --_inner-stroke:  color-mix(in srgb, var(--fg) 12%, var(--bg));
+    --_key-badge:     color-mix(in srgb, var(--fg) 10%, var(--bg));
+  }
+</style>
+<defs>
+  <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+    <polygon points="0 0, 10 3.5, 0 7" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+  <marker id="arrowhead-start" markerWidth="10" markerHeight="7" refX="1" refY="3.5" orient="auto-start-reverse">
+    <polygon points="10 0, 0 3.5, 10 7" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+</defs>
+<polyline class="edge" data-from="Budget" data-to="Wait" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="Yes" points="48,212.60000000000002 48,239.70000000000002 76,239.70000000000002 76,274.8" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Budget" data-to="StopBudget" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="No" points="48,212.60000000000002 48,344.70000000000005 76,344.70000000000005 76,379.8" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Throttled" data-to="Budget" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="Yes" points="20,111.6 20,138.7 48,138.7 48,173.8" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Ok" data-to="StopError" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="No" points="48,523.6 48,550.7 76,550.7 76,585.8000000000001" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Read" data-to="Done" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="None" points="48,729.6 48,800.9000000000001 76,800.9000000000001 76,836.0000000000001" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Read" data-to="StopLoop" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="Already used" points="48,729.6 48,905.9000000000001 76,905.9000000000001 76,941.0000000000001" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Ok" data-to="Read" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="Yes" points="48,523.6 48,690.8000000000001" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Throttled" data-to="Ok" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="No" points="20,111.6 20,449.70000000000005 48,449.70000000000005 48,484.8" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Fetch" data-to="Throttled" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="20,44.8 20,72.8" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Read" data-to="Fetch" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="New" points="270.3808,729.6 270.3808,756.7 324.18480000000005,756.7 324.18480000000005,25.4 235.7632,25.4" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Wait" data-to="Fetch" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="246.80160000000004,294.2 324.18480000000005,294.2 324.18480000000005,25.4 235.7632,25.4" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<g class="edge-label" data-from="Budget" data-to="Wait" data-label="Yes">
+  <rect x="60" y="222.60000000000002" width="42.292" height="34.2" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="81.146" y="239.70000000000002" text-anchor="middle" font-size="14" font-weight="400" fill="var(--_text-sec)" dy="4.8999999999999995">Yes</text>
+</g>
+<g class="edge-label" data-from="Budget" data-to="StopBudget" data-label="No">
+  <rect x="60" y="327.6" width="34.732000000000006" height="34.2" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="77.366" y="344.70000000000005" text-anchor="middle" font-size="14" font-weight="400" fill="var(--_text-sec)" dy="4.8999999999999995">No</text>
+</g>
+<g class="edge-label" data-from="Throttled" data-to="Budget" data-label="Yes">
+  <rect x="32" y="121.6" width="42.292" height="34.2" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="53.146" y="138.7" text-anchor="middle" font-size="14" font-weight="400" fill="var(--_text-sec)" dy="4.8999999999999995">Yes</text>
+</g>
+<g class="edge-label" data-from="Ok" data-to="StopError" data-label="No">
+  <rect x="60" y="533.6" width="34.732000000000006" height="34.2" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="77.366" y="550.7" text-anchor="middle" font-size="14" font-weight="400" fill="var(--_text-sec)" dy="4.8999999999999995">No</text>
+</g>
+<g class="edge-label" data-from="Read" data-to="Done" data-label="None">
+  <rect x="60" y="783.8000000000001" width="49.852000000000004" height="34.2" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="84.926" y="800.9000000000001" text-anchor="middle" font-size="14" font-weight="400" fill="var(--_text-sec)" dy="4.8999999999999995">None</text>
+</g>
+<g class="edge-label" data-from="Read" data-to="StopLoop" data-label="Already used">
+  <rect x="60" y="888.8000000000001" width="99.0676" height="34.2" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="109.5338" y="905.9000000000001" text-anchor="middle" font-size="14" font-weight="400" fill="var(--_text-sec)" dy="4.8999999999999995">Already used</text>
+</g>
+<g class="edge-label" data-from="Ok" data-to="Read" data-label="Yes">
+  <rect x="32" y="638.6" width="42.292" height="34.2" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="53.146" y="655.7" text-anchor="middle" font-size="14" font-weight="400" fill="var(--_text-sec)" dy="4.8999999999999995">Yes</text>
+</g>
+<g class="edge-label" data-from="Throttled" data-to="Ok" data-label="No">
+  <rect x="31.999999999999996" y="432.6" width="34.732000000000006" height="34.2" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="49.366" y="449.70000000000005" text-anchor="middle" font-size="14" font-weight="400" fill="var(--_text-sec)" dy="4.8999999999999995">No</text>
+</g>
+<g class="edge-label" data-from="Read" data-to="Fetch" data-label="New">
+  <rect x="260.3808" y="739.6" width="43.80400000000001" height="34.2" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="282.2828" y="756.7" text-anchor="middle" font-size="14" font-weight="400" fill="var(--_text-sec)" dy="4.8999999999999995">New</text>
+</g>
+<g class="node" data-id="Fetch" data-label="Request the current cursor" data-shape="rectangle">
+  <rect x="6" y="6" width="229.7632" height="38.8" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="120.8816" y="25.4" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)" dy="5.6">Request the current cursor</text>
+</g>
+<g class="node" data-id="Throttled" data-label="Status 429?" data-shape="hexagon">
+  <polygon points="15.7,72.8 127.70479999999999,72.8 137.4048,92.19999999999999 127.70479999999999,111.6 15.7,111.6 6,92.19999999999999" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="71.7024" y="92.19999999999999" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)" dy="5.6">Status 429?</text>
+</g>
+<g class="node" data-id="Budget" data-label="Delay fits budget?" data-shape="hexagon">
+  <polygon points="43.7,173.8 198.0216,173.8 207.7216,193.20000000000002 198.0216,212.60000000000002 43.7,212.60000000000002 34,193.20000000000002" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="120.8608" y="193.20000000000002" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)" dy="5.6">Delay fits budget?</text>
+</g>
+<g class="node" data-id="Wait" data-label="Wait and keep cursor" data-shape="rectangle">
+  <rect x="62" y="274.8" width="184.80160000000004" height="38.8" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="154.4008" y="294.2" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)" dy="5.6">Wait and keep cursor</text>
+</g>
+<g class="node" data-id="StopBudget" data-label="Stop for delay budget" data-shape="rectangle">
+  <rect x="62" y="379.8" width="184.2544" height="38.8" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="154.12720000000002" y="399.2" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)" dy="5.6">Stop for delay budget</text>
+</g>
+<g class="node" data-id="Ok" data-label="Status 200?" data-shape="hexagon">
+  <polygon points="43.7,484.8 155.7048,484.8 165.4048,504.2 155.7048,523.6 43.7,523.6 34,504.2" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="99.7024" y="504.2" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)" dy="5.6">Status 200?</text>
+</g>
+<g class="node" data-id="StopError" data-label="Stop for provider error" data-shape="rectangle">
+  <rect x="62" y="585.8000000000001" width="197.752" height="38.8" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="160.876" y="605.2" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)" dy="5.6">Stop for provider error</text>
+</g>
+<g class="node" data-id="Read" data-label="Save IDs and read next cursor" data-shape="rectangle">
+  <rect x="34" y="690.8000000000001" width="252.38080000000002" height="38.8" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="160.1904" y="710.2" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)" dy="5.6">Save IDs and read next cursor</text>
+</g>
+<g class="node" data-id="Done" data-label="Return every ID" data-shape="rectangle">
+  <rect x="62" y="836.0000000000001" width="145.67680000000001" height="38.8" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="134.8384" y="855.4000000000001" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)" dy="5.6">Return every ID</text>
+</g>
+<g class="node" data-id="StopLoop" data-label="Stop for cursor loop" data-shape="rectangle">
+  <rect x="62" y="941.0000000000001" width="175.864" height="38.8" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="149.93200000000002" y="960.4000000000001" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)" dy="5.6">Stop for cursor loop</text>
+</g>
+</svg>

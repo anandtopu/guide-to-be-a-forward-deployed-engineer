@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 259.8172 606" width="259.8172" height="606" style="--bg:#f5f8ff;--fg:#172d55;--line:#4a6592;--accent:#245fe6;--muted:#2b456f;--surface:#ffffff;--border:#5f7ba8;background:var(--bg)">
+<style>
+  
+  text { font-family: 'Arial', system-ui, sans-serif; }
+  svg {
+    /* Derived from --bg and --fg (overridable via --line, --accent, etc.) */
+    --_text:          var(--fg);
+    --_text-sec:      var(--muted, color-mix(in srgb, var(--fg) 60%, var(--bg)));
+    --_text-muted:    var(--muted, color-mix(in srgb, var(--fg) 40%, var(--bg)));
+    --_text-faint:    color-mix(in srgb, var(--fg) 25%, var(--bg));
+    --_line:          var(--line, color-mix(in srgb, var(--fg) 50%, var(--bg)));
+    --_arrow:         var(--accent, color-mix(in srgb, var(--fg) 85%, var(--bg)));
+    --_node-fill:     var(--surface, color-mix(in srgb, var(--fg) 3%, var(--bg)));
+    --_node-stroke:   var(--border, color-mix(in srgb, var(--fg) 20%, var(--bg)));
+    --_group-fill:    var(--bg);
+    --_group-hdr:     color-mix(in srgb, var(--fg) 5%, var(--bg));
+    --_inner-stroke:  color-mix(in srgb, var(--fg) 12%, var(--bg));
+    --_key-badge:     color-mix(in srgb, var(--fg) 10%, var(--bg));
+  }
+</style>
+<defs>
+  <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+    <polygon points="0 0, 10 3.5, 0 7" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+  <marker id="arrowhead-start" markerWidth="10" markerHeight="7" refX="1" refY="3.5" orient="auto-start-reverse">
+    <polygon points="10 0, 0 3.5, 10 7" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+</defs>
+<polyline class="edge" data-from="_start" data-to="Dark" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="deploy with flag off" points="108.5758,34 108.5758,118.2" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Dark" data-to="Canary" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="enable for Alder" points="108.5758,157 108.5758,241.2" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Canary" data-to="Wider" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="window passes" points="94.38913333333333,280 94.38913333333333,298 57,298 57,364.2" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Canary" data-to="Disabled" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="stop rule hit" points="122.76246666666667,280 122.76246666666667,298 160.1516,298 160.1516,364.2" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Disabled" data-to="Reconciled" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="review affected tickets" points="160.1516,403 160.1516,487.2" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Wider" data-to="_end" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="57,403 57,433" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Reconciled" data-to="_end2" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="160.1516,526 160.1516,556" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<g class="edge-label" data-from="_start" data-to="Dark" data-label="deploy with flag off">
+  <rect x="44.5758" y="58.99999999999999" width="127.03960000000001" height="34.2" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="108.0956" y="76.1" text-anchor="middle" font-size="14" font-weight="400" fill="var(--_text-sec)" dy="4.8999999999999995">deploy with flag off</text>
+</g>
+<g class="edge-label" data-from="Dark" data-to="Canary" data-label="enable for Alder">
+  <rect x="51.07580000000001" y="182" width="114.41440000000001" height="34.2" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="108.28300000000002" y="199.1" text-anchor="middle" font-size="14" font-weight="400" fill="var(--_text-sec)" dy="4.8999999999999995">enable for Alder</text>
+</g>
+<g class="edge-label" data-from="Canary" data-to="Wider" data-label="window passes">
+  <rect x="2" y="305" width="109.6516" height="34.2" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="56.8258" y="322.1" text-anchor="middle" font-size="14" font-weight="400" fill="var(--_text-sec)" dy="4.8999999999999995">window passes</text>
+</g>
+<g class="edge-label" data-from="Canary" data-to="Disabled" data-label="stop rule hit">
+  <rect x="115.6516" y="305" width="88.1056" height="34.2" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="159.7044" y="322.1" text-anchor="middle" font-size="14" font-weight="400" fill="var(--_text-sec)" dy="4.8999999999999995">stop rule hit</text>
+</g>
+<g class="edge-label" data-from="Disabled" data-to="Reconciled" data-label="review affected tickets">
+  <rect x="82.65160000000002" y="428" width="154.3312" height="34.2" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="159.8172" y="445.1" text-anchor="middle" font-size="14" font-weight="400" fill="var(--_text-sec)" dy="4.8999999999999995">review affected tickets</text>
+</g>
+<g class="node" data-id="_start" data-label="" data-shape="state-start">
+  <circle cx="108.5758" cy="20" r="12" fill="var(--_text)" stroke="none" />
+</g>
+<g class="node" data-id="Dark" data-label="Dark" data-shape="rounded">
+  <rect x="75.1358" y="118.2" width="66.88" height="38.8" rx="6" ry="6" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="108.5758" y="137.6" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)" dy="5.6">Dark</text>
+</g>
+<g class="node" data-id="Canary" data-label="Canary" data-shape="rounded">
+  <rect x="66.0158" y="241.2" width="85.12" height="38.8" rx="6" ry="6" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="108.5758" y="260.59999999999997" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)" dy="5.6">Canary</text>
+</g>
+<g class="node" data-id="Wider" data-label="Wider" data-shape="rounded">
+  <rect x="20.322400000000002" y="364.2" width="73.3552" height="38.8" rx="6" ry="6" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="57" y="383.59999999999997" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)" dy="5.6">Wider</text>
+</g>
+<g class="node" data-id="Disabled" data-label="Disabled" data-shape="rounded">
+  <rect x="112.94040000000001" y="364.2" width="94.4224" height="38.8" rx="6" ry="6" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="160.1516" y="383.59999999999997" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)" dy="5.6">Disabled</text>
+</g>
+<g class="node" data-id="Reconciled" data-label="Reconciled" data-shape="rounded">
+  <rect x="103.8204" y="487.2" width="112.66239999999999" height="38.8" rx="6" ry="6" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="160.1516" y="506.59999999999997" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)" dy="5.6">Reconciled</text>
+</g>
+<g class="node" data-id="_end" data-label="" data-shape="state-end">
+  <circle cx="57" cy="447" r="12" fill="none" stroke="var(--_text)" stroke-width="2.2" />
+  <circle cx="57" cy="447" r="8" fill="var(--_text)" stroke="none" />
+</g>
+<g class="node" data-id="_end2" data-label="" data-shape="state-end">
+  <circle cx="160.1516" cy="570" r="12" fill="none" stroke="var(--_text)" stroke-width="2.2" />
+  <circle cx="160.1516" cy="570" r="8" fill="var(--_text)" stroke="none" />
+</g>
+</svg>

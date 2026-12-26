@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 674.4300000000001 88.45" width="674.4300000000001" height="88.45" style="--bg:#f5f8ff;--fg:#172d55;--line:#58729f;--accent:#245fe6;--muted:#344f79;--surface:#ffffff;--border:#728bb5;background:var(--bg)">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 685.1600000000001 89.4" width="685.1600000000001" height="89.4" style="--bg:#f5f8ff;--fg:#172d55;--line:#4a6592;--accent:#245fe6;--muted:#2b456f;--surface:#ffffff;--border:#5f7ba8;background:var(--bg)">
 <style>
   
   text { font-family: 'Arial', system-ui, sans-serif; }
@@ -19,30 +19,30 @@
   }
 </style>
 <defs>
-  <marker id="arrowhead" markerWidth="8" markerHeight="5" refX="7" refY="2.5" orient="auto">
-    <polygon points="0 0, 8 2.5, 0 5" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+    <polygon points="0 0, 10 3.5, 0 7" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
   </marker>
-  <marker id="arrowhead-start" markerWidth="8" markerHeight="5" refX="1" refY="2.5" orient="auto-start-reverse">
-    <polygon points="8 0, 0 2.5, 8 5" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  <marker id="arrowhead-start" markerWidth="10" markerHeight="7" refX="1" refY="3.5" orient="auto-start-reverse">
+    <polygon points="10 0, 0 3.5, 10 7" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
   </marker>
 </defs>
-<polyline class="edge" data-from="A" data-to="B" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="129.899,40.45 177.899,40.45" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
-<polyline class="edge" data-from="B" data-to="C" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="296.913,40.45 344.913,40.45" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
-<polyline class="edge" data-from="C" data-to="D" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="446.884,40.45 494.884,40.45" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="A" data-to="B" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="135.216,39.4 175.216,39.4" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="B" data-to="C" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="302.6528,39.4 342.6528,39.4" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="C" data-to="D" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="450.2992,39.4 490.29920000000004,39.4" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
 <g class="node" data-id="A" data-label="Initial script" data-shape="rectangle">
-  <rect x="22" y="22" width="107.899" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
-  <text x="75.9495" y="40.45" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Initial script</text>
+  <rect x="20" y="20" width="115.21600000000001" height="38.8" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="77.608" y="39.4" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)" dy="5.6">Initial script</text>
 </g>
 <g class="node" data-id="B" data-label="Wrong status" data-shape="rectangle">
-  <rect x="177.899" y="22" width="119.01400000000001" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
-  <text x="237.406" y="40.45" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Wrong status</text>
+  <rect x="175.216" y="20" width="127.43679999999999" height="38.8" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="238.9344" y="39.4" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)" dy="5.6">Wrong status</text>
 </g>
 <g class="node" data-id="C" data-label="Shift notes" data-shape="rectangle">
-  <rect x="344.913" y="22" width="101.971" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
-  <text x="395.8985" y="40.45" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Shift notes</text>
+  <rect x="342.6528" y="20" width="107.6464" height="38.8" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="396.476" y="39.4" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)" dy="5.6">Shift notes</text>
 </g>
 <g class="node" data-id="D" data-label="Undo status change" data-shape="rectangle">
-  <rect x="494.884" y="22" width="157.546" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
-  <text x="573.657" y="40.45" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Undo status change</text>
+  <rect x="490.29920000000004" y="20" width="174.86079999999998" height="38.8" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="577.7296" y="39.4" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)" dy="5.6">Undo status change</text>
 </g>
 </svg>

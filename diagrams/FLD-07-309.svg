@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 411.84 592.5" width="411.84" height="592.5" style="--bg:#f5f8ff;--fg:#172d55;--line:#58729f;--accent:#245fe6;--muted:#344f79;--surface:#ffffff;--border:#728bb5;background:var(--bg)">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 425.20880000000005 559.8" width="425.20880000000005" height="559.8" style="--bg:#f5f8ff;--fg:#172d55;--line:#4a6592;--accent:#245fe6;--muted:#2b456f;--surface:#ffffff;--border:#5f7ba8;background:var(--bg)">
 <style>
   
   text { font-family: 'Arial', system-ui, sans-serif; }
@@ -19,64 +19,64 @@
   }
 </style>
 <defs>
-  <marker id="arrowhead" markerWidth="8" markerHeight="5" refX="7" refY="2.5" orient="auto">
-    <polygon points="0 0, 8 2.5, 0 5" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+    <polygon points="0 0, 10 3.5, 0 7" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
   </marker>
-  <marker id="arrowhead-start" markerWidth="8" markerHeight="5" refX="1" refY="2.5" orient="auto-start-reverse">
-    <polygon points="8 0, 0 2.5, 8 5" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  <marker id="arrowhead-start" markerWidth="10" markerHeight="7" refX="1" refY="3.5" orient="auto-start-reverse">
+    <polygon points="10 0, 0 3.5, 10 7" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
   </marker>
 </defs>
-<polyline class="edge" data-from="_start" data-to="Raised" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="189.37399999999997,50 189.37399999999997,98" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
-<polyline class="edge" data-from="Raised" data-to="Sized" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="estimate days and dates" points="189.37399999999997,134.9 189.374,251.20000000000002" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
-<polyline class="edge" data-from="Sized" data-to="Signed" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="both sides approve" points="170.365,288.1 170.365,300.1 72,300.1 72,392.40000000000003" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
-<polyline class="edge" data-from="Sized" data-to="Deferred" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="keep for later" points="189.374,288.1 189.374,392.40000000000003" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
-<polyline class="edge" data-from="Sized" data-to="Declined" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="customer says no" points="208.38299999999998,288.1 208.38299999999998,300.1 311.93499999999995,300.1 311.93499999999995,392.40000000000003" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
-<polyline class="edge" data-from="Signed" data-to="Working" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="start the new work" points="72,429.3 72,533.6000000000001" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="_start" data-to="Raised" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="203.49480000000003,48 203.49480000000003,88" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Raised" data-to="Sized" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="estimate days and dates" points="203.49480000000003,126.8 203.49480000000003,231" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Sized" data-to="Signed" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="both sides approve" points="185.38400000000001,269.8 185.38400000000001,281.8 83,281.8 83,366" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Sized" data-to="Deferred" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="keep for later" points="203.49480000000003,269.8 203.49480000000005,366" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Sized" data-to="Declined" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="customer says no" points="221.60560000000004,269.8 221.60560000000004,281.80000000000007 325.28520000000003,281.80000000000007 325.28520000000003,366" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Signed" data-to="Working" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="start the new work" points="83,404.8 83,501" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
 <g class="edge-label" data-from="Raised" data-to="Sized" data-label="estimate days and dates">
-  <rect x="124.87399999999997" y="177.9" width="128.728" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
-  <text x="189.23799999999997" y="193.05" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">estimate days and dates</text>
+  <rect x="121.99480000000003" y="161.8" width="162.2692" height="34.2" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="203.12940000000003" y="178.9" text-anchor="middle" font-size="14" font-weight="400" fill="var(--_text-sec)" dy="4.8999999999999995">estimate days and dates</text>
 </g>
 <g class="edge-label" data-from="Sized" data-to="Signed" data-label="both sides approve">
-  <rect x="18" y="307.1" width="107.93800000000002" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
-  <text x="71.96900000000001" y="322.25" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">both sides approve</text>
+  <rect x="16" y="288.8" width="133.99480000000003" height="34.2" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="82.99740000000001" y="305.90000000000003" text-anchor="middle" font-size="14" font-weight="400" fill="var(--_text-sec)" dy="4.8999999999999995">both sides approve</text>
 </g>
 <g class="edge-label" data-from="Sized" data-to="Deferred" data-label="keep for later">
-  <rect x="149.37399999999997" y="331.1" width="79.42600000000002" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
-  <text x="189.087" y="346.25" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">keep for later</text>
+  <rect x="153.99480000000003" y="304.80000000000007" width="98.61399999999999" height="34.2" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="203.30180000000001" y="321.9000000000001" text-anchor="middle" font-size="14" font-weight="400" fill="var(--_text-sec)" dy="4.8999999999999995">keep for later</text>
 </g>
 <g class="edge-label" data-from="Sized" data-to="Declined" data-label="customer says no">
-  <rect x="261.43499999999995" y="307.1" width="100.81000000000002" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
-  <text x="311.84" y="322.25" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">customer says no</text>
+  <rect x="262.78520000000003" y="288.80000000000007" width="124.8472" height="34.2" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="325.20880000000005" y="305.9000000000001" text-anchor="middle" font-size="14" font-weight="400" fill="var(--_text-sec)" dy="4.8999999999999995">customer says no</text>
 </g>
 <g class="edge-label" data-from="Signed" data-to="Working" data-label="start the new work">
-  <rect x="20.999999999999993" y="460.30000000000007" width="101.40400000000001" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
-  <text x="71.702" y="475.45000000000005" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">start the new work</text>
+  <rect x="18.999999999999993" y="431.8" width="127.41760000000001" height="34.2" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="82.7088" y="448.90000000000003" text-anchor="middle" font-size="14" font-weight="400" fill="var(--_text-sec)" dy="4.8999999999999995">start the new work</text>
 </g>
 <g class="node" data-id="_start" data-label="" data-shape="state-start">
-  <circle cx="189.37399999999997" cy="36" r="12" fill="var(--_text)" stroke="none" />
+  <circle cx="203.49480000000003" cy="34" r="12" fill="var(--_text)" stroke="none" />
 </g>
 <g class="node" data-id="Raised" data-label="Raised" data-shape="rounded">
-  <rect x="147.65099999999998" y="98" width="83.446" height="36.900000000000006" rx="6" ry="6" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
-  <text x="189.37399999999997" y="116.45" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Raised</text>
+  <rect x="162.71320000000003" y="88" width="81.5632" height="38.8" rx="6" ry="6" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="203.49480000000003" y="107.4" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)" dy="5.6">Raised</text>
 </g>
 <g class="node" data-id="Sized" data-label="Sized" data-shape="rounded">
-  <rect x="151.356" y="251.20000000000002" width="76.036" height="36.900000000000006" rx="6" ry="6" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
-  <text x="189.374" y="269.65000000000003" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Sized</text>
+  <rect x="167.27320000000003" y="231" width="72.44319999999999" height="38.8" rx="6" ry="6" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="203.49480000000003" y="250.4" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)" dy="5.6">Sized</text>
 </g>
 <g class="node" data-id="Signed" data-label="Signed" data-shape="rounded">
-  <rect x="30.276999999999994" y="392.40000000000003" width="83.446" height="36.900000000000006" rx="6" ry="6" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
-  <text x="72" y="410.85" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Signed</text>
+  <rect x="42.2184" y="366" width="81.5632" height="38.8" rx="6" ry="6" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="83" y="385.4" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)" dy="5.6">Signed</text>
 </g>
 <g class="node" data-id="Deferred" data-label="Deferred" data-shape="rounded">
-  <rect x="141.723" y="392.40000000000003" width="95.30199999999999" height="36.900000000000006" rx="6" ry="6" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
-  <text x="189.37400000000002" y="410.85" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Deferred</text>
+  <rect x="154.91560000000004" y="366" width="97.1584" height="38.8" rx="6" ry="6" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="203.49480000000005" y="385.4" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)" dy="5.6">Deferred</text>
 </g>
 <g class="node" data-id="Declined" data-label="Declined" data-shape="rounded">
-  <rect x="265.025" y="392.40000000000003" width="93.82" height="36.900000000000006" rx="6" ry="6" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
-  <text x="311.93499999999995" y="410.85" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Declined</text>
+  <rect x="278.07400000000007" y="366" width="94.42240000000001" height="38.8" rx="6" ry="6" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="325.2852000000001" y="385.4" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)" dy="5.6">Declined</text>
 </g>
 <g class="node" data-id="Working" data-label="Working" data-shape="rounded">
-  <rect x="26.201499999999996" y="533.6000000000001" width="91.59700000000001" height="36.900000000000006" rx="6" ry="6" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
-  <text x="72" y="552.0500000000002" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Working</text>
+  <rect x="37.20240000000001" y="501" width="91.59519999999999" height="38.8" rx="6" ry="6" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="83" y="520.4" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)" dy="5.6">Working</text>
 </g>
 </svg>

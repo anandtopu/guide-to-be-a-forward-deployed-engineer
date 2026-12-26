@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 304.02160000000003 480" width="304.02160000000003" height="480" style="--bg:#f5f8ff;--fg:#172d55;--line:#4a6592;--accent:#245fe6;--muted:#2b456f;--surface:#ffffff;--border:#5f7ba8;background:var(--bg)">
+<style>
+  
+  text { font-family: 'Arial', system-ui, sans-serif; }
+  svg {
+    /* Derived from --bg and --fg (overridable via --line, --accent, etc.) */
+    --_text:          var(--fg);
+    --_text-sec:      var(--muted, color-mix(in srgb, var(--fg) 60%, var(--bg)));
+    --_text-muted:    var(--muted, color-mix(in srgb, var(--fg) 40%, var(--bg)));
+    --_text-faint:    color-mix(in srgb, var(--fg) 25%, var(--bg));
+    --_line:          var(--line, color-mix(in srgb, var(--fg) 50%, var(--bg)));
+    --_arrow:         var(--accent, color-mix(in srgb, var(--fg) 85%, var(--bg)));
+    --_node-fill:     var(--surface, color-mix(in srgb, var(--fg) 3%, var(--bg)));
+    --_node-stroke:   var(--border, color-mix(in srgb, var(--fg) 20%, var(--bg)));
+    --_group-fill:    var(--bg);
+    --_group-hdr:     color-mix(in srgb, var(--fg) 5%, var(--bg));
+    --_inner-stroke:  color-mix(in srgb, var(--fg) 12%, var(--bg));
+    --_key-badge:     color-mix(in srgb, var(--fg) 10%, var(--bg));
+  }
+</style>
+<defs>
+  <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+    <polygon points="0 0, 10 3.5, 0 7" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+  <marker id="arrowhead-start" markerWidth="10" markerHeight="7" refX="1" refY="3.5" orient="auto-start-reverse">
+    <polygon points="10 0, 0 3.5, 10 7" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+</defs>
+<polyline class="edge" data-from="Raw" data-to="Parse" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="168.0008,44.8 168.0008,90.8" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Parse" data-to="Local" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="138.1885333333333,129.6 138.1885333333333,163.6 110.6672,163.6 110.6672,175.6" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Local" data-to="Day" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="110.6672,214.4 110.6672,260.4" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Day" data-to="Count" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="110.6672,299.20000000000005 110.6672,345.20000000000005" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Parse" data-to="Early" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="197.81306666666666,129.6 197.81306666666666,163.6 225.3344,163.6 225.3344,418 211.34106666666665,418 211.34106666666665,430" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Early" data-to="Count" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="124.66053333333332,430 124.66053333333332,418 110.6672,418 110.6672,384" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<g class="node" data-id="Raw" data-label="Raw timestamp text" data-shape="rectangle">
+  <rect x="84.90239999999999" y="6" width="166.1968" height="38.8" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="168.00079999999997" y="25.4" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)" dy="5.6">Raw timestamp text</text>
+</g>
+<g class="node" data-id="Parse" data-label="Parse into an instant" data-shape="rectangle">
+  <rect x="78.56399999999998" y="90.8" width="178.8736" height="38.8" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="168.00079999999997" y="110.19999999999999" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)" dy="5.6">Parse into an instant</text>
+</g>
+<g class="node" data-id="Local" data-label="Convert to the shift clock" data-shape="rectangle">
+  <rect x="6" y="175.6" width="209.3344" height="38.8" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="110.6672" y="195" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)" dy="5.6">Convert to the shift clock</text>
+</g>
+<g class="node" data-id="Day" data-label="Take the calendar day" data-shape="rectangle">
+  <rect x="14.162399999999991" y="260.4" width="193.0096" height="38.8" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="110.6672" y="279.79999999999995" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)" dy="5.6">Take the calendar day</text>
+</g>
+<g class="node" data-id="Count" data-label="Count tickets per day" data-shape="rectangle">
+  <rect x="18.539999999999978" y="345.20000000000005" width="184.25440000000003" height="38.8" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="110.6672" y="364.6" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)" dy="5.6">Count tickets per day</text>
+</g>
+<g class="node" data-id="Early" data-label="Old code takes the day too early" data-shape="rectangle">
+  <rect x="37.979999999999976" y="430" width="260.0416" height="38.8" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="168.00079999999997" y="449.4" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)" dy="5.6">Old code takes the day too early</text>
+</g>
+</svg>

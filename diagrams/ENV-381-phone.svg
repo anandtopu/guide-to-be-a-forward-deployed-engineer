@@ -1,0 +1,134 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 402.6192 750" width="402.6192" height="750" style="--bg:#f5f8ff;--fg:#172d55;--line:#4a6592;--accent:#245fe6;--muted:#2b456f;--surface:#ffffff;--border:#5f7ba8;background:var(--bg)">
+<style>
+  
+  text { font-family: 'Arial', system-ui, sans-serif; }
+  svg {
+    /* Derived from --bg and --fg (overridable via --line, --accent, etc.) */
+    --_text:          var(--fg);
+    --_text-sec:      var(--muted, color-mix(in srgb, var(--fg) 60%, var(--bg)));
+    --_text-muted:    var(--muted, color-mix(in srgb, var(--fg) 40%, var(--bg)));
+    --_text-faint:    color-mix(in srgb, var(--fg) 25%, var(--bg));
+    --_line:          var(--line, color-mix(in srgb, var(--fg) 50%, var(--bg)));
+    --_arrow:         var(--accent, color-mix(in srgb, var(--fg) 85%, var(--bg)));
+    --_node-fill:     var(--surface, color-mix(in srgb, var(--fg) 3%, var(--bg)));
+    --_node-stroke:   var(--border, color-mix(in srgb, var(--fg) 20%, var(--bg)));
+    --_group-fill:    var(--bg);
+    --_group-hdr:     color-mix(in srgb, var(--fg) 5%, var(--bg));
+    --_inner-stroke:  color-mix(in srgb, var(--fg) 12%, var(--bg));
+    --_key-badge:     color-mix(in srgb, var(--fg) 10%, var(--bg));
+  }
+</style>
+<defs>
+  <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+    <polygon points="0 0, 10 3.5, 0 7" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+  <marker id="arrowhead-start" markerWidth="10" markerHeight="7" refX="1" refY="3.5" orient="auto-start-reverse">
+    <polygon points="10 0, 0 3.5, 10 7" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+</defs>
+<polyline class="edge" data-from="SYS02" data-to="ENV01" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="98.872,82.00000000000003 119.0704,82.00000000000003 119.0704,107.39999999999995 139.2688,107.39999999999995" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="SEC01" data-to="ENV01" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="98.872,132.79999999999998 119.0704,132.79999999999998 119.0704,107.39999999999995 139.2688,107.39999999999995" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="DSC02" data-to="ENV02" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="98.7448,215.99999999999997 119.0068,215.99999999999997 119.0068,241.4 139.2688,241.4" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="SEC04" data-to="ENV02" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="98.7448,266.79999999999995 119.0068,266.79999999999995 119.0068,241.4 139.2688,241.4" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="SYS03" data-to="ENV03" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="98.7448,360.4 119.1436,360.4 119.1436,385.79999999999995 139.2688,385.79999999999995" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="OPS01" data-to="ENV03" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="99.01840000000001,411.19999999999993 119.1436,411.19999999999993 119.1436,385.79999999999995 139.2688,385.79999999999995" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="OPS05" data-to="ENV04" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="98.7448,504.79999999999995 119.0068,504.79999999999995 119.0068,530.2 139.2688,530.2" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="SEC05" data-to="ENV04" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="98.7448,555.5999999999999 119.0068,555.5999999999999 119.0068,530.2 139.2688,530.2" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="OPS04" data-to="ENV05" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="98.7448,649.1999999999999 119.0068,649.1999999999999 119.0068,674.6 139.2688,674.6" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="DAT09" data-to="ENV05" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="98.7448,700 119.0068,700 119.0068,674.6 139.2688,674.6" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="ENV05" data-to="ENV06" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="259.7744,674.6 263.156,674.6 263.156,350 266.5376,350" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="SEC07" data-to="ENV06" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="225.30079999999998,25.4 263.156,25.4 263.156,350 266.5376,350" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<g class="node" data-id="SYS02" data-label="SYS-02" data-shape="rectangle">
+  <rect x="12.840000000000018" y="62.60000000000002" width="86.03199999999998" height="38.8" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="55.85600000000001" y="82.00000000000003" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)" dy="5.6">SYS-02</text>
+</g>
+<g class="node" data-id="SEC01" data-label="SEC-01" data-shape="rectangle">
+  <rect x="12.566400000000002" y="113.39999999999998" width="86.3056" height="38.8" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="55.7192" y="132.79999999999998" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)" dy="5.6">SEC-01</text>
+</g>
+<g class="node" data-id="DSC02" data-label="DSC-02" data-shape="rectangle">
+  <rect x="12.712800000000009" y="196.59999999999997" width="86.03199999999998" height="38.8" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="55.7288" y="215.99999999999997" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)" dy="5.6">DSC-02</text>
+</g>
+<g class="node" data-id="SEC04" data-label="SEC-04" data-shape="rectangle">
+  <rect x="12.712800000000009" y="247.39999999999998" width="86.03199999999998" height="38.8" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="55.7288" y="266.79999999999995" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)" dy="5.6">SEC-04</text>
+</g>
+<g class="node" data-id="SYS03" data-label="SYS-03" data-shape="rectangle">
+  <rect x="12.712800000000009" y="341" width="86.03199999999998" height="38.8" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="55.7288" y="360.4" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)" dy="5.6">SYS-03</text>
+</g>
+<g class="node" data-id="OPS01" data-label="OPS-01" data-shape="rectangle">
+  <rect x="12.712800000000009" y="391.79999999999995" width="86.3056" height="38.8" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="55.86560000000001" y="411.19999999999993" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)" dy="5.6">OPS-01</text>
+</g>
+<g class="node" data-id="OPS05" data-label="OPS-05" data-shape="rectangle">
+  <rect x="12.712800000000009" y="485.4" width="86.03199999999998" height="38.8" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="55.7288" y="504.79999999999995" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)" dy="5.6">OPS-05</text>
+</g>
+<g class="node" data-id="SEC05" data-label="SEC-05" data-shape="rectangle">
+  <rect x="12.712800000000009" y="536.1999999999999" width="86.03199999999998" height="38.8" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="55.7288" y="555.5999999999999" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)" dy="5.6">SEC-05</text>
+</g>
+<g class="node" data-id="OPS04" data-label="OPS-04" data-shape="rectangle">
+  <rect x="12.712800000000009" y="629.8" width="86.03199999999998" height="38.8" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="55.7288" y="649.1999999999999" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)" dy="5.6">OPS-04</text>
+</g>
+<g class="node" data-id="DAT09" data-label="DAT-09" data-shape="rectangle">
+  <rect x="12.712800000000009" y="680.6" width="86.03199999999998" height="38.8" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="55.7288" y="700" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)" dy="5.6">DAT-09</text>
+</g>
+<g class="node" data-id="SEC07" data-label="SEC-07" data-shape="rectangle">
+  <rect x="139.2688" y="6" width="86.03199999999998" height="38.8" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="182.2848" y="25.4" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)" dy="5.6">SEC-07</text>
+</g>
+<g class="node" data-id="ENV01" data-label="ENV-01
+Choosing a
+deployment
+model" data-shape="rectangle">
+  <rect x="139.2688" y="56.799999999999955" width="113.66559999999998" height="101.2" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="196.1016" y="107.39999999999995" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)"><tspan x="196.1016" dy="-25.6">ENV-01</tspan><tspan x="196.1016" dy="20.8">Choosing a</tspan><tspan x="196.1016" dy="20.8">deployment</tspan><tspan x="196.1016" dy="20.8">model</tspan></text>
+</g>
+<g class="node" data-id="ENV02" data-label="ENV-02
+Access
+requests
+and the
+first week
+onsite" data-shape="rectangle">
+  <rect x="139.2688" y="170" width="101.08" height="142.8" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="189.8088" y="241.4" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)"><tspan x="189.8088" dy="-46.4">ENV-02</tspan><tspan x="189.8088" dy="20.8">Access</tspan><tspan x="189.8088" dy="20.8">requests</tspan><tspan x="189.8088" dy="20.8">and the</tspan><tspan x="189.8088" dy="20.8">first week</tspan><tspan x="189.8088" dy="20.8">onsite</tspan></text>
+</g>
+<g class="node" data-id="ENV03" data-label="ENV-03
+Corporate
+proxies
+and private
+certificates" data-shape="rectangle">
+  <rect x="139.2688" y="324.79999999999995" width="114.1216" height="122" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="196.3296" y="385.79999999999995" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)"><tspan x="196.3296" dy="-36">ENV-03</tspan><tspan x="196.3296" dy="20.8">Corporate</tspan><tspan x="196.3296" dy="20.8">proxies</tspan><tspan x="196.3296" dy="20.8">and private</tspan><tspan x="196.3296" dy="20.8">certificates</tspan></text>
+</g>
+<g class="node" data-id="ENV04" data-label="ENV-04
+Diagnosing
+a
+system
+you cannot
+reach" data-shape="rectangle">
+  <rect x="139.2688" y="458.8" width="112.66239999999999" height="142.8" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="195.6" y="530.2" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)"><tspan x="195.6" dy="-46.4">ENV-04</tspan><tspan x="195.6" dy="20.8">Diagnosing</tspan><tspan x="195.6" dy="20.8">a</tspan><tspan x="195.6" dy="20.8">system</tspan><tspan x="195.6" dy="20.8">you cannot</tspan><tspan x="195.6" dy="20.8">reach</tspan></text>
+</g>
+<g class="node" data-id="ENV05" data-label="ENV-05
+Versions,
+upgrades
+and
+compatibility" data-shape="rectangle">
+  <rect x="139.2688" y="613.6" width="120.5056" height="122" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="199.5216" y="674.6" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)"><tspan x="199.5216" dy="-36">ENV-05</tspan><tspan x="199.5216" dy="20.8">Versions,</tspan><tspan x="199.5216" dy="20.8">upgrades</tspan><tspan x="199.5216" dy="20.8">and</tspan><tspan x="199.5216" dy="20.8">compatibility</tspan></text>
+</g>
+<g class="node" data-id="ENV06" data-label="ENV-06
+Delivering
+to a
+disconnected
+network" data-shape="rectangle">
+  <rect x="266.5376" y="289" width="130.08159999999998" height="122" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="331.5784" y="350" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)"><tspan x="331.5784" dy="-36">ENV-06</tspan><tspan x="331.5784" dy="20.8">Delivering</tspan><tspan x="331.5784" dy="20.8">to a</tspan><tspan x="331.5784" dy="20.8">disconnected</tspan><tspan x="331.5784" dy="20.8">network</tspan></text>
+</g>
+</svg>

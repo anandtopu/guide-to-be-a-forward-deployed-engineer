@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 327.40166666666664 570" width="327.40166666666664" height="570" style="--bg:#f5f8ff;--fg:#172d55;--line:#4a6592;--accent:#245fe6;--muted:#2b456f;--surface:#ffffff;--border:#5f7ba8;background:var(--bg)">
+<style>
+  
+  text { font-family: 'Arial', system-ui, sans-serif; }
+  svg {
+    /* Derived from --bg and --fg (overridable via --line, --accent, etc.) */
+    --_text:          var(--fg);
+    --_text-sec:      var(--muted, color-mix(in srgb, var(--fg) 60%, var(--bg)));
+    --_text-muted:    var(--muted, color-mix(in srgb, var(--fg) 40%, var(--bg)));
+    --_text-faint:    color-mix(in srgb, var(--fg) 25%, var(--bg));
+    --_line:          var(--line, color-mix(in srgb, var(--fg) 50%, var(--bg)));
+    --_arrow:         var(--accent, color-mix(in srgb, var(--fg) 85%, var(--bg)));
+    --_node-fill:     var(--surface, color-mix(in srgb, var(--fg) 3%, var(--bg)));
+    --_node-stroke:   var(--border, color-mix(in srgb, var(--fg) 20%, var(--bg)));
+    --_group-fill:    var(--bg);
+    --_group-hdr:     color-mix(in srgb, var(--fg) 5%, var(--bg));
+    --_inner-stroke:  color-mix(in srgb, var(--fg) 12%, var(--bg));
+    --_key-badge:     color-mix(in srgb, var(--fg) 10%, var(--bg));
+  }
+</style>
+<defs>
+  <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+    <polygon points="0 0, 10 3.5, 0 7" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+  <marker id="arrowhead-start" markerWidth="10" markerHeight="7" refX="1" refY="3.5" orient="auto-start-reverse">
+    <polygon points="10 0, 0 3.5, 10 7" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+</defs>
+<polyline class="edge" data-from="_start" data-to="Trained" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="124.64426666666667,34 124.64426666666667,64" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Trained" data-to="Held" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="a protected
+case fails" points="109.8344,102.8 109.8344,120.8 46,120.8 46,205.2" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Trained" data-to="Trial" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="gain and no loss" points="139.45413333333335,102.8 139.45413333333335,139 176.99346666666668,139 176.99346666666668,205.2" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Trial" data-to="Live" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="trial passes" points="166.1204,244 166.1204,262 126.41266666666667,262 126.41266666666667,333.6" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Trial" data-to="Disabled" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="regression found" points="187.86653333333334,244 187.86653333333334,348.8 227.57426666666666,348.8 227.57426666666666,439.2 192.73053333333334,439.2 192.73053333333334,451.2" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Live" data-to="Disabled" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="regression found" points="126.41266666666667,372.40000000000003 126.41266666666667,439.2 161.2564,439.2 161.2564,451.2" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Held" data-to="_end" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="46,244 46,333.6" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Disabled" data-to="_end2" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="176.99346666666668,490 176.99346666666668,520" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<g class="edge-label" data-from="Trained" data-to="Held" data-label="a protected
+case fails">
+  <rect x="2" y="127.8" width="87.19839999999999" height="52.4" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="45.599199999999996" y="154" text-anchor="middle" font-size="14" font-weight="400" fill="var(--_text-sec)"><tspan x="45.599199999999996" dy="-4.2">a protected</tspan><tspan x="45.599199999999996" dy="18.2">case fails</tspan></text>
+</g>
+<g class="edge-label" data-from="Trained" data-to="Trial" data-label="gain and no loss">
+  <rect x="119.49346666666666" y="146" width="114.26320000000001" height="34.2" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="176.62506666666667" y="163.1" text-anchor="middle" font-size="14" font-weight="400" fill="var(--_text-sec)" dy="4.8999999999999995">gain and no loss</text>
+</g>
+<g class="edge-label" data-from="Trial" data-to="Live" data-label="trial passes">
+  <rect x="81.41266666666667" y="269" width="89.4664" height="34.2" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="126.14586666666666" y="286.1" text-anchor="middle" font-size="14" font-weight="400" fill="var(--_text-sec)" dy="4.8999999999999995">trial passes</text>
+</g>
+<g class="edge-label" data-from="Trial" data-to="Disabled" data-label="regression found">
+  <rect x="166.07426666666666" y="355.8" width="122.65480000000001" height="34.2" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="227.40166666666667" y="372.90000000000003" text-anchor="middle" font-size="14" font-weight="400" fill="var(--_text-sec)" dy="4.8999999999999995">regression found</text>
+</g>
+<g class="edge-label" data-from="Live" data-to="Disabled" data-label="regression found">
+  <rect x="64.91266666666667" y="392" width="122.65480000000001" height="34.2" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="126.24006666666668" y="409.1" text-anchor="middle" font-size="14" font-weight="400" fill="var(--_text-sec)" dy="4.8999999999999995">regression found</text>
+</g>
+<g class="node" data-id="_start" data-label="" data-shape="state-start">
+  <circle cx="124.64426666666667" cy="20" r="12" fill="var(--_text)" stroke="none" />
+</g>
+<g class="node" data-id="Trained" data-label="Trained" data-shape="rounded">
+  <rect x="80.21466666666667" y="64" width="88.85919999999999" height="38.8" rx="6" ry="6" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="124.64426666666667" y="83.4" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)" dy="5.6">Trained</text>
+</g>
+<g class="node" data-id="Held" data-label="Held" data-shape="rounded">
+  <rect x="14.338400000000007" y="205.2" width="63.3232" height="38.8" rx="6" ry="6" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="46.00000000000001" y="224.6" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)" dy="5.6">Held</text>
+</g>
+<g class="node" data-id="Trial" data-label="Trial" data-shape="rounded">
+  <rect x="144.37426666666667" y="205.2" width="65.2384" height="38.8" rx="6" ry="6" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="176.99346666666668" y="224.6" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)" dy="5.6">Trial</text>
+</g>
+<g class="node" data-id="Live" data-label="Live" data-shape="rounded">
+  <rect x="94.75106666666667" y="333.6" width="63.32319999999999" height="38.8" rx="6" ry="6" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="126.41266666666667" y="353" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)" dy="5.6">Live</text>
+</g>
+<g class="node" data-id="Disabled" data-label="Disabled" data-shape="rounded">
+  <rect x="129.78226666666666" y="451.2" width="94.4224" height="38.8" rx="6" ry="6" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="176.99346666666665" y="470.59999999999997" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)" dy="5.6">Disabled</text>
+</g>
+<g class="node" data-id="_end" data-label="" data-shape="state-end">
+  <circle cx="46" cy="347.6" r="12" fill="none" stroke="var(--_text)" stroke-width="2.2" />
+  <circle cx="46" cy="347.6" r="8" fill="var(--_text)" stroke="none" />
+</g>
+<g class="node" data-id="_end2" data-label="" data-shape="state-end">
+  <circle cx="176.99346666666668" cy="534" r="12" fill="none" stroke="var(--_text)" stroke-width="2.2" />
+  <circle cx="176.99346666666668" cy="534" r="8" fill="var(--_text)" stroke="none" />
+</g>
+</svg>

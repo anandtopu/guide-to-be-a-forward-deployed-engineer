@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 341.06399999999996 292.8" width="341.06399999999996" height="292.8" style="--bg:#f5f8ff;--fg:#172d55;--line:#4a6592;--accent:#245fe6;--muted:#2b456f;--surface:#ffffff;--border:#5f7ba8;background:var(--bg)">
+<style>
+  
+  text { font-family: 'Arial', system-ui, sans-serif; }
+  svg {
+    /* Derived from --bg and --fg (overridable via --line, --accent, etc.) */
+    --_text:          var(--fg);
+    --_text-sec:      var(--muted, color-mix(in srgb, var(--fg) 60%, var(--bg)));
+    --_text-muted:    var(--muted, color-mix(in srgb, var(--fg) 40%, var(--bg)));
+    --_text-faint:    color-mix(in srgb, var(--fg) 25%, var(--bg));
+    --_line:          var(--line, color-mix(in srgb, var(--fg) 50%, var(--bg)));
+    --_arrow:         var(--accent, color-mix(in srgb, var(--fg) 85%, var(--bg)));
+    --_node-fill:     var(--surface, color-mix(in srgb, var(--fg) 3%, var(--bg)));
+    --_node-stroke:   var(--border, color-mix(in srgb, var(--fg) 20%, var(--bg)));
+    --_group-fill:    var(--bg);
+    --_group-hdr:     color-mix(in srgb, var(--fg) 5%, var(--bg));
+    --_inner-stroke:  color-mix(in srgb, var(--fg) 12%, var(--bg));
+    --_key-badge:     color-mix(in srgb, var(--fg) 10%, var(--bg));
+  }
+</style>
+<defs>
+  <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+    <polygon points="0 0, 10 3.5, 0 7" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+  <marker id="arrowhead-start" markerWidth="10" markerHeight="7" refX="1" refY="3.5" orient="auto-start-reverse">
+    <polygon points="10 0, 0 3.5, 10 7" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+</defs>
+<polyline class="edge" data-from="Events" data-to="Rollup" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="154.70879999999997,44.8 154.70879999999997,74.8" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Rollup" data-to="Join" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="154.70879999999997,134.39999999999998 154.70879999999997,164.39999999999998" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Tickets" data-to="Join" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="49.152799999999985,230.2 49.152799999999985,215.2 138.878,215.2 138.878,203.2" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Accounts" data-to="Join" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="154.70879999999997,230.2 154.70879999999997,203.2" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Join" data-to="Totals" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="170.53959999999998,203.2 170.53959999999998,215.20000000000005 276.08799999999997,215.20000000000005 276.08799999999997,230.2" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<g class="node" data-id="Events" data-label="Events" data-shape="rectangle">
+  <rect x="113.42559999999997" y="6" width="82.5664" height="38.8" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="154.70879999999997" y="25.4" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)" dy="5.6">Events</text>
+</g>
+<g class="node" data-id="Rollup" data-label="Count events
+per ticket" data-shape="rectangle">
+  <rect x="91.44639999999998" y="74.8" width="126.52479999999998" height="59.6" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="154.70879999999997" y="104.6" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)"><tspan x="154.70879999999997" dy="-4.800000000000001">Count events</tspan><tspan x="154.70879999999997" dy="20.8">per ticket</tspan></text>
+</g>
+<g class="node" data-id="Join" data-label="Join" data-shape="rectangle">
+  <rect x="123.04719999999998" y="164.39999999999998" width="63.3232" height="38.8" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="154.70879999999997" y="183.79999999999998" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)" dy="5.6">Join</text>
+</g>
+<g class="node" data-id="Tickets" data-label="Tickets" data-shape="rectangle">
+  <rect x="6" y="230.2" width="86.30559999999998" height="38.8" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="49.15279999999999" y="249.6" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)" dy="5.6">Tickets</text>
+</g>
+<g class="node" data-id="Accounts" data-label="Accounts" data-shape="rectangle">
+  <rect x="104.30559999999997" y="230.2" width="100.80640000000001" height="38.8" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="154.70879999999997" y="249.6" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)" dy="5.6">Accounts</text>
+</g>
+<g class="node" data-id="Totals" data-label="One row per
+account" data-shape="rectangle">
+  <rect x="217.112" y="230.2" width="117.95200000000001" height="59.6" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="276.088" y="260" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)"><tspan x="276.088" dy="-4.800000000000001">One row per</tspan><tspan x="276.088" dy="20.8">account</tspan></text>
+</g>
+</svg>

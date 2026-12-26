@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340.197 381.3" width="340.197" height="381.3" style="--bg:#f5f8ff;--fg:#172d55;--line:#4a6592;--accent:#245fe6;--muted:#2b456f;--surface:#ffffff;--border:#5f7ba8;background:var(--bg)">
+<style>
+  
+  text { font-family: 'Arial', system-ui, sans-serif; }
+  svg {
+    /* Derived from --bg and --fg (overridable via --line, --accent, etc.) */
+    --_text:          var(--fg);
+    --_text-sec:      var(--muted, color-mix(in srgb, var(--fg) 60%, var(--bg)));
+    --_text-muted:    var(--muted, color-mix(in srgb, var(--fg) 40%, var(--bg)));
+    --_text-faint:    color-mix(in srgb, var(--fg) 25%, var(--bg));
+    --_line:          var(--line, color-mix(in srgb, var(--fg) 50%, var(--bg)));
+    --_arrow:         var(--accent, color-mix(in srgb, var(--fg) 85%, var(--bg)));
+    --_node-fill:     var(--surface, color-mix(in srgb, var(--fg) 3%, var(--bg)));
+    --_node-stroke:   var(--border, color-mix(in srgb, var(--fg) 20%, var(--bg)));
+    --_group-fill:    var(--bg);
+    --_group-hdr:     color-mix(in srgb, var(--fg) 5%, var(--bg));
+    --_inner-stroke:  color-mix(in srgb, var(--fg) 12%, var(--bg));
+    --_key-badge:     color-mix(in srgb, var(--fg) 10%, var(--bg));
+  }
+</style>
+<defs>
+  <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+    <polygon points="0 0, 10 3.5, 0 7" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+  <marker id="arrowhead-start" markerWidth="10" markerHeight="7" refX="1" refY="3.5" orient="auto-start-reverse">
+    <polygon points="10 0, 0 3.5, 10 7" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+</defs>
+<polyline class="edge" data-from="_start" data-to="Pending" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="saved before
+the reply" points="140.0784,34 140.0784,136.4" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Pending" data-to="Applied" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="valid and
+newer" points="117.4076,175.20000000000002 117.4076,187.20000000000005 48.65120000000001,187.20000000000005 48.6512,262.5" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Pending" data-to="Stale" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="valid but older" points="140.0784,175.20000000000002 140.0784,262.5" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Pending" data-to="Review" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="invalid state" points="162.7492,175.20000000000002 162.7492,187.20000000000002 240.4724,187.20000000000002 240.4724,262.5" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Applied" data-to="_end" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="48.6512,301.3 48.65120000000001,331.3" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Stale" data-to="_end2" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="140.0784,301.3 140.0784,331.3" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Review" data-to="_end3" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="240.4724,301.29999999999995 240.4724,331.3" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<g class="edge-label" data-from="_start" data-to="Pending" data-label="saved before
+the reply">
+  <rect x="90.57839999999999" y="59" width="98.3872" height="52.4" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="139.772" y="85.2" text-anchor="middle" font-size="14" font-weight="400" fill="var(--_text-sec)"><tspan x="139.772" dy="-4.2">saved before</tspan><tspan x="139.772" dy="18.2">the reply</tspan></text>
+</g>
+<g class="edge-label" data-from="Pending" data-to="Applied" data-label="valid and
+newer">
+  <rect x="12.65120000000001" y="194.20000000000005" width="71.9272" height="52.4" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="48.61480000000001" y="220.40000000000003" text-anchor="middle" font-size="14" font-weight="400" fill="var(--_text-sec)"><tspan x="48.61480000000001" dy="-4.2">valid and</tspan><tspan x="48.61480000000001" dy="18.2">newer</tspan></text>
+</g>
+<g class="edge-label" data-from="Pending" data-to="Stale" data-label="valid but older">
+  <rect x="88.57839999999999" y="200.20000000000002" width="102.39399999999999" height="34.2" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="139.7754" y="217.3" text-anchor="middle" font-size="14" font-weight="400" fill="var(--_text-sec)" dy="4.8999999999999995">valid but older</text>
+</g>
+<g class="edge-label" data-from="Pending" data-to="Review" data-label="invalid state">
+  <rect x="194.9724" y="194.20000000000002" width="90.4492" height="34.2" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="240.197" y="211.3" text-anchor="middle" font-size="14" font-weight="400" fill="var(--_text-sec)" dy="4.8999999999999995">invalid state</text>
+</g>
+<g class="node" data-id="_start" data-label="" data-shape="state-start">
+  <circle cx="140.0784" cy="20" r="12" fill="var(--_text)" stroke="none" />
+</g>
+<g class="node" data-id="Pending" data-label="Pending" data-shape="rounded">
+  <rect x="94.7368" y="136.4" width="90.6832" height="38.8" rx="6" ry="6" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="140.0784" y="155.8" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)" dy="5.6">Pending</text>
+</g>
+<g class="node" data-id="Applied" data-label="Applied" data-shape="rounded">
+  <rect x="6" y="262.5" width="85.3024" height="38.8" rx="6" ry="6" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="48.6512" y="281.9" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)" dy="5.6">Applied</text>
+</g>
+<g class="node" data-id="Stale" data-label="Stale" data-shape="rounded">
+  <rect x="106.04560000000001" y="262.5" width="68.06559999999999" height="38.8" rx="6" ry="6" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="140.0784" y="281.9" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)" dy="5.6">Stale</text>
+</g>
+<g class="node" data-id="Review" data-label="Review" data-shape="rounded">
+  <rect x="198.7788" y="262.5" width="83.3872" height="38.8" rx="6" ry="6" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="240.4724" y="281.9" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)" dy="5.6">Review</text>
+</g>
+<g class="node" data-id="_end" data-label="" data-shape="state-end">
+  <circle cx="48.65120000000001" cy="345.3" r="12" fill="none" stroke="var(--_text)" stroke-width="2.2" />
+  <circle cx="48.65120000000001" cy="345.3" r="8" fill="var(--_text)" stroke="none" />
+</g>
+<g class="node" data-id="_end2" data-label="" data-shape="state-end">
+  <circle cx="140.0784" cy="345.3" r="12" fill="none" stroke="var(--_text)" stroke-width="2.2" />
+  <circle cx="140.0784" cy="345.3" r="8" fill="var(--_text)" stroke="none" />
+</g>
+<g class="node" data-id="_end3" data-label="" data-shape="state-end">
+  <circle cx="240.4724" cy="345.3" r="12" fill="none" stroke="var(--_text)" stroke-width="2.2" />
+  <circle cx="240.4724" cy="345.3" r="8" fill="var(--_text)" stroke="none" />
+</g>
+</svg>

@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 345.1378 408.6" width="345.1378" height="408.6" style="--bg:#f5f8ff;--fg:#172d55;--line:#4a6592;--accent:#245fe6;--muted:#2b456f;--surface:#ffffff;--border:#5f7ba8;background:var(--bg)">
+<style>
+  
+  text { font-family: 'Arial', system-ui, sans-serif; }
+  svg {
+    /* Derived from --bg and --fg (overridable via --line, --accent, etc.) */
+    --_text:          var(--fg);
+    --_text-sec:      var(--muted, color-mix(in srgb, var(--fg) 60%, var(--bg)));
+    --_text-muted:    var(--muted, color-mix(in srgb, var(--fg) 40%, var(--bg)));
+    --_text-faint:    color-mix(in srgb, var(--fg) 25%, var(--bg));
+    --_line:          var(--line, color-mix(in srgb, var(--fg) 50%, var(--bg)));
+    --_arrow:         var(--accent, color-mix(in srgb, var(--fg) 85%, var(--bg)));
+    --_node-fill:     var(--surface, color-mix(in srgb, var(--fg) 3%, var(--bg)));
+    --_node-stroke:   var(--border, color-mix(in srgb, var(--fg) 20%, var(--bg)));
+    --_group-fill:    var(--bg);
+    --_group-hdr:     color-mix(in srgb, var(--fg) 5%, var(--bg));
+    --_inner-stroke:  color-mix(in srgb, var(--fg) 12%, var(--bg));
+    --_key-badge:     color-mix(in srgb, var(--fg) 10%, var(--bg));
+  }
+</style>
+<defs>
+  <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+    <polygon points="0 0, 10 3.5, 0 7" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+  <marker id="arrowhead-start" markerWidth="10" markerHeight="7" refX="1" refY="3.5" orient="auto-start-reverse">
+    <polygon points="10 0, 0 3.5, 10 7" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+</defs>
+<polyline class="edge" data-from="_start" data-to="Found" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="157.71840000000003,34 157.71839999999997,64" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Found" data-to="Removed" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="copy can
+be edited" points="138.2624,102.8 138.2624,120.8 54.943999999999996,120.8 54.944,211.3" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Found" data-to="Waiting" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="copy expires
+on a date" points="157.71839999999997,102.8 157.71839999999997,211.3" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Removed" data-to="Verified" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="someone
+looked and
+it is gone" points="54.944,250.10000000000002 54.943999999999996,346.6 135.66320000000002,346.6 135.66320000000002,358.6" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Waiting" data-to="Verified" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="expiry
+confirmed" points="157.71839999999997,250.10000000000002 157.71840000000003,358.6" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Verified" data-to="Found" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="a restore
+brought it
+back" points="179.7736,358.6 179.7736,346.6 245.54880000000003,346.6 245.54880000000003,120.8 177.1744,120.8 177.1744,102.8" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<g class="edge-label" data-from="Found" data-to="Removed" data-label="copy can
+be edited">
+  <rect x="17.943999999999996" y="127.8" width="73.28800000000001" height="52.4" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="54.588" y="154" text-anchor="middle" font-size="14" font-weight="400" fill="var(--_text-sec)"><tspan x="54.588" dy="-4.2">copy can</tspan><tspan x="54.588" dy="18.2">be edited</tspan></text>
+</g>
+<g class="edge-label" data-from="Found" data-to="Waiting" data-label="copy expires
+on a date">
+  <rect x="108.71839999999999" y="127.8" width="97.5556" height="52.4" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="157.4962" y="154" text-anchor="middle" font-size="14" font-weight="400" fill="var(--_text-sec)"><tspan x="157.4962" dy="-4.2">copy expires</tspan><tspan x="157.4962" dy="18.2">on a date</tspan></text>
+</g>
+<g class="edge-label" data-from="Removed" data-to="Verified" data-label="someone
+looked and
+it is gone">
+  <rect x="12.943999999999996" y="269" width="83.94760000000001" height="70.6" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="54.9178" y="304.3" text-anchor="middle" font-size="14" font-weight="400" fill="var(--_text-sec)"><tspan x="54.9178" dy="-13.3">someone</tspan><tspan x="54.9178" dy="18.2">looked and</tspan><tspan x="54.9178" dy="18.2">it is gone</tspan></text>
+</g>
+<g class="edge-label" data-from="Waiting" data-to="Verified" data-label="expiry
+confirmed">
+  <rect x="118.21839999999999" y="281.20000000000005" width="78.05080000000001" height="52.4" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="157.2438" y="307.40000000000003" text-anchor="middle" font-size="14" font-weight="400" fill="var(--_text-sec)"><tspan x="157.2438" dy="-4.2">expiry</tspan><tspan x="157.2438" dy="18.2">confirmed</tspan></text>
+</g>
+<g class="edge-label" data-from="Verified" data-to="Found" data-label="a restore
+brought it
+back">
+  <rect x="207.54880000000003" y="263" width="75.17800000000001" height="70.6" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="245.13780000000003" y="298.3" text-anchor="middle" font-size="14" font-weight="400" fill="var(--_text-sec)"><tspan x="245.13780000000003" dy="-13.3">a restore</tspan><tspan x="245.13780000000003" dy="18.2">brought it</tspan><tspan x="245.13780000000003" dy="18.2">back</tspan></text>
+</g>
+<g class="node" data-id="_start" data-label="" data-shape="state-start">
+  <circle cx="157.71840000000003" cy="20" r="12" fill="var(--_text)" stroke="none" />
+</g>
+<g class="node" data-id="Found" data-label="Found" data-shape="rounded">
+  <rect x="118.8064" y="64" width="77.824" height="38.8" rx="6" ry="6" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="157.7184" y="83.4" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)" dy="5.6">Found</text>
+</g>
+<g class="node" data-id="Removed" data-label="Removed" data-shape="rounded">
+  <rect x="6" y="211.3" width="97.888" height="38.8" rx="6" ry="6" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="54.944" y="230.70000000000002" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)" dy="5.6">Removed</text>
+</g>
+<g class="node" data-id="Waiting" data-label="Waiting" data-shape="rounded">
+  <rect x="115.88799999999999" y="211.3" width="83.6608" height="38.8" rx="6" ry="6" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="157.71839999999997" y="230.70000000000002" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)" dy="5.6">Waiting</text>
+</g>
+<g class="node" data-id="Verified" data-label="Verified" data-shape="rounded">
+  <rect x="113.608" y="358.6" width="88.2208" height="38.8" rx="6" ry="6" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="157.7184" y="378" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)" dy="5.6">Verified</text>
+</g>
+</svg>

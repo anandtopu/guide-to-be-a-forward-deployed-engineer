@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 241 564" width="241" height="564" style="--bg:#f5f8ff;--fg:#172d55;--line:#4a6592;--accent:#245fe6;--muted:#2b456f;--surface:#ffffff;--border:#5f7ba8;background:var(--bg)">
+<style>
+  
+  text { font-family: 'Arial', system-ui, sans-serif; }
+  svg {
+    /* Derived from --bg and --fg (overridable via --line, --accent, etc.) */
+    --_text:          var(--fg);
+    --_text-sec:      var(--muted, color-mix(in srgb, var(--fg) 60%, var(--bg)));
+    --_text-muted:    var(--muted, color-mix(in srgb, var(--fg) 40%, var(--bg)));
+    --_text-faint:    color-mix(in srgb, var(--fg) 25%, var(--bg));
+    --_line:          var(--line, color-mix(in srgb, var(--fg) 50%, var(--bg)));
+    --_arrow:         var(--accent, color-mix(in srgb, var(--fg) 85%, var(--bg)));
+    --_node-fill:     var(--surface, color-mix(in srgb, var(--fg) 3%, var(--bg)));
+    --_node-stroke:   var(--border, color-mix(in srgb, var(--fg) 20%, var(--bg)));
+    --_group-fill:    var(--bg);
+    --_group-hdr:     color-mix(in srgb, var(--fg) 5%, var(--bg));
+    --_inner-stroke:  color-mix(in srgb, var(--fg) 12%, var(--bg));
+    --_key-badge:     color-mix(in srgb, var(--fg) 10%, var(--bg));
+  }
+</style>
+<defs>
+  <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+    <polygon points="0 0, 10 3.5, 0 7" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+  <marker id="arrowhead-start" markerWidth="10" markerHeight="7" refX="1" refY="3.5" orient="auto-start-reverse">
+    <polygon points="10 0, 0 3.5, 10 7" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+</defs>
+<polyline class="edge" data-from="B" data-to="E" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="reference and status" points="20,145.8 20,172.9 48,172.9 48,208" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="B" data-to="F" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="daily totals" points="20,145.8 20,277.90000000000003 48,277.90000000000003 48,313" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="C" data-to="D" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="nightly snapshot" points="20,456.8 20,519" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="B" data-to="C" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="ticket ID and email" points="20,145.8 20,418" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="A" data-to="B" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="ticket ID and email" points="20,44.8 20,107" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<g class="edge-label" data-from="B" data-to="E" data-label="reference and status">
+  <rect x="32" y="155.8" width="144.80560000000003" height="34.2" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="104.40280000000001" y="172.9" text-anchor="middle" font-size="14" font-weight="400" fill="var(--_text-sec)" dy="4.8999999999999995">reference and status</text>
+</g>
+<g class="edge-label" data-from="B" data-to="F" data-label="daily totals">
+  <rect x="32.00000000000001" y="260.8" width="82.8892" height="34.2" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="73.44460000000001" y="277.90000000000003" text-anchor="middle" font-size="14" font-weight="400" fill="var(--_text-sec)" dy="4.8999999999999995">daily totals</text>
+</g>
+<g class="edge-label" data-from="C" data-to="D" data-label="nightly snapshot">
+  <rect x="4" y="466.8" width="117.5896" height="34.2" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="62.7948" y="483.90000000000003" text-anchor="middle" font-size="14" font-weight="400" fill="var(--_text-sec)" dy="4.8999999999999995">nightly snapshot</text>
+</g>
+<g class="edge-label" data-from="B" data-to="C" data-label="ticket ID and email">
+  <rect x="4" y="365.8" width="124.62039999999999" height="34.2" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="66.3102" y="382.90000000000003" text-anchor="middle" font-size="14" font-weight="400" fill="var(--_text-sec)" dy="4.8999999999999995">ticket ID and email</text>
+</g>
+<g class="edge-label" data-from="A" data-to="B" data-label="ticket ID and email">
+  <rect x="4" y="54.800000000000004" width="124.62039999999999" height="34.2" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="66.3102" y="71.9" text-anchor="middle" font-size="14" font-weight="400" fill="var(--_text-sec)" dy="4.8999999999999995">ticket ID and email</text>
+</g>
+<g class="node" data-id="A" data-label="Store form" data-shape="rectangle">
+  <rect x="6" y="6" width="106.46079999999999" height="38.8" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="59.230399999999996" y="25.4" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)" dy="5.6">Store form</text>
+</g>
+<g class="node" data-id="B" data-label="Callback service" data-shape="rectangle">
+  <rect x="6" y="107" width="153.79360000000003" height="38.8" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="82.89680000000001" y="126.4" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)" dy="5.6">Callback service</text>
+</g>
+<g class="node" data-id="E" data-label="Operational events" data-shape="rectangle">
+  <rect x="34" y="208" width="168.6592" height="38.8" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="118.3296" y="227.4" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)" dy="5.6">Operational events</text>
+</g>
+<g class="node" data-id="F" data-label="Daily counts" data-shape="rectangle">
+  <rect x="34" y="313" width="120.1408" height="38.8" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="94.0704" y="332.4" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)" dy="5.6">Daily counts</text>
+</g>
+<g class="node" data-id="C" data-label="Restricted database" data-shape="rectangle">
+  <rect x="6" y="418" width="178.78240000000002" height="38.8" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="95.39120000000001" y="437.4" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)" dy="5.6">Restricted database</text>
+</g>
+<g class="node" data-id="D" data-label="Encrypted regional backup" data-shape="rectangle">
+  <rect x="6" y="519" width="228.6688" height="38.8" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="120.3344" y="538.4" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)" dy="5.6">Encrypted regional backup</text>
+</g>
+</svg>

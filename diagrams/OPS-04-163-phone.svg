@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360.00000000000006 496.7999999999999" width="360.00000000000006" height="496.7999999999999" style="background:#f5f8ff">
+<style>text { font-family: Arial, Helvetica, sans-serif } .message text { paint-order: stroke; stroke: #f5f8ff; stroke-width: 5px; stroke-linejoin: round }</style>
+<defs>
+  <marker id="seq-arrow" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="9" refX="10" refY="4.5" orient="auto"><path d="M0 0L11 4.5L0 9Z" fill="#245fe6"/></marker>
+  <marker id="seq-arrow-open" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="10" refX="10" refY="5" orient="auto"><path d="M1 1L10 5L1 9" fill="none" stroke="#245fe6" stroke-width="1.6"/></marker>
+  <marker id="seq-cross" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" refX="14" refY="8"><path d="M2 2L14 14M2 14L14 2" stroke="#c0342b" stroke-width="2.4"/></marker>
+</defs>
+
+<line class="lifeline" x1="41.520799999999994" y1="40.8" x2="41.520799999999994" y2="490.7999999999999" stroke="#5f7ba8" stroke-width="1" stroke-dasharray="5 5"/>
+<line class="lifeline" x1="141.14353870085608" y1="40.8" x2="141.14353870085608" y2="490.7999999999999" stroke="#5f7ba8" stroke-width="1" stroke-dasharray="5 5"/>
+<line class="lifeline" x1="236.7703642939117" y1="40.8" x2="236.7703642939117" y2="490.7999999999999" stroke="#5f7ba8" stroke-width="1" stroke-dasharray="5 5"/>
+<line class="lifeline" x1="317.24800000000005" y1="40.8" x2="317.24800000000005" y2="490.7999999999999" stroke="#5f7ba8" stroke-width="1" stroke-dasharray="5 5"/>
+<g class="message"><text x="91.33216935042805" y="83.1" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f"><tspan x="91.33216935042805" dy="-13.3">Add optional</tspan><tspan x="91.33216935042805" dy="18.2">column</tspan><tspan x="91.33216935042805" dy="18.2">suggestion</tspan></text>
+        <line x1="41.520799999999994" y1="116.39999999999999" x2="141.14353870085608" y2="116.39999999999999" fill="none" stroke="#4a6592" stroke-width="1.6" marker-end="url(#seq-arrow)"/></g>
+<g class="message"><text x="188.9569514973839" y="160.7" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f"><tspan x="188.9569514973839" dy="-13.3">Insert id</tspan><tspan x="188.9569514973839" dy="18.2">and priority</tspan><tspan x="188.9569514973839" dy="18.2">by name</tspan></text>
+        <line x1="236.7703642939117" y1="193.99999999999997" x2="141.14353870085608" y2="193.99999999999997" fill="none" stroke="#4a6592" stroke-width="1.6" marker-end="url(#seq-arrow)"/></g>
+<g class="message"><text x="188.9569514973839" y="238.29999999999995" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f"><tspan x="188.9569514973839" dy="-13.3">Saved</tspan><tspan x="188.9569514973839" dy="18.2">with empty</tspan><tspan x="188.9569514973839" dy="18.2">suggestion</tspan></text>
+        <line x1="141.14353870085608" y1="271.59999999999997" x2="236.7703642939117" y2="271.59999999999997" fill="none" stroke="#4a6592" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#seq-arrow)"/></g>
+<g class="message"><text x="229.19576935042807" y="306.79999999999995" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f"><tspan x="229.19576935042807" dy="-4.2">Insert id, priority</tspan><tspan x="229.19576935042807" dy="18.2">and suggestion</tspan></text>
+        <line x1="317.24800000000005" y1="330.99999999999994" x2="141.14353870085608" y2="330.99999999999994" fill="none" stroke="#4a6592" stroke-width="1.6" marker-end="url(#seq-arrow)"/></g>
+<g class="message"><text x="229.19576935042807" y="357.09999999999997" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f" dy="4.8999999999999995">Saved</text>
+        <line x1="141.14353870085608" y1="372.19999999999993" x2="317.24800000000005" y2="372.19999999999993" fill="none" stroke="#4a6592" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#seq-arrow)"/></g>
+<g class="message"><text x="188.9569514973839" y="398.29999999999995" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f" dy="4.8999999999999995">Read priority</text>
+        <line x1="236.7703642939117" y1="413.3999999999999" x2="141.14353870085608" y2="413.3999999999999" fill="none" stroke="#4a6592" stroke-width="1.6" marker-end="url(#seq-arrow)"/></g>
+<g class="message"><text x="188.9569514973839" y="448.5999999999999" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f"><tspan x="188.9569514973839" dy="-4.2">Same value</tspan><tspan x="188.9569514973839" dy="18.2">as before</tspan></text>
+        <line x1="141.14353870085608" y1="472.7999999999999" x2="236.7703642939117" y2="472.7999999999999" fill="none" stroke="#4a6592" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#seq-arrow)"/></g>
+<g class="actor"><rect x="6" y="6" width="71.04159999999999" height="34.8"
+    rx="5" fill="#ffffff" stroke="#5f7ba8" stroke-width="1.4"/>
+    <text x="41.520799999999994" y="23.4" font-size="16" text-anchor="middle" font-weight="500" fill="#172d55" dy="5.6">Pipeline</text></g>
+<g class="actor"><rect x="99.74033870085609" y="6" width="82.80640000000001" height="34.8"
+    rx="5" fill="#ffffff" stroke="#5f7ba8" stroke-width="1.4"/>
+    <text x="141.14353870085608" y="23.4" font-size="16" text-anchor="middle" font-weight="500" fill="#172d55" dy="5.6">Database</text></g>
+<g class="actor"><rect x="203.62076429391172" y="6" width="66.29919999999998" height="34.8"
+    rx="5" fill="#ffffff" stroke="#5f7ba8" stroke-width="1.4"/>
+    <text x="236.7703642939117" y="23.4" font-size="16" text-anchor="middle" font-weight="500" fill="#172d55" dy="5.6">Old app</text></g>
+<g class="actor"><rect x="280.49600000000004" y="6" width="73.50399999999999" height="34.8"
+    rx="5" fill="#ffffff" stroke="#5f7ba8" stroke-width="1.4"/>
+    <text x="317.24800000000005" y="23.4" font-size="16" text-anchor="middle" font-weight="500" fill="#172d55" dy="5.6">New app</text></g>
+
+</svg>

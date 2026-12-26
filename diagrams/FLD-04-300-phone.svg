@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 354.6236 523" width="354.6236" height="523" style="--bg:#f5f8ff;--fg:#172d55;--line:#4a6592;--accent:#245fe6;--muted:#2b456f;--surface:#ffffff;--border:#5f7ba8;background:var(--bg)">
+<style>
+  
+  text { font-family: 'Arial', system-ui, sans-serif; }
+  svg {
+    /* Derived from --bg and --fg (overridable via --line, --accent, etc.) */
+    --_text:          var(--fg);
+    --_text-sec:      var(--muted, color-mix(in srgb, var(--fg) 60%, var(--bg)));
+    --_text-muted:    var(--muted, color-mix(in srgb, var(--fg) 40%, var(--bg)));
+    --_text-faint:    color-mix(in srgb, var(--fg) 25%, var(--bg));
+    --_line:          var(--line, color-mix(in srgb, var(--fg) 50%, var(--bg)));
+    --_arrow:         var(--accent, color-mix(in srgb, var(--fg) 85%, var(--bg)));
+    --_node-fill:     var(--surface, color-mix(in srgb, var(--fg) 3%, var(--bg)));
+    --_node-stroke:   var(--border, color-mix(in srgb, var(--fg) 20%, var(--bg)));
+    --_group-fill:    var(--bg);
+    --_group-hdr:     color-mix(in srgb, var(--fg) 5%, var(--bg));
+    --_inner-stroke:  color-mix(in srgb, var(--fg) 12%, var(--bg));
+    --_key-badge:     color-mix(in srgb, var(--fg) 10%, var(--bg));
+  }
+</style>
+<defs>
+  <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+    <polygon points="0 0, 10 3.5, 0 7" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+  <marker id="arrowhead-start" markerWidth="10" markerHeight="7" refX="1" refY="3.5" orient="auto-start-reverse">
+    <polygon points="10 0, 0 3.5, 10 7" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+</defs>
+<polyline class="edge" data-from="_start" data-to="Draft" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="202.672,34 202.67200000000003,64" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Draft" data-to="Drilled" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="Someone else
+ran it unaided" points="191.46453333333335,102.8 191.46453333333335,120.8 150.42600000000002,120.8 150.42600000000002,205.2" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Drilled" data-to="Published" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="Owner named" points="150.42600000000002,244 150.426,330" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Published" data-to="Stale" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="Switch or
+fixture changed" points="150.426,368.8 150.42600000000002,460.99999999999994 191.32773333333333,460.99999999999994 191.32773333333333,472.99999999999994" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Stale" data-to="Draft" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="Page updated" points="214.01626666666667,472.99999999999994 214.01626666666667,460.99999999999994 254.91799999999998,460.99999999999994 254.91799999999998,262 213.87946666666667,262 213.87946666666667,102.8" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Published" data-to="Published" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="Scheduled
+drill passed" points="98.6548,342.93333333333334 88.6548,342.93333333333334 88.6548,355.8666666666667 98.6548,355.8666666666667" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<g class="edge-label" data-from="Draft" data-to="Drilled" data-label="Someone else
+ran it unaided">
+  <rect x="98.926" y="127.8" width="102.0916" height="52.4" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="149.9718" y="154" text-anchor="middle" font-size="14" font-weight="400" fill="var(--_text-sec)"><tspan x="149.9718" dy="-4.2">Someone else</tspan><tspan x="149.9718" dy="18.2">ran it unaided</tspan></text>
+</g>
+<g class="edge-label" data-from="Drilled" data-to="Published" data-label="Owner named">
+  <rect x="100.926" y="269" width="98.99199999999999" height="34.2" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="150.422" y="286.1" text-anchor="middle" font-size="14" font-weight="400" fill="var(--_text-sec)" dy="4.8999999999999995">Owner named</text>
+</g>
+<g class="edge-label" data-from="Published" data-to="Stale" data-label="Switch or
+fixture changed">
+  <rect x="93.92600000000002" y="395.59999999999997" width="112.97800000000001" height="52.4" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="150.41500000000002" y="421.79999999999995" text-anchor="middle" font-size="14" font-weight="400" fill="var(--_text-sec)"><tspan x="150.41500000000002" dy="-4.2">Switch or</tspan><tspan x="150.41500000000002" dy="18.2">fixture changed</tspan></text>
+</g>
+<g class="edge-label" data-from="Stale" data-to="Draft" data-label="Page updated">
+  <rect x="203.91799999999998" y="269" width="101.4112" height="34.2" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="254.62359999999998" y="286.1" text-anchor="middle" font-size="14" font-weight="400" fill="var(--_text-sec)" dy="4.8999999999999995">Page updated</text>
+</g>
+<g class="edge-label" data-from="Published" data-to="Published" data-label="Scheduled
+drill passed">
+  <rect x="2.020000000000003" y="323.2" width="88.6348" height="52.4" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="46.3374" y="349.4" text-anchor="middle" font-size="14" font-weight="400" fill="var(--_text-sec)"><tspan x="46.3374" dy="-4.2">Scheduled</tspan><tspan x="46.3374" dy="18.2">drill passed</tspan></text>
+</g>
+<g class="node" data-id="_start" data-label="" data-shape="state-start">
+  <circle cx="202.672" cy="20" r="12" fill="var(--_text)" stroke="none" />
+</g>
+<g class="node" data-id="Draft" data-label="Draft" data-shape="rounded">
+  <rect x="169.04960000000003" y="64" width="67.2448" height="38.8" rx="6" ry="6" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="202.67200000000003" y="83.4" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)" dy="5.6">Draft</text>
+</g>
+<g class="node" data-id="Drilled" data-label="Drilled" data-shape="rounded">
+  <rect x="111.3772" y="205.2" width="78.0976" height="38.8" rx="6" ry="6" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="150.426" y="224.6" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)" dy="5.6">Drilled</text>
+</g>
+<g class="node" data-id="Published" data-label="Published" data-shape="rounded">
+  <rect x="98.6548" y="330" width="103.5424" height="38.8" rx="6" ry="6" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="150.426" y="349.4" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)" dy="5.6">Published</text>
+</g>
+<g class="node" data-id="Stale" data-label="Stale" data-shape="rounded">
+  <rect x="168.6392" y="472.99999999999994" width="68.06559999999999" height="38.8" rx="6" ry="6" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="202.67199999999997" y="492.3999999999999" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)" dy="5.6">Stale</text>
+</g>
+</svg>

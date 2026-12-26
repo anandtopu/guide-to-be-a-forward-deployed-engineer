@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360.00000000000006 362.4" width="360.00000000000006" height="362.4" style="background:#f5f8ff">
+<style>text { font-family: Arial, Helvetica, sans-serif } .message text { paint-order: stroke; stroke: #f5f8ff; stroke-width: 5px; stroke-linejoin: round }</style>
+<defs>
+  <marker id="seq-arrow" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="9" refX="10" refY="4.5" orient="auto"><path d="M0 0L11 4.5L0 9Z" fill="#245fe6"/></marker>
+  <marker id="seq-arrow-open" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="10" refX="10" refY="5" orient="auto"><path d="M1 1L10 5L1 9" fill="none" stroke="#245fe6" stroke-width="1.6"/></marker>
+  <marker id="seq-cross" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" refX="14" refY="8"><path d="M2 2L14 14M2 14L14 2" stroke="#c0342b" stroke-width="2.4"/></marker>
+</defs>
+
+<line class="lifeline" x1="43.8008" y1="61.6" x2="43.8008" y2="356.4" stroke="#5f7ba8" stroke-width="1" stroke-dasharray="5 5"/>
+<line class="lifeline" x1="157.0515865037372" y1="61.6" x2="157.0515865037372" y2="356.4" stroke="#5f7ba8" stroke-width="1" stroke-dasharray="5 5"/>
+<line class="lifeline" x1="263.7281639902288" y1="61.6" x2="263.7281639902288" y2="356.4" stroke="#5f7ba8" stroke-width="1" stroke-dasharray="5 5"/>
+<line class="lifeline" x1="328.10080000000005" y1="61.6" x2="328.10080000000005" y2="356.4" stroke="#5f7ba8" stroke-width="1" stroke-dasharray="5 5"/>
+<g class="message"><text x="100.42619325186861" y="85.69999999999999" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f" dy="4.8999999999999995">Claim text</text>
+        <line x1="43.8008" y1="100.8" x2="157.0515865037372" y2="100.8" fill="none" stroke="#4a6592" stroke-width="1.6" marker-end="url(#seq-arrow)"/></g>
+<g class="message"><text x="210.389875246983" y="145.1" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f"><tspan x="210.389875246983" dy="-13.3">Prompt</tspan><tspan x="210.389875246983" dy="18.2">containing</tspan><tspan x="210.389875246983" dy="18.2">the claim text</tspan></text>
+        <line x1="157.0515865037372" y1="178.39999999999998" x2="263.7281639902288" y2="178.39999999999998" fill="none" stroke="#4a6592" stroke-width="1.6" marker-end="url(#seq-arrow)"/></g>
+<g class="message"><text x="210.389875246983" y="213.59999999999997" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f"><tspan x="210.389875246983" dy="-4.2">Review or</tspan><tspan x="210.389875246983" dy="18.2">routine</tspan></text>
+        <line x1="263.7281639902288" y1="237.79999999999998" x2="157.0515865037372" y2="237.79999999999998" fill="none" stroke="#4a6592" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#seq-arrow)"/></g>
+<g class="message"><text x="242.57619325186863" y="263.9" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f" dy="4.8999999999999995">Record of the request</text>
+        <line x1="157.0515865037372" y1="279" x2="328.10080000000005" y2="279" fill="none" stroke="#4a6592" stroke-width="1.6" marker-end="url(#seq-arrow)"/></g>
+<g class="message"><text x="100.42619325186861" y="314.2" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f"><tspan x="100.42619325186861" dy="-4.2">Decision shown</tspan><tspan x="100.42619325186861" dy="18.2">to the adjuster</tspan></text>
+        <line x1="157.0515865037372" y1="338.4" x2="43.8008" y2="338.4" fill="none" stroke="#4a6592" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#seq-arrow)"/></g>
+<g class="actor"><rect x="6" y="6" width="75.6016" height="55.6"
+    rx="5" fill="#ffffff" stroke="#5f7ba8" stroke-width="1.4"/>
+    <text x="43.8008" y="33.8" font-size="16" text-anchor="middle" font-weight="500" fill="#172d55"><tspan x="43.8008" dy="-4.800000000000001">Adjuster</tspan><tspan x="43.8008" dy="20.8">screen</tspan></text></g>
+<g class="actor"><rect x="110.95158650373722" y="6" width="92.2" height="55.6"
+    rx="5" fill="#ffffff" stroke="#5f7ba8" stroke-width="1.4"/>
+    <text x="157.0515865037372" y="33.8" font-size="16" text-anchor="middle" font-weight="500" fill="#172d55"><tspan x="157.0515865037372" dy="-4.800000000000001">Claims</tspan><tspan x="157.0515865037372" dy="20.8">application</tspan></text></g>
+<g class="actor"><rect x="235.1385639902288" y="6" width="57.179199999999994" height="55.6"
+    rx="5" fill="#ffffff" stroke="#5f7ba8" stroke-width="1.4"/>
+    <text x="263.7281639902288" y="33.8" font-size="16" text-anchor="middle" font-weight="500" fill="#172d55"><tspan x="263.7281639902288" dy="-4.800000000000001">Model</tspan><tspan x="263.7281639902288" dy="20.8">host</tspan></text></g>
+<g class="actor"><rect x="302.20160000000004" y="6" width="51.7984" height="55.6"
+    rx="5" fill="#ffffff" stroke="#5f7ba8" stroke-width="1.4"/>
+    <text x="328.10080000000005" y="33.8" font-size="16" text-anchor="middle" font-weight="500" fill="#172d55"><tspan x="328.10080000000005" dy="-4.800000000000001">Log</tspan><tspan x="328.10080000000005" dy="20.8">store</tspan></text></g>
+
+</svg>

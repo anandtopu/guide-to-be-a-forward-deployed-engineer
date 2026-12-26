@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 355.9376 298.8" width="355.9376" height="298.8" style="--bg:#f5f8ff;--fg:#172d55;--line:#4a6592;--accent:#245fe6;--muted:#2b456f;--surface:#ffffff;--border:#5f7ba8;background:var(--bg)">
+<style>
+  
+  text { font-family: 'Arial', system-ui, sans-serif; }
+  svg {
+    /* Derived from --bg and --fg (overridable via --line, --accent, etc.) */
+    --_text:          var(--fg);
+    --_text-sec:      var(--muted, color-mix(in srgb, var(--fg) 60%, var(--bg)));
+    --_text-muted:    var(--muted, color-mix(in srgb, var(--fg) 40%, var(--bg)));
+    --_text-faint:    color-mix(in srgb, var(--fg) 25%, var(--bg));
+    --_line:          var(--line, color-mix(in srgb, var(--fg) 50%, var(--bg)));
+    --_arrow:         var(--accent, color-mix(in srgb, var(--fg) 85%, var(--bg)));
+    --_node-fill:     var(--surface, color-mix(in srgb, var(--fg) 3%, var(--bg)));
+    --_node-stroke:   var(--border, color-mix(in srgb, var(--fg) 20%, var(--bg)));
+    --_group-fill:    var(--bg);
+    --_group-hdr:     color-mix(in srgb, var(--fg) 5%, var(--bg));
+    --_inner-stroke:  color-mix(in srgb, var(--fg) 12%, var(--bg));
+    --_key-badge:     color-mix(in srgb, var(--fg) 10%, var(--bg));
+  }
+</style>
+<defs>
+  <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+    <polygon points="0 0, 10 3.5, 0 7" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+  <marker id="arrowhead-start" markerWidth="10" markerHeight="7" refX="1" refY="3.5" orient="auto-start-reverse">
+    <polygon points="10 0, 0 3.5, 10 7" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+</defs>
+<polyline class="edge" data-from="A" data-to="B" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="184.10199999999998,44.8 184.10199999999998,59.8 95.1176,59.8 95.1176,74.80000000000001" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="B" data-to="C" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="95.1176,113.60000000000001 95.1176,143.60000000000002" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="C" data-to="D" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="95.1176,203.2 95.11760000000001,233.2" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="A" data-to="E" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="184.10199999999998,44.8 184.10199999999998,59.8 273.08639999999997,59.8 273.08639999999997,74.8" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<g class="node" data-id="A" data-label="Eligible cases" data-shape="rectangle">
+  <rect x="118.10359999999999" y="6" width="131.9968" height="38.8" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="184.10199999999998" y="25.4" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)" dy="5.6">Eligible cases</text>
+</g>
+<g class="node" data-id="B" data-label="Cases using change" data-shape="rectangle">
+  <rect x="6" y="74.80000000000001" width="178.2352" height="38.8" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="95.1176" y="94.20000000000002" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)" dy="5.6">Cases using change</text>
+</g>
+<g class="node" data-id="C" data-label="Old work minus
+handling and review" data-shape="rectangle">
+  <rect x="7.7327999999999975" y="143.60000000000002" width="174.7696" height="59.6" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="95.1176" y="173.40000000000003" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)"><tspan x="95.1176" dy="-4.800000000000001">Old work minus</tspan><tspan x="95.1176" dy="20.8">handling and review</tspan></text>
+</g>
+<g class="node" data-id="D" data-label="Monthly hours
+recovered" data-shape="rectangle">
+  <rect x="27.340799999999994" y="233.2" width="135.55360000000002" height="59.6" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="95.11760000000001" y="263" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)"><tspan x="95.11760000000001" dy="-4.800000000000001">Monthly hours</tspan><tspan x="95.11760000000001" dy="20.8">recovered</tspan></text>
+</g>
+<g class="node" data-id="E" data-label="Remaining cases
+use old process" data-shape="rectangle">
+  <rect x="196.23519999999996" y="74.8" width="153.7024" height="59.6" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="273.08639999999997" y="104.6" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)"><tspan x="273.08639999999997" dy="-4.800000000000001">Remaining cases</tspan><tspan x="273.08639999999997" dy="20.8">use old process</tspan></text>
+</g>
+</svg>

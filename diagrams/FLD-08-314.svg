@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 477.0946666666667 539.3" width="477.0946666666667" height="539.3" style="--bg:#f5f8ff;--fg:#172d55;--line:#58729f;--accent:#245fe6;--muted:#344f79;--surface:#ffffff;--border:#728bb5;background:var(--bg)">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496.6615333333333 645.8" width="496.6615333333333" height="645.8" style="--bg:#f5f8ff;--fg:#172d55;--line:#4a6592;--accent:#245fe6;--muted:#2b456f;--surface:#ffffff;--border:#5f7ba8;background:var(--bg)">
 <style>
   
   text { font-family: 'Arial', system-ui, sans-serif; }
@@ -19,74 +19,74 @@
   }
 </style>
 <defs>
-  <marker id="arrowhead" markerWidth="8" markerHeight="5" refX="7" refY="2.5" orient="auto">
-    <polygon points="0 0, 8 2.5, 0 5" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+    <polygon points="0 0, 10 3.5, 0 7" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
   </marker>
-  <marker id="arrowhead-start" markerWidth="8" markerHeight="5" refX="1" refY="2.5" orient="auto-start-reverse">
-    <polygon points="8 0, 0 2.5, 8 5" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  <marker id="arrowhead-start" markerWidth="10" markerHeight="7" refX="1" refY="3.5" orient="auto-start-reverse">
+    <polygon points="10 0, 0 3.5, 10 7" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
   </marker>
 </defs>
-<polyline class="edge" data-from="_start" data-to="Assumption" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="154.31100000000004,56 154.311,104" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
-<polyline class="edge" data-from="_start2" data-to="Risk" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="271.68500000000006,56 271.685,104" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
-<polyline class="edge" data-from="Assumption" data-to="Closed" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="checked and true" points="135.95733333333334,140.9 135.95733333333334,291.8 68,291.8 68,392.40000000000003 166.09450000000004,392.40000000000003 166.09450000000004,404.40000000000003" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
-<polyline class="edge" data-from="Assumption" data-to="Issue" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="checked and false" points="172.66466666666668,140.9 172.66466666666668,170.9 270.49366666666674,170.9 270.49366666666674,239.20000000000002 313.297,239.20000000000002 313.297,251.20000000000002" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
-<polyline class="edge" data-from="Risk" data-to="Closed" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="can no longer happen" points="260.24733333333336,140.9 260.24733333333336,158.9 186.95600000000002,158.9 186.95600000000002,404.40000000000003" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
-<polyline class="edge" data-from="Risk" data-to="Issue" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="it happened" points="283.1226666666667,140.9 283.1226666666667,170.9 371.31566666666674,170.9 371.31566666666674,239.20000000000002 338.14833333333337,239.20000000000002 338.14833333333337,251.20000000000002" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
-<polyline class="edge" data-from="Issue" data-to="Decision" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="someone must choose" points="338.14833333333337,288.1 338.14833333333337,324.1 377.5916666666667,324.1 377.5916666666667,404.40000000000003" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
-<polyline class="edge" data-from="Issue" data-to="Closed" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="owner fixed it" points="313.297,288.1 313.297,324.1 273.8536666666667,324.1 273.8536666666667,392.40000000000003 207.81750000000002,392.40000000000003 207.81750000000002,404.40000000000003" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
-<polyline class="edge" data-from="Decision" data-to="_end" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="377.5916666666667,441.3 377.5916666666667,489.3" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="_start" data-to="Assumption" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="107.8666,48 107.8666,88" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="_start2" data-to="Risk" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="350.36293333333333,48 350.36293333333333,88" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Assumption" data-to="Closed" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="checked and true" points="127.11486666666667,126.8 127.11486666666667,154.8 171.06726666666665,154.8 171.06726666666665,219 220.50760000000002,219 220.50760000000002,231" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Assumption" data-to="Issue" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="checked and false" points="88.61833333333334,126.8 88.61833333333334,313.8 80,313.8 80,362 222.82926666666665,362 222.82926666666665,374" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Risk" data-to="Closed" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="can no longer happen" points="339.8090666666667,126.8 339.8090666666667,154.8 310.40246666666667,154.8 310.40246666666667,219 247.69533333333334,219 247.69533333333334,231" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Risk" data-to="Issue" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="it happened" points="360.9168,126.8 360.9168,154.8 396.7221333333333,154.8 396.7221333333333,362 258.64046666666667,362 258.64046666666667,374" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Issue" data-to="Decision" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="someone must choose" points="240.73486666666668,412.8 240.73486666666668,517" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Issue" data-to="Closed" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="owner fixed it" points="240.73486666666668,374 240.73486666666668,362 234.10146666666668,362 234.10146666666668,269.8" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Decision" data-to="_end" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="240.73486666666668,555.8 240.73486666666668,595.8" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
 <g class="edge-label" data-from="Assumption" data-to="Closed" data-label="checked and true">
-  <rect x="17.999999999999993" y="355.1" width="99.62200000000003" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
-  <text x="67.811" y="370.25" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">checked and true</text>
+  <rect x="109.06726666666667" y="161.8" width="123.33520000000001" height="34.2" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="170.73486666666668" y="178.9" text-anchor="middle" font-size="14" font-weight="400" fill="var(--_text-sec)" dy="4.8999999999999995">checked and true</text>
 </g>
 <g class="edge-label" data-from="Assumption" data-to="Issue" data-label="checked and false">
-  <rect x="218.49366666666668" y="177.9" width="103.18600000000004" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
-  <text x="270.0866666666667" y="193.05" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">checked and false</text>
+  <rect x="15.999999999999993" y="320.8" width="127.94680000000001" height="34.2" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="79.9734" y="337.90000000000003" text-anchor="middle" font-size="14" font-weight="400" fill="var(--_text-sec)" dy="4.8999999999999995">checked and false</text>
 </g>
 <g class="edge-label" data-from="Risk" data-to="Closed" data-label="can no longer happen">
-  <rect x="126.95600000000003" y="298.8" width="119.22400000000002" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
-  <text x="186.56800000000004" y="313.95" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">can no longer happen</text>
+  <rect x="236.40246666666667" y="161.8" width="147.45159999999998" height="34.2" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="310.12826666666666" y="178.9" text-anchor="middle" font-size="14" font-weight="400" fill="var(--_text-sec)" dy="4.8999999999999995">can no longer happen</text>
 </g>
 <g class="edge-label" data-from="Risk" data-to="Issue" data-label="it happened">
-  <rect x="335.31566666666674" y="177.9" width="71.70400000000001" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
-  <text x="371.1676666666667" y="193.05" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">it happened</text>
+  <rect x="352.7221333333333" y="320.8" width="87.8788" height="34.2" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="396.6615333333333" y="337.90000000000003" text-anchor="middle" font-size="14" font-weight="400" fill="var(--_text-sec)" dy="4.8999999999999995">it happened</text>
 </g>
 <g class="edge-label" data-from="Issue" data-to="Decision" data-label="someone must choose">
-  <rect x="316.5916666666667" y="331.1" width="121.006" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
-  <text x="377.0946666666667" y="346.25" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">someone must choose</text>
+  <rect x="165.23486666666668" y="447.8" width="150.5512" height="34.2" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="240.51046666666667" y="464.90000000000003" text-anchor="middle" font-size="14" font-weight="400" fill="var(--_text-sec)" dy="4.8999999999999995">someone must choose</text>
 </g>
 <g class="edge-label" data-from="Issue" data-to="Closed" data-label="owner fixed it">
-  <rect x="234.3536666666667" y="331.1" width="78.23800000000003" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
-  <text x="273.4726666666667" y="346.25" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">owner fixed it</text>
+  <rect x="185.10146666666668" y="304.8" width="97.1776" height="34.2" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="233.69026666666667" y="321.90000000000003" text-anchor="middle" font-size="14" font-weight="400" fill="var(--_text-sec)" dy="4.8999999999999995">owner fixed it</text>
 </g>
 <g class="node" data-id="_start" data-label="" data-shape="state-start">
-  <circle cx="154.31100000000004" cy="42" r="12" fill="var(--_text)" stroke="none" />
+  <circle cx="107.8666" cy="34" r="12" fill="var(--_text)" stroke="none" />
 </g>
 <g class="node" data-id="Assumption" data-label="Assumption" data-shape="rounded">
-  <rect x="99.25" y="104" width="110.122" height="36.900000000000006" rx="6" ry="6" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
-  <text x="154.311" y="122.45" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Assumption</text>
+  <rect x="50.12180000000001" y="88" width="115.4896" height="38.8" rx="6" ry="6" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="107.8666" y="107.4" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)" dy="5.6">Assumption</text>
 </g>
 <g class="node" data-id="_start2" data-label="" data-shape="state-start">
-  <circle cx="271.68500000000006" cy="42" r="12" fill="var(--_text)" stroke="none" />
+  <circle cx="350.36293333333333" cy="34" r="12" fill="var(--_text)" stroke="none" />
 </g>
 <g class="node" data-id="Risk" data-label="Risk" data-shape="rounded">
-  <rect x="237.372" y="104" width="68.626" height="36.900000000000006" rx="6" ry="6" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
-  <text x="271.685" y="122.45" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Risk</text>
+  <rect x="318.70133333333337" y="88" width="63.32319999999999" height="38.8" rx="6" ry="6" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="350.3629333333334" y="107.4" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)" dy="5.6">Risk</text>
 </g>
 <g class="node" data-id="Closed" data-label="Closed" data-shape="rounded">
-  <rect x="145.23300000000003" y="404.40000000000003" width="83.446" height="36.900000000000006" rx="6" ry="6" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
-  <text x="186.95600000000002" y="422.85" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Closed</text>
+  <rect x="193.31986666666668" y="231" width="81.5632" height="38.8" rx="6" ry="6" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="234.10146666666668" y="250.4" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)" dy="5.6">Closed</text>
 </g>
 <g class="node" data-id="Issue" data-label="Issue" data-shape="rounded">
-  <rect x="288.4456666666667" y="251.20000000000002" width="74.554" height="36.900000000000006" rx="6" ry="6" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
-  <text x="325.72266666666667" y="269.65000000000003" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Issue</text>
+  <rect x="204.92366666666666" y="374" width="71.6224" height="38.8" rx="6" ry="6" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="240.73486666666668" y="393.4" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)" dy="5.6">Issue</text>
 </g>
 <g class="node" data-id="Decision" data-label="Decision" data-shape="rounded">
-  <rect x="330.68166666666673" y="404.40000000000003" width="93.82" height="36.900000000000006" rx="6" ry="6" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
-  <text x="377.5916666666667" y="422.85" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Decision</text>
+  <rect x="193.52366666666668" y="517" width="94.42240000000001" height="38.8" rx="6" ry="6" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="240.73486666666668" y="536.4" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)" dy="5.6">Decision</text>
 </g>
 <g class="node" data-id="_end" data-label="" data-shape="state-end">
-  <circle cx="377.5916666666667" cy="503.3" r="12" fill="none" stroke="var(--_text)" stroke-width="1.5" />
-  <circle cx="377.5916666666667" cy="503.3" r="8" fill="var(--_text)" stroke="none" />
+  <circle cx="240.73486666666668" cy="609.8" r="12" fill="none" stroke="var(--_text)" stroke-width="2.2" />
+  <circle cx="240.73486666666668" cy="609.8" r="8" fill="var(--_text)" stroke="none" />
 </g>
 </svg>

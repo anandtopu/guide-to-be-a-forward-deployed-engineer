@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 377.47580000000005 320.79999999999995" width="377.47580000000005" height="320.79999999999995" style="background:#f5f8ff">
+<style>text { font-family: Arial, Helvetica, sans-serif } .message text { paint-order: stroke; stroke: #f5f8ff; stroke-width: 5px; stroke-linejoin: round }</style>
+<defs>
+  <marker id="seq-arrow" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="9" refX="10" refY="4.5" orient="auto"><path d="M0 0L11 4.5L0 9Z" fill="#245fe6"/></marker>
+  <marker id="seq-arrow-open" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="10" refX="10" refY="5" orient="auto"><path d="M1 1L10 5L1 9" fill="none" stroke="#245fe6" stroke-width="1.6"/></marker>
+  <marker id="seq-cross" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" refX="14" refY="8"><path d="M2 2L14 14M2 14L14 2" stroke="#c0342b" stroke-width="2.4"/></marker>
+</defs>
+
+<line class="lifeline" x1="34.8728" y1="56.4" x2="34.8728" y2="314.79999999999995" stroke="#5f7ba8" stroke-width="1" stroke-dasharray="5 5"/>
+<line class="lifeline" x1="101.89020000000001" y1="56.4" x2="101.89020000000001" y2="314.79999999999995" stroke="#5f7ba8" stroke-width="1" stroke-dasharray="5 5"/>
+<line class="lifeline" x1="178.5235" y1="56.4" x2="178.5235" y2="314.79999999999995" stroke="#5f7ba8" stroke-width="1" stroke-dasharray="5 5"/>
+<line class="lifeline" x1="257.8301" y1="56.4" x2="257.8301" y2="314.79999999999995" stroke="#5f7ba8" stroke-width="1" stroke-dasharray="5 5"/>
+<line class="lifeline" x1="335.06190000000004" y1="56.4" x2="335.06190000000004" y2="314.79999999999995" stroke="#5f7ba8" stroke-width="1" stroke-dasharray="5 5"/>
+<g class="message"><text x="68.3815" y="89.60000000000001" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f"><tspan x="68.3815" dy="-4.2">New</tspan><tspan x="68.3815" dy="18.2">ticket</tspan></text>
+        <line x1="34.8728" y1="113.80000000000001" x2="101.89020000000001" y2="113.80000000000001" fill="none" stroke="#4a6592" stroke-width="1.6" marker-end="url(#seq-arrow)"/></g>
+<g class="message"><text x="179.86015" y="139.9" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f" dy="4.8999999999999995">Alert if marked urgent</text>
+        <line x1="101.89020000000001" y1="155" x2="257.8301" y2="155" fill="none" stroke="#4a6592" stroke-width="1.6" marker-end="url(#seq-arrow)"/></g>
+<g class="message"><text x="218.47605000000001" y="181.1" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f" dy="4.8999999999999995">Live decision saved</text>
+        <line x1="101.89020000000001" y1="196.2" x2="335.06190000000004" y2="196.2" fill="none" stroke="#4a6592" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#seq-arrow)"/></g>
+<g class="message"><text x="106.69815" y="231.39999999999998" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f"><tspan x="106.69815" dy="-4.2">Copy of the</tspan><tspan x="106.69815" dy="18.2">same ticket</tspan></text>
+        <line x1="34.8728" y1="255.6" x2="178.5235" y2="255.6" fill="none" stroke="#4a6592" stroke-width="1.6" marker-end="url(#seq-arrow)"/></g>
+<g class="message"><text x="256.7927" y="281.7" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f" dy="4.8999999999999995">Prediction saved only</text>
+        <line x1="178.5235" y1="296.79999999999995" x2="335.06190000000004" y2="296.79999999999995" fill="none" stroke="#4a6592" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#seq-arrow)"/></g>
+<g class="actor"><rect x="6" y="6" width="57.745599999999996" height="50.4"
+    rx="5" fill="#ffffff" stroke="#5f7ba8" stroke-width="1.4"/>
+    <text x="34.8728" y="31.2" font-size="14" text-anchor="middle" font-weight="500" fill="#172d55"><tspan x="34.8728" dy="-4.2">Ticket</tspan><tspan x="34.8728" dy="18.2">system</tspan></text></g>
+<g class="actor"><rect x="69.7456" y="6" width="64.28920000000001" height="50.4"
+    rx="5" fill="#ffffff" stroke="#5f7ba8" stroke-width="1.4"/>
+    <text x="101.89020000000001" y="31.2" font-size="14" text-anchor="middle" font-weight="500" fill="#172d55"><tspan x="101.89020000000001" dy="-4.2">Existing</tspan><tspan x="101.89020000000001" dy="18.2">router</tspan></text></g>
+<g class="actor"><rect x="140.03480000000002" y="6" width="76.97739999999999" height="50.4"
+    rx="5" fill="#ffffff" stroke="#5f7ba8" stroke-width="1.4"/>
+    <text x="178.5235" y="31.2" font-size="14" text-anchor="middle" font-weight="500" fill="#172d55"><tspan x="178.5235" dy="-4.2">Candidate</tspan><tspan x="178.5235" dy="18.2">router</tspan></text></g>
+<g class="actor"><rect x="223.0122" y="6" width="69.63579999999999" height="50.4"
+    rx="5" fill="#ffffff" stroke="#5f7ba8" stroke-width="1.4"/>
+    <text x="257.8301" y="31.2" font-size="14" text-anchor="middle" font-weight="500" fill="#172d55"><tspan x="257.8301" dy="-4.2">On-call</tspan><tspan x="257.8301" dy="18.2">engineer</tspan></text></g>
+<g class="actor"><rect x="298.648" y="6" width="72.8278" height="50.4"
+    rx="5" fill="#ffffff" stroke="#5f7ba8" stroke-width="1.4"/>
+    <text x="335.06190000000004" y="31.2" font-size="14" text-anchor="middle" font-weight="500" fill="#172d55" dy="4.8999999999999995">Reviewer</text></g>
+
+</svg>

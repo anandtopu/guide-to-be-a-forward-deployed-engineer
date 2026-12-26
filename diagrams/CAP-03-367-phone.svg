@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 559.4" width="360" height="559.4" style="background:#f5f8ff">
+<style>text { font-family: Arial, Helvetica, sans-serif } .message text { paint-order: stroke; stroke: #f5f8ff; stroke-width: 5px; stroke-linejoin: round }</style>
+<defs>
+  <marker id="seq-arrow" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="9" refX="10" refY="4.5" orient="auto"><path d="M0 0L11 4.5L0 9Z" fill="#245fe6"/></marker>
+  <marker id="seq-arrow-open" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="10" refX="10" refY="5" orient="auto"><path d="M1 1L10 5L1 9" fill="none" stroke="#245fe6" stroke-width="1.6"/></marker>
+  <marker id="seq-cross" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" refX="14" refY="8"><path d="M2 2L14 14M2 14L14 2" stroke="#c0342b" stroke-width="2.4"/></marker>
+</defs>
+
+<line class="lifeline" x1="45.943999999999996" y1="61.6" x2="45.943999999999996" y2="553.4" stroke="#5f7ba8" stroke-width="1" stroke-dasharray="5 5"/>
+<line class="lifeline" x1="168.20229732377595" y1="61.6" x2="168.20229732377595" y2="553.4" stroke="#5f7ba8" stroke-width="1" stroke-dasharray="5 5"/>
+<line class="lifeline" x1="315.2872" y1="61.6" x2="315.2872" y2="553.4" stroke="#5f7ba8" stroke-width="1" stroke-dasharray="5 5"/>
+<g class="message"><text x="107.07314866188797" y="85.69999999999999" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f" dy="4.8999999999999995">Boot 1 reading 778</text>
+        <line x1="45.943999999999996" y1="100.8" x2="168.20229732377595" y2="100.8" fill="none" stroke="#4a6592" stroke-width="1.6" marker-end="url(#seq-arrow)"/></g>
+<g class="message"><polyline points="168.20229732377595,119.80000000000001 186.20229732377595,119.80000000000001 186.20229732377595,141.8 168.20229732377595,141.8" fill="none" stroke="#4a6592" stroke-width="1.6" marker-end="url(#seq-arrow)"/>
+        <text x="193.20229732377595" y="130.8" font-size="14" text-anchor="start" font-weight="400" fill="#2b456f" dy="4.8999999999999995">Store and commit</text></g>
+<g class="message"><text x="107.07314866188797" y="178" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f"><tspan x="107.07314866188797" dy="-4.2">Power lost</tspan><tspan x="107.07314866188797" dy="18.2">before the reply</tspan></text>
+        <line x1="168.20229732377595" y1="202.20000000000002" x2="45.943999999999996" y2="202.20000000000002" fill="none" stroke="#4a6592" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#seq-cross)"/></g>
+<g class="message"><text x="241.74474866188797" y="228.3" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f" dy="4.8999999999999995">Stale</text>
+        <line x1="168.20229732377595" y1="243.4" x2="315.2872" y2="243.4" fill="none" stroke="#4a6592" stroke-width="1.6" marker-end="url(#seq-arrow)"/></g>
+<g class="message"><polyline points="45.943999999999996,268.6 63.943999999999996,268.6 63.943999999999996,290.6 45.943999999999996,290.6" fill="none" stroke="#4a6592" stroke-width="1.6" marker-end="url(#seq-arrow)"/>
+        <text x="70.94399999999999" y="279.6" font-size="14" text-anchor="start" font-weight="400" fill="#2b456f"><tspan x="70.94399999999999" dy="-4.2">Start again as boot</tspan><tspan x="70.94399999999999" dy="18.2">2, counter at 1</tspan></text></g>
+<g class="message"><text x="107.07314866188797" y="333" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f"><tspan x="107.07314866188797" dy="-4.2">Boot 1 reading</tspan><tspan x="107.07314866188797" dy="18.2">778 again</tspan></text>
+        <line x1="45.943999999999996" y1="357.2" x2="168.20229732377595" y2="357.2" fill="none" stroke="#4a6592" stroke-width="1.6" marker-end="url(#seq-arrow)"/></g>
+<g class="message"><text x="107.07314866188797" y="383.3" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f" dy="4.8999999999999995">Already stored</text>
+        <line x1="168.20229732377595" y1="398.4" x2="45.943999999999996" y2="398.4" fill="none" stroke="#4a6592" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#seq-arrow)"/></g>
+<g class="message"><text x="107.07314866188797" y="433.59999999999997" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f"><tspan x="107.07314866188797" dy="-4.2">Rest of boot</tspan><tspan x="107.07314866188797" dy="18.2">1, then boot 2</tspan></text>
+        <line x1="45.943999999999996" y1="457.79999999999995" x2="168.20229732377595" y2="457.79999999999995" fill="none" stroke="#4a6592" stroke-width="1.6" marker-end="url(#seq-arrow)"/></g>
+<g class="message"><text x="241.74474866188797" y="502.09999999999997" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f"><tspan x="241.74474866188797" dy="-13.3">Current, and 59</tspan><tspan x="241.74474866188797" dy="18.2">seconds never</tspan><tspan x="241.74474866188797" dy="18.2">recorded</tspan></text>
+        <line x1="168.20229732377595" y1="535.4" x2="315.2872" y2="535.4" fill="none" stroke="#4a6592" stroke-width="1.6" marker-end="url(#seq-arrow)"/></g>
+<g class="actor"><rect x="6" y="6" width="79.88799999999999" height="55.6"
+    rx="5" fill="#ffffff" stroke="#5f7ba8" stroke-width="1.4"/>
+    <text x="45.943999999999996" y="33.8" font-size="16" text-anchor="middle" font-weight="500" fill="#172d55"><tspan x="45.943999999999996" dy="-4.800000000000001">East</tspan><tspan x="45.943999999999996" dy="20.8">recorder</tspan></text></g>
+<g class="actor"><rect x="136.83109732377596" y="6" width="62.742399999999996" height="55.6"
+    rx="5" fill="#ffffff" stroke="#5f7ba8" stroke-width="1.4"/>
+    <text x="168.20229732377595" y="33.8" font-size="16" text-anchor="middle" font-weight="500" fill="#172d55" dy="5.6">Center</text></g>
+<g class="actor"><rect x="276.57439999999997" y="6" width="77.42559999999999" height="55.6"
+    rx="5" fill="#ffffff" stroke="#5f7ba8" stroke-width="1.4"/>
+    <text x="315.2872" y="33.8" font-size="16" text-anchor="middle" font-weight="500" fill="#172d55" dy="5.6">Dispatch</text></g>
+
+</svg>

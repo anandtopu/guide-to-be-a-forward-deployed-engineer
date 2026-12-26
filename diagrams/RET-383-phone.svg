@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 307.78 638" width="307.78" height="638" style="--bg:#f5f8ff;--fg:#172d55;--line:#4a6592;--accent:#245fe6;--muted:#2b456f;--surface:#ffffff;--border:#5f7ba8;background:var(--bg)">
+<style>
+  
+  text { font-family: 'Arial', system-ui, sans-serif; }
+  svg {
+    /* Derived from --bg and --fg (overridable via --line, --accent, etc.) */
+    --_text:          var(--fg);
+    --_text-sec:      var(--muted, color-mix(in srgb, var(--fg) 60%, var(--bg)));
+    --_text-muted:    var(--muted, color-mix(in srgb, var(--fg) 40%, var(--bg)));
+    --_text-faint:    color-mix(in srgb, var(--fg) 25%, var(--bg));
+    --_line:          var(--line, color-mix(in srgb, var(--fg) 50%, var(--bg)));
+    --_arrow:         var(--accent, color-mix(in srgb, var(--fg) 85%, var(--bg)));
+    --_node-fill:     var(--surface, color-mix(in srgb, var(--fg) 3%, var(--bg)));
+    --_node-stroke:   var(--border, color-mix(in srgb, var(--fg) 20%, var(--bg)));
+    --_group-fill:    var(--bg);
+    --_group-hdr:     color-mix(in srgb, var(--fg) 5%, var(--bg));
+    --_inner-stroke:  color-mix(in srgb, var(--fg) 12%, var(--bg));
+    --_key-badge:     color-mix(in srgb, var(--fg) 10%, var(--bg));
+  }
+</style>
+<defs>
+  <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+    <polygon points="0 0, 10 3.5, 0 7" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+  <marker id="arrowhead-start" markerWidth="10" markerHeight="7" refX="1" refY="3.5" orient="auto-start-reverse">
+    <polygon points="10 0, 0 3.5, 10 7" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+</defs>
+<polyline class="edge" data-from="RET01" data-to="RET02" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="134.60320000000002,128 134.60320000000002,158" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="RET02" data-to="RET03" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="134.60320000000002,259.2 134.60320000000002,274.2 62.696,274.2 62.696,410" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="RET02" data-to="RET04" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="134.60320000000002,259.2 134.60320000000002,274.2 206.5104,274.2 206.5104,289.2" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="RET04" data-to="RET05" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="206.5104,390.4 206.5104,410" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="RET05" data-to="RET07" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="206.5104,490.4 206.5104,521 134.6032,521 134.6032,530.8" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="RET03" data-to="RET07" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="62.696,511.2 62.696,521 134.6032,521 134.6032,530.8" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<g class="node" data-id="RET01" data-label="RET-01
+Ingestion,
+OCR and
+chunk
+boundaries" data-shape="rectangle">
+  <rect x="77.4056" y="6" width="114.3952" height="122" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="134.60320000000002" y="67" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)"><tspan x="134.60320000000002" dy="-36">RET-01</tspan><tspan x="134.60320000000002" dy="20.8">Ingestion,</tspan><tspan x="134.60320000000002" dy="20.8">OCR and</tspan><tspan x="134.60320000000002" dy="20.8">chunk</tspan><tspan x="134.60320000000002" dy="20.8">boundaries</tspan></text>
+</g>
+<g class="node" data-id="RET02" data-label="RET-02
+Lexical
+and vector
+search" data-shape="rectangle">
+  <rect x="80.096" y="158" width="109.01440000000001" height="101.2" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="134.60320000000002" y="208.6" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)"><tspan x="134.60320000000002" dy="-25.6">RET-02</tspan><tspan x="134.60320000000002" dy="20.8">Lexical</tspan><tspan x="134.60320000000002" dy="20.8">and vector</tspan><tspan x="134.60320000000002" dy="20.8">search</tspan></text>
+</g>
+<g class="node" data-id="RET03" data-label="RET-03
+Hybrid
+search and
+reranking" data-shape="rectangle">
+  <rect x="6" y="410" width="113.392" height="101.2" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="62.696" y="460.6" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)"><tspan x="62.696" dy="-25.6">RET-03</tspan><tspan x="62.696" dy="20.8">Hybrid</tspan><tspan x="62.696" dy="20.8">search and</tspan><tspan x="62.696" dy="20.8">reranking</tspan></text>
+</g>
+<g class="node" data-id="RET04" data-label="RET-04
+Citations,
+abstention and
+permissions" data-shape="rectangle">
+  <rect x="137.7304" y="289.2" width="137.56" height="101.2" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="206.5104" y="339.8" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)"><tspan x="206.5104" dy="-25.6">RET-04</tspan><tspan x="206.5104" dy="20.8">Citations,</tspan><tspan x="206.5104" dy="20.8">abstention and</tspan><tspan x="206.5104" dy="20.8">permissions</tspan></text>
+</g>
+<g class="node" data-id="RET05" data-label="RET-05
+Index freshness
+and invalidation" data-shape="rectangle">
+  <rect x="131.392" y="410" width="150.23680000000002" height="80.4" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="206.5104" y="450.2" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)"><tspan x="206.5104" dy="-15.200000000000001">RET-05</tspan><tspan x="206.5104" dy="20.8">Index freshness</tspan><tspan x="206.5104" dy="20.8">and invalidation</tspan></text>
+</g>
+<g class="node" data-id="RET06" data-label="RET-06
+Natural
+language
+to SQL" data-shape="rectangle">
+  <rect x="203.80079999999998" y="158" width="97.9792" height="101.2" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="252.79039999999998" y="208.6" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)"><tspan x="252.79039999999998" dy="-25.6">RET-06</tspan><tspan x="252.79039999999998" dy="20.8">Natural</tspan><tspan x="252.79039999999998" dy="20.8">language</tspan><tspan x="252.79039999999998" dy="20.8">to SQL</tspan></text>
+</g>
+<g class="node" data-id="RET07" data-label="RET-07
+Replacing an
+embedding
+model" data-shape="rectangle">
+  <rect x="72.344" y="530.8" width="124.5184" height="101.2" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="134.6032" y="581.4" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)"><tspan x="134.6032" dy="-25.6">RET-07</tspan><tspan x="134.6032" dy="20.8">Replacing an</tspan><tspan x="134.6032" dy="20.8">embedding</tspan><tspan x="134.6032" dy="20.8">model</tspan></text>
+</g>
+</svg>

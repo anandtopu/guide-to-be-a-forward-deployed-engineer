@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 342.9414 516.4" width="342.9414" height="516.4" style="--bg:#f5f8ff;--fg:#172d55;--line:#4a6592;--accent:#245fe6;--muted:#2b456f;--surface:#ffffff;--border:#5f7ba8;background:var(--bg)">
+<style>
+  
+  text { font-family: 'Arial', system-ui, sans-serif; }
+  svg {
+    /* Derived from --bg and --fg (overridable via --line, --accent, etc.) */
+    --_text:          var(--fg);
+    --_text-sec:      var(--muted, color-mix(in srgb, var(--fg) 60%, var(--bg)));
+    --_text-muted:    var(--muted, color-mix(in srgb, var(--fg) 40%, var(--bg)));
+    --_text-faint:    color-mix(in srgb, var(--fg) 25%, var(--bg));
+    --_line:          var(--line, color-mix(in srgb, var(--fg) 50%, var(--bg)));
+    --_arrow:         var(--accent, color-mix(in srgb, var(--fg) 85%, var(--bg)));
+    --_node-fill:     var(--surface, color-mix(in srgb, var(--fg) 3%, var(--bg)));
+    --_node-stroke:   var(--border, color-mix(in srgb, var(--fg) 20%, var(--bg)));
+    --_group-fill:    var(--bg);
+    --_group-hdr:     color-mix(in srgb, var(--fg) 5%, var(--bg));
+    --_inner-stroke:  color-mix(in srgb, var(--fg) 12%, var(--bg));
+    --_key-badge:     color-mix(in srgb, var(--fg) 10%, var(--bg));
+  }
+</style>
+<defs>
+  <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+    <polygon points="0 0, 10 3.5, 0 7" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+  <marker id="arrowhead-start" markerWidth="10" markerHeight="7" refX="1" refY="3.5" orient="auto-start-reverse">
+    <polygon points="10 0, 0 3.5, 10 7" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+</defs>
+<polyline class="edge" data-from="_start" data-to="Received" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="143.39999999999998,34 143.39999999999998,64" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Received" data-to="Held" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="digest differs" points="126.76613333333333,102.8 126.76613333333333,120.8 96.31920000000001,120.8 96.31920000000001,187" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Received" data-to="Verified" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="digest matches" points="160.03386666666665,102.8 160.03386666666665,262 190.4808,262 190.4808,316.2 158.1034666666667,316.2 158.1034666666667,328.2" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Verified" data-to="Repeat" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="same digest
+on file" points="121.3448,367 121.3448,379 47.283199999999994,379 47.2832,466.4" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Verified" data-to="Conflict" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="other digest
+on file" points="143.39999999999998,367 143.39999999999998,466.4" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Verified" data-to="Held" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="rows fail
+a check" points="128.69653333333332,328.2 128.69653333333332,316.2 96.31920000000001,316.2 96.31920000000001,225.8" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Verified" data-to="Loaded" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="rows and
+receipt saved" points="165.4552,367 165.4552,385 243.19799999999998,385 243.19799999999998,466.4" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<g class="edge-label" data-from="Received" data-to="Held" data-label="digest differs">
+  <rect x="47.319199999999995" y="127.80000000000001" width="97.3288" height="34.2" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="95.9836" y="144.9" text-anchor="middle" font-size="14" font-weight="400" fill="var(--_text-sec)" dy="4.8999999999999995">digest differs</text>
+</g>
+<g class="edge-label" data-from="Received" data-to="Verified" data-label="digest matches">
+  <rect x="135.9808" y="269" width="108.442" height="34.2" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="190.2018" y="286.1" text-anchor="middle" font-size="14" font-weight="400" fill="var(--_text-sec)" dy="4.8999999999999995">digest matches</text>
+</g>
+<g class="edge-label" data-from="Verified" data-to="Repeat" data-label="same digest
+on file">
+  <rect x="2.2831999999999937" y="386" width="89.39079999999998" height="52.4" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="46.978599999999986" y="412.2" text-anchor="middle" font-size="14" font-weight="400" fill="var(--_text-sec)"><tspan x="46.978599999999986" dy="-4.2">same digest</tspan><tspan x="46.978599999999986" dy="18.2">on file</tspan></text>
+</g>
+<g class="edge-label" data-from="Verified" data-to="Conflict" data-label="other digest
+on file">
+  <rect x="97.9" y="392" width="90.298" height="52.4" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="143.049" y="418.2" text-anchor="middle" font-size="14" font-weight="400" fill="var(--_text-sec)"><tspan x="143.049" dy="-4.2">other digest</tspan><tspan x="143.049" dy="18.2">on file</tspan></text>
+</g>
+<g class="edge-label" data-from="Verified" data-to="Held" data-label="rows fail
+a check">
+  <rect x="61.819199999999995" y="250.8" width="68.29840000000002" height="52.4" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="95.9684" y="277" text-anchor="middle" font-size="14" font-weight="400" fill="var(--_text-sec)"><tspan x="95.9684" dy="-4.2">rows fail</tspan><tspan x="95.9684" dy="18.2">a check</tspan></text>
+</g>
+<g class="edge-label" data-from="Verified" data-to="Loaded" data-label="rows and
+receipt saved">
+  <rect x="192.19799999999998" y="392" width="101.4868" height="52.4" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="242.9414" y="418.2" text-anchor="middle" font-size="14" font-weight="400" fill="var(--_text-sec)"><tspan x="242.9414" dy="-4.2">rows and</tspan><tspan x="242.9414" dy="18.2">receipt saved</tspan></text>
+</g>
+<g class="node" data-id="_start" data-label="" data-shape="state-start">
+  <circle cx="143.39999999999998" cy="20" r="12" fill="var(--_text)" stroke="none" />
+</g>
+<g class="node" data-id="Received" data-label="Received" data-shape="rounded">
+  <rect x="93.49839999999999" y="64" width="99.8032" height="38.8" rx="6" ry="6" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="143.39999999999998" y="83.4" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)" dy="5.6">Received</text>
+</g>
+<g class="node" data-id="Held" data-label="Held" data-shape="rounded">
+  <rect x="64.6576" y="187" width="63.3232" height="38.8" rx="6" ry="6" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="96.3192" y="206.4" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)" dy="5.6">Held</text>
+</g>
+<g class="node" data-id="Verified" data-label="Verified" data-shape="rounded">
+  <rect x="99.28960000000001" y="328.2" width="88.2208" height="38.8" rx="6" ry="6" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="143.4" y="347.59999999999997" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)" dy="5.6">Verified</text>
+</g>
+<g class="node" data-id="Repeat" data-label="Repeat" data-shape="rounded">
+  <rect x="6" y="466.4" width="82.5664" height="38.8" rx="6" ry="6" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="47.2832" y="485.79999999999995" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)" dy="5.6">Repeat</text>
+</g>
+<g class="node" data-id="Conflict" data-label="Conflict" data-shape="rounded">
+  <rect x="100.5664" y="466.4" width="85.66720000000001" height="38.8" rx="6" ry="6" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="143.4" y="485.79999999999995" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)" dy="5.6">Conflict</text>
+</g>
+<g class="node" data-id="Loaded" data-label="Loaded" data-shape="rounded">
+  <rect x="199.726" y="466.4" width="86.94399999999999" height="38.8" rx="6" ry="6" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="243.19799999999998" y="485.79999999999995" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)" dy="5.6">Loaded</text>
+</g>
+</svg>

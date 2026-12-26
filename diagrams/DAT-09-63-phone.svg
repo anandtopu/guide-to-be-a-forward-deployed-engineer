@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 261.4054 693" width="261.4054" height="693" style="--bg:#f5f8ff;--fg:#172d55;--line:#4a6592;--accent:#245fe6;--muted:#2b456f;--surface:#ffffff;--border:#5f7ba8;background:var(--bg)">
+<style>
+  
+  text { font-family: 'Arial', system-ui, sans-serif; }
+  svg {
+    /* Derived from --bg and --fg (overridable via --line, --accent, etc.) */
+    --_text:          var(--fg);
+    --_text-sec:      var(--muted, color-mix(in srgb, var(--fg) 60%, var(--bg)));
+    --_text-muted:    var(--muted, color-mix(in srgb, var(--fg) 40%, var(--bg)));
+    --_text-faint:    color-mix(in srgb, var(--fg) 25%, var(--bg));
+    --_line:          var(--line, color-mix(in srgb, var(--fg) 50%, var(--bg)));
+    --_arrow:         var(--accent, color-mix(in srgb, var(--fg) 85%, var(--bg)));
+    --_node-fill:     var(--surface, color-mix(in srgb, var(--fg) 3%, var(--bg)));
+    --_node-stroke:   var(--border, color-mix(in srgb, var(--fg) 20%, var(--bg)));
+    --_group-fill:    var(--bg);
+    --_group-hdr:     color-mix(in srgb, var(--fg) 5%, var(--bg));
+    --_inner-stroke:  color-mix(in srgb, var(--fg) 12%, var(--bg));
+    --_key-badge:     color-mix(in srgb, var(--fg) 10%, var(--bg));
+  }
+</style>
+<defs>
+  <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+    <polygon points="0 0, 10 3.5, 0 7" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+  <marker id="arrowhead-start" markerWidth="10" markerHeight="7" refX="1" refY="3.5" orient="auto-start-reverse">
+    <polygon points="10 0, 0 3.5, 10 7" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+</defs>
+<polyline class="edge" data-from="_start" data-to="Original" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="107.50800000000001,34 107.50800000000001,64" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Original" data-to="Expanded" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="Add column and copying" points="107.50800000000001,102.8 107.50800000000001,187" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Expanded" data-to="Backfilled" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="Copy old rows" points="107.50800000000001,225.8 107.50800000000001,310" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Backfilled" data-to="Switched" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="Compare then
+move readers" points="90.35733333333334,348.8 90.35733333333334,366.8 53.5,366.8 53.5,439.2 91.29973333333334,439.2 91.29973333333334,451.2" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Switched" data-to="Backfilled" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="Go back safely" points="123.71626666666667,451.2 123.71626666666667,439.2 161.51600000000002,439.2 161.51600000000002,385 124.65866666666668,385 124.65866666666668,348.8" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Switched" data-to="Contracted" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="Stop copying and drop old" points="107.50800000000001,490 107.50800000000001,574.2" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Contracted" data-to="_end" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="107.50800000000001,613 107.50800000000001,643" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<g class="edge-label" data-from="Original" data-to="Expanded" data-label="Add column and copying">
+  <rect x="26.00800000000001" y="127.80000000000001" width="162.6472" height="34.2" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="107.33160000000001" y="144.9" text-anchor="middle" font-size="14" font-weight="400" fill="var(--_text-sec)" dy="4.8999999999999995">Add column and copying</text>
+</g>
+<g class="edge-label" data-from="Expanded" data-to="Backfilled" data-label="Copy old rows">
+  <rect x="56.00800000000001" y="250.80000000000004" width="102.8476" height="34.2" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="107.43180000000001" y="267.90000000000003" text-anchor="middle" font-size="14" font-weight="400" fill="var(--_text-sec)" dy="4.8999999999999995">Copy old rows</text>
+</g>
+<g class="edge-label" data-from="Backfilled" data-to="Switched" data-label="Compare then
+move readers">
+  <rect x="2" y="373.8" width="102.01600000000002" height="52.4" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="53.00800000000001" y="400" text-anchor="middle" font-size="14" font-weight="400" fill="var(--_text-sec)"><tspan x="53.00800000000001" dy="-4.2">Compare then</tspan><tspan x="53.00800000000001" dy="18.2">move readers</tspan></text>
+</g>
+<g class="edge-label" data-from="Switched" data-to="Backfilled" data-label="Go back safely">
+  <rect x="108.01600000000002" y="392" width="106.7788" height="34.2" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="161.40540000000001" y="409.1" text-anchor="middle" font-size="14" font-weight="400" fill="var(--_text-sec)" dy="4.8999999999999995">Go back safely</text>
+</g>
+<g class="edge-label" data-from="Switched" data-to="Contracted" data-label="Stop copying and drop old">
+  <rect x="20.50800000000001" y="515" width="173.38240000000005" height="34.2" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="107.19920000000003" y="532.1" text-anchor="middle" font-size="14" font-weight="400" fill="var(--_text-sec)" dy="4.8999999999999995">Stop copying and drop old</text>
+</g>
+<g class="node" data-id="_start" data-label="" data-shape="state-start">
+  <circle cx="107.50800000000001" cy="20" r="12" fill="var(--_text)" stroke="none" />
+</g>
+<g class="node" data-id="Original" data-label="Original" data-shape="rounded">
+  <rect x="63.89920000000001" y="64" width="87.2176" height="38.8" rx="6" ry="6" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="107.50800000000001" y="83.4" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)" dy="5.6">Original</text>
+</g>
+<g class="node" data-id="Expanded" data-label="Expanded" data-shape="rounded">
+  <rect x="54.91600000000001" y="187" width="105.184" height="38.8" rx="6" ry="6" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="107.50800000000001" y="206.4" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)" dy="5.6">Expanded</text>
+</g>
+<g class="node" data-id="Backfilled" data-label="Backfilled" data-shape="rounded">
+  <rect x="56.05600000000001" y="310" width="102.90400000000001" height="38.8" rx="6" ry="6" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="107.50800000000001" y="329.4" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)" dy="5.6">Backfilled</text>
+</g>
+<g class="node" data-id="Switched" data-label="Switched" data-shape="rounded">
+  <rect x="58.8832" y="451.2" width="97.2496" height="38.8" rx="6" ry="6" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="107.50800000000001" y="470.59999999999997" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)" dy="5.6">Switched</text>
+</g>
+<g class="node" data-id="Contracted" data-label="Contracted" data-shape="rounded">
+  <rect x="51.0856" y="574.2" width="112.8448" height="38.8" rx="6" ry="6" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="107.50800000000001" y="593.6" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)" dy="5.6">Contracted</text>
+</g>
+<g class="node" data-id="_end" data-label="" data-shape="state-end">
+  <circle cx="107.50800000000001" cy="657" r="12" fill="none" stroke="var(--_text)" stroke-width="2.2" />
+  <circle cx="107.50800000000001" cy="657" r="8" fill="var(--_text)" stroke="none" />
+</g>
+</svg>

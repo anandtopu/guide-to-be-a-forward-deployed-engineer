@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 355.51540000000006 769.3999999999999" width="355.51540000000006" height="769.3999999999999" style="--bg:#f5f8ff;--fg:#172d55;--line:#4a6592;--accent:#245fe6;--muted:#2b456f;--surface:#ffffff;--border:#5f7ba8;background:var(--bg)">
+<style>
+  
+  text { font-family: 'Arial', system-ui, sans-serif; }
+  svg {
+    /* Derived from --bg and --fg (overridable via --line, --accent, etc.) */
+    --_text:          var(--fg);
+    --_text-sec:      var(--muted, color-mix(in srgb, var(--fg) 60%, var(--bg)));
+    --_text-muted:    var(--muted, color-mix(in srgb, var(--fg) 40%, var(--bg)));
+    --_text-faint:    color-mix(in srgb, var(--fg) 25%, var(--bg));
+    --_line:          var(--line, color-mix(in srgb, var(--fg) 50%, var(--bg)));
+    --_arrow:         var(--accent, color-mix(in srgb, var(--fg) 85%, var(--bg)));
+    --_node-fill:     var(--surface, color-mix(in srgb, var(--fg) 3%, var(--bg)));
+    --_node-stroke:   var(--border, color-mix(in srgb, var(--fg) 20%, var(--bg)));
+    --_group-fill:    var(--bg);
+    --_group-hdr:     color-mix(in srgb, var(--fg) 5%, var(--bg));
+    --_inner-stroke:  color-mix(in srgb, var(--fg) 12%, var(--bg));
+    --_key-badge:     color-mix(in srgb, var(--fg) 10%, var(--bg));
+  }
+</style>
+<defs>
+  <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+    <polygon points="0 0, 10 3.5, 0 7" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+  <marker id="arrowhead-start" markerWidth="10" markerHeight="7" refX="1" refY="3.5" orient="auto-start-reverse">
+    <polygon points="10 0, 0 3.5, 10 7" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+</defs>
+<polyline class="edge" data-from="_start" data-to="Drafted" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="161.02200000000002,34 161.02200000000002,64" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Drafted" data-to="Labeled" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="Two reviewers
+finish alone" points="161.02200000000002,102.8 161.022,205.2" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Labeled" data-to="Settled" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="Disputes
+resolved
+with reasons" points="161.022,244 161.022,364.59999999999997" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Settled" data-to="Frozen" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="Version and
+guide recorded" points="161.022,403.4 161.022,507.59999999999997" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Frozen" data-to="Frozen" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="Scored without
+changes" points="118.462,520.5333333333333 108.462,520.5333333333332 108.462,533.4666666666666 118.462,533.4666666666666" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Frozen" data-to="Retired" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="Team has
+tuned against it" points="139.74200000000002,546.4 139.74200000000002,566.1999999999999 58.353200000000015,566.1999999999999 58.35320000000002,650.5999999999999" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Frozen" data-to="Corrected" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="Label error
+confirmed" points="161.022,546.4 161.02200000000002,638.5999999999999 190.80073333333337,638.5999999999999 190.80073333333337,650.5999999999999" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Corrected" data-to="Frozen" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="New version
+number" points="226.2268666666667,650.5999999999999 226.2268666666667,638.5999999999999 256.0056000000001,638.5999999999999 256.0056000000001,566.1999999999999 182.30200000000002,566.1999999999999 182.30200000000002,546.4" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Retired" data-to="_end" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="58.35320000000002,689.3999999999999 58.35320000000002,719.3999999999999" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<g class="edge-label" data-from="Drafted" data-to="Labeled" data-label="Two reviewers
+finish alone">
+  <rect x="106.522" y="127.8" width="108.1396" height="52.4" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="160.5918" y="154" text-anchor="middle" font-size="14" font-weight="400" fill="var(--_text-sec)"><tspan x="160.5918" dy="-4.2">Two reviewers</tspan><tspan x="160.5918" dy="18.2">finish alone</tspan></text>
+</g>
+<g class="edge-label" data-from="Labeled" data-to="Settled" data-label="Disputes
+resolved
+with reasons">
+  <rect x="113.02199999999999" y="269" width="95.4388" height="70.6" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="160.7414" y="304.3" text-anchor="middle" font-size="14" font-weight="400" fill="var(--_text-sec)"><tspan x="160.7414" dy="-13.3">Disputes</tspan><tspan x="160.7414" dy="18.2">resolved</tspan><tspan x="160.7414" dy="18.2">with reasons</tspan></text>
+</g>
+<g class="edge-label" data-from="Settled" data-to="Frozen" data-label="Version and
+guide recorded">
+  <rect x="105.022" y="428.4" width="111.1636" height="52.4" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="160.6038" y="454.59999999999997" text-anchor="middle" font-size="14" font-weight="400" fill="var(--_text-sec)"><tspan x="160.6038" dy="-4.2">Version and</tspan><tspan x="160.6038" dy="18.2">guide recorded</tspan></text>
+</g>
+<g class="edge-label" data-from="Frozen" data-to="Frozen" data-label="Scored without
+changes">
+  <rect x="2.0200000000000102" y="500.8" width="108.442" height="52.4" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="56.24100000000001" y="527" text-anchor="middle" font-size="14" font-weight="400" fill="var(--_text-sec)"><tspan x="56.24100000000001" dy="-4.2">Scored without</tspan><tspan x="56.24100000000001" dy="18.2">changes</tspan></text>
+</g>
+<g class="edge-label" data-from="Frozen" data-to="Retired" data-label="Team has
+tuned against it">
+  <rect x="3.8532000000000153" y="573.1999999999999" width="108.66879999999999" height="52.4" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="58.18760000000001" y="599.4" text-anchor="middle" font-size="14" font-weight="400" fill="var(--_text-sec)"><tspan x="58.18760000000001" dy="-4.2">Team has</tspan><tspan x="58.18760000000001" dy="18.2">tuned against it</tspan></text>
+</g>
+<g class="edge-label" data-from="Frozen" data-to="Corrected" data-label="Label error
+confirmed">
+  <rect x="116.522" y="573.1999999999999" width="88.4836" height="52.4" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="160.7638" y="599.4" text-anchor="middle" font-size="14" font-weight="400" fill="var(--_text-sec)"><tspan x="160.7638" dy="-4.2">Label error</tspan><tspan x="160.7638" dy="18.2">confirmed</tspan></text>
+</g>
+<g class="edge-label" data-from="Corrected" data-to="Frozen" data-label="New version
+number">
+  <rect x="209.00560000000004" y="573.1999999999999" width="93.01960000000001" height="52.4" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="255.51540000000006" y="599.4" text-anchor="middle" font-size="14" font-weight="400" fill="var(--_text-sec)"><tspan x="255.51540000000006" dy="-4.2">New version</tspan><tspan x="255.51540000000006" dy="18.2">number</tspan></text>
+</g>
+<g class="node" data-id="_start" data-label="" data-shape="state-start">
+  <circle cx="161.02200000000002" cy="20" r="12" fill="var(--_text)" stroke="none" />
+</g>
+<g class="node" data-id="Drafted" data-label="Drafted" data-shape="rounded">
+  <rect x="118.27960000000002" y="64" width="85.48479999999999" height="38.8" rx="6" ry="6" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="161.02200000000002" y="83.4" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)" dy="5.6">Drafted</text>
+</g>
+<g class="node" data-id="Labeled" data-label="Labeled" data-shape="rounded">
+  <rect x="115.6804" y="205.2" width="90.6832" height="38.8" rx="6" ry="6" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="161.022" y="224.6" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)" dy="5.6">Labeled</text>
+</g>
+<g class="node" data-id="Settled" data-label="Settled" data-shape="rounded">
+  <rect x="120.058" y="364.59999999999997" width="81.928" height="38.8" rx="6" ry="6" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="161.022" y="383.99999999999994" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)" dy="5.6">Settled</text>
+</g>
+<g class="node" data-id="Frozen" data-label="Frozen" data-shape="rounded">
+  <rect x="118.462" y="507.59999999999997" width="85.12" height="38.8" rx="6" ry="6" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="161.022" y="527" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)" dy="5.6">Frozen</text>
+</g>
+<g class="node" data-id="Retired" data-label="Retired" data-shape="rounded">
+  <rect x="16.112400000000022" y="650.5999999999999" width="84.4816" height="38.8" rx="6" ry="6" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="58.35320000000002" y="669.9999999999999" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)" dy="5.6">Retired</text>
+</g>
+<g class="node" data-id="Corrected" data-label="Corrected" data-shape="rounded">
+  <rect x="155.37460000000002" y="650.5999999999999" width="106.2784" height="38.8" rx="6" ry="6" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="208.5138" y="669.9999999999999" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)" dy="5.6">Corrected</text>
+</g>
+<g class="node" data-id="_end" data-label="" data-shape="state-end">
+  <circle cx="58.35320000000002" cy="733.3999999999999" r="12" fill="none" stroke="var(--_text)" stroke-width="2.2" />
+  <circle cx="58.35320000000002" cy="733.3999999999999" r="8" fill="var(--_text)" stroke="none" />
+</g>
+</svg>

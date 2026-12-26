@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 332.192 1076.1" width="332.192" height="1076.1" style="--bg:#f5f8ff;--fg:#172d55;--line:#58729f;--accent:#245fe6;--muted:#344f79;--surface:#ffffff;--border:#728bb5;background:var(--bg)">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 489.87000000000006 934" width="489.87000000000006" height="934" style="--bg:#f5f8ff;--fg:#172d55;--line:#4a6592;--accent:#245fe6;--muted:#2b456f;--surface:#ffffff;--border:#5f7ba8;background:var(--bg)">
 <style>
   
   text { font-family: 'Arial', system-ui, sans-serif; }
@@ -19,83 +19,85 @@
   }
 </style>
 <defs>
-  <marker id="arrowhead" markerWidth="8" markerHeight="5" refX="7" refY="2.5" orient="auto">
-    <polygon points="0 0, 8 2.5, 0 5" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+    <polygon points="0 0, 10 3.5, 0 7" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
   </marker>
-  <marker id="arrowhead-start" markerWidth="8" markerHeight="5" refX="1" refY="2.5" orient="auto-start-reverse">
-    <polygon points="8 0, 0 2.5, 8 5" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  <marker id="arrowhead-start" markerWidth="10" markerHeight="7" refX="1" refY="3.5" orient="auto-start-reverse">
+    <polygon points="10 0, 0 3.5, 10 7" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
   </marker>
 </defs>
-<polyline class="edge" data-from="_start" data-to="Reported" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="284.192,151.2 284.192,163.2 208.22400000000002,163.2 208.22400000000002,175.2" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
-<polyline class="edge" data-from="Reported" data-to="Reproduced" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="Fails on a small input" points="184.02800000000002,212.10000000000002 184.02800000000002,328.40000000000003" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
-<polyline class="edge" data-from="Reported" data-to="NeedInput" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="Cannot make it fail" points="159.83200000000002,175.2 159.83200000000002,163.2 68,163.2 68,118.9 93.37233333333333,118.9 93.37233333333333,58.900000000000006" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
-<polyline class="edge" data-from="NeedInput" data-to="Reported" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="Customer sends the file" points="127.11566666666664,58.900000000000006 127.11566666666664,94.9 184.02800000000002,94.9 184.02800000000002,175.2" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
-<polyline class="edge" data-from="Reproduced" data-to="Located" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="First broken invariant found" points="184.02800000000002,365.3 184.02800000000002,481.6000000000001" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
-<polyline class="edge" data-from="Located" data-to="Explained" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="Library behavior confirmed" points="184.02800000000002,518.5 184.02800000000002,634.8" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
-<polyline class="edge" data-from="Explained" data-to="Fixed" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="One change made" points="184.02800000000002,671.6999999999999 184.02800000000002,787.9999999999999" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
-<polyline class="edge" data-from="Fixed" data-to="Proven" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="Failing test now passes" points="184.02800000000002,824.8999999999999 184.02800000000002,941.1999999999998" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
-<polyline class="edge" data-from="Proven" data-to="_end" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="184.02800000000002,978.0999999999998 184.02800000000002,1026.1" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="_start" data-to="Reported" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="244.84520000000003,48 244.84520000000003,88" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Reported" data-to="Reproduced" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="Fails on a small input" points="220.09960000000004,126.8 220.09960000000004,138.8 108.5,138.8 108.5,223" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Reported" data-to="NeedInput" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="Cannot make it fail" points="244.84520000000003,126.8 244.84520000000003,219 299.81393333333335,219 299.81393333333335,223" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="NeedInput" data-to="Reported" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="Customer sends the file" points="334.99686666666673,223 334.99686666666673,219 389.96560000000005,219 389.96560000000005,154.8 269.59080000000006,154.8 269.59080000000006,126.8" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Reproduced" data-to="Located" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="First broken
+invariant found" points="108.5,261.8 108.5,376.2" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Located" data-to="Explained" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="Library behavior confirmed" points="108.5,415 108.5,519.1999999999999" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Explained" data-to="Fixed" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="One change made" points="108.5,558 108.5,662.2" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Fixed" data-to="Proven" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="Failing test now passes" points="108.5,701 108.5,805.2" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Proven" data-to="_end" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="108.5,844 108.5,884" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
 <g class="edge-label" data-from="Reported" data-to="Reproduced" data-label="Fails on a small input">
-  <rect x="127.52800000000002" y="255.1" width="112.69000000000001" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
-  <text x="183.87300000000002" y="270.25" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">Fails on a small input</text>
+  <rect x="38" y="145.8" width="140.34520000000003" height="34.2" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="108.17260000000002" y="162.9" text-anchor="middle" font-size="14" font-weight="400" fill="var(--_text-sec)" dy="4.8999999999999995">Fails on a small input</text>
 </g>
 <g class="edge-label" data-from="Reported" data-to="NeedInput" data-label="Cannot make it fail">
-  <rect x="17.999999999999993" y="125.9" width="99.02800000000003" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
-  <text x="67.51400000000001" y="141.05" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">Cannot make it fail</text>
+  <rect x="182.34520000000003" y="161.8" width="124.62040000000002" height="34.2" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="244.65540000000004" y="178.9" text-anchor="middle" font-size="14" font-weight="400" fill="var(--_text-sec)" dy="4.8999999999999995">Cannot make it fail</text>
 </g>
 <g class="edge-label" data-from="NeedInput" data-to="Reported" data-label="Customer sends the file">
-  <rect x="121.02800000000002" y="101.9" width="125.16399999999999" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
-  <text x="183.61" y="117.05000000000001" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">Customer sends the file</text>
+  <rect x="310.96560000000005" y="161.8" width="157.80880000000002" height="34.2" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="389.87000000000006" y="178.9" text-anchor="middle" font-size="14" font-weight="400" fill="var(--_text-sec)" dy="4.8999999999999995">Customer sends the file</text>
 </g>
-<g class="edge-label" data-from="Reproduced" data-to="Located" data-label="First broken invariant found">
-  <rect x="110.02800000000002" y="408.30000000000007" width="147.73600000000005" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
-  <text x="183.89600000000004" y="423.45000000000005" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">First broken invariant found</text>
+<g class="edge-label" data-from="Reproduced" data-to="Located" data-label="First broken
+invariant found">
+  <rect x="54.00000000000001" y="288.8" width="108.5176" height="52.4" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="108.25880000000001" y="315" text-anchor="middle" font-size="14" font-weight="400" fill="var(--_text-sec)"><tspan x="108.25880000000001" dy="-4.2">First broken</tspan><tspan x="108.25880000000001" dy="18.2">invariant found</tspan></text>
 </g>
 <g class="edge-label" data-from="Located" data-to="Explained" data-label="Library behavior confirmed">
-  <rect x="110.02800000000002" y="561.5" width="147.142" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
-  <text x="183.59900000000002" y="576.65" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">Library behavior confirmed</text>
+  <rect x="16" y="450" width="184.04200000000003" height="34.2" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="108.02100000000002" y="467.1" text-anchor="middle" font-size="14" font-weight="400" fill="var(--_text-sec)" dy="4.8999999999999995">Library behavior confirmed</text>
 </g>
 <g class="edge-label" data-from="Explained" data-to="Fixed" data-label="One change made">
-  <rect x="133.52800000000002" y="714.6999999999999" width="100.81000000000002" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
-  <text x="183.93300000000002" y="729.8499999999999" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">One change made</text>
+  <rect x="46.5" y="593" width="123.94" height="34.2" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="108.47" y="610.1" text-anchor="middle" font-size="14" font-weight="400" fill="var(--_text-sec)" dy="4.8999999999999995">One change made</text>
 </g>
 <g class="edge-label" data-from="Fixed" data-to="Proven" data-label="Failing test now passes">
-  <rect x="120.52800000000002" y="867.8999999999999" width="126.35200000000003" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
-  <text x="183.70400000000004" y="883.0499999999998" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">Failing test now passes</text>
+  <rect x="29" y="736" width="158.4892" height="34.2" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="108.2446" y="753.1" text-anchor="middle" font-size="14" font-weight="400" fill="var(--_text-sec)" dy="4.8999999999999995">Failing test now passes</text>
 </g>
 <g class="node" data-id="_start" data-label="" data-shape="state-start">
-  <circle cx="284.192" cy="137.2" r="12" fill="var(--_text)" stroke="none" />
+  <circle cx="244.84520000000003" cy="34" r="12" fill="var(--_text)" stroke="none" />
 </g>
 <g class="node" data-id="Reported" data-label="Reported" data-shape="rounded">
-  <rect x="135.63600000000002" y="175.2" width="96.78399999999999" height="36.900000000000006" rx="6" ry="6" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
-  <text x="184.02800000000002" y="193.64999999999998" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Reported</text>
+  <rect x="195.35400000000004" y="88" width="98.9824" height="38.8" rx="6" ry="6" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="244.84520000000003" y="107.4" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)" dy="5.6">Reported</text>
 </g>
 <g class="node" data-id="Reproduced" data-label="Reproduced" data-shape="rounded">
-  <rect x="126.00300000000003" y="328.40000000000003" width="116.05" height="36.900000000000006" rx="6" ry="6" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
-  <text x="184.02800000000002" y="346.85" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Reproduced</text>
+  <rect x="47.699999999999996" y="223" width="121.6" height="38.8" rx="6" ry="6" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="108.5" y="242.4" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)" dy="5.6">Reproduced</text>
 </g>
 <g class="node" data-id="NeedInput" data-label="NeedInput" data-shape="rounded">
-  <rect x="59.629" y="22" width="101.22999999999999" height="36.900000000000006" rx="6" ry="6" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
-  <text x="110.244" y="40.45" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">NeedInput</text>
+  <rect x="264.63100000000003" y="223" width="105.5488" height="38.8" rx="6" ry="6" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="317.40540000000004" y="242.4" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)" dy="5.6">NeedInput</text>
 </g>
 <g class="node" data-id="Located" data-label="Located" data-shape="rounded">
-  <rect x="138.60000000000002" y="481.6000000000001" width="90.856" height="36.900000000000006" rx="6" ry="6" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
-  <text x="184.02800000000002" y="500.05000000000007" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Located</text>
+  <rect x="62.656800000000004" y="376.2" width="91.68639999999999" height="38.8" rx="6" ry="6" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="108.5" y="395.59999999999997" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)" dy="5.6">Located</text>
 </g>
 <g class="node" data-id="Explained" data-label="Explained" data-shape="rounded">
-  <rect x="133.413" y="634.8" width="101.22999999999999" height="36.900000000000006" rx="6" ry="6" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
-  <text x="184.02800000000002" y="653.25" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Explained</text>
+  <rect x="56.72879999999999" y="519.1999999999999" width="103.5424" height="38.8" rx="6" ry="6" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="108.5" y="538.5999999999999" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)" dy="5.6">Explained</text>
 </g>
 <g class="node" data-id="Fixed" data-label="Fixed" data-shape="rounded">
-  <rect x="146.01000000000002" y="787.9999999999999" width="76.036" height="36.900000000000006" rx="6" ry="6" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
-  <text x="184.02800000000002" y="806.4499999999999" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Fixed</text>
+  <rect x="72.2784" y="662.2" width="72.44319999999999" height="38.8" rx="6" ry="6" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="108.5" y="681.6" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)" dy="5.6">Fixed</text>
 </g>
 <g class="node" data-id="Proven" data-label="Proven" data-shape="rounded">
-  <rect x="140.82300000000004" y="941.1999999999998" width="86.41" height="36.900000000000006" rx="6" ry="6" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
-  <text x="184.02800000000002" y="959.6499999999999" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Proven</text>
+  <rect x="65.94" y="805.2" width="85.12" height="38.8" rx="6" ry="6" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="108.5" y="824.6" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)" dy="5.6">Proven</text>
 </g>
 <g class="node" data-id="_end" data-label="" data-shape="state-end">
-  <circle cx="184.02800000000002" cy="1040.1" r="12" fill="none" stroke="var(--_text)" stroke-width="1.5" />
-  <circle cx="184.02800000000002" cy="1040.1" r="8" fill="var(--_text)" stroke="none" />
+  <circle cx="108.5" cy="898" r="12" fill="none" stroke="var(--_text)" stroke-width="2.2" />
+  <circle cx="108.5" cy="898" r="8" fill="var(--_text)" stroke="none" />
 </g>
 </svg>

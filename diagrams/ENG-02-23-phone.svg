@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 406.2" width="360" height="406.2" style="background:#f5f8ff">
+<style>text { font-family: Arial, Helvetica, sans-serif } .message text { paint-order: stroke; stroke: #f5f8ff; stroke-width: 5px; stroke-linejoin: round }</style>
+<defs>
+  <marker id="seq-arrow" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="9" refX="10" refY="4.5" orient="auto"><path d="M0 0L11 4.5L0 9Z" fill="#245fe6"/></marker>
+  <marker id="seq-arrow-open" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="10" refX="10" refY="5" orient="auto"><path d="M1 1L10 5L1 9" fill="none" stroke="#245fe6" stroke-width="1.6"/></marker>
+  <marker id="seq-cross" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" refX="14" refY="8"><path d="M2 2L14 14M2 14L14 2" stroke="#c0342b" stroke-width="2.4"/></marker>
+</defs>
+
+<line class="lifeline" x1="31.351999999999997" y1="82.4" x2="31.351999999999997" y2="400.2" stroke="#5f7ba8" stroke-width="1" stroke-dasharray="5 5"/>
+<line class="lifeline" x1="139.90879999999999" y1="82.4" x2="139.90879999999999" y2="400.2" stroke="#5f7ba8" stroke-width="1" stroke-dasharray="5 5"/>
+<line class="lifeline" x1="229.1712" y1="82.4" x2="229.1712" y2="400.2" stroke="#5f7ba8" stroke-width="1" stroke-dasharray="5 5"/>
+<line class="lifeline" x1="315.2872" y1="82.4" x2="315.2872" y2="400.2" stroke="#5f7ba8" stroke-width="1" stroke-dasharray="5 5"/>
+<g class="message"><text x="85.6304" y="106.5" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f" dy="4.8999999999999995">Row 1 with id 007</text>
+        <line x1="31.351999999999997" y1="121.60000000000001" x2="139.90879999999999" y2="121.60000000000001" fill="none" stroke="#4a6592" stroke-width="1.6" marker-end="url(#seq-arrow)"/></g>
+<g class="message"><text x="85.6304" y="156.8" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f"><tspan x="85.6304" dy="-4.2">id, subject</tspan><tspan x="85.6304" dy="18.2">and UTC time</tspan></text>
+        <line x1="139.90879999999999" y1="181.00000000000003" x2="31.351999999999997" y2="181.00000000000003" fill="none" stroke="#4a6592" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#seq-arrow)"/></g>
+<g class="message"><text x="130.2616" y="207.10000000000002" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f" dy="4.8999999999999995">Add the record</text>
+        <line x1="31.351999999999997" y1="222.20000000000002" x2="229.1712" y2="222.20000000000002" fill="none" stroke="#4a6592" stroke-width="1.6" marker-end="url(#seq-arrow)"/></g>
+<g class="message"><text x="85.6304" y="257.40000000000003" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f"><tspan x="85.6304" dy="-4.2">Row 2 with</tspan><tspan x="85.6304" dy="18.2">a blank id</tspan></text>
+        <line x1="31.351999999999997" y1="281.6" x2="139.90879999999999" y2="281.6" fill="none" stroke="#4a6592" stroke-width="1.6" marker-end="url(#seq-arrow)"/></g>
+<g class="message"><text x="85.6304" y="316.8" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f"><tspan x="85.6304" dy="-4.2">ValueError</tspan><tspan x="85.6304" dy="18.2">naming id</tspan></text>
+        <line x1="139.90879999999999" y1="341" x2="31.351999999999997" y2="341" fill="none" stroke="#4a6592" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#seq-arrow)"/></g>
+<g class="message"><text x="173.31959999999998" y="367.1" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f" dy="4.8999999999999995">Add row 2 and the reason id</text>
+        <line x1="31.351999999999997" y1="382.2" x2="315.2872" y2="382.2" fill="none" stroke="#4a6592" stroke-width="1.6" marker-end="url(#seq-arrow)"/></g>
+<g class="actor"><rect x="6" y="6" width="50.70399999999999" height="76.4"
+    rx="5" fill="#ffffff" stroke="#5f7ba8" stroke-width="1.4"/>
+    <text x="31.351999999999997" y="44.2" font-size="16" text-anchor="middle" font-weight="500" fill="#172d55"><tspan x="31.351999999999997" dy="-15.200000000000001">Loop</tspan><tspan x="31.351999999999997" dy="20.8">over</tspan><tspan x="31.351999999999997" dy="20.8">rows</tspan></text></g>
+<g class="actor"><rect x="98.04959999999998" y="6" width="83.7184" height="76.4"
+    rx="5" fill="#ffffff" stroke="#5f7ba8" stroke-width="1.4"/>
+    <text x="139.90879999999999" y="44.2" font-size="16" text-anchor="middle" font-weight="500" fill="#172d55"><tspan x="139.90879999999999" dy="-4.800000000000001">normalize</tspan><tspan x="139.90879999999999" dy="20.8">function</tspan></text></g>
+<g class="actor"><rect x="187.768" y="6" width="82.80640000000001" height="76.4"
+    rx="5" fill="#ffffff" stroke="#5f7ba8" stroke-width="1.4"/>
+    <text x="229.1712" y="44.2" font-size="16" text-anchor="middle" font-weight="500" fill="#172d55"><tspan x="229.1712" dy="-4.800000000000001">Accepted</tspan><tspan x="229.1712" dy="20.8">list</tspan></text></g>
+<g class="actor"><rect x="276.57439999999997" y="6" width="77.4256" height="76.4"
+    rx="5" fill="#ffffff" stroke="#5f7ba8" stroke-width="1.4"/>
+    <text x="315.2872" y="44.2" font-size="16" text-anchor="middle" font-weight="500" fill="#172d55"><tspan x="315.2872" dy="-4.800000000000001">Rejected</tspan><tspan x="315.2872" dy="20.8">list</tspan></text></g>
+
+</svg>

@@ -1,79 +1,40 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 562.4855 400" width="562.4855" height="400" style="--bg:#f5f8ff;--fg:#172d55;--line:#58729f;--accent:#245fe6;--muted:#344f79;--surface:#ffffff;--border:#728bb5;background:var(--bg)">
-<style>
-  
-  text { font-family: 'Arial', system-ui, sans-serif; }
-  svg {
-    /* Derived from --bg and --fg (overridable via --line, --accent, etc.) */
-    --_text:          var(--fg);
-    --_text-sec:      var(--muted, color-mix(in srgb, var(--fg) 60%, var(--bg)));
-    --_text-muted:    var(--muted, color-mix(in srgb, var(--fg) 40%, var(--bg)));
-    --_text-faint:    color-mix(in srgb, var(--fg) 25%, var(--bg));
-    --_line:          var(--line, color-mix(in srgb, var(--fg) 50%, var(--bg)));
-    --_arrow:         var(--accent, color-mix(in srgb, var(--fg) 85%, var(--bg)));
-    --_node-fill:     var(--surface, color-mix(in srgb, var(--fg) 3%, var(--bg)));
-    --_node-stroke:   var(--border, color-mix(in srgb, var(--fg) 20%, var(--bg)));
-    --_group-fill:    var(--bg);
-    --_group-hdr:     color-mix(in srgb, var(--fg) 5%, var(--bg));
-    --_inner-stroke:  color-mix(in srgb, var(--fg) 12%, var(--bg));
-    --_key-badge:     color-mix(in srgb, var(--fg) 10%, var(--bg));
-  }
-
-      .message text { paint-order: stroke; stroke: var(--bg); stroke-width: 4px; }
-    </style>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 682.37 381.19999999999993" width="682.37" height="381.19999999999993" style="background:#f5f8ff">
+<style>text { font-family: Arial, Helvetica, sans-serif } .message text { paint-order: stroke; stroke: #f5f8ff; stroke-width: 5px; stroke-linejoin: round }</style>
 <defs>
-  <marker id="seq-arrow" markerWidth="8" markerHeight="5" refX="8" refY="2.5" orient="auto-start-reverse">
-    <polygon points="0 0, 8 2.5, 0 5" fill="var(--_arrow)" />
-  </marker>
-  <marker id="seq-arrow-open" markerWidth="8" markerHeight="5" refX="8" refY="2.5" orient="auto-start-reverse">
-    <polyline points="0 0, 8 2.5, 0 5" fill="none" stroke="var(--_arrow)" stroke-width="1" />
-  </marker>
+  <marker id="seq-arrow" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="9" refX="10" refY="4.5" orient="auto"><path d="M0 0L11 4.5L0 9Z" fill="#245fe6"/></marker>
+  <marker id="seq-arrow-open" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="10" refX="10" refY="5" orient="auto"><path d="M1 1L10 5L1 9" fill="none" stroke="#245fe6" stroke-width="1.6"/></marker>
+  <marker id="seq-cross" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" refX="14" refY="8"><path d="M2 2L14 14M2 14L14 2" stroke="#c0342b" stroke-width="2.4"/></marker>
 </defs>
-<line class="lifeline" data-actor="P" x1="70.687" y1="70" x2="70.687" y2="370" stroke="var(--_line)" stroke-width="0.75" stroke-dasharray="6 4" />
-<line class="lifeline" data-actor="D" x1="210.687" y1="70" x2="210.687" y2="370" stroke="var(--_line)" stroke-width="0.75" stroke-dasharray="6 4" />
-<line class="lifeline" data-actor="O" x1="350.687" y1="70" x2="350.687" y2="370" stroke="var(--_line)" stroke-width="0.75" stroke-dasharray="6 4" />
-<line class="lifeline" data-actor="N" x1="490.687" y1="70" x2="490.687" y2="370" stroke="var(--_line)" stroke-width="0.75" stroke-dasharray="6 4" />
-<g class="message" data-from="P" data-to="D" data-label="Add optional column suggestion" data-line-style="solid" data-arrow-head="filled" data-self="false">
-  <line x1="70.687" y1="90" x2="210.687" y2="90" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" />
-  <text x="140.687" y="80" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">Add optional column suggestion</text>
-</g>
-<g class="message" data-from="O" data-to="D" data-label="Insert id and priority by name" data-line-style="solid" data-arrow-head="filled" data-self="false">
-  <line x1="350.687" y1="130" x2="210.687" y2="130" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" />
-  <text x="280.687" y="120" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">Insert id and priority by name</text>
-</g>
-<g class="message" data-from="D" data-to="O" data-label="Saved with empty suggestion" data-line-style="dashed" data-arrow-head="filled" data-self="false">
-  <line x1="210.687" y1="170" x2="350.687" y2="170" stroke="var(--_line)" stroke-width="1" stroke-dasharray="6 4" marker-end="url(#seq-arrow)" />
-  <text x="280.687" y="160" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">Saved with empty suggestion</text>
-</g>
-<g class="message" data-from="N" data-to="D" data-label="Insert id, priority and suggestion" data-line-style="solid" data-arrow-head="filled" data-self="false">
-  <line x1="490.687" y1="210" x2="210.687" y2="210" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" />
-  <text x="350.687" y="200" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">Insert id, priority and suggestion</text>
-</g>
-<g class="message" data-from="D" data-to="N" data-label="Saved" data-line-style="dashed" data-arrow-head="filled" data-self="false">
-  <line x1="210.687" y1="250" x2="490.687" y2="250" stroke="var(--_line)" stroke-width="1" stroke-dasharray="6 4" marker-end="url(#seq-arrow)" />
-  <text x="350.687" y="240" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">Saved</text>
-</g>
-<g class="message" data-from="O" data-to="D" data-label="Read priority" data-line-style="solid" data-arrow-head="filled" data-self="false">
-  <line x1="350.687" y1="290" x2="210.687" y2="290" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" />
-  <text x="280.687" y="280" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">Read priority</text>
-</g>
-<g class="message" data-from="D" data-to="O" data-label="Same value as before" data-line-style="dashed" data-arrow-head="filled" data-self="false">
-  <line x1="210.687" y1="330" x2="350.687" y2="330" stroke="var(--_line)" stroke-width="1" stroke-dasharray="6 4" marker-end="url(#seq-arrow)" />
-  <text x="280.687" y="320" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">Same value as before</text>
-</g>
-<g class="actor" data-id="P" data-label="Pipeline" data-type="participant">
-  <rect x="30" y="30" width="81.374" height="40" rx="4" ry="4" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
-  <text x="70.687" y="50" font-size="13" text-anchor="middle" font-weight="500" fill="var(--_text)" dy="4.55">Pipeline</text>
-</g>
-<g class="actor" data-id="D" data-label="Database" data-type="participant">
-  <rect x="165.55400000000003" y="30" width="90.26599999999999" height="40" rx="4" ry="4" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
-  <text x="210.687" y="50" font-size="13" text-anchor="middle" font-weight="500" fill="var(--_text)" dy="4.55">Database</text>
-</g>
-<g class="actor" data-id="O" data-label="Old app" data-type="participant">
-  <rect x="310.687" y="30" width="80" height="40" rx="4" ry="4" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
-  <text x="350.687" y="50" font-size="13" text-anchor="middle" font-weight="500" fill="var(--_text)" dy="4.55">Old app</text>
-</g>
-<g class="actor" data-id="N" data-label="New app" data-type="participant">
-  <rect x="448.8885" y="30" width="83.59700000000001" height="40" rx="4" ry="4" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
-  <text x="490.687" y="50" font-size="13" text-anchor="middle" font-weight="500" fill="var(--_text)" dy="4.55">New app</text>
-</g>
+
+<line class="lifeline" x1="62.520799999999994" y1="58.8" x2="62.520799999999994" y2="363.19999999999993" stroke="#5f7ba8" stroke-width="1" stroke-dasharray="5 5"/>
+<line class="lifeline" x1="283.4696" y1="58.8" x2="283.4696" y2="363.19999999999993" stroke="#5f7ba8" stroke-width="1" stroke-dasharray="5 5"/>
+<line class="lifeline" x1="488.61800000000005" y1="58.8" x2="488.61800000000005" y2="363.19999999999993" stroke="#5f7ba8" stroke-width="1" stroke-dasharray="5 5"/>
+<line class="lifeline" x1="618.618" y1="58.8" x2="618.618" y2="363.19999999999993" stroke="#5f7ba8" stroke-width="1" stroke-dasharray="5 5"/>
+<g class="message"><text x="172.9952" y="82.89999999999999" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f" dy="4.8999999999999995">Add optional column suggestion</text>
+        <line x1="62.520799999999994" y1="98" x2="283.4696" y2="98" fill="none" stroke="#4a6592" stroke-width="1.6" marker-end="url(#seq-arrow)"/></g>
+<g class="message"><text x="386.04380000000003" y="124.1" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f" dy="4.8999999999999995">Insert id and priority by name</text>
+        <line x1="488.61800000000005" y1="139.2" x2="283.4696" y2="139.2" fill="none" stroke="#4a6592" stroke-width="1.6" marker-end="url(#seq-arrow)"/></g>
+<g class="message"><text x="386.04380000000003" y="165.29999999999998" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f" dy="4.8999999999999995">Saved with empty suggestion</text>
+        <line x1="283.4696" y1="180.39999999999998" x2="488.61800000000005" y2="180.39999999999998" fill="none" stroke="#4a6592" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#seq-arrow)"/></g>
+<g class="message"><text x="451.04380000000003" y="206.49999999999997" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f" dy="4.8999999999999995">Insert id, priority and suggestion</text>
+        <line x1="618.618" y1="221.59999999999997" x2="283.4696" y2="221.59999999999997" fill="none" stroke="#4a6592" stroke-width="1.6" marker-end="url(#seq-arrow)"/></g>
+<g class="message"><text x="451.04380000000003" y="247.69999999999996" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f" dy="4.8999999999999995">Saved</text>
+        <line x1="283.4696" y1="262.79999999999995" x2="618.618" y2="262.79999999999995" fill="none" stroke="#4a6592" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#seq-arrow)"/></g>
+<g class="message"><text x="386.04380000000003" y="288.9" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f" dy="4.8999999999999995">Read priority</text>
+        <line x1="488.61800000000005" y1="303.99999999999994" x2="283.4696" y2="303.99999999999994" fill="none" stroke="#4a6592" stroke-width="1.6" marker-end="url(#seq-arrow)"/></g>
+<g class="message"><text x="386.04380000000003" y="330.09999999999997" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f" dy="4.8999999999999995">Same value as before</text>
+        <line x1="283.4696" y1="345.19999999999993" x2="488.61800000000005" y2="345.19999999999993" fill="none" stroke="#4a6592" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#seq-arrow)"/></g>
+<g class="actor"><rect x="18" y="18" width="89.04159999999999" height="40.8"
+    rx="5" fill="#ffffff" stroke="#5f7ba8" stroke-width="1.4"/>
+    <text x="62.520799999999994" y="38.4" font-size="16" text-anchor="middle" font-weight="500" fill="#172d55" dy="5.6">Pipeline</text></g>
+<g class="actor"><rect x="233.06640000000002" y="18" width="100.80640000000001" height="40.8"
+    rx="5" fill="#ffffff" stroke="#5f7ba8" stroke-width="1.4"/>
+    <text x="283.4696" y="38.4" font-size="16" text-anchor="middle" font-weight="500" fill="#172d55" dy="5.6">Database</text></g>
+<g class="actor"><rect x="446.4684000000001" y="18" width="84.29919999999998" height="40.8"
+    rx="5" fill="#ffffff" stroke="#5f7ba8" stroke-width="1.4"/>
+    <text x="488.61800000000005" y="38.4" font-size="16" text-anchor="middle" font-weight="500" fill="#172d55" dy="5.6">Old app</text></g>
+<g class="actor"><rect x="572.8660000000001" y="18" width="91.50399999999999" height="40.8"
+    rx="5" fill="#ffffff" stroke="#5f7ba8" stroke-width="1.4"/>
+    <text x="618.618" y="38.4" font-size="16" text-anchor="middle" font-weight="500" fill="#172d55" dy="5.6">New app</text></g>
+
 </svg>

@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 339 869" width="339" height="869" style="--bg:#f5f8ff;--fg:#172d55;--line:#4a6592;--accent:#245fe6;--muted:#2b456f;--surface:#ffffff;--border:#5f7ba8;background:var(--bg)">
+<style>
+  
+  text { font-family: 'Arial', system-ui, sans-serif; }
+  svg {
+    /* Derived from --bg and --fg (overridable via --line, --accent, etc.) */
+    --_text:          var(--fg);
+    --_text-sec:      var(--muted, color-mix(in srgb, var(--fg) 60%, var(--bg)));
+    --_text-muted:    var(--muted, color-mix(in srgb, var(--fg) 40%, var(--bg)));
+    --_text-faint:    color-mix(in srgb, var(--fg) 25%, var(--bg));
+    --_line:          var(--line, color-mix(in srgb, var(--fg) 50%, var(--bg)));
+    --_arrow:         var(--accent, color-mix(in srgb, var(--fg) 85%, var(--bg)));
+    --_node-fill:     var(--surface, color-mix(in srgb, var(--fg) 3%, var(--bg)));
+    --_node-stroke:   var(--border, color-mix(in srgb, var(--fg) 20%, var(--bg)));
+    --_group-fill:    var(--bg);
+    --_group-hdr:     color-mix(in srgb, var(--fg) 5%, var(--bg));
+    --_inner-stroke:  color-mix(in srgb, var(--fg) 12%, var(--bg));
+    --_key-badge:     color-mix(in srgb, var(--fg) 10%, var(--bg));
+  }
+</style>
+<defs>
+  <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+    <polygon points="0 0, 10 3.5, 0 7" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+  <marker id="arrowhead-start" markerWidth="10" markerHeight="7" refX="1" refY="3.5" orient="auto-start-reverse">
+    <polygon points="10 0, 0 3.5, 10 7" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+</defs>
+<polyline class="edge" data-from="Merged" data-to="_end" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="48,201.8 48,229.8" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="New" data-to="Merged" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="Duplicate found" points="20,100.8 20,127.9 48,127.9 48,163" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Scheduled" data-to="AwaitingParts" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="Part missing" points="48,362.8 48,389.90000000000003 76,389.90000000000003 76,425" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Scheduled" data-to="AwaitingCustomer" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="Customer not reached" points="48,362.8 48,539.1 76,539.1 76,574.2" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Completed" data-to="_end2" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="48,762.2 48,834.4000000000001" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Scheduled" data-to="Completed" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="Repair done" points="48,362.8 48,723.4000000000001" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="New" data-to="Scheduled" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="Validated" points="20,100.8 20,288.90000000000003 48,288.90000000000003 48,324" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="_start" data-to="New" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="20,34 20,62" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="AwaitingParts" data-to="Scheduled" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="Part arrives" points="179.09120000000001,463.8 179.09120000000001,490.90000000000003 333,490.90000000000003 333,343.4 142.9232,343.4" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="AwaitingCustomer" data-to="Scheduled" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="Customer replies" points="201.78159999999997,613 201.78159999999997,640.1 333,640.1 333,343.4 142.9232,343.4" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Completed" data-to="Scheduled" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="Reopened" points="124.36959999999999,762.2 124.36959999999999,789.3000000000001 333,789.3000000000001 333,343.4 142.9232,343.4" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<g class="edge-label" data-from="New" data-to="Merged" data-label="Duplicate found">
+  <rect x="32" y="110.80000000000001" width="111.54160000000002" height="34.2" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="87.77080000000001" y="127.9" text-anchor="middle" font-size="14" font-weight="400" fill="var(--_text-sec)" dy="4.8999999999999995">Duplicate found</text>
+</g>
+<g class="edge-label" data-from="Scheduled" data-to="AwaitingParts" data-label="Part missing">
+  <rect x="60" y="372.8" width="92.4904" height="34.2" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="106.2452" y="389.90000000000003" text-anchor="middle" font-size="14" font-weight="400" fill="var(--_text-sec)" dy="4.8999999999999995">Part missing</text>
+</g>
+<g class="edge-label" data-from="Scheduled" data-to="AwaitingCustomer" data-label="Customer not reached">
+  <rect x="59.999999999999986" y="522" width="151.4584" height="34.2" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="135.7292" y="539.1" text-anchor="middle" font-size="14" font-weight="400" fill="var(--_text-sec)" dy="4.8999999999999995">Customer not reached</text>
+</g>
+<g class="edge-label" data-from="Scheduled" data-to="Completed" data-label="Repair done">
+  <rect x="32" y="671.2" width="91.5076" height="34.2" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="77.7538" y="688.3000000000001" text-anchor="middle" font-size="14" font-weight="400" fill="var(--_text-sec)" dy="4.8999999999999995">Repair done</text>
+</g>
+<g class="edge-label" data-from="New" data-to="Scheduled" data-label="Validated">
+  <rect x="32" y="271.8" width="75.10240000000002" height="34.2" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="69.55120000000001" y="288.90000000000003" text-anchor="middle" font-size="14" font-weight="400" fill="var(--_text-sec)" dy="4.8999999999999995">Validated</text>
+</g>
+<g class="edge-label" data-from="AwaitingParts" data-to="Scheduled" data-label="Part arrives">
+  <rect x="169.09120000000001" y="473.8" width="92.4148" height="34.2" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="215.29860000000002" y="490.90000000000003" text-anchor="middle" font-size="14" font-weight="400" fill="var(--_text-sec)" dy="4.8999999999999995">Part arrives</text>
+</g>
+<g class="edge-label" data-from="AwaitingCustomer" data-to="Scheduled" data-label="Customer replies">
+  <rect x="191.78159999999997" y="623" width="121.21840000000002" height="34.2" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="252.39079999999998" y="640.1" text-anchor="middle" font-size="14" font-weight="400" fill="var(--_text-sec)" dy="4.8999999999999995">Customer replies</text>
+</g>
+<g class="edge-label" data-from="Completed" data-to="Scheduled" data-label="Reopened">
+  <rect x="114.36959999999999" y="772.2" width="80.092" height="34.2" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="154.41559999999998" y="789.3000000000001" text-anchor="middle" font-size="14" font-weight="400" fill="var(--_text-sec)" dy="4.8999999999999995">Reopened</text>
+</g>
+<g class="node" data-id="_start" data-label="" data-shape="state-start">
+  <circle cx="20" cy="20" r="12" fill="var(--_text)" stroke="none" />
+</g>
+<g class="node" data-id="New" data-label="New" data-shape="rounded">
+  <rect x="6" y="62" width="61.408" height="38.8" rx="6" ry="6" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="36.704" y="81.4" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)" dy="5.6">New</text>
+</g>
+<g class="node" data-id="Merged" data-label="Merged" data-shape="rounded">
+  <rect x="34" y="163" width="87.856" height="38.8" rx="6" ry="6" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="77.928" y="182.4" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)" dy="5.6">Merged</text>
+</g>
+<g class="node" data-id="_end" data-label="" data-shape="state-end">
+  <circle cx="48" cy="243.8" r="12" fill="none" stroke="var(--_text)" stroke-width="2.2" />
+  <circle cx="48" cy="243.8" r="8" fill="var(--_text)" stroke="none" />
+</g>
+<g class="node" data-id="Scheduled" data-label="Scheduled" data-shape="rounded">
+  <rect x="34" y="324" width="108.9232" height="38.8" rx="6" ry="6" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="88.4616" y="343.4" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)" dy="5.6">Scheduled</text>
+</g>
+<g class="node" data-id="AwaitingParts" data-label="AwaitingParts" data-shape="rounded">
+  <rect x="62" y="425" width="133.09120000000001" height="38.8" rx="6" ry="6" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="128.5456" y="444.4" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)" dy="5.6">AwaitingParts</text>
+</g>
+<g class="node" data-id="AwaitingCustomer" data-label="AwaitingCustomer" data-shape="rounded">
+  <rect x="62" y="574.2" width="162.2752" height="38.8" rx="6" ry="6" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="143.13760000000002" y="593.6" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)" dy="5.6">AwaitingCustomer</text>
+</g>
+<g class="node" data-id="Completed" data-label="Completed" data-shape="rounded">
+  <rect x="34" y="723.4000000000001" width="106.3696" height="38.8" rx="6" ry="6" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="87.1848" y="742.8000000000001" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)" dy="5.6">Completed</text>
+</g>
+<g class="node" data-id="_end2" data-label="" data-shape="state-end">
+  <circle cx="48" cy="848.4000000000001" r="12" fill="none" stroke="var(--_text)" stroke-width="2.2" />
+  <circle cx="48" cy="848.4000000000001" r="8" fill="var(--_text)" stroke="none" />
+</g>
+</svg>

@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 313.73760000000004 548.8" width="313.73760000000004" height="548.8" style="--bg:#f5f8ff;--fg:#172d55;--line:#4a6592;--accent:#245fe6;--muted:#2b456f;--surface:#ffffff;--border:#5f7ba8;background:var(--bg)">
+<style>
+  
+  text { font-family: 'Arial', system-ui, sans-serif; }
+  svg {
+    /* Derived from --bg and --fg (overridable via --line, --accent, etc.) */
+    --_text:          var(--fg);
+    --_text-sec:      var(--muted, color-mix(in srgb, var(--fg) 60%, var(--bg)));
+    --_text-muted:    var(--muted, color-mix(in srgb, var(--fg) 40%, var(--bg)));
+    --_text-faint:    color-mix(in srgb, var(--fg) 25%, var(--bg));
+    --_line:          var(--line, color-mix(in srgb, var(--fg) 50%, var(--bg)));
+    --_arrow:         var(--accent, color-mix(in srgb, var(--fg) 85%, var(--bg)));
+    --_node-fill:     var(--surface, color-mix(in srgb, var(--fg) 3%, var(--bg)));
+    --_node-stroke:   var(--border, color-mix(in srgb, var(--fg) 20%, var(--bg)));
+    --_group-fill:    var(--bg);
+    --_group-hdr:     color-mix(in srgb, var(--fg) 5%, var(--bg));
+    --_inner-stroke:  color-mix(in srgb, var(--fg) 12%, var(--bg));
+    --_key-badge:     color-mix(in srgb, var(--fg) 10%, var(--bg));
+  }
+</style>
+<defs>
+  <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+    <polygon points="0 0, 10 3.5, 0 7" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+  <marker id="arrowhead-start" markerWidth="10" markerHeight="7" refX="1" refY="3.5" orient="auto-start-reverse">
+    <polygon points="10 0, 0 3.5, 10 7" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+</defs>
+<polyline class="edge" data-from="_start" data-to="Old_running" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="137.67600000000002,34 137.67600000000002,64" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Old_running" data-to="Backed_up" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="stop app
+and back up" points="107.68640000000002,102.8 107.68640000000002,120.8 47.5,120.8 47.5,193.2 73.53733333333335,193.2 73.53733333333335,205.2" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Backed_up" data-to="Old_running" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="restart old
+program" points="111.63866666666667,205.2 111.63866666666667,193.2 137.676,193.2 137.67600000000002,102.8" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Backed_up" data-to="Data_changed" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="run data change" points="92.58800000000001,244 92.58800000000001,316.2 130.28293333333335,316.2 130.28293333333335,328.2" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Data_changed" data-to="Old_running" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="restore backup" points="176.04506666666668,328.2 176.04506666666668,316.2 213.74,316.2 213.74,120.8 167.6656,120.8 167.6656,102.8" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Data_changed" data-to="New_in_use" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="checks pass
+and staff return" points="153.164,367 153.164,469.4" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="New_in_use" data-to="New_in_use" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="fix forward" points="93.2304,482.3333333333333 83.2304,482.3333333333333 83.2304,495.26666666666665 93.2304,495.26666666666665" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<g class="edge-label" data-from="Old_running" data-to="Backed_up" data-label="stop app
+and back up">
+  <rect x="2" y="127.8" width="90.676" height="52.4" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="47.338" y="154" text-anchor="middle" font-size="14" font-weight="400" fill="var(--_text-sec)"><tspan x="47.338" dy="-4.2">stop app</tspan><tspan x="47.338" dy="18.2">and back up</tspan></text>
+</g>
+<g class="edge-label" data-from="Backed_up" data-to="Old_running" data-label="restart old
+program">
+  <rect x="96.67600000000002" y="127.8" width="81.22600000000001" height="52.4" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="137.28900000000002" y="154" text-anchor="middle" font-size="14" font-weight="400" fill="var(--_text-sec)"><tspan x="137.28900000000002" dy="-4.2">restart old</tspan><tspan x="137.28900000000002" dy="18.2">program</tspan></text>
+</g>
+<g class="edge-label" data-from="Backed_up" data-to="Data_changed" data-label="run data change">
+  <rect x="34.58800000000001" y="269" width="115.77519999999998" height="34.2" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="92.4756" y="286.1" text-anchor="middle" font-size="14" font-weight="400" fill="var(--_text-sec)" dy="4.8999999999999995">run data change</text>
+</g>
+<g class="edge-label" data-from="Data_changed" data-to="Old_running" data-label="restore backup">
+  <rect x="157.74" y="269" width="111.9952" height="34.2" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="213.73760000000001" y="286.1" text-anchor="middle" font-size="14" font-weight="400" fill="var(--_text-sec)" dy="4.8999999999999995">restore backup</text>
+</g>
+<g class="edge-label" data-from="Data_changed" data-to="New_in_use" data-label="checks pass
+and staff return">
+  <rect x="97.66399999999999" y="392" width="110.93679999999999" height="52.4" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="153.1324" y="418.2" text-anchor="middle" font-size="14" font-weight="400" fill="var(--_text-sec)"><tspan x="153.1324" dy="-4.2">checks pass</tspan><tspan x="153.1324" dy="18.2">and staff return</tspan></text>
+</g>
+<g class="edge-label" data-from="New_in_use" data-to="New_in_use" data-label="fix forward">
+  <rect x="2.4923999999999893" y="471.7" width="82.73800000000001" height="34.2" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="43.861399999999996" y="488.8" text-anchor="middle" font-size="14" font-weight="400" fill="var(--_text-sec)" dy="4.8999999999999995">fix forward</text>
+</g>
+<g class="node" data-id="_start" data-label="" data-shape="state-start">
+  <circle cx="137.67600000000002" cy="20" r="12" fill="var(--_text)" stroke="none" />
+</g>
+<g class="node" data-id="Old_running" data-label="Old_running" data-shape="rounded">
+  <rect x="77.69680000000001" y="64" width="119.9584" height="38.8" rx="6" ry="6" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="137.67600000000002" y="83.4" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)" dy="5.6">Old_running</text>
+</g>
+<g class="node" data-id="Backed_up" data-label="Backed_up" data-shape="rounded">
+  <rect x="35.436000000000014" y="205.2" width="114.30399999999999" height="38.8" rx="6" ry="6" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="92.58800000000001" y="224.6" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)" dy="5.6">Backed_up</text>
+</g>
+<g class="node" data-id="Data_changed" data-label="Data_changed" data-shape="rounded">
+  <rect x="84.5208" y="328.2" width="137.28640000000001" height="38.8" rx="6" ry="6" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="153.164" y="347.59999999999997" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)" dy="5.6">Data_changed</text>
+</g>
+<g class="node" data-id="New_in_use" data-label="New_in_use" data-shape="rounded">
+  <rect x="93.2304" y="469.4" width="119.8672" height="38.8" rx="6" ry="6" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="153.164" y="488.79999999999995" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)" dy="5.6">New_in_use</text>
+</g>
+</svg>

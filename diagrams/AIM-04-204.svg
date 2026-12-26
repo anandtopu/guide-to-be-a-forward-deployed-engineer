@@ -1,80 +1,42 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 758.5995 360" width="758.5995" height="360" style="--bg:#f5f8ff;--fg:#172d55;--line:#58729f;--accent:#245fe6;--muted:#344f79;--surface:#ffffff;--border:#728bb5;background:var(--bg)">
-<style>
-  
-  text { font-family: 'Arial', system-ui, sans-serif; }
-  svg {
-    /* Derived from --bg and --fg (overridable via --line, --accent, etc.) */
-    --_text:          var(--fg);
-    --_text-sec:      var(--muted, color-mix(in srgb, var(--fg) 60%, var(--bg)));
-    --_text-muted:    var(--muted, color-mix(in srgb, var(--fg) 40%, var(--bg)));
-    --_text-faint:    color-mix(in srgb, var(--fg) 25%, var(--bg));
-    --_line:          var(--line, color-mix(in srgb, var(--fg) 50%, var(--bg)));
-    --_arrow:         var(--accent, color-mix(in srgb, var(--fg) 85%, var(--bg)));
-    --_node-fill:     var(--surface, color-mix(in srgb, var(--fg) 3%, var(--bg)));
-    --_node-stroke:   var(--border, color-mix(in srgb, var(--fg) 20%, var(--bg)));
-    --_group-fill:    var(--bg);
-    --_group-hdr:     color-mix(in srgb, var(--fg) 5%, var(--bg));
-    --_inner-stroke:  color-mix(in srgb, var(--fg) 12%, var(--bg));
-    --_key-badge:     color-mix(in srgb, var(--fg) 10%, var(--bg));
-  }
-
-      .message text { paint-order: stroke; stroke: var(--bg); stroke-width: 4px; }
-    </style>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 378.99999999999994" width="700" height="378.99999999999994" style="background:#f5f8ff">
+<style>text { font-family: Arial, Helvetica, sans-serif } .message text { paint-order: stroke; stroke: #f5f8ff; stroke-width: 5px; stroke-linejoin: round }</style>
 <defs>
-  <marker id="seq-arrow" markerWidth="8" markerHeight="5" refX="8" refY="2.5" orient="auto-start-reverse">
-    <polygon points="0 0, 8 2.5, 0 5" fill="var(--_arrow)" />
-  </marker>
-  <marker id="seq-arrow-open" markerWidth="8" markerHeight="5" refX="8" refY="2.5" orient="auto-start-reverse">
-    <polyline points="0 0, 8 2.5, 0 5" fill="none" stroke="var(--_arrow)" stroke-width="1" />
-  </marker>
+  <marker id="seq-arrow" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="9" refX="10" refY="4.5" orient="auto"><path d="M0 0L11 4.5L0 9Z" fill="#245fe6"/></marker>
+  <marker id="seq-arrow-open" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="10" refX="10" refY="5" orient="auto"><path d="M1 1L10 5L1 9" fill="none" stroke="#245fe6" stroke-width="1.6"/></marker>
+  <marker id="seq-cross" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" refX="14" refY="8"><path d="M2 2L14 14M2 14L14 2" stroke="#c0342b" stroke-width="2.4"/></marker>
 </defs>
-<line class="lifeline" data-actor="I" x1="76.9855" y1="70" x2="76.9855" y2="330" stroke="var(--_line)" stroke-width="0.75" stroke-dasharray="6 4" />
-<line class="lifeline" data-actor="M" x1="216.9855" y1="70" x2="216.9855" y2="330" stroke="var(--_line)" stroke-width="0.75" stroke-dasharray="6 4" />
-<line class="lifeline" data-actor="V" x1="356.9855" y1="70" x2="356.9855" y2="330" stroke="var(--_line)" stroke-width="0.75" stroke-dasharray="6 4" />
-<line class="lifeline" data-actor="Q" x1="506.5175" y1="70" x2="506.5175" y2="330" stroke="var(--_line)" stroke-width="0.75" stroke-dasharray="6 4" />
-<line class="lifeline" data-actor="P" x1="670.499" y1="70" x2="670.499" y2="330" stroke="var(--_line)" stroke-width="0.75" stroke-dasharray="6 4" />
-<g class="message" data-from="I" data-to="M" data-label="Prompt with the customer message" data-line-style="solid" data-arrow-head="filled" data-self="false">
-  <line x1="76.9855" y1="90" x2="216.9855" y2="90" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" />
-  <text x="146.9855" y="80" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">Prompt with the customer message</text>
-</g>
-<g class="message" data-from="M" data-to="I" data-label="Raw text" data-line-style="dashed" data-arrow-head="filled" data-self="false">
-  <line x1="216.9855" y1="130" x2="76.9855" y2="130" stroke="var(--_line)" stroke-width="1" stroke-dasharray="6 4" marker-end="url(#seq-arrow)" />
-  <text x="146.9855" y="120" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">Raw text</text>
-</g>
-<g class="message" data-from="I" data-to="V" data-label="Raw text and the original message" data-line-style="solid" data-arrow-head="filled" data-self="false">
-  <line x1="76.9855" y1="170" x2="356.9855" y2="170" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" />
-  <text x="216.9855" y="160" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">Raw text and the original message</text>
-</g>
-<g class="message" data-from="V" data-to="I" data-label="Accept or a reason code" data-line-style="dashed" data-arrow-head="filled" data-self="false">
-  <line x1="356.9855" y1="210" x2="76.9855" y2="210" stroke="var(--_line)" stroke-width="1" stroke-dasharray="6 4" marker-end="url(#seq-arrow)" />
-  <text x="216.9855" y="200" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">Accept or a reason code</text>
-</g>
-<g class="message" data-from="I" data-to="Q" data-label="Accepted count with its quote" data-line-style="solid" data-arrow-head="filled" data-self="false">
-  <line x1="76.9855" y1="250" x2="506.5175" y2="250" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" />
-  <text x="291.75149999999996" y="240" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">Accepted count with its quote</text>
-</g>
-<g class="message" data-from="I" data-to="P" data-label="Everything else with its reason" data-line-style="solid" data-arrow-head="filled" data-self="false">
-  <line x1="76.9855" y1="290" x2="670.499" y2="290" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" />
-  <text x="373.74225" y="280" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">Everything else with its reason</text>
-</g>
-<g class="actor" data-id="I" data-label="Intake app" data-type="participant">
-  <rect x="30" y="30" width="93.971" height="40" rx="4" ry="4" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
-  <text x="76.9855" y="50" font-size="13" text-anchor="middle" font-weight="500" fill="var(--_text)" dy="4.55">Intake app</text>
-</g>
-<g class="actor" data-id="M" data-label="Model" data-type="participant">
-  <rect x="176.9855" y="30" width="80" height="40" rx="4" ry="4" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
-  <text x="216.9855" y="50" font-size="13" text-anchor="middle" font-weight="500" fill="var(--_text)" dy="4.55">Model</text>
-</g>
-<g class="actor" data-id="V" data-label="Validator" data-type="participant">
-  <rect x="313.3345" y="30" width="87.30199999999999" height="40" rx="4" ry="4" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
-  <text x="356.9855" y="50" font-size="13" text-anchor="middle" font-weight="500" fill="var(--_text)" dy="4.55">Validator</text>
-</g>
-<g class="actor" data-id="Q" data-label="Mechanic queue" data-type="participant">
-  <rect x="440.63649999999996" y="30" width="131.762" height="40" rx="4" ry="4" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
-  <text x="506.5175" y="50" font-size="13" text-anchor="middle" font-weight="500" fill="var(--_text)" dy="4.55">Mechanic queue</text>
-</g>
-<g class="actor" data-id="P" data-label="Review queue" data-type="participant">
-  <rect x="612.3985" y="30" width="116.20099999999998" height="40" rx="4" ry="4" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
-  <text x="670.499" y="50" font-size="13" text-anchor="middle" font-weight="500" fill="var(--_text)" dy="4.55">Review queue</text>
-</g>
+
+<line class="lifeline" x1="71.2304" y1="79.6" x2="71.2304" y2="360.99999999999994" stroke="#5f7ba8" stroke-width="1" stroke-dasharray="5 5"/>
+<line class="lifeline" x1="261.5425495588498" y1="79.6" x2="261.5425495588498" y2="360.99999999999994" stroke="#5f7ba8" stroke-width="1" stroke-dasharray="5 5"/>
+<line class="lifeline" x1="386.0710855261455" y1="79.6" x2="386.0710855261455" y2="360.99999999999994" stroke="#5f7ba8" stroke-width="1" stroke-dasharray="5 5"/>
+<line class="lifeline" x1="514.4045581005079" y1="79.6" x2="514.4045581005079" y2="360.99999999999994" stroke="#5f7ba8" stroke-width="1" stroke-dasharray="5 5"/>
+<line class="lifeline" x1="640" y1="79.6" x2="640" y2="360.99999999999994" stroke="#5f7ba8" stroke-width="1" stroke-dasharray="5 5"/>
+<g class="message"><text x="166.38647477942493" y="112.8" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f"><tspan x="166.38647477942493" dy="-4.2">Prompt with the</tspan><tspan x="166.38647477942493" dy="18.2">customer message</tspan></text>
+        <line x1="71.2304" y1="137" x2="261.5425495588498" y2="137" fill="none" stroke="#4a6592" stroke-width="1.6" marker-end="url(#seq-arrow)"/></g>
+<g class="message"><text x="166.38647477942493" y="163.1" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f" dy="4.8999999999999995">Raw text</text>
+        <line x1="261.5425495588498" y1="178.2" x2="71.2304" y2="178.2" fill="none" stroke="#4a6592" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#seq-arrow)"/></g>
+<g class="message"><text x="228.65074276307274" y="204.29999999999998" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f" dy="4.8999999999999995">Raw text and the original message</text>
+        <line x1="71.2304" y1="219.39999999999998" x2="386.0710855261455" y2="219.39999999999998" fill="none" stroke="#4a6592" stroke-width="1.6" marker-end="url(#seq-arrow)"/></g>
+<g class="message"><text x="228.65074276307274" y="245.49999999999997" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f" dy="4.8999999999999995">Accept or a reason code</text>
+        <line x1="386.0710855261455" y1="260.59999999999997" x2="71.2304" y2="260.59999999999997" fill="none" stroke="#4a6592" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#seq-arrow)"/></g>
+<g class="message"><text x="292.81747905025395" y="286.7" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f" dy="4.8999999999999995">Accepted count with its quote</text>
+        <line x1="71.2304" y1="301.79999999999995" x2="514.4045581005079" y2="301.79999999999995" fill="none" stroke="#4a6592" stroke-width="1.6" marker-end="url(#seq-arrow)"/></g>
+<g class="message"><text x="355.6152" y="327.9" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f" dy="4.8999999999999995">Everything else with its reason</text>
+        <line x1="71.2304" y1="342.99999999999994" x2="640" y2="342.99999999999994" fill="none" stroke="#4a6592" stroke-width="1.6" marker-end="url(#seq-arrow)"/></g>
+<g class="actor"><rect x="18.000000000000007" y="18" width="106.46079999999999" height="61.6"
+    rx="5" fill="#ffffff" stroke="#5f7ba8" stroke-width="1.4"/>
+    <text x="71.2304" y="48.8" font-size="16" text-anchor="middle" font-weight="500" fill="#172d55" dy="5.6">Intake app</text></g>
+<g class="actor"><rect x="219.54254955884983" y="18" width="84" height="61.6"
+    rx="5" fill="#ffffff" stroke="#5f7ba8" stroke-width="1.4"/>
+    <text x="261.5425495588498" y="48.8" font-size="16" text-anchor="middle" font-weight="500" fill="#172d55" dy="5.6">Model</text></g>
+<g class="actor"><rect x="337.4006855261455" y="18" width="97.3408" height="61.6"
+    rx="5" fill="#ffffff" stroke="#5f7ba8" stroke-width="1.4"/>
+    <text x="386.0710855261455" y="48.8" font-size="16" text-anchor="middle" font-weight="500" fill="#172d55" dy="5.6">Validator</text></g>
+<g class="actor"><rect x="463.1349581005079" y="18" width="102.5392" height="61.6"
+    rx="5" fill="#ffffff" stroke="#5f7ba8" stroke-width="1.4"/>
+    <text x="514.4045581005079" y="48.8" font-size="16" text-anchor="middle" font-weight="500" fill="#172d55"><tspan x="514.4045581005079" dy="-4.800000000000001">Mechanic</tspan><tspan x="514.4045581005079" dy="20.8">queue</tspan></text></g>
+<g class="actor"><rect x="598" y="18" width="84" height="61.6"
+    rx="5" fill="#ffffff" stroke="#5f7ba8" stroke-width="1.4"/>
+    <text x="640" y="48.8" font-size="16" text-anchor="middle" font-weight="500" fill="#172d55"><tspan x="640" dy="-4.800000000000001">Review</tspan><tspan x="640" dy="20.8">queue</tspan></text></g>
+
 </svg>

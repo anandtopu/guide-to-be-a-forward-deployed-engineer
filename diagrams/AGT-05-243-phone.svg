@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 746.4000000000001" width="360" height="746.4000000000001" style="background:#f5f8ff">
+<style>text { font-family: Arial, Helvetica, sans-serif } .message text { paint-order: stroke; stroke: #f5f8ff; stroke-width: 5px; stroke-linejoin: round }</style>
+<defs>
+  <marker id="seq-arrow" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="9" refX="10" refY="4.5" orient="auto"><path d="M0 0L11 4.5L0 9Z" fill="#245fe6"/></marker>
+  <marker id="seq-arrow-open" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="10" refX="10" refY="5" orient="auto"><path d="M1 1L10 5L1 9" fill="none" stroke="#245fe6" stroke-width="1.6"/></marker>
+  <marker id="seq-cross" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" refX="14" refY="8"><path d="M2 2L14 14M2 14L14 2" stroke="#c0342b" stroke-width="2.4"/></marker>
+</defs>
+
+<line class="lifeline" x1="44.804" y1="61.6" x2="44.804" y2="684.8000000000001" stroke="#5f7ba8" stroke-width="1" stroke-dasharray="5 5"/>
+<line class="lifeline" x1="137.73268160456183" y1="61.6" x2="137.73268160456183" y2="684.8000000000001" stroke="#5f7ba8" stroke-width="1" stroke-dasharray="5 5"/>
+<line class="lifeline" x1="228.6494672499233" y1="61.6" x2="228.6494672499233" y2="684.8000000000001" stroke="#5f7ba8" stroke-width="1" stroke-dasharray="5 5"/>
+<line class="lifeline" x1="319.4824" y1="61.6" x2="319.4824" y2="684.8000000000001" stroke="#5f7ba8" stroke-width="1" stroke-dasharray="5 5"/>
+<g class="message"><text x="183.19107442724257" y="85.69999999999999" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f" dy="4.8999999999999995">tools/list</text>
+        <line x1="137.73268160456183" y1="100.8" x2="228.6494672499233" y2="100.8" fill="none" stroke="#4a6592" stroke-width="1.6" marker-end="url(#seq-arrow)"/></g>
+<g class="message"><text x="183.19107442724257" y="126.89999999999999" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f" dy="4.8999999999999995">availability</text>
+        <line x1="228.6494672499233" y1="142" x2="137.73268160456183" y2="142" fill="none" stroke="#4a6592" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#seq-arrow)"/></g>
+<g class="message"><text x="91.26834080228092" y="186.3" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f"><tspan x="91.26834080228092" dy="-13.3">Offer</tspan><tspan x="91.26834080228092" dy="18.2">availability</tspan><tspan x="91.26834080228092" dy="18.2">to the model</tspan></text>
+        <line x1="137.73268160456183" y1="219.6" x2="44.804" y2="219.6" fill="none" stroke="#4a6592" stroke-width="1.6" marker-end="url(#seq-arrow)"/></g>
+<g class="message"><text x="91.26834080228092" y="273" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f"><tspan x="91.26834080228092" dy="-22.4">Model</tspan><tspan x="91.26834080228092" dy="18.2">proposes</tspan><tspan x="91.26834080228092" dy="18.2">availability</tspan><tspan x="91.26834080228092" dy="18.2">for B7</tspan></text>
+        <line x1="44.804" y1="315.4" x2="137.73268160456183" y2="315.4" fill="none" stroke="#4a6592" stroke-width="1.6" marker-end="url(#seq-arrow)"/></g>
+<g class="message"><text x="183.19107442724257" y="359.7" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f"><tspan x="183.19107442724257" dy="-13.3">tools/call with</tspan><tspan x="183.19107442724257" dy="18.2">the access</tspan><tspan x="183.19107442724257" dy="18.2">token</tspan></text>
+        <line x1="137.73268160456183" y1="393" x2="228.6494672499233" y2="393" fill="none" stroke="#4a6592" stroke-width="1.6" marker-end="url(#seq-arrow)"/></g>
+<g class="message"><polyline points="228.6494672499233,418.2 210.6494672499233,418.2 210.6494672499233,440.2 228.6494672499233,440.2" fill="none" stroke="#4a6592" stroke-width="1.6" marker-end="url(#seq-arrow)"/>
+        <text x="203.6494672499233" y="429.2" font-size="14" text-anchor="end" font-weight="400" fill="#2b456f"><tspan x="203.6494672499233" dy="-4.2">Check audience,</tspan><tspan x="203.6494672499233" dy="18.2">scope and book</tspan></text></g>
+<g class="message"><text x="274.06593362496164" y="491.7" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f"><tspan x="274.06593362496164" dy="-13.3">Read B7 with</tspan><tspan x="274.06593362496164" dy="18.2">the server</tspan><tspan x="274.06593362496164" dy="18.2">credential</tspan></text>
+        <line x1="228.6494672499233" y1="525" x2="319.4824" y2="525" fill="none" stroke="#4a6592" stroke-width="1.6" marker-end="url(#seq-arrow)"/></g>
+<g class="message"><text x="274.06593362496164" y="551.1" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f" dy="4.8999999999999995">available</text>
+        <line x1="319.4824" y1="566.2" x2="228.6494672499233" y2="566.2" fill="none" stroke="#4a6592" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#seq-arrow)"/></g>
+<g class="message"><text x="183.19107442724257" y="592.3000000000001" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f" dy="4.8999999999999995">available</text>
+        <line x1="228.6494672499233" y1="607.4000000000001" x2="137.73268160456183" y2="607.4000000000001" fill="none" stroke="#4a6592" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#seq-arrow)"/></g>
+<g class="message"><text x="91.26834080228092" y="642.6000000000001" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f"><tspan x="91.26834080228092" dy="-4.2">Result for</tspan><tspan x="91.26834080228092" dy="18.2">the model</tspan></text>
+        <line x1="137.73268160456183" y1="666.8000000000001" x2="44.804" y2="666.8000000000001" fill="none" stroke="#4a6592" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#seq-arrow)"/></g>
+<g class="actor"><rect x="6" y="6" width="77.608" height="55.6"
+    rx="5" fill="#ffffff" stroke="#5f7ba8" stroke-width="1.4"/>
+    <text x="44.804" y="33.8" font-size="16" text-anchor="middle" font-weight="500" fill="#172d55"><tspan x="44.804" dy="-4.800000000000001">Host with</tspan><tspan x="44.804" dy="20.8">model</tspan></text></g>
+<g class="actor"><rect x="111.74228160456184" y="6" width="51.980799999999995" height="55.6"
+    rx="5" fill="#ffffff" stroke="#5f7ba8" stroke-width="1.4"/>
+    <text x="137.73268160456183" y="33.8" font-size="16" text-anchor="middle" font-weight="500" fill="#172d55"><tspan x="137.73268160456183" dy="-4.800000000000001">MCP</tspan><tspan x="137.73268160456183" dy="20.8">client</tspan></text></g>
+<g class="actor"><rect x="196.91346724992331" y="6" width="63.471999999999994" height="55.6"
+    rx="5" fill="#ffffff" stroke="#5f7ba8" stroke-width="1.4"/>
+    <text x="228.6494672499233" y="33.8" font-size="16" text-anchor="middle" font-weight="500" fill="#172d55"><tspan x="228.6494672499233" dy="-4.800000000000001">MCP</tspan><tspan x="228.6494672499233" dy="20.8">server</tspan></text></g>
+<g class="actor"><rect x="284.96479999999997" y="6" width="69.0352" height="55.6"
+    rx="5" fill="#ffffff" stroke="#5f7ba8" stroke-width="1.4"/>
+    <text x="319.4824" y="33.8" font-size="16" text-anchor="middle" font-weight="500" fill="#172d55"><tspan x="319.4824" dy="-4.800000000000001">Library</tspan><tspan x="319.4824" dy="20.8">catalog</tspan></text></g>
+<g class="actor"><rect x="6" y="684.8000000000001" width="77.608" height="55.6"
+    rx="5" fill="#ffffff" stroke="#5f7ba8" stroke-width="1.4"/>
+    <text x="44.804" y="712.6" font-size="16" text-anchor="middle" font-weight="500" fill="#172d55"><tspan x="44.804" dy="-4.800000000000001">Host with</tspan><tspan x="44.804" dy="20.8">model</tspan></text></g>
+<g class="actor"><rect x="111.74228160456184" y="684.8000000000001" width="51.980799999999995" height="55.6"
+    rx="5" fill="#ffffff" stroke="#5f7ba8" stroke-width="1.4"/>
+    <text x="137.73268160456183" y="712.6" font-size="16" text-anchor="middle" font-weight="500" fill="#172d55"><tspan x="137.73268160456183" dy="-4.800000000000001">MCP</tspan><tspan x="137.73268160456183" dy="20.8">client</tspan></text></g>
+<g class="actor"><rect x="196.91346724992331" y="684.8000000000001" width="63.471999999999994" height="55.6"
+    rx="5" fill="#ffffff" stroke="#5f7ba8" stroke-width="1.4"/>
+    <text x="228.6494672499233" y="712.6" font-size="16" text-anchor="middle" font-weight="500" fill="#172d55"><tspan x="228.6494672499233" dy="-4.800000000000001">MCP</tspan><tspan x="228.6494672499233" dy="20.8">server</tspan></text></g>
+<g class="actor"><rect x="284.96479999999997" y="684.8000000000001" width="69.0352" height="55.6"
+    rx="5" fill="#ffffff" stroke="#5f7ba8" stroke-width="1.4"/>
+    <text x="319.4824" y="712.6" font-size="16" text-anchor="middle" font-weight="500" fill="#172d55"><tspan x="319.4824" dy="-4.800000000000001">Library</tspan><tspan x="319.4824" dy="20.8">catalog</tspan></text></g>
+</svg>

@@ -1,96 +1,50 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 741.6105 520" width="741.6105" height="520" style="--bg:#f5f8ff;--fg:#172d55;--line:#58729f;--accent:#245fe6;--muted:#344f79;--surface:#ffffff;--border:#728bb5;background:var(--bg)">
-<style>
-  
-  text { font-family: 'Arial', system-ui, sans-serif; }
-  svg {
-    /* Derived from --bg and --fg (overridable via --line, --accent, etc.) */
-    --_text:          var(--fg);
-    --_text-sec:      var(--muted, color-mix(in srgb, var(--fg) 60%, var(--bg)));
-    --_text-muted:    var(--muted, color-mix(in srgb, var(--fg) 40%, var(--bg)));
-    --_text-faint:    color-mix(in srgb, var(--fg) 25%, var(--bg));
-    --_line:          var(--line, color-mix(in srgb, var(--fg) 50%, var(--bg)));
-    --_arrow:         var(--accent, color-mix(in srgb, var(--fg) 85%, var(--bg)));
-    --_node-fill:     var(--surface, color-mix(in srgb, var(--fg) 3%, var(--bg)));
-    --_node-stroke:   var(--border, color-mix(in srgb, var(--fg) 20%, var(--bg)));
-    --_group-fill:    var(--bg);
-    --_group-hdr:     color-mix(in srgb, var(--fg) 5%, var(--bg));
-    --_inner-stroke:  color-mix(in srgb, var(--fg) 12%, var(--bg));
-    --_key-badge:     color-mix(in srgb, var(--fg) 10%, var(--bg));
-  }
-
-      .message text { paint-order: stroke; stroke: var(--bg); stroke-width: 4px; }
-    </style>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 616.6" width="700" height="616.6" style="background:#f5f8ff">
+<style>text { font-family: Arial, Helvetica, sans-serif } .message text { paint-order: stroke; stroke: #f5f8ff; stroke-width: 5px; stroke-linejoin: round }</style>
 <defs>
-  <marker id="seq-arrow" markerWidth="8" markerHeight="5" refX="8" refY="2.5" orient="auto-start-reverse">
-    <polygon points="0 0, 8 2.5, 0 5" fill="var(--_arrow)" />
-  </marker>
-  <marker id="seq-arrow-open" markerWidth="8" markerHeight="5" refX="8" refY="2.5" orient="auto-start-reverse">
-    <polyline points="0 0, 8 2.5, 0 5" fill="none" stroke="var(--_arrow)" stroke-width="1" />
-  </marker>
+  <marker id="seq-arrow" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="9" refX="10" refY="4.5" orient="auto"><path d="M0 0L11 4.5L0 9Z" fill="#245fe6"/></marker>
+  <marker id="seq-arrow-open" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="10" refX="10" refY="5" orient="auto"><path d="M1 1L10 5L1 9" fill="none" stroke="#245fe6" stroke-width="1.6"/></marker>
+  <marker id="seq-cross" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" refX="14" refY="8"><path d="M2 2L14 14M2 14L14 2" stroke="#c0342b" stroke-width="2.4"/></marker>
 </defs>
-<line class="lifeline" data-actor="S" x1="84.3955" y1="70" x2="84.3955" y2="490" stroke="var(--_line)" stroke-width="0.75" stroke-dasharray="6 4" />
-<line class="lifeline" data-actor="A" x1="226.51749999999998" y1="70" x2="226.51749999999998" y2="490" stroke="var(--_line)" stroke-width="0.75" stroke-dasharray="6 4" />
-<line class="lifeline" data-actor="D" x1="366.5175" y1="70" x2="366.5175" y2="490" stroke="var(--_line)" stroke-width="0.75" stroke-dasharray="6 4" />
-<line class="lifeline" data-actor="W" x1="506.5175" y1="70" x2="506.5175" y2="490" stroke="var(--_line)" stroke-width="0.75" stroke-dasharray="6 4" />
-<line class="lifeline" data-actor="R" x1="649.064" y1="70" x2="649.064" y2="490" stroke="var(--_line)" stroke-width="0.75" stroke-dasharray="6 4" />
-<g class="message" data-from="S" data-to="A" data-label="POST claim with reference c-771" data-line-style="solid" data-arrow-head="filled" data-self="false">
-  <line x1="84.3955" y1="90" x2="226.51749999999998" y2="90" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" />
-  <text x="155.4565" y="80" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">POST claim with reference c-771</text>
-</g>
-<g class="message" data-from="A" data-to="D" data-label="Save claim and job together" data-line-style="solid" data-arrow-head="filled" data-self="false">
-  <line x1="226.51749999999998" y1="130" x2="366.5175" y2="130" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" />
-  <text x="296.5175" y="120" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">Save claim and job together</text>
-</g>
-<g class="message" data-from="D" data-to="A" data-label="Committed" data-line-style="dashed" data-arrow-head="filled" data-self="false">
-  <line x1="366.5175" y1="170" x2="226.51749999999998" y2="170" stroke="var(--_line)" stroke-width="1" stroke-dasharray="6 4" marker-end="url(#seq-arrow)" />
-  <text x="296.5175" y="160" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">Committed</text>
-</g>
-<g class="message" data-from="A" data-to="S" data-label="202 with claim number and status link" data-line-style="dashed" data-arrow-head="filled" data-self="false">
-  <line x1="226.51749999999998" y1="210" x2="84.3955" y2="210" stroke="var(--_line)" stroke-width="1" stroke-dasharray="6 4" marker-end="url(#seq-arrow)" />
-  <text x="155.4565" y="200" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">202 with claim number and status link</text>
-</g>
-<g class="message" data-from="W" data-to="D" data-label="Take oldest pending job" data-line-style="solid" data-arrow-head="filled" data-self="false">
-  <line x1="506.5175" y1="250" x2="366.5175" y2="250" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" />
-  <text x="436.5175" y="240" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">Take oldest pending job</text>
-</g>
-<g class="message" data-from="W" data-to="R" data-label="Review claim" data-line-style="solid" data-arrow-head="filled" data-self="false">
-  <line x1="506.5175" y1="290" x2="649.064" y2="290" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" />
-  <text x="577.79075" y="280" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">Review claim</text>
-</g>
-<g class="message" data-from="R" data-to="W" data-label="Pass" data-line-style="dashed" data-arrow-head="filled" data-self="false">
-  <line x1="649.064" y1="330" x2="506.5175" y2="330" stroke="var(--_line)" stroke-width="1" stroke-dasharray="6 4" marker-end="url(#seq-arrow)" />
-  <text x="577.79075" y="320" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">Pass</text>
-</g>
-<g class="message" data-from="W" data-to="D" data-label="Save result and mark job done" data-line-style="solid" data-arrow-head="filled" data-self="false">
-  <line x1="506.5175" y1="370" x2="366.5175" y2="370" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" />
-  <text x="436.5175" y="360" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">Save result and mark job done</text>
-</g>
-<g class="message" data-from="S" data-to="A" data-label="GET status" data-line-style="solid" data-arrow-head="filled" data-self="false">
-  <line x1="84.3955" y1="410" x2="226.51749999999998" y2="410" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" />
-  <text x="155.4565" y="400" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">GET status</text>
-</g>
-<g class="message" data-from="A" data-to="S" data-label="Approved" data-line-style="dashed" data-arrow-head="filled" data-self="false">
-  <line x1="226.51749999999998" y1="450" x2="84.3955" y2="450" stroke="var(--_line)" stroke-width="1" stroke-dasharray="6 4" marker-end="url(#seq-arrow)" />
-  <text x="155.4565" y="440" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">Approved</text>
-</g>
-<g class="actor" data-id="S" data-label="Store device" data-type="participant">
-  <rect x="30.000000000000007" y="30" width="108.79099999999998" height="40" rx="4" ry="4" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
-  <text x="84.3955" y="50" font-size="13" text-anchor="middle" font-weight="500" fill="var(--_text)" dy="4.55">Store device</text>
-</g>
-<g class="actor" data-id="A" data-label="Claims API" data-type="participant">
-  <rect x="178.791" y="30" width="95.453" height="40" rx="4" ry="4" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
-  <text x="226.51749999999998" y="50" font-size="13" text-anchor="middle" font-weight="500" fill="var(--_text)" dy="4.55">Claims API</text>
-</g>
-<g class="actor" data-id="D" data-label="Database" data-type="participant">
-  <rect x="321.3845" y="30" width="90.26599999999999" height="40" rx="4" ry="4" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
-  <text x="366.5175" y="50" font-size="13" text-anchor="middle" font-weight="500" fill="var(--_text)" dy="4.55">Database</text>
-</g>
-<g class="actor" data-id="W" data-label="Worker" data-type="participant">
-  <rect x="466.5175" y="30" width="80" height="40" rx="4" ry="4" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
-  <text x="506.5175" y="50" font-size="13" text-anchor="middle" font-weight="500" fill="var(--_text)" dy="4.55">Worker</text>
-</g>
-<g class="actor" data-id="R" data-label="Review service" data-type="participant">
-  <rect x="586.5174999999999" y="30" width="125.093" height="40" rx="4" ry="4" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
-  <text x="649.064" y="50" font-size="13" text-anchor="middle" font-weight="500" fill="var(--_text)" dy="4.55">Review service</text>
-</g>
+
+<line class="lifeline" x1="60" y1="79.6" x2="60" y2="598.6" stroke="#5f7ba8" stroke-width="1" stroke-dasharray="5 5"/>
+<line class="lifeline" x1="220.41533644284132" y1="79.6" x2="220.41533644284132" y2="598.6" stroke="#5f7ba8" stroke-width="1" stroke-dasharray="5 5"/>
+<line class="lifeline" x1="366.75418435841993" y1="79.6" x2="366.75418435841993" y2="598.6" stroke="#5f7ba8" stroke-width="1" stroke-dasharray="5 5"/>
+<line class="lifeline" x1="519.6546486526062" y1="79.6" x2="519.6546486526062" y2="598.6" stroke="#5f7ba8" stroke-width="1" stroke-dasharray="5 5"/>
+<line class="lifeline" x1="638.4824" y1="79.6" x2="638.4824" y2="598.6" stroke="#5f7ba8" stroke-width="1" stroke-dasharray="5 5"/>
+<g class="message"><text x="140.20766822142065" y="112.8" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f"><tspan x="140.20766822142065" dy="-4.2">POST claim with</tspan><tspan x="140.20766822142065" dy="18.2">reference c-771</tspan></text>
+        <line x1="60" y1="137" x2="220.41533644284132" y2="137" fill="none" stroke="#4a6592" stroke-width="1.6" marker-end="url(#seq-arrow)"/></g>
+<g class="message"><text x="293.5847604006306" y="172.2" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f"><tspan x="293.5847604006306" dy="-4.2">Save claim and</tspan><tspan x="293.5847604006306" dy="18.2">job together</tspan></text>
+        <line x1="220.41533644284132" y1="196.4" x2="366.75418435841993" y2="196.4" fill="none" stroke="#4a6592" stroke-width="1.6" marker-end="url(#seq-arrow)"/></g>
+<g class="message"><text x="293.5847604006306" y="222.5" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f" dy="4.8999999999999995">Committed</text>
+        <line x1="366.75418435841993" y1="237.6" x2="220.41533644284132" y2="237.6" fill="none" stroke="#4a6592" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#seq-arrow)"/></g>
+<g class="message"><text x="140.20766822142065" y="272.8" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f"><tspan x="140.20766822142065" dy="-4.2">202 with claim number</tspan><tspan x="140.20766822142065" dy="18.2">and status link</tspan></text>
+        <line x1="220.41533644284132" y1="297" x2="60" y2="297" fill="none" stroke="#4a6592" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#seq-arrow)"/></g>
+<g class="message"><text x="443.20441650551305" y="332.2" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f"><tspan x="443.20441650551305" dy="-4.2">Take oldest</tspan><tspan x="443.20441650551305" dy="18.2">pending job</tspan></text>
+        <line x1="519.6546486526062" y1="356.4" x2="366.75418435841993" y2="356.4" fill="none" stroke="#4a6592" stroke-width="1.6" marker-end="url(#seq-arrow)"/></g>
+<g class="message"><text x="579.0685243263031" y="382.5" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f" dy="4.8999999999999995">Review claim</text>
+        <line x1="519.6546486526062" y1="397.59999999999997" x2="638.4824" y2="397.59999999999997" fill="none" stroke="#4a6592" stroke-width="1.6" marker-end="url(#seq-arrow)"/></g>
+<g class="message"><text x="579.0685243263031" y="423.7" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f" dy="4.8999999999999995">Pass</text>
+        <line x1="638.4824" y1="438.79999999999995" x2="519.6546486526062" y2="438.79999999999995" fill="none" stroke="#4a6592" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#seq-arrow)"/></g>
+<g class="message"><text x="443.20441650551305" y="473.99999999999994" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f"><tspan x="443.20441650551305" dy="-4.2">Save result and</tspan><tspan x="443.20441650551305" dy="18.2">mark job done</tspan></text>
+        <line x1="519.6546486526062" y1="498.19999999999993" x2="366.75418435841993" y2="498.19999999999993" fill="none" stroke="#4a6592" stroke-width="1.6" marker-end="url(#seq-arrow)"/></g>
+<g class="message"><text x="140.20766822142065" y="524.3" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f" dy="4.8999999999999995">GET status</text>
+        <line x1="60" y1="539.4" x2="220.41533644284132" y2="539.4" fill="none" stroke="#4a6592" stroke-width="1.6" marker-end="url(#seq-arrow)"/></g>
+<g class="message"><text x="140.20766822142065" y="565.5" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f" dy="4.8999999999999995">Approved</text>
+        <line x1="220.41533644284132" y1="580.6" x2="60" y2="580.6" fill="none" stroke="#4a6592" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#seq-arrow)"/></g>
+<g class="actor"><rect x="18" y="18" width="84" height="61.6"
+    rx="5" fill="#ffffff" stroke="#5f7ba8" stroke-width="1.4"/>
+    <text x="60" y="48.8" font-size="16" text-anchor="middle" font-weight="500" fill="#172d55"><tspan x="60" dy="-4.800000000000001">Store</tspan><tspan x="60" dy="20.8">device</tspan></text></g>
+<g class="actor"><rect x="178.41533644284132" y="18" width="84" height="61.6"
+    rx="5" fill="#ffffff" stroke="#5f7ba8" stroke-width="1.4"/>
+    <text x="220.41533644284132" y="48.8" font-size="16" text-anchor="middle" font-weight="500" fill="#172d55"><tspan x="220.41533644284132" dy="-4.800000000000001">Claims</tspan><tspan x="220.41533644284132" dy="20.8">API</tspan></text></g>
+<g class="actor"><rect x="316.3509843584199" y="18" width="100.80640000000001" height="61.6"
+    rx="5" fill="#ffffff" stroke="#5f7ba8" stroke-width="1.4"/>
+    <text x="366.75418435841993" y="48.8" font-size="16" text-anchor="middle" font-weight="500" fill="#172d55" dy="5.6">Database</text></g>
+<g class="actor"><rect x="476.6386486526062" y="18" width="86.03199999999998" height="61.6"
+    rx="5" fill="#ffffff" stroke="#5f7ba8" stroke-width="1.4"/>
+    <text x="519.6546486526062" y="48.8" font-size="16" text-anchor="middle" font-weight="500" fill="#172d55" dy="5.6">Worker</text></g>
+<g class="actor"><rect x="594.9648" y="18" width="87.0352" height="61.6"
+    rx="5" fill="#ffffff" stroke="#5f7ba8" stroke-width="1.4"/>
+    <text x="638.4824" y="48.8" font-size="16" text-anchor="middle" font-weight="500" fill="#172d55"><tspan x="638.4824" dy="-4.800000000000001">Review</tspan><tspan x="638.4824" dy="20.8">service</tspan></text></g>
+
 </svg>

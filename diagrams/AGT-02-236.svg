@@ -1,83 +1,42 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 603.463 440" width="603.463" height="440" style="--bg:#f5f8ff;--fg:#172d55;--line:#58729f;--accent:#245fe6;--muted:#344f79;--surface:#ffffff;--border:#728bb5;background:var(--bg)">
-<style>
-  
-  text { font-family: 'Arial', system-ui, sans-serif; }
-  svg {
-    /* Derived from --bg and --fg (overridable via --line, --accent, etc.) */
-    --_text:          var(--fg);
-    --_text-sec:      var(--muted, color-mix(in srgb, var(--fg) 60%, var(--bg)));
-    --_text-muted:    var(--muted, color-mix(in srgb, var(--fg) 40%, var(--bg)));
-    --_text-faint:    color-mix(in srgb, var(--fg) 25%, var(--bg));
-    --_line:          var(--line, color-mix(in srgb, var(--fg) 50%, var(--bg)));
-    --_arrow:         var(--accent, color-mix(in srgb, var(--fg) 85%, var(--bg)));
-    --_node-fill:     var(--surface, color-mix(in srgb, var(--fg) 3%, var(--bg)));
-    --_node-stroke:   var(--border, color-mix(in srgb, var(--fg) 20%, var(--bg)));
-    --_group-fill:    var(--bg);
-    --_group-hdr:     color-mix(in srgb, var(--fg) 5%, var(--bg));
-    --_inner-stroke:  color-mix(in srgb, var(--fg) 12%, var(--bg));
-    --_key-badge:     color-mix(in srgb, var(--fg) 10%, var(--bg));
-  }
-
-      .message text { paint-order: stroke; stroke: var(--bg); stroke-width: 4px; }
-    </style>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 458.79999999999995" width="700" height="458.79999999999995" style="background:#f5f8ff">
+<style>text { font-family: Arial, Helvetica, sans-serif } .message text { paint-order: stroke; stroke: #f5f8ff; stroke-width: 5px; stroke-linejoin: round }</style>
 <defs>
-  <marker id="seq-arrow" markerWidth="8" markerHeight="5" refX="8" refY="2.5" orient="auto-start-reverse">
-    <polygon points="0 0, 8 2.5, 0 5" fill="var(--_arrow)" />
-  </marker>
-  <marker id="seq-arrow-open" markerWidth="8" markerHeight="5" refX="8" refY="2.5" orient="auto-start-reverse">
-    <polyline points="0 0, 8 2.5, 0 5" fill="none" stroke="var(--_arrow)" stroke-width="1" />
-  </marker>
+  <marker id="seq-arrow" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="9" refX="10" refY="4.5" orient="auto"><path d="M0 0L11 4.5L0 9Z" fill="#245fe6"/></marker>
+  <marker id="seq-arrow-open" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="10" refX="10" refY="5" orient="auto"><path d="M1 1L10 5L1 9" fill="none" stroke="#245fe6" stroke-width="1.6"/></marker>
+  <marker id="seq-cross" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" refX="14" refY="8"><path d="M2 2L14 14M2 14L14 2" stroke="#c0342b" stroke-width="2.4"/></marker>
 </defs>
-<line class="lifeline" data-actor="M" x1="70" y1="70" x2="70" y2="410" stroke="var(--_line)" stroke-width="0.75" stroke-dasharray="6 4" />
-<line class="lifeline" data-actor="D" x1="210" y1="70" x2="210" y2="410" stroke="var(--_line)" stroke-width="0.75" stroke-dasharray="6 4" />
-<line class="lifeline" data-actor="S" x1="357.6795" y1="70" x2="357.6795" y2="410" stroke="var(--_line)" stroke-width="0.75" stroke-dasharray="6 4" />
-<line class="lifeline" data-actor="O" x1="514.6215" y1="70" x2="514.6215" y2="410" stroke="var(--_line)" stroke-width="0.75" stroke-dasharray="6 4" />
-<g class="message" data-from="M" data-to="D" data-label="order_status with text 17" data-line-style="solid" data-arrow-head="filled" data-self="false">
-  <line x1="70" y1="90" x2="210" y2="90" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" />
-  <text x="140" y="80" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">order_status with text 17</text>
-</g>
-<g class="message" data-from="D" data-to="M" data-label="Invalid, order must be a whole number" data-line-style="dashed" data-arrow-head="filled" data-self="false">
-  <line x1="210" y1="130" x2="70" y2="130" stroke="var(--_line)" stroke-width="1" stroke-dasharray="6 4" marker-end="url(#seq-arrow)" />
-  <text x="140" y="120" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">Invalid, order must be a whole number</text>
-</g>
-<g class="message" data-from="M" data-to="D" data-label="order_status with number 17" data-line-style="solid" data-arrow-head="filled" data-self="false">
-  <line x1="70" y1="170" x2="210" y2="170" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" />
-  <text x="140" y="160" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">order_status with number 17</text>
-</g>
-<g class="message" data-from="D" data-to="S" data-label="Who is signed in?" data-line-style="solid" data-arrow-head="filled" data-self="false">
-  <line x1="210" y1="210" x2="357.6795" y2="210" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" />
-  <text x="283.83975" y="200" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">Who is signed in?</text>
-</g>
-<g class="message" data-from="S" data-to="D" data-label="Account pine, may read order 17" data-line-style="dashed" data-arrow-head="filled" data-self="false">
-  <line x1="357.6795" y1="250" x2="210" y2="250" stroke="var(--_line)" stroke-width="1" stroke-dasharray="6 4" marker-end="url(#seq-arrow)" />
-  <text x="283.83975" y="240" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">Account pine, may read order 17</text>
-</g>
-<g class="message" data-from="D" data-to="O" data-label="Read pine order 17" data-line-style="solid" data-arrow-head="filled" data-self="false">
-  <line x1="210" y1="290" x2="514.6215" y2="290" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" />
-  <text x="362.31075" y="280" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">Read pine order 17</text>
-</g>
-<g class="message" data-from="O" data-to="D" data-label="ready" data-line-style="dashed" data-arrow-head="filled" data-self="false">
-  <line x1="514.6215" y1="330" x2="210" y2="330" stroke="var(--_line)" stroke-width="1" stroke-dasharray="6 4" marker-end="url(#seq-arrow)" />
-  <text x="362.31075" y="320" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">ready</text>
-</g>
-<g class="message" data-from="D" data-to="M" data-label="Order 17 is ready" data-line-style="dashed" data-arrow-head="filled" data-self="false">
-  <line x1="210" y1="370" x2="70" y2="370" stroke="var(--_line)" stroke-width="1" stroke-dasharray="6 4" marker-end="url(#seq-arrow)" />
-  <text x="140" y="360" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">Order 17 is ready</text>
-</g>
-<g class="actor" data-id="M" data-label="Model" data-type="participant">
-  <rect x="30" y="30" width="80" height="40" rx="4" ry="4" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
-  <text x="70" y="50" font-size="13" text-anchor="middle" font-weight="500" fill="var(--_text)" dy="4.55">Model</text>
-</g>
-<g class="actor" data-id="D" data-label="Dispatcher" data-type="participant">
-  <rect x="160.421" y="30" width="99.158" height="40" rx="4" ry="4" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
-  <text x="210" y="50" font-size="13" text-anchor="middle" font-weight="500" fill="var(--_text)" dy="4.55">Dispatcher</text>
-</g>
-<g class="actor" data-id="S" data-label="Session store" data-type="participant">
-  <rect x="299.579" y="30" width="116.20100000000001" height="40" rx="4" ry="4" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
-  <text x="357.6795" y="50" font-size="13" text-anchor="middle" font-weight="500" fill="var(--_text)" dy="4.55">Session store</text>
-</g>
-<g class="actor" data-id="O" data-label="Order service" data-type="participant">
-  <rect x="455.78" y="30" width="117.68299999999998" height="40" rx="4" ry="4" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
-  <text x="514.6215" y="50" font-size="13" text-anchor="middle" font-weight="500" fill="var(--_text)" dy="4.55">Order service</text>
-</g>
+
+<line class="lifeline" x1="60" y1="58.8" x2="60" y2="440.79999999999995" stroke="#5f7ba8" stroke-width="1" stroke-dasharray="5 5"/>
+<line class="lifeline" x1="261.461044974324" y1="58.8" x2="261.461044974324" y2="440.79999999999995" stroke="#5f7ba8" stroke-width="1" stroke-dasharray="5 5"/>
+<line class="lifeline" x1="456.04400000000004" y1="58.8" x2="456.04400000000004" y2="440.79999999999995" stroke="#5f7ba8" stroke-width="1" stroke-dasharray="5 5"/>
+<line class="lifeline" x1="615.2264" y1="58.8" x2="615.2264" y2="440.79999999999995" stroke="#5f7ba8" stroke-width="1" stroke-dasharray="5 5"/>
+<g class="message"><text x="160.730522487162" y="82.89999999999999" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f" dy="4.8999999999999995">order_status with text 17</text>
+        <line x1="60" y1="98" x2="261.461044974324" y2="98" fill="none" stroke="#4a6592" stroke-width="1.6" marker-end="url(#seq-arrow)"/></g>
+<g class="message"><text x="160.730522487162" y="133.2" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f"><tspan x="160.730522487162" dy="-4.2">Invalid, order must</tspan><tspan x="160.730522487162" dy="18.2">be a whole number</tspan></text>
+        <line x1="261.461044974324" y1="157.4" x2="60" y2="157.4" fill="none" stroke="#4a6592" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#seq-arrow)"/></g>
+<g class="message"><text x="160.730522487162" y="183.5" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f" dy="4.8999999999999995">order_status with number 17</text>
+        <line x1="60" y1="198.6" x2="261.461044974324" y2="198.6" fill="none" stroke="#4a6592" stroke-width="1.6" marker-end="url(#seq-arrow)"/></g>
+<g class="message"><text x="358.752522487162" y="224.70000000000002" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f" dy="4.8999999999999995">Who is signed in?</text>
+        <line x1="261.461044974324" y1="239.8" x2="456.04400000000004" y2="239.8" fill="none" stroke="#4a6592" stroke-width="1.6" marker-end="url(#seq-arrow)"/></g>
+<g class="message"><text x="358.752522487162" y="275" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f"><tspan x="358.752522487162" dy="-4.2">Account pine, may</tspan><tspan x="358.752522487162" dy="18.2">read order 17</tspan></text>
+        <line x1="456.04400000000004" y1="299.2" x2="261.461044974324" y2="299.2" fill="none" stroke="#4a6592" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#seq-arrow)"/></g>
+<g class="message"><text x="438.34372248716204" y="325.3" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f" dy="4.8999999999999995">Read pine order 17</text>
+        <line x1="261.461044974324" y1="340.4" x2="615.2264" y2="340.4" fill="none" stroke="#4a6592" stroke-width="1.6" marker-end="url(#seq-arrow)"/></g>
+<g class="message"><text x="438.34372248716204" y="366.5" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f" dy="4.8999999999999995">ready</text>
+        <line x1="615.2264" y1="381.59999999999997" x2="261.461044974324" y2="381.59999999999997" fill="none" stroke="#4a6592" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#seq-arrow)"/></g>
+<g class="message"><text x="160.730522487162" y="407.7" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f" dy="4.8999999999999995">Order 17 is ready</text>
+        <line x1="261.461044974324" y1="422.79999999999995" x2="60" y2="422.79999999999995" fill="none" stroke="#4a6592" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#seq-arrow)"/></g>
+<g class="actor"><rect x="18" y="18" width="84" height="40.8"
+    rx="5" fill="#ffffff" stroke="#5f7ba8" stroke-width="1.4"/>
+    <text x="60" y="38.4" font-size="16" text-anchor="middle" font-weight="500" fill="#172d55" dy="5.6">Model</text></g>
+<g class="actor"><rect x="205.54024497432403" y="18" width="111.8416" height="40.8"
+    rx="5" fill="#ffffff" stroke="#5f7ba8" stroke-width="1.4"/>
+    <text x="261.461044974324" y="38.4" font-size="16" text-anchor="middle" font-weight="500" fill="#172d55" dy="5.6">Dispatcher</text></g>
+<g class="actor"><rect x="389.63520000000005" y="18" width="132.8176" height="40.8"
+    rx="5" fill="#ffffff" stroke="#5f7ba8" stroke-width="1.4"/>
+    <text x="456.04400000000004" y="38.4" font-size="16" text-anchor="middle" font-weight="500" fill="#172d55" dy="5.6">Session store</text></g>
+<g class="actor"><rect x="548.4528" y="18" width="133.54719999999998" height="40.8"
+    rx="5" fill="#ffffff" stroke="#5f7ba8" stroke-width="1.4"/>
+    <text x="615.2264" y="38.4" font-size="16" text-anchor="middle" font-weight="500" fill="#172d55" dy="5.6">Order service</text></g>
+
 </svg>

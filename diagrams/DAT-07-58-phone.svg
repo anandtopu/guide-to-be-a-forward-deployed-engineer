@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 343.2332 352" width="343.2332" height="352" style="--bg:#f5f8ff;--fg:#172d55;--line:#4a6592;--accent:#245fe6;--muted:#2b456f;--surface:#ffffff;--border:#5f7ba8;background:var(--bg)">
+<style>
+  
+  text { font-family: 'Arial', system-ui, sans-serif; }
+  svg {
+    /* Derived from --bg and --fg (overridable via --line, --accent, etc.) */
+    --_text:          var(--fg);
+    --_text-sec:      var(--muted, color-mix(in srgb, var(--fg) 60%, var(--bg)));
+    --_text-muted:    var(--muted, color-mix(in srgb, var(--fg) 40%, var(--bg)));
+    --_text-faint:    color-mix(in srgb, var(--fg) 25%, var(--bg));
+    --_line:          var(--line, color-mix(in srgb, var(--fg) 50%, var(--bg)));
+    --_arrow:         var(--accent, color-mix(in srgb, var(--fg) 85%, var(--bg)));
+    --_node-fill:     var(--surface, color-mix(in srgb, var(--fg) 3%, var(--bg)));
+    --_node-stroke:   var(--border, color-mix(in srgb, var(--fg) 20%, var(--bg)));
+    --_group-fill:    var(--bg);
+    --_group-hdr:     color-mix(in srgb, var(--fg) 5%, var(--bg));
+    --_inner-stroke:  color-mix(in srgb, var(--fg) 12%, var(--bg));
+    --_key-badge:     color-mix(in srgb, var(--fg) 10%, var(--bg));
+  }
+</style>
+<defs>
+  <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+    <polygon points="0 0, 10 3.5, 0 7" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+  <marker id="arrowhead-start" markerWidth="10" markerHeight="7" refX="1" refY="3.5" orient="auto-start-reverse">
+    <polygon points="10 0, 0 3.5, 10 7" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+</defs>
+<polyline class="edge" data-from="Changes" data-to="Compare" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="119.98159999999999,44.8 119.98159999999999,74.8" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="History" data-to="Compare" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="48.24079999999999,143.6 48.24079999999999,131.6 78.96799999999999,131.6 78.96799999999999,113.6" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Compare" data-to="Save" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="Yes" points="119.98159999999999,113.6 119.98159999999999,222.79999999999995" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Compare" data-to="Ignore" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="No" points="160.99519999999998,113.6 160.99519999999998,166.99999999999997 243.36719999999997,166.99999999999997 243.36719999999997,222.79999999999995" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Save" data-to="Visible" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="119.98159999999999,282.4 119.98159999999999,302" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<g class="edge-label" data-from="Compare" data-to="Save" data-label="Yes">
+  <rect x="98.48159999999999" y="153.2" width="42.292" height="34.2" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="119.62759999999999" y="170.29999999999998" text-anchor="middle" font-size="14" font-weight="400" fill="var(--_text-sec)" dy="4.8999999999999995">Yes</text>
+</g>
+<g class="edge-label" data-from="Compare" data-to="Ignore" data-label="No">
+  <rect x="225.86719999999997" y="173.99999999999997" width="34.732000000000006" height="34.2" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="243.23319999999998" y="191.09999999999997" text-anchor="middle" font-size="14" font-weight="400" fill="var(--_text-sec)" dy="4.8999999999999995">No</text>
+</g>
+<g class="node" data-id="Changes" data-label="Changes" data-shape="rectangle">
+  <rect x="71.94959999999998" y="6" width="96.06400000000001" height="38.8" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="119.98159999999999" y="25.4" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)" dy="5.6">Changes</text>
+</g>
+<g class="node" data-id="Compare" data-label="Newer revision?" data-shape="hexagon">
+  <polygon points="47.654399999999995,74.8 192.3088,74.8 202.00879999999998,94.19999999999999 192.3088,113.6 47.654399999999995,113.6 37.95439999999999,94.19999999999999" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="119.98159999999999" y="94.19999999999999" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)" dy="5.6">Newer revision?</text>
+</g>
+<g class="node" data-id="History" data-label="History" data-shape="rectangle">
+  <rect x="6" y="143.6" width="84.48159999999999" height="38.8" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="48.24079999999999" y="163" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)" dy="5.6">History</text>
+</g>
+<g class="node" data-id="Save" data-label="Save state or
+deletion marker" data-shape="rectangle">
+  <rect x="48.055199999999985" y="222.79999999999995" width="143.8528" height="59.6" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="119.98159999999999" y="252.59999999999997" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)"><tspan x="119.98159999999999" dy="-4.800000000000001">Save state or</tspan><tspan x="119.98159999999999" dy="20.8">deletion marker</tspan></text>
+</g>
+<g class="node" data-id="Ignore" data-label="Ignore" data-shape="rectangle">
+  <rect x="203.908" y="222.79999999999995" width="78.91839999999999" height="38.8" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="243.36719999999997" y="242.19999999999996" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)" dy="5.6">Ignore</text>
+</g>
+<g class="node" data-id="Visible" data-label="Show active rows" data-shape="rectangle">
+  <rect x="41.26079999999999" y="302" width="157.4416" height="38.8" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="119.98159999999999" y="321.4" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)" dy="5.6">Show active rows</text>
+</g>
+</svg>

@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 291.53200000000004 729" width="291.53200000000004" height="729" style="--bg:#f5f8ff;--fg:#172d55;--line:#4a6592;--accent:#245fe6;--muted:#2b456f;--surface:#ffffff;--border:#5f7ba8;background:var(--bg)">
+<style>
+  
+  text { font-family: 'Arial', system-ui, sans-serif; }
+  svg {
+    /* Derived from --bg and --fg (overridable via --line, --accent, etc.) */
+    --_text:          var(--fg);
+    --_text-sec:      var(--muted, color-mix(in srgb, var(--fg) 60%, var(--bg)));
+    --_text-muted:    var(--muted, color-mix(in srgb, var(--fg) 40%, var(--bg)));
+    --_text-faint:    color-mix(in srgb, var(--fg) 25%, var(--bg));
+    --_line:          var(--line, color-mix(in srgb, var(--fg) 50%, var(--bg)));
+    --_arrow:         var(--accent, color-mix(in srgb, var(--fg) 85%, var(--bg)));
+    --_node-fill:     var(--surface, color-mix(in srgb, var(--fg) 3%, var(--bg)));
+    --_node-stroke:   var(--border, color-mix(in srgb, var(--fg) 20%, var(--bg)));
+    --_group-fill:    var(--bg);
+    --_group-hdr:     color-mix(in srgb, var(--fg) 5%, var(--bg));
+    --_inner-stroke:  color-mix(in srgb, var(--fg) 12%, var(--bg));
+    --_key-badge:     color-mix(in srgb, var(--fg) 10%, var(--bg));
+  }
+</style>
+<defs>
+  <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+    <polygon points="0 0, 10 3.5, 0 7" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+  <marker id="arrowhead-start" markerWidth="10" markerHeight="7" refX="1" refY="3.5" orient="auto-start-reverse">
+    <polygon points="10 0, 0 3.5, 10 7" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+</defs>
+<polyline class="edge" data-from="_start" data-to="Detected" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="alert or phone call" points="131.2972,34 131.29719999999998,118.2" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Detected" data-to="Owned" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="one person takes it" points="131.29719999999998,157 131.29719999999998,241.2" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Owned" data-to="Mitigated" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="harm to users stops" points="118.02253333333333,280 118.02253333333333,298 71,298 71,352.2 115.04333333333334,352.2 115.04333333333334,364.2" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Mitigated" data-to="Verified" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="user confirms" points="131.2972,403 131.29719999999998,487.2" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Verified" data-to="Reviewed" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="causes and fixes recorded" points="131.29719999999998,526 131.29719999999998,610.2" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Mitigated" data-to="Owned" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="harm returns" points="147.55106666666666,364.2 147.55106666666666,352.2 191.5944,352.2 191.5944,298 144.57186666666666,298 144.57186666666666,280" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Reviewed" data-to="_end" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="131.29719999999998,649 131.29719999999998,679" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<g class="edge-label" data-from="_start" data-to="Detected" data-label="alert or phone call">
+  <rect x="68.2972" y="58.99999999999999" width="125.83" height="34.2" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="131.2122" y="76.1" text-anchor="middle" font-size="14" font-weight="400" fill="var(--_text-sec)" dy="4.8999999999999995">alert or phone call</text>
+</g>
+<g class="edge-label" data-from="Detected" data-to="Owned" data-label="one person takes it">
+  <rect x="64.7972" y="182" width="132.63400000000001" height="34.2" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="131.1142" y="199.1" text-anchor="middle" font-size="14" font-weight="400" fill="var(--_text-sec)" dy="4.8999999999999995">one person takes it</text>
+</g>
+<g class="edge-label" data-from="Owned" data-to="Mitigated" data-label="harm to users stops">
+  <rect x="2" y="305" width="137.0944" height="34.2" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="70.5472" y="322.1" text-anchor="middle" font-size="14" font-weight="400" fill="var(--_text-sec)" dy="4.8999999999999995">harm to users stops</text>
+</g>
+<g class="edge-label" data-from="Mitigated" data-to="Verified" data-label="user confirms">
+  <rect x="80.29719999999999" y="428" width="101.48679999999999" height="34.2" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="131.04059999999998" y="445.1" text-anchor="middle" font-size="14" font-weight="400" fill="var(--_text-sec)" dy="4.8999999999999995">user confirms</text>
+</g>
+<g class="edge-label" data-from="Verified" data-to="Reviewed" data-label="causes and fixes recorded">
+  <rect x="40.79719999999999" y="551" width="180.1108" height="34.2" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="130.8526" y="568.1" text-anchor="middle" font-size="14" font-weight="400" fill="var(--_text-sec)" dy="4.8999999999999995">causes and fixes recorded</text>
+</g>
+<g class="edge-label" data-from="Mitigated" data-to="Owned" data-label="harm returns">
+  <rect x="143.0944" y="305" width="96.87519999999999" height="34.2" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="191.532" y="322.1" text-anchor="middle" font-size="14" font-weight="400" fill="var(--_text-sec)" dy="4.8999999999999995">harm returns</text>
+</g>
+<g class="node" data-id="_start" data-label="" data-shape="state-start">
+  <circle cx="131.2972" cy="20" r="12" fill="var(--_text)" stroke="none" />
+</g>
+<g class="node" data-id="Detected" data-label="Detected" data-shape="rounded">
+  <rect x="83.08279999999999" y="118.2" width="96.4288" height="38.8" rx="6" ry="6" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="131.29719999999998" y="137.6" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)" dy="5.6">Detected</text>
+</g>
+<g class="node" data-id="Owned" data-label="Owned" data-shape="rounded">
+  <rect x="91.47319999999999" y="241.2" width="79.648" height="38.8" rx="6" ry="6" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="131.29719999999998" y="260.59999999999997" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)" dy="5.6">Owned</text>
+</g>
+<g class="node" data-id="Mitigated" data-label="Mitigated" data-shape="rounded">
+  <rect x="82.5356" y="364.2" width="97.52319999999999" height="38.8" rx="6" ry="6" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="131.2972" y="383.59999999999997" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)" dy="5.6">Mitigated</text>
+</g>
+<g class="node" data-id="Verified" data-label="Verified" data-shape="rounded">
+  <rect x="87.18679999999999" y="487.2" width="88.2208" height="38.8" rx="6" ry="6" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="131.29719999999998" y="506.59999999999997" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)" dy="5.6">Verified</text>
+</g>
+<g class="node" data-id="Reviewed" data-label="Reviewed" data-shape="rounded">
+  <rect x="80.48359999999998" y="610.2" width="101.6272" height="38.8" rx="6" ry="6" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="131.29719999999998" y="629.6" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)" dy="5.6">Reviewed</text>
+</g>
+<g class="node" data-id="_end" data-label="" data-shape="state-end">
+  <circle cx="131.29719999999998" cy="693" r="12" fill="none" stroke="var(--_text)" stroke-width="2.2" />
+  <circle cx="131.29719999999998" cy="693" r="8" fill="var(--_text)" stroke="none" />
+</g>
+</svg>

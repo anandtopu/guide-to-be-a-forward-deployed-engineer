@@ -1,0 +1,305 @@
+<svg data-xychart-colors="1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 402.8" width="360" height="402.8" style="--bg:#f5f8ff;--fg:#172d55;--line:#4a6592;--accent:#245fe6;--muted:#2b456f;--surface:#ffffff;--border:#5f7ba8;background:var(--bg)">
+<style>
+  
+  text { font-family: 'Arial', system-ui, sans-serif; }
+  svg {
+    /* Derived from --bg and --fg (overridable via --line, --accent, etc.) */
+    --_text:          var(--fg);
+    --_text-sec:      var(--muted, color-mix(in srgb, var(--fg) 60%, var(--bg)));
+    --_text-muted:    var(--muted, color-mix(in srgb, var(--fg) 40%, var(--bg)));
+    --_text-faint:    color-mix(in srgb, var(--fg) 25%, var(--bg));
+    --_line:          var(--line, color-mix(in srgb, var(--fg) 50%, var(--bg)));
+    --_arrow:         var(--accent, color-mix(in srgb, var(--fg) 85%, var(--bg)));
+    --_node-fill:     var(--surface, color-mix(in srgb, var(--fg) 3%, var(--bg)));
+    --_node-stroke:   var(--border, color-mix(in srgb, var(--fg) 20%, var(--bg)));
+    --_group-fill:    var(--bg);
+    --_group-hdr:     color-mix(in srgb, var(--fg) 5%, var(--bg));
+    --_inner-stroke:  color-mix(in srgb, var(--fg) 12%, var(--bg));
+    --_key-badge:     color-mix(in srgb, var(--fg) 10%, var(--bg));
+  }
+</style>
+<style>
+  .xychart-grid { fill: var(--_inner-stroke); stroke: none; opacity: 0.65; }
+  .xychart-bar { stroke-width: 1.5; }
+  .xychart-line { fill: none; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+  .xychart-line-shadow { fill: none; stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; opacity: 0.12; }
+  .xychart-dot { stroke: var(--bg); stroke-width: 2; }
+  .xychart-label { fill: var(--_text-muted); }
+  .xychart-axis-title { fill: var(--_text-sec); }
+  .xychart-title { fill: var(--_text); }
+  svg {
+    --xychart-color-0: var(--accent, #3b82f6);
+    --xychart-bar-fill-0: color-mix(in srgb, var(--bg) 75%, var(--xychart-color-0) 25%);
+    --xychart-color-1: #c2550a;
+    --xychart-bar-fill-1: color-mix(in srgb, var(--bg) 75%, var(--xychart-color-1) 25%);
+  }
+  .xychart-bar.xychart-color-0 { stroke: var(--xychart-color-0); fill: var(--xychart-bar-fill-0); }
+  path.xychart-color-0, line.xychart-color-0 { stroke: var(--xychart-color-0); }
+  circle.xychart-color-0 { fill: var(--xychart-color-0); }
+  .xychart-bar.xychart-color-1 { stroke: var(--xychart-color-1); fill: var(--xychart-bar-fill-1); }
+  path.xychart-color-1, line.xychart-color-1 { stroke: var(--xychart-color-1); }
+  circle.xychart-color-1 { fill: var(--xychart-color-1); }
+</style>
+<circle cx="54.8" cy="84.8" r="1.5" class="xychart-grid"/>
+<circle cx="75.2" cy="84.8" r="1.5" class="xychart-grid"/>
+<circle cx="95.5" cy="84.8" r="1.5" class="xychart-grid"/>
+<circle cx="115.9" cy="84.8" r="1.5" class="xychart-grid"/>
+<circle cx="136.3" cy="84.8" r="1.5" class="xychart-grid"/>
+<circle cx="156.6" cy="84.8" r="1.5" class="xychart-grid"/>
+<circle cx="177" cy="84.8" r="1.5" class="xychart-grid"/>
+<circle cx="197.3" cy="84.8" r="1.5" class="xychart-grid"/>
+<circle cx="217.7" cy="84.8" r="1.5" class="xychart-grid"/>
+<circle cx="238" cy="84.8" r="1.5" class="xychart-grid"/>
+<circle cx="258.4" cy="84.8" r="1.5" class="xychart-grid"/>
+<circle cx="278.8" cy="84.8" r="1.5" class="xychart-grid"/>
+<circle cx="299.1" cy="84.8" r="1.5" class="xychart-grid"/>
+<circle cx="319.5" cy="84.8" r="1.5" class="xychart-grid"/>
+<circle cx="339.8" cy="84.8" r="1.5" class="xychart-grid"/>
+<circle cx="54.8" cy="102.8" r="1.5" class="xychart-grid"/>
+<circle cx="75.2" cy="102.8" r="1.5" class="xychart-grid"/>
+<circle cx="95.5" cy="102.8" r="1.5" class="xychart-grid"/>
+<circle cx="115.9" cy="102.8" r="1.5" class="xychart-grid"/>
+<circle cx="136.3" cy="102.8" r="1.5" class="xychart-grid"/>
+<circle cx="156.6" cy="102.8" r="1.5" class="xychart-grid"/>
+<circle cx="177" cy="102.8" r="1.5" class="xychart-grid"/>
+<circle cx="197.3" cy="102.8" r="1.5" class="xychart-grid"/>
+<circle cx="217.7" cy="102.8" r="1.5" class="xychart-grid"/>
+<circle cx="238" cy="102.8" r="1.5" class="xychart-grid"/>
+<circle cx="258.4" cy="102.8" r="1.5" class="xychart-grid"/>
+<circle cx="278.8" cy="102.8" r="1.5" class="xychart-grid"/>
+<circle cx="299.1" cy="102.8" r="1.5" class="xychart-grid"/>
+<circle cx="319.5" cy="102.8" r="1.5" class="xychart-grid"/>
+<circle cx="339.8" cy="102.8" r="1.5" class="xychart-grid"/>
+<circle cx="54.8" cy="120.8" r="1.5" class="xychart-grid"/>
+<circle cx="75.2" cy="120.8" r="1.5" class="xychart-grid"/>
+<circle cx="95.5" cy="120.8" r="1.5" class="xychart-grid"/>
+<circle cx="115.9" cy="120.8" r="1.5" class="xychart-grid"/>
+<circle cx="136.3" cy="120.8" r="1.5" class="xychart-grid"/>
+<circle cx="156.6" cy="120.8" r="1.5" class="xychart-grid"/>
+<circle cx="177" cy="120.8" r="1.5" class="xychart-grid"/>
+<circle cx="197.3" cy="120.8" r="1.5" class="xychart-grid"/>
+<circle cx="217.7" cy="120.8" r="1.5" class="xychart-grid"/>
+<circle cx="238" cy="120.8" r="1.5" class="xychart-grid"/>
+<circle cx="258.4" cy="120.8" r="1.5" class="xychart-grid"/>
+<circle cx="278.8" cy="120.8" r="1.5" class="xychart-grid"/>
+<circle cx="299.1" cy="120.8" r="1.5" class="xychart-grid"/>
+<circle cx="319.5" cy="120.8" r="1.5" class="xychart-grid"/>
+<circle cx="339.8" cy="120.8" r="1.5" class="xychart-grid"/>
+<circle cx="54.8" cy="138.8" r="1.5" class="xychart-grid"/>
+<circle cx="75.2" cy="138.8" r="1.5" class="xychart-grid"/>
+<circle cx="95.5" cy="138.8" r="1.5" class="xychart-grid"/>
+<circle cx="115.9" cy="138.8" r="1.5" class="xychart-grid"/>
+<circle cx="136.3" cy="138.8" r="1.5" class="xychart-grid"/>
+<circle cx="156.6" cy="138.8" r="1.5" class="xychart-grid"/>
+<circle cx="177" cy="138.8" r="1.5" class="xychart-grid"/>
+<circle cx="197.3" cy="138.8" r="1.5" class="xychart-grid"/>
+<circle cx="217.7" cy="138.8" r="1.5" class="xychart-grid"/>
+<circle cx="238" cy="138.8" r="1.5" class="xychart-grid"/>
+<circle cx="258.4" cy="138.8" r="1.5" class="xychart-grid"/>
+<circle cx="278.8" cy="138.8" r="1.5" class="xychart-grid"/>
+<circle cx="299.1" cy="138.8" r="1.5" class="xychart-grid"/>
+<circle cx="319.5" cy="138.8" r="1.5" class="xychart-grid"/>
+<circle cx="339.8" cy="138.8" r="1.5" class="xychart-grid"/>
+<circle cx="54.8" cy="156.8" r="1.5" class="xychart-grid"/>
+<circle cx="75.2" cy="156.8" r="1.5" class="xychart-grid"/>
+<circle cx="95.5" cy="156.8" r="1.5" class="xychart-grid"/>
+<circle cx="115.9" cy="156.8" r="1.5" class="xychart-grid"/>
+<circle cx="136.3" cy="156.8" r="1.5" class="xychart-grid"/>
+<circle cx="156.6" cy="156.8" r="1.5" class="xychart-grid"/>
+<circle cx="177" cy="156.8" r="1.5" class="xychart-grid"/>
+<circle cx="197.3" cy="156.8" r="1.5" class="xychart-grid"/>
+<circle cx="217.7" cy="156.8" r="1.5" class="xychart-grid"/>
+<circle cx="238" cy="156.8" r="1.5" class="xychart-grid"/>
+<circle cx="258.4" cy="156.8" r="1.5" class="xychart-grid"/>
+<circle cx="278.8" cy="156.8" r="1.5" class="xychart-grid"/>
+<circle cx="299.1" cy="156.8" r="1.5" class="xychart-grid"/>
+<circle cx="319.5" cy="156.8" r="1.5" class="xychart-grid"/>
+<circle cx="339.8" cy="156.8" r="1.5" class="xychart-grid"/>
+<circle cx="54.8" cy="174.8" r="1.5" class="xychart-grid"/>
+<circle cx="75.2" cy="174.8" r="1.5" class="xychart-grid"/>
+<circle cx="95.5" cy="174.8" r="1.5" class="xychart-grid"/>
+<circle cx="115.9" cy="174.8" r="1.5" class="xychart-grid"/>
+<circle cx="136.3" cy="174.8" r="1.5" class="xychart-grid"/>
+<circle cx="156.6" cy="174.8" r="1.5" class="xychart-grid"/>
+<circle cx="177" cy="174.8" r="1.5" class="xychart-grid"/>
+<circle cx="197.3" cy="174.8" r="1.5" class="xychart-grid"/>
+<circle cx="217.7" cy="174.8" r="1.5" class="xychart-grid"/>
+<circle cx="238" cy="174.8" r="1.5" class="xychart-grid"/>
+<circle cx="258.4" cy="174.8" r="1.5" class="xychart-grid"/>
+<circle cx="278.8" cy="174.8" r="1.5" class="xychart-grid"/>
+<circle cx="299.1" cy="174.8" r="1.5" class="xychart-grid"/>
+<circle cx="319.5" cy="174.8" r="1.5" class="xychart-grid"/>
+<circle cx="339.8" cy="174.8" r="1.5" class="xychart-grid"/>
+<circle cx="54.8" cy="192.8" r="1.5" class="xychart-grid"/>
+<circle cx="75.2" cy="192.8" r="1.5" class="xychart-grid"/>
+<circle cx="95.5" cy="192.8" r="1.5" class="xychart-grid"/>
+<circle cx="115.9" cy="192.8" r="1.5" class="xychart-grid"/>
+<circle cx="136.3" cy="192.8" r="1.5" class="xychart-grid"/>
+<circle cx="156.6" cy="192.8" r="1.5" class="xychart-grid"/>
+<circle cx="177" cy="192.8" r="1.5" class="xychart-grid"/>
+<circle cx="197.3" cy="192.8" r="1.5" class="xychart-grid"/>
+<circle cx="217.7" cy="192.8" r="1.5" class="xychart-grid"/>
+<circle cx="238" cy="192.8" r="1.5" class="xychart-grid"/>
+<circle cx="258.4" cy="192.8" r="1.5" class="xychart-grid"/>
+<circle cx="278.8" cy="192.8" r="1.5" class="xychart-grid"/>
+<circle cx="299.1" cy="192.8" r="1.5" class="xychart-grid"/>
+<circle cx="319.5" cy="192.8" r="1.5" class="xychart-grid"/>
+<circle cx="339.8" cy="192.8" r="1.5" class="xychart-grid"/>
+<circle cx="54.8" cy="210.8" r="1.5" class="xychart-grid"/>
+<circle cx="75.2" cy="210.8" r="1.5" class="xychart-grid"/>
+<circle cx="95.5" cy="210.8" r="1.5" class="xychart-grid"/>
+<circle cx="115.9" cy="210.8" r="1.5" class="xychart-grid"/>
+<circle cx="136.3" cy="210.8" r="1.5" class="xychart-grid"/>
+<circle cx="156.6" cy="210.8" r="1.5" class="xychart-grid"/>
+<circle cx="177" cy="210.8" r="1.5" class="xychart-grid"/>
+<circle cx="197.3" cy="210.8" r="1.5" class="xychart-grid"/>
+<circle cx="217.7" cy="210.8" r="1.5" class="xychart-grid"/>
+<circle cx="238" cy="210.8" r="1.5" class="xychart-grid"/>
+<circle cx="258.4" cy="210.8" r="1.5" class="xychart-grid"/>
+<circle cx="278.8" cy="210.8" r="1.5" class="xychart-grid"/>
+<circle cx="299.1" cy="210.8" r="1.5" class="xychart-grid"/>
+<circle cx="319.5" cy="210.8" r="1.5" class="xychart-grid"/>
+<circle cx="339.8" cy="210.8" r="1.5" class="xychart-grid"/>
+<circle cx="54.8" cy="228.8" r="1.5" class="xychart-grid"/>
+<circle cx="75.2" cy="228.8" r="1.5" class="xychart-grid"/>
+<circle cx="95.5" cy="228.8" r="1.5" class="xychart-grid"/>
+<circle cx="115.9" cy="228.8" r="1.5" class="xychart-grid"/>
+<circle cx="136.3" cy="228.8" r="1.5" class="xychart-grid"/>
+<circle cx="156.6" cy="228.8" r="1.5" class="xychart-grid"/>
+<circle cx="177" cy="228.8" r="1.5" class="xychart-grid"/>
+<circle cx="197.3" cy="228.8" r="1.5" class="xychart-grid"/>
+<circle cx="217.7" cy="228.8" r="1.5" class="xychart-grid"/>
+<circle cx="238" cy="228.8" r="1.5" class="xychart-grid"/>
+<circle cx="258.4" cy="228.8" r="1.5" class="xychart-grid"/>
+<circle cx="278.8" cy="228.8" r="1.5" class="xychart-grid"/>
+<circle cx="299.1" cy="228.8" r="1.5" class="xychart-grid"/>
+<circle cx="319.5" cy="228.8" r="1.5" class="xychart-grid"/>
+<circle cx="339.8" cy="228.8" r="1.5" class="xychart-grid"/>
+<circle cx="54.8" cy="246.8" r="1.5" class="xychart-grid"/>
+<circle cx="75.2" cy="246.8" r="1.5" class="xychart-grid"/>
+<circle cx="95.5" cy="246.8" r="1.5" class="xychart-grid"/>
+<circle cx="115.9" cy="246.8" r="1.5" class="xychart-grid"/>
+<circle cx="136.3" cy="246.8" r="1.5" class="xychart-grid"/>
+<circle cx="156.6" cy="246.8" r="1.5" class="xychart-grid"/>
+<circle cx="177" cy="246.8" r="1.5" class="xychart-grid"/>
+<circle cx="197.3" cy="246.8" r="1.5" class="xychart-grid"/>
+<circle cx="217.7" cy="246.8" r="1.5" class="xychart-grid"/>
+<circle cx="238" cy="246.8" r="1.5" class="xychart-grid"/>
+<circle cx="258.4" cy="246.8" r="1.5" class="xychart-grid"/>
+<circle cx="278.8" cy="246.8" r="1.5" class="xychart-grid"/>
+<circle cx="299.1" cy="246.8" r="1.5" class="xychart-grid"/>
+<circle cx="319.5" cy="246.8" r="1.5" class="xychart-grid"/>
+<circle cx="339.8" cy="246.8" r="1.5" class="xychart-grid"/>
+<circle cx="54.8" cy="264.8" r="1.5" class="xychart-grid"/>
+<circle cx="75.2" cy="264.8" r="1.5" class="xychart-grid"/>
+<circle cx="95.5" cy="264.8" r="1.5" class="xychart-grid"/>
+<circle cx="115.9" cy="264.8" r="1.5" class="xychart-grid"/>
+<circle cx="136.3" cy="264.8" r="1.5" class="xychart-grid"/>
+<circle cx="156.6" cy="264.8" r="1.5" class="xychart-grid"/>
+<circle cx="177" cy="264.8" r="1.5" class="xychart-grid"/>
+<circle cx="197.3" cy="264.8" r="1.5" class="xychart-grid"/>
+<circle cx="217.7" cy="264.8" r="1.5" class="xychart-grid"/>
+<circle cx="238" cy="264.8" r="1.5" class="xychart-grid"/>
+<circle cx="258.4" cy="264.8" r="1.5" class="xychart-grid"/>
+<circle cx="278.8" cy="264.8" r="1.5" class="xychart-grid"/>
+<circle cx="299.1" cy="264.8" r="1.5" class="xychart-grid"/>
+<circle cx="319.5" cy="264.8" r="1.5" class="xychart-grid"/>
+<circle cx="339.8" cy="264.8" r="1.5" class="xychart-grid"/>
+<circle cx="54.8" cy="282.8" r="1.5" class="xychart-grid"/>
+<circle cx="75.2" cy="282.8" r="1.5" class="xychart-grid"/>
+<circle cx="95.5" cy="282.8" r="1.5" class="xychart-grid"/>
+<circle cx="115.9" cy="282.8" r="1.5" class="xychart-grid"/>
+<circle cx="136.3" cy="282.8" r="1.5" class="xychart-grid"/>
+<circle cx="156.6" cy="282.8" r="1.5" class="xychart-grid"/>
+<circle cx="177" cy="282.8" r="1.5" class="xychart-grid"/>
+<circle cx="197.3" cy="282.8" r="1.5" class="xychart-grid"/>
+<circle cx="217.7" cy="282.8" r="1.5" class="xychart-grid"/>
+<circle cx="238" cy="282.8" r="1.5" class="xychart-grid"/>
+<circle cx="258.4" cy="282.8" r="1.5" class="xychart-grid"/>
+<circle cx="278.8" cy="282.8" r="1.5" class="xychart-grid"/>
+<circle cx="299.1" cy="282.8" r="1.5" class="xychart-grid"/>
+<circle cx="319.5" cy="282.8" r="1.5" class="xychart-grid"/>
+<circle cx="339.8" cy="282.8" r="1.5" class="xychart-grid"/>
+<circle cx="54.8" cy="300.8" r="1.5" class="xychart-grid"/>
+<circle cx="75.2" cy="300.8" r="1.5" class="xychart-grid"/>
+<circle cx="95.5" cy="300.8" r="1.5" class="xychart-grid"/>
+<circle cx="115.9" cy="300.8" r="1.5" class="xychart-grid"/>
+<circle cx="136.3" cy="300.8" r="1.5" class="xychart-grid"/>
+<circle cx="156.6" cy="300.8" r="1.5" class="xychart-grid"/>
+<circle cx="177" cy="300.8" r="1.5" class="xychart-grid"/>
+<circle cx="197.3" cy="300.8" r="1.5" class="xychart-grid"/>
+<circle cx="217.7" cy="300.8" r="1.5" class="xychart-grid"/>
+<circle cx="238" cy="300.8" r="1.5" class="xychart-grid"/>
+<circle cx="258.4" cy="300.8" r="1.5" class="xychart-grid"/>
+<circle cx="278.8" cy="300.8" r="1.5" class="xychart-grid"/>
+<circle cx="299.1" cy="300.8" r="1.5" class="xychart-grid"/>
+<circle cx="319.5" cy="300.8" r="1.5" class="xychart-grid"/>
+<circle cx="339.8" cy="300.8" r="1.5" class="xychart-grid"/>
+<circle cx="54.8" cy="318.8" r="1.5" class="xychart-grid"/>
+<circle cx="75.2" cy="318.8" r="1.5" class="xychart-grid"/>
+<circle cx="95.5" cy="318.8" r="1.5" class="xychart-grid"/>
+<circle cx="115.9" cy="318.8" r="1.5" class="xychart-grid"/>
+<circle cx="136.3" cy="318.8" r="1.5" class="xychart-grid"/>
+<circle cx="156.6" cy="318.8" r="1.5" class="xychart-grid"/>
+<circle cx="177" cy="318.8" r="1.5" class="xychart-grid"/>
+<circle cx="197.3" cy="318.8" r="1.5" class="xychart-grid"/>
+<circle cx="217.7" cy="318.8" r="1.5" class="xychart-grid"/>
+<circle cx="238" cy="318.8" r="1.5" class="xychart-grid"/>
+<circle cx="258.4" cy="318.8" r="1.5" class="xychart-grid"/>
+<circle cx="278.8" cy="318.8" r="1.5" class="xychart-grid"/>
+<circle cx="299.1" cy="318.8" r="1.5" class="xychart-grid"/>
+<circle cx="319.5" cy="318.8" r="1.5" class="xychart-grid"/>
+<circle cx="339.8" cy="318.8" r="1.5" class="xychart-grid"/>
+<circle cx="54.8" cy="336.8" r="1.5" class="xychart-grid"/>
+<circle cx="75.2" cy="336.8" r="1.5" class="xychart-grid"/>
+<circle cx="95.5" cy="336.8" r="1.5" class="xychart-grid"/>
+<circle cx="115.9" cy="336.8" r="1.5" class="xychart-grid"/>
+<circle cx="136.3" cy="336.8" r="1.5" class="xychart-grid"/>
+<circle cx="156.6" cy="336.8" r="1.5" class="xychart-grid"/>
+<circle cx="177" cy="336.8" r="1.5" class="xychart-grid"/>
+<circle cx="197.3" cy="336.8" r="1.5" class="xychart-grid"/>
+<circle cx="217.7" cy="336.8" r="1.5" class="xychart-grid"/>
+<circle cx="238" cy="336.8" r="1.5" class="xychart-grid"/>
+<circle cx="258.4" cy="336.8" r="1.5" class="xychart-grid"/>
+<circle cx="278.8" cy="336.8" r="1.5" class="xychart-grid"/>
+<circle cx="299.1" cy="336.8" r="1.5" class="xychart-grid"/>
+<circle cx="319.5" cy="336.8" r="1.5" class="xychart-grid"/>
+<circle cx="339.8" cy="336.8" r="1.5" class="xychart-grid"/>
+<circle cx="54.8" cy="354.8" r="1.5" class="xychart-grid"/>
+<circle cx="75.2" cy="354.8" r="1.5" class="xychart-grid"/>
+<circle cx="95.5" cy="354.8" r="1.5" class="xychart-grid"/>
+<circle cx="115.9" cy="354.8" r="1.5" class="xychart-grid"/>
+<circle cx="136.3" cy="354.8" r="1.5" class="xychart-grid"/>
+<circle cx="156.6" cy="354.8" r="1.5" class="xychart-grid"/>
+<circle cx="177" cy="354.8" r="1.5" class="xychart-grid"/>
+<circle cx="197.3" cy="354.8" r="1.5" class="xychart-grid"/>
+<circle cx="217.7" cy="354.8" r="1.5" class="xychart-grid"/>
+<circle cx="238" cy="354.8" r="1.5" class="xychart-grid"/>
+<circle cx="258.4" cy="354.8" r="1.5" class="xychart-grid"/>
+<circle cx="278.8" cy="354.8" r="1.5" class="xychart-grid"/>
+<circle cx="299.1" cy="354.8" r="1.5" class="xychart-grid"/>
+<circle cx="319.5" cy="354.8" r="1.5" class="xychart-grid"/>
+<circle cx="339.8" cy="354.8" r="1.5" class="xychart-grid"/>
+<path d="M136.25,111.80000000000001L278.75,192.8" class="xychart-line-shadow xychart-color-0" transform="translate(0,2)"/>
+<path d="M136.25,111.80000000000001L278.75,192.8" class="xychart-line xychart-color-0"/>
+<path d="M136.25,138.8L278.75,165.8" class="xychart-line-shadow xychart-color-1" transform="translate(0,2)"/>
+<path d="M136.25,138.8L278.75,165.8" class="xychart-line xychart-color-1"/>
+<circle cx="136.3" cy="111.8" r="5" class="xychart-dot xychart-color-0" data-value="9" data-label="Week before"/>
+<circle cx="136.3" cy="138.8" r="5" class="xychart-dot xychart-color-1" data-value="8" data-label="Week before"/>
+<circle cx="278.8" cy="192.8" r="5" class="xychart-dot xychart-color-0" data-value="6" data-label="Week one"/>
+<circle cx="278.8" cy="165.8" r="5" class="xychart-dot xychart-color-1" data-value="7" data-label="Week one"/>
+<text x="136.25" y="372.8" text-anchor="middle" font-size="14" font-weight="400" dy="0.35em" class="xychart-label">Week before</text>
+<text x="278.75" y="372.8" text-anchor="middle" font-size="14" font-weight="400" dy="0.35em" class="xychart-label">Week one</text>
+<text x="56" y="354.8" text-anchor="end" font-size="14" font-weight="400" dy="0.35em" class="xychart-label">0</text>
+<text x="56" y="300.8" text-anchor="end" font-size="14" font-weight="400" dy="0.35em" class="xychart-label">2</text>
+<text x="56" y="246.8" text-anchor="end" font-size="14" font-weight="400" dy="0.35em" class="xychart-label">4</text>
+<text x="56" y="192.8" text-anchor="end" font-size="14" font-weight="400" dy="0.35em" class="xychart-label">6</text>
+<text x="56" y="138.8" text-anchor="end" font-size="14" font-weight="400" dy="0.35em" class="xychart-label">8</text>
+<text x="56" y="84.80000000000001" text-anchor="end" font-size="14" font-weight="400" dy="0.35em" class="xychart-label">10</text>
+<text x="14" y="219.8" text-anchor="middle" transform="rotate(-90,14,219.8)" font-size="14" font-weight="500" dy="0.35em" class="xychart-axis-title">Minutes</text>
+<text x="180" y="26" text-anchor="middle" font-size="16" font-weight="600" dy="0.35em" class="xychart-title">Mean minutes per case</text>
+<line x1="84.61939999999998" y1="66.8" x2="98.61939999999998" y2="66.8" stroke-width="2.5" stroke-linecap="round" class="xychart-legend-line xychart-color-0"/>
+<text x="104.61939999999998" y="66.8" text-anchor="start" font-size="14" font-weight="400" dy="0.35em" class="xychart-label">Offered group</text>
+<line x1="202.93779999999998" y1="66.8" x2="216.93779999999998" y2="66.8" stroke-width="2.5" stroke-linecap="round" class="xychart-legend-line xychart-color-1"/>
+<text x="222.93779999999998" y="66.8" text-anchor="start" font-size="14" font-weight="400" dy="0.35em" class="xychart-label">Holdout</text>
+</svg>

@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 461.2" width="360" height="461.2" style="background:#f5f8ff">
+<style>text { font-family: Arial, Helvetica, sans-serif } .message text { paint-order: stroke; stroke: #f5f8ff; stroke-width: 5px; stroke-linejoin: round }</style>
+<defs>
+  <marker id="seq-arrow" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="9" refX="10" refY="4.5" orient="auto"><path d="M0 0L11 4.5L0 9Z" fill="#245fe6"/></marker>
+  <marker id="seq-arrow-open" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="10" refX="10" refY="5" orient="auto"><path d="M1 1L10 5L1 9" fill="none" stroke="#245fe6" stroke-width="1.6"/></marker>
+  <marker id="seq-cross" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" refX="14" refY="8"><path d="M2 2L14 14M2 14L14 2" stroke="#c0342b" stroke-width="2.4"/></marker>
+</defs>
+
+<line class="lifeline" x1="54.7448" y1="40.8" x2="54.7448" y2="455.2" stroke="#5f7ba8" stroke-width="1" stroke-dasharray="5 5"/>
+<line class="lifeline" x1="151.21124666769884" y1="40.8" x2="151.21124666769884" y2="455.2" stroke="#5f7ba8" stroke-width="1" stroke-dasharray="5 5"/>
+<line class="lifeline" x1="238.5365144955959" y1="40.8" x2="238.5365144955959" y2="455.2" stroke="#5f7ba8" stroke-width="1" stroke-dasharray="5 5"/>
+<line class="lifeline" x1="320.8504" y1="40.8" x2="320.8504" y2="455.2" stroke="#5f7ba8" stroke-width="1" stroke-dasharray="5 5"/>
+<g class="message"><text x="102.97802333384942" y="74" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f"><tspan x="102.97802333384942" dy="-4.2">Start one</tspan><tspan x="102.97802333384942" dy="18.2">extra copy</tspan></text>
+        <line x1="54.7448" y1="98.19999999999999" x2="151.21124666769884" y2="98.19999999999999" fill="none" stroke="#4a6592" stroke-width="1.6" marker-end="url(#seq-arrow)"/></g>
+<g class="message"><text x="102.97802333384942" y="133.39999999999998" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f"><tspan x="102.97802333384942" dy="-4.2">Not ready</tspan><tspan x="102.97802333384942" dy="18.2">while warming</tspan></text>
+        <line x1="151.21124666769884" y1="157.6" x2="54.7448" y2="157.6" fill="none" stroke="#4a6592" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#seq-arrow)"/></g>
+<g class="message"><text x="279.69345724779794" y="201.89999999999998" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f"><tspan x="279.69345724779794" dy="-13.3">Traffic still</tspan><tspan x="279.69345724779794" dy="18.2">goes to old</tspan><tspan x="279.69345724779794" dy="18.2">copies</tspan></text>
+        <line x1="238.5365144955959" y1="235.2" x2="320.8504" y2="235.2" fill="none" stroke="#4a6592" stroke-width="1.6" marker-end="url(#seq-arrow)"/></g>
+<g class="message"><text x="102.97802333384942" y="261.3" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f" dy="4.8999999999999995">Ready</text>
+        <line x1="151.21124666769884" y1="276.4" x2="54.7448" y2="276.4" fill="none" stroke="#4a6592" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#seq-arrow)"/></g>
+<g class="message"><text x="194.87388058164737" y="320.7" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f"><tspan x="194.87388058164737" dy="-13.3">Traffic now</tspan><tspan x="194.87388058164737" dy="18.2">includes the</tspan><tspan x="194.87388058164737" dy="18.2">new copy</tspan></text>
+        <line x1="238.5365144955959" y1="354" x2="151.21124666769884" y2="354" fill="none" stroke="#4a6592" stroke-width="1.6" marker-end="url(#seq-arrow)"/></g>
+<g class="message"><text x="187.7976" y="380.1" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f" dy="4.8999999999999995">Finish your work and stop</text>
+        <line x1="54.7448" y1="395.2" x2="320.8504" y2="395.2" fill="none" stroke="#4a6592" stroke-width="1.6" marker-end="url(#seq-arrow)"/></g>
+<g class="message"><polyline points="54.7448,414.2 72.7448,414.2 72.7448,436.2 54.7448,436.2" fill="none" stroke="#4a6592" stroke-width="1.6" marker-end="url(#seq-arrow)"/>
+        <text x="79.7448" y="425.2" font-size="14" text-anchor="start" font-weight="400" fill="#2b456f" dy="4.8999999999999995">Repeat for the next copy</text></g>
+<g class="actor"><rect x="6" y="6" width="97.4896" height="34.8"
+    rx="5" fill="#ffffff" stroke="#5f7ba8" stroke-width="1.4"/>
+    <text x="54.7448" y="23.4" font-size="16" text-anchor="middle" font-weight="500" fill="#172d55" dy="5.6">Deployment</text></g>
+<g class="actor"><rect x="114.45924666769885" y="6" width="73.50399999999999" height="34.8"
+    rx="5" fill="#ffffff" stroke="#5f7ba8" stroke-width="1.4"/>
+    <text x="151.21124666769884" y="23.4" font-size="16" text-anchor="middle" font-weight="500" fill="#172d55" dy="5.6">New pod</text></g>
+<g class="actor"><rect x="203.1069144955959" y="6" width="70.85919999999999" height="34.8"
+    rx="5" fill="#ffffff" stroke="#5f7ba8" stroke-width="1.4"/>
+    <text x="238.5365144955959" y="23.4" font-size="16" text-anchor="middle" font-weight="500" fill="#172d55" dy="5.6">Service</text></g>
+<g class="actor"><rect x="287.70079999999996" y="6" width="66.29919999999998" height="34.8"
+    rx="5" fill="#ffffff" stroke="#5f7ba8" stroke-width="1.4"/>
+    <text x="320.8504" y="23.4" font-size="16" text-anchor="middle" font-weight="500" fill="#172d55" dy="5.6">Old pod</text></g>
+
+</svg>

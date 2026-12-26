@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 359.18286666666665 511.40000000000003" width="359.18286666666665" height="511.40000000000003" style="--bg:#f5f8ff;--fg:#172d55;--line:#4a6592;--accent:#245fe6;--muted:#2b456f;--surface:#ffffff;--border:#5f7ba8;background:var(--bg)">
+<style>
+  
+  text { font-family: 'Arial', system-ui, sans-serif; }
+  svg {
+    /* Derived from --bg and --fg (overridable via --line, --accent, etc.) */
+    --_text:          var(--fg);
+    --_text-sec:      var(--muted, color-mix(in srgb, var(--fg) 60%, var(--bg)));
+    --_text-muted:    var(--muted, color-mix(in srgb, var(--fg) 40%, var(--bg)));
+    --_text-faint:    color-mix(in srgb, var(--fg) 25%, var(--bg));
+    --_line:          var(--line, color-mix(in srgb, var(--fg) 50%, var(--bg)));
+    --_arrow:         var(--accent, color-mix(in srgb, var(--fg) 85%, var(--bg)));
+    --_node-fill:     var(--surface, color-mix(in srgb, var(--fg) 3%, var(--bg)));
+    --_node-stroke:   var(--border, color-mix(in srgb, var(--fg) 20%, var(--bg)));
+    --_group-fill:    var(--bg);
+    --_group-hdr:     color-mix(in srgb, var(--fg) 5%, var(--bg));
+    --_inner-stroke:  color-mix(in srgb, var(--fg) 12%, var(--bg));
+    --_key-badge:     color-mix(in srgb, var(--fg) 10%, var(--bg));
+  }
+</style>
+<defs>
+  <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+    <polygon points="0 0, 10 3.5, 0 7" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+  <marker id="arrowhead-start" markerWidth="10" markerHeight="7" refX="1" refY="3.5" orient="auto-start-reverse">
+    <polygon points="10 0, 0 3.5, 10 7" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+</defs>
+<polyline class="edge" data-from="A" data-to="B" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="169.8724,44.8 169.8724,62.8 125.26346666666666,62.8 125.26346666666666,74.8" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="B" data-to="C" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="97.53359999999999,113.6 97.53359999999999,131.6 63.13173333333332,131.6 63.13173333333332,143.6" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="C" data-to="D" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="63.13173333333332,203.2 63.13173333333333,233.2" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="D" data-to="A" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="Reply ends" points="120.26346666666666,233.2 120.26346666666666,221.2 259.4530666666667,221.2 259.4530666666667,173 214.84413333333333,173 214.84413333333333,44.8" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="D" data-to="E" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="Caller interrupts" points="91.6976,272 91.6976,356.2" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="E" data-to="F" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="91.6976,415.8 91.6976,433.8 114.24853333333333,433.8 114.24853333333333,445.8" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="F" data-to="B" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="164.84426666666667,445.8 164.84426666666667,433.8 187.3952,433.8 187.3952,209.2 152.99333333333334,209.2 152.99333333333334,113.6" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<g class="edge-label" data-from="D" data-to="A" data-label="Reply ends">
+  <rect x="216.45306666666664" y="180" width="85.45960000000001" height="34.2" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="259.18286666666665" y="197.1" text-anchor="middle" font-size="14" font-weight="400" fill="var(--_text-sec)" dy="4.8999999999999995">Reply ends</text>
+</g>
+<g class="edge-label" data-from="D" data-to="E" data-label="Caller interrupts">
+  <rect x="32.6976" y="297" width="117.66520000000001" height="34.2" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="91.53020000000001" y="314.1" text-anchor="middle" font-size="14" font-weight="400" fill="var(--_text-sec)" dy="4.8999999999999995">Caller interrupts</text>
+</g>
+<g class="node" data-id="A" data-label="Caller finishes" data-shape="rectangle">
+  <rect x="124.90066666666667" y="6" width="134.9152" height="38.8" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="192.35826666666668" y="25.4" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)" dy="5.6">Caller finishes</text>
+</g>
+<g class="node" data-id="B" data-label="Recognize speech" data-shape="rectangle">
+  <rect x="42.07386666666666" y="74.8" width="166.3792" height="38.8" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="125.26346666666666" y="94.19999999999999" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)" dy="5.6">Recognize speech</text>
+</g>
+<g class="node" data-id="C" data-label="Decide and
+synthesize" data-shape="rectangle">
+  <rect x="7.2109333333333225" y="143.6" width="111.8416" height="59.6" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="63.13173333333332" y="173.4" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)"><tspan x="63.13173333333332" dy="-4.800000000000001">Decide and</tspan><tspan x="63.13173333333332" dy="20.8">synthesize</tspan></text>
+</g>
+<g class="node" data-id="D" data-label="Play buffered audio" data-shape="rectangle">
+  <rect x="6" y="233.2" width="171.3952" height="38.8" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="91.6976" y="252.6" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)" dy="5.6">Play buffered audio</text>
+</g>
+<g class="node" data-id="E" data-label="Stop playback and
+cancel generation" data-shape="rectangle">
+  <rect x="9.328800000000001" y="356.2" width="164.7376" height="59.6" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="91.6976" y="386" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)"><tspan x="91.6976" dy="-4.800000000000001">Stop playback and</tspan><tspan x="91.6976" dy="20.8">cancel generation</tspan></text>
+</g>
+<g class="node" data-id="F" data-label="Trim history to
+playback cursor" data-shape="rectangle">
+  <rect x="63.652799999999985" y="445.8" width="151.7872" height="59.6" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="139.5464" y="475.6" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)"><tspan x="139.5464" dy="-4.800000000000001">Trim history to</tspan><tspan x="139.5464" dy="20.8">playback cursor</tspan></text>
+</g>
+</svg>

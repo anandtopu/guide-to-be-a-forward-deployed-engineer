@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 485.59999999999997" width="360" height="485.59999999999997" style="background:#f5f8ff">
+<style>text { font-family: Arial, Helvetica, sans-serif } .message text { paint-order: stroke; stroke: #f5f8ff; stroke-width: 5px; stroke-linejoin: round }</style>
+<defs>
+  <marker id="seq-arrow" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="9" refX="10" refY="4.5" orient="auto"><path d="M0 0L11 4.5L0 9Z" fill="#245fe6"/></marker>
+  <marker id="seq-arrow-open" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="10" refX="10" refY="5" orient="auto"><path d="M1 1L10 5L1 9" fill="none" stroke="#245fe6" stroke-width="1.6"/></marker>
+  <marker id="seq-cross" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" refX="14" refY="8"><path d="M2 2L14 14M2 14L14 2" stroke="#c0342b" stroke-width="2.4"/></marker>
+</defs>
+<rect x="3" y="158.8" width="354" height="304.79999999999995" rx="4" fill="none" stroke="#5f7ba8" stroke-width="1.2"/>
+<line x1="3" y1="250.4" x2="357" y2="250.4" stroke="#5f7ba8" stroke-width="1.2" stroke-dasharray="6 4"/>
+<line class="lifeline" x1="34.5896" y1="61.6" x2="34.5896" y2="479.59999999999997" stroke="#5f7ba8" stroke-width="1" stroke-dasharray="5 5"/>
+<line class="lifeline" x1="161.7182876719271" y1="61.6" x2="161.7182876719271" y2="479.59999999999997" stroke="#5f7ba8" stroke-width="1" stroke-dasharray="5 5"/>
+<line class="lifeline" x1="316.79200000000003" y1="61.6" x2="316.79200000000003" y2="479.59999999999997" stroke="#5f7ba8" stroke-width="1" stroke-dasharray="5 5"/>
+<g class="message"><text x="98.15394383596355" y="85.69999999999999" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f" dy="4.8999999999999995">Proposed script</text>
+        <line x1="34.5896" y1="100.8" x2="161.7182876719271" y2="100.8" fill="none" stroke="#4a6592" stroke-width="1.6" marker-end="url(#seq-arrow)"/></g>
+<g class="message"><polyline points="161.7182876719271,119.80000000000001 179.7182876719271,119.80000000000001 179.7182876719271,141.8 161.7182876719271,141.8" fill="none" stroke="#4a6592" stroke-width="1.6" marker-end="url(#seq-arrow)"/>
+        <text x="186.7182876719271" y="130.8" font-size="14" text-anchor="start" font-weight="400" fill="#2b456f" dy="4.8999999999999995">Check allowed names</text></g>
+<g class="message"><text x="98.15394383596355" y="210.2" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f"><tspan x="98.15394383596355" dy="-4.2">Refused</tspan><tspan x="98.15394383596355" dy="18.2">before running</tspan></text>
+        <line x1="161.7182876719271" y1="234.4" x2="34.5896" y2="234.4" fill="none" stroke="#4a6592" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#seq-arrow)"/></g>
+<g class="message"><text x="239.25514383596357" y="301.8" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f"><tspan x="239.25514383596357" dy="-4.2">Start with clean</tspan><tspan x="239.25514383596357" dy="18.2">folder and timer</tspan></text>
+        <line x1="161.7182876719271" y1="326" x2="316.79200000000003" y2="326" fill="none" stroke="#4a6592" stroke-width="1.6" marker-end="url(#seq-arrow)"/></g>
+<g class="message"><text x="239.25514383596357" y="352.1" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f" dy="4.8999999999999995">Output up to the cap</text>
+        <line x1="316.79200000000003" y1="367.2" x2="161.7182876719271" y2="367.2" fill="none" stroke="#4a6592" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#seq-arrow)"/></g>
+<g class="message"><text x="239.25514383596357" y="393.3" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f" dy="4.8999999999999995">Stop if late or too long</text>
+        <line x1="161.7182876719271" y1="408.4" x2="316.79200000000003" y2="408.4" fill="none" stroke="#4a6592" stroke-width="1.6" marker-end="url(#seq-arrow)"/></g>
+<g class="message"><text x="98.15394383596355" y="434.5" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f" dy="4.8999999999999995">Result or reason</text>
+        <line x1="161.7182876719271" y1="449.59999999999997" x2="34.5896" y2="449.59999999999997" fill="none" stroke="#4a6592" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#seq-arrow)"/></g>
+<text x="11" y="171.9" font-size="14" text-anchor="start" font-weight="600" fill="#2b456f" dy="4.8999999999999995">alt [Not allowed]</text>
+<text x="11" y="263.5" font-size="14" text-anchor="start" font-weight="600" fill="#2b456f" dy="4.8999999999999995">[Allowed]</text>
+<g class="actor"><rect x="6" y="6" width="57.179199999999994" height="55.6"
+    rx="5" fill="#ffffff" stroke="#5f7ba8" stroke-width="1.4"/>
+    <text x="34.5896" y="33.8" font-size="16" text-anchor="middle" font-weight="500" fill="#172d55" dy="5.6">Model</text></g>
+<g class="actor"><rect x="124.5102876719271" y="6" width="74.416" height="55.6"
+    rx="5" fill="#ffffff" stroke="#5f7ba8" stroke-width="1.4"/>
+    <text x="161.7182876719271" y="33.8" font-size="16" text-anchor="middle" font-weight="500" fill="#172d55"><tspan x="161.7182876719271" dy="-4.800000000000001">Host</tspan><tspan x="161.7182876719271" dy="20.8">program</tspan></text></g>
+<g class="actor"><rect x="279.58400000000006" y="6" width="74.416" height="55.6"
+    rx="5" fill="#ffffff" stroke="#5f7ba8" stroke-width="1.4"/>
+    <text x="316.79200000000003" y="33.8" font-size="16" text-anchor="middle" font-weight="500" fill="#172d55"><tspan x="316.79200000000003" dy="-4.800000000000001">Limited</tspan><tspan x="316.79200000000003" dy="20.8">process</tspan></text></g>
+
+</svg>

@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360.00000000000006 515.4" width="360.00000000000006" height="515.4" style="background:#f5f8ff">
+<style>text { font-family: Arial, Helvetica, sans-serif } .message text { paint-order: stroke; stroke: #f5f8ff; stroke-width: 5px; stroke-linejoin: round }</style>
+<defs>
+  <marker id="seq-arrow" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="9" refX="10" refY="4.5" orient="auto"><path d="M0 0L11 4.5L0 9Z" fill="#245fe6"/></marker>
+  <marker id="seq-arrow-open" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="10" refX="10" refY="5" orient="auto"><path d="M1 1L10 5L1 9" fill="none" stroke="#245fe6" stroke-width="1.6"/></marker>
+  <marker id="seq-cross" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" refX="14" refY="8"><path d="M2 2L14 14M2 14L14 2" stroke="#c0342b" stroke-width="2.4"/></marker>
+</defs>
+
+<line class="lifeline" x1="40.19839999999999" y1="82.4" x2="40.19839999999999" y2="509.4" stroke="#5f7ba8" stroke-width="1" stroke-dasharray="5 5"/>
+<line class="lifeline" x1="131.64847802541027" y1="82.4" x2="131.64847802541027" y2="509.4" stroke="#5f7ba8" stroke-width="1" stroke-dasharray="5 5"/>
+<line class="lifeline" x1="221.47459820115563" y1="82.4" x2="221.47459820115563" y2="509.4" stroke="#5f7ba8" stroke-width="1" stroke-dasharray="5 5"/>
+<line class="lifeline" x1="312.59680000000003" y1="82.4" x2="312.59680000000003" y2="509.4" stroke="#5f7ba8" stroke-width="1" stroke-dasharray="5 5"/>
+<g class="message"><text x="85.92343901270513" y="124.7" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f"><tspan x="85.92343901270513" dy="-13.3">Ticket about</tspan><tspan x="85.92343901270513" dy="18.2">a missing</tspan><tspan x="85.92343901270513" dy="18.2">booking</tspan></text>
+        <line x1="40.19839999999999" y1="158" x2="131.64847802541027" y2="158" fill="none" stroke="#4a6592" stroke-width="1.6" marker-end="url(#seq-arrow)"/></g>
+<g class="message"><text x="176.56153811328295" y="202.3" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f"><tspan x="176.56153811328295" dy="-13.3">Open the</tspan><tspan x="176.56153811328295" dy="18.2">patient</tspan><tspan x="176.56153811328295" dy="18.2">record</tspan></text>
+        <line x1="131.64847802541027" y1="235.6" x2="221.47459820115563" y2="235.6" fill="none" stroke="#4a6592" stroke-width="1.6" marker-end="url(#seq-arrow)"/></g>
+<g class="message"><text x="267.03569910057786" y="270.8" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f"><tspan x="267.03569910057786" dy="-4.2">Read the</tspan><tspan x="267.03569910057786" dy="18.2">booking</tspan></text>
+        <line x1="221.47459820115563" y1="295" x2="312.59680000000003" y2="295" fill="none" stroke="#4a6592" stroke-width="1.6" marker-end="url(#seq-arrow)"/></g>
+<g class="message"><text x="267.03569910057786" y="330.2" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f"><tspan x="267.03569910057786" dy="-4.2">Name, date</tspan><tspan x="267.03569910057786" dy="18.2">and treatment</tspan></text>
+        <line x1="312.59680000000003" y1="354.4" x2="221.47459820115563" y2="354.4" fill="none" stroke="#4a6592" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#seq-arrow)"/></g>
+<g class="message"><text x="176.56153811328295" y="398.7" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f"><tspan x="176.56153811328295" dy="-13.3">Record</tspan><tspan x="176.56153811328295" dy="18.2">shown on</tspan><tspan x="176.56153811328295" dy="18.2">screen</tspan></text>
+        <line x1="221.47459820115563" y1="432" x2="131.64847802541027" y2="432" fill="none" stroke="#4a6592" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#seq-arrow)"/></g>
+<g class="message"><text x="85.92343901270513" y="467.2" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f"><tspan x="85.92343901270513" dy="-4.2">Booking</tspan><tspan x="85.92343901270513" dy="18.2">restored</tspan></text>
+        <line x1="131.64847802541027" y1="491.4" x2="40.19839999999999" y2="491.4" fill="none" stroke="#4a6592" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#seq-arrow)"/></g>
+<g class="actor"><rect x="6" y="6" width="68.39679999999998" height="76.4"
+    rx="5" fill="#ffffff" stroke="#5f7ba8" stroke-width="1.4"/>
+    <text x="40.19839999999999" y="44.2" font-size="16" text-anchor="middle" font-weight="500" fill="#172d55"><tspan x="40.19839999999999" dy="-4.800000000000001">Clinic in</tspan><tspan x="40.19839999999999" dy="20.8">Finland</tspan></text></g>
+<g class="actor"><rect x="91.65887802541027" y="6" width="79.9792" height="76.4"
+    rx="5" fill="#ffffff" stroke="#5f7ba8" stroke-width="1.4"/>
+    <text x="131.64847802541027" y="44.2" font-size="16" text-anchor="middle" font-weight="500" fill="#172d55"><tspan x="131.64847802541027" dy="-15.200000000000001">Engineer</tspan><tspan x="131.64847802541027" dy="20.8">in</tspan><tspan x="131.64847802541027" dy="20.8">Canada</tspan></text></g>
+<g class="actor"><rect x="186.04499820115564" y="6" width="70.85919999999999" height="76.4"
+    rx="5" fill="#ffffff" stroke="#5f7ba8" stroke-width="1.4"/>
+    <text x="221.47459820115563" y="44.2" font-size="16" text-anchor="middle" font-weight="500" fill="#172d55"><tspan x="221.47459820115563" dy="-4.800000000000001">Admin</tspan><tspan x="221.47459820115563" dy="20.8">console</tspan></text></g>
+<g class="actor"><rect x="271.1936" y="6" width="82.80640000000001" height="76.4"
+    rx="5" fill="#ffffff" stroke="#5f7ba8" stroke-width="1.4"/>
+    <text x="312.59680000000003" y="44.2" font-size="16" text-anchor="middle" font-weight="500" fill="#172d55"><tspan x="312.59680000000003" dy="-15.200000000000001">Database</tspan><tspan x="312.59680000000003" dy="20.8">in</tspan><tspan x="312.59680000000003" dy="20.8">Germany</tspan></text></g>
+
+</svg>

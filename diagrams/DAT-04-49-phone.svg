@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 347.1368 230" width="347.1368" height="230" style="--bg:#f5f8ff;--fg:#172d55;--line:#4a6592;--accent:#245fe6;--muted:#2b456f;--surface:#ffffff;--border:#5f7ba8;background:var(--bg)">
+<style>
+  
+  text { font-family: 'Arial', system-ui, sans-serif; }
+  svg {
+    /* Derived from --bg and --fg (overridable via --line, --accent, etc.) */
+    --_text:          var(--fg);
+    --_text-sec:      var(--muted, color-mix(in srgb, var(--fg) 60%, var(--bg)));
+    --_text-muted:    var(--muted, color-mix(in srgb, var(--fg) 40%, var(--bg)));
+    --_text-faint:    color-mix(in srgb, var(--fg) 25%, var(--bg));
+    --_line:          var(--line, color-mix(in srgb, var(--fg) 50%, var(--bg)));
+    --_arrow:         var(--accent, color-mix(in srgb, var(--fg) 85%, var(--bg)));
+    --_node-fill:     var(--surface, color-mix(in srgb, var(--fg) 3%, var(--bg)));
+    --_node-stroke:   var(--border, color-mix(in srgb, var(--fg) 20%, var(--bg)));
+    --_group-fill:    var(--bg);
+    --_group-hdr:     color-mix(in srgb, var(--fg) 5%, var(--bg));
+    --_inner-stroke:  color-mix(in srgb, var(--fg) 12%, var(--bg));
+    --_key-badge:     color-mix(in srgb, var(--fg) 10%, var(--bg));
+  }
+</style>
+<defs>
+  <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+    <polygon points="0 0, 10 3.5, 0 7" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+  <marker id="arrowhead-start" markerWidth="10" markerHeight="7" refX="1" refY="3.5" orient="auto-start-reverse">
+    <polygon points="10 0, 0 3.5, 10 7" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+</defs>
+<polyline class="edge" data-from="R" data-to="G" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="182.6428,44.8 182.6428,59.8 99.176,59.8 99.176,74.8" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="R" data-to="W" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="182.6428,44.8 182.6428,59.8 266.1096,59.8 266.1096,74.80000000000001" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="G" data-to="G2" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="99.176,113.6 99.176,154" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="W" data-to="W2" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="266.1096,134.4 266.1096,154" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<g class="node" data-id="R" data-label="Four runner rows" data-shape="rectangle">
+  <rect x="102.6908" y="6" width="159.904" height="38.8" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="182.6428" y="25.4" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)" dy="5.6">Four runner rows</text>
+</g>
+<g class="node" data-id="G" data-label="GROUP BY age group" data-shape="rectangle">
+  <rect x="6" y="74.8" width="186.352" height="38.8" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="99.176" y="94.19999999999999" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)" dy="5.6">GROUP BY age group</text>
+</g>
+<g class="node" data-id="W" data-label="Window over
+age group" data-shape="rectangle">
+  <rect x="204.352" y="74.80000000000001" width="123.51520000000001" height="59.6" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="266.1096" y="104.60000000000001" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)"><tspan x="266.1096" dy="-4.800000000000001">Window over</tspan><tspan x="266.1096" dy="20.8">age group</tspan></text>
+</g>
+<g class="node" data-id="G2" data-label="Two rows,
+one per group" data-shape="rectangle">
+  <rect x="32.90400000000001" y="154" width="132.54399999999998" height="59.6" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="99.176" y="183.8" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)"><tspan x="99.176" dy="-4.800000000000001">Two rows,</tspan><tspan x="99.176" dy="20.8">one per group</tspan></text>
+</g>
+<g class="node" data-id="W2" data-label="Four rows, each
+with a position" data-shape="rectangle">
+  <rect x="191.0824" y="154" width="150.0544" height="59.6" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="266.1096" y="183.8" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)"><tspan x="266.1096" dy="-4.800000000000001">Four rows, each</tspan><tspan x="266.1096" dy="20.8">with a position</tspan></text>
+</g>
+</svg>

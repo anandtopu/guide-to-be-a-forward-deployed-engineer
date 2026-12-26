@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 504.19999999999993" width="360" height="504.19999999999993" style="background:#f5f8ff">
+<style>text { font-family: Arial, Helvetica, sans-serif } .message text { paint-order: stroke; stroke: #f5f8ff; stroke-width: 5px; stroke-linejoin: round }</style>
+<defs>
+  <marker id="seq-arrow" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="9" refX="10" refY="4.5" orient="auto"><path d="M0 0L11 4.5L0 9Z" fill="#245fe6"/></marker>
+  <marker id="seq-arrow-open" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="10" refX="10" refY="5" orient="auto"><path d="M1 1L10 5L1 9" fill="none" stroke="#245fe6" stroke-width="1.6"/></marker>
+  <marker id="seq-cross" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" refX="14" refY="8"><path d="M2 2L14 14M2 14L14 2" stroke="#c0342b" stroke-width="2.4"/></marker>
+</defs>
+
+<line class="lifeline" x1="33.221599999999995" y1="61.6" x2="33.221599999999995" y2="498.19999999999993" stroke="#5f7ba8" stroke-width="1" stroke-dasharray="5 5"/>
+<line class="lifeline" x1="133.77427268808634" y1="61.6" x2="133.77427268808634" y2="498.19999999999993" stroke="#5f7ba8" stroke-width="1" stroke-dasharray="5 5"/>
+<line class="lifeline" x1="236.2545711475301" y1="61.6" x2="236.2545711475301" y2="498.19999999999993" stroke="#5f7ba8" stroke-width="1" stroke-dasharray="5 5"/>
+<line class="lifeline" x1="319.4824" y1="61.6" x2="319.4824" y2="498.19999999999993" stroke="#5f7ba8" stroke-width="1" stroke-dasharray="5 5"/>
+<g class="message"><text x="83.49793634404317" y="94.8" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f"><tspan x="83.49793634404317" dy="-4.2">POST tickets</tspan><tspan x="83.49793634404317" dy="18.2">with no title</tspan></text>
+        <line x1="33.221599999999995" y1="119" x2="133.77427268808634" y2="119" fill="none" stroke="#4a6592" stroke-width="1.6" marker-end="url(#seq-arrow)"/></g>
+<g class="message"><text x="83.49793634404317" y="154.2" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f"><tspan x="83.49793634404317" dy="-4.2">400 Bad</tspan><tspan x="83.49793634404317" dy="18.2">Request</tspan></text>
+        <line x1="133.77427268808634" y1="178.4" x2="33.221599999999995" y2="178.4" fill="none" stroke="#4a6592" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#seq-arrow)"/></g>
+<g class="message"><text x="83.49793634404317" y="213.6" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f"><tspan x="83.49793634404317" dy="-4.2">POST tickets</tspan><tspan x="83.49793634404317" dy="18.2">titled Door</tspan></text>
+        <line x1="33.221599999999995" y1="237.8" x2="133.77427268808634" y2="237.8" fill="none" stroke="#4a6592" stroke-width="1.6" marker-end="url(#seq-arrow)"/></g>
+<g class="message"><text x="185.01442191780822" y="273" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f"><tspan x="185.01442191780822" dy="-4.2">Insert row 1</tspan><tspan x="185.01442191780822" dy="18.2">and commit</tspan></text>
+        <line x1="133.77427268808634" y1="297.2" x2="236.2545711475301" y2="297.2" fill="none" stroke="#4a6592" stroke-width="1.6" marker-end="url(#seq-arrow)"/></g>
+<g class="message"><text x="83.49793634404317" y="332.4" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f"><tspan x="83.49793634404317" dy="-4.2">201 Created</tspan><tspan x="83.49793634404317" dy="18.2">with ID 1</tspan></text>
+        <line x1="133.77427268808634" y1="356.59999999999997" x2="33.221599999999995" y2="356.59999999999997" fill="none" stroke="#4a6592" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#seq-arrow)"/></g>
+<g class="message"><text x="176.35199999999998" y="382.7" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f" dy="4.8999999999999995">GET tickets 1</text>
+        <line x1="33.221599999999995" y1="397.79999999999995" x2="319.4824" y2="397.79999999999995" fill="none" stroke="#4a6592" stroke-width="1.6" marker-end="url(#seq-arrow)"/></g>
+<g class="message"><text x="277.86848557376504" y="423.9" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f" dy="4.8999999999999995">Select row 1</text>
+        <line x1="319.4824" y1="438.99999999999994" x2="236.2545711475301" y2="438.99999999999994" fill="none" stroke="#4a6592" stroke-width="1.6" marker-end="url(#seq-arrow)"/></g>
+<g class="message"><text x="176.35199999999998" y="465.09999999999997" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f" dy="4.8999999999999995">200 OK with title Door</text>
+        <line x1="319.4824" y1="480.19999999999993" x2="33.221599999999995" y2="480.19999999999993" fill="none" stroke="#4a6592" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#seq-arrow)"/></g>
+<g class="actor"><rect x="6" y="6" width="54.44319999999999" height="55.6"
+    rx="5" fill="#ffffff" stroke="#5f7ba8" stroke-width="1.4"/>
+    <text x="33.221599999999995" y="33.8" font-size="16" text-anchor="middle" font-weight="500" fill="#172d55" dy="5.6">Kiosk</text></g>
+<g class="actor"><rect x="99.25667268808634" y="6" width="69.0352" height="55.6"
+    rx="5" fill="#ffffff" stroke="#5f7ba8" stroke-width="1.4"/>
+    <text x="133.77427268808634" y="33.8" font-size="16" text-anchor="middle" font-weight="500" fill="#172d55"><tspan x="133.77427268808634" dy="-4.800000000000001">First</tspan><tspan x="133.77427268808634" dy="20.8">service</tspan></text></g>
+<g class="actor"><rect x="203.01377114753012" y="6" width="66.48159999999999" height="55.6"
+    rx="5" fill="#ffffff" stroke="#5f7ba8" stroke-width="1.4"/>
+    <text x="236.2545711475301" y="33.8" font-size="16" text-anchor="middle" font-weight="500" fill="#172d55" dy="5.6">jobs.db</text></g>
+<g class="actor"><rect x="284.96479999999997" y="6" width="69.0352" height="55.6"
+    rx="5" fill="#ffffff" stroke="#5f7ba8" stroke-width="1.4"/>
+    <text x="319.4824" y="33.8" font-size="16" text-anchor="middle" font-weight="500" fill="#172d55"><tspan x="319.4824" dy="-4.800000000000001">Fresh</tspan><tspan x="319.4824" dy="20.8">service</tspan></text></g>
+
+</svg>

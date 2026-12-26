@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 343.0978666666666 523.4000000000001" width="343.0978666666666" height="523.4000000000001" style="--bg:#f5f8ff;--fg:#172d55;--line:#4a6592;--accent:#245fe6;--muted:#2b456f;--surface:#ffffff;--border:#5f7ba8;background:var(--bg)">
+<style>
+  
+  text { font-family: 'Arial', system-ui, sans-serif; }
+  svg {
+    /* Derived from --bg and --fg (overridable via --line, --accent, etc.) */
+    --_text:          var(--fg);
+    --_text-sec:      var(--muted, color-mix(in srgb, var(--fg) 60%, var(--bg)));
+    --_text-muted:    var(--muted, color-mix(in srgb, var(--fg) 40%, var(--bg)));
+    --_text-faint:    color-mix(in srgb, var(--fg) 25%, var(--bg));
+    --_line:          var(--line, color-mix(in srgb, var(--fg) 50%, var(--bg)));
+    --_arrow:         var(--accent, color-mix(in srgb, var(--fg) 85%, var(--bg)));
+    --_node-fill:     var(--surface, color-mix(in srgb, var(--fg) 3%, var(--bg)));
+    --_node-stroke:   var(--border, color-mix(in srgb, var(--fg) 20%, var(--bg)));
+    --_group-fill:    var(--bg);
+    --_group-hdr:     color-mix(in srgb, var(--fg) 5%, var(--bg));
+    --_inner-stroke:  color-mix(in srgb, var(--fg) 12%, var(--bg));
+    --_key-badge:     color-mix(in srgb, var(--fg) 10%, var(--bg));
+  }
+</style>
+<defs>
+  <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+    <polygon points="0 0, 10 3.5, 0 7" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+  <marker id="arrowhead-start" markerWidth="10" markerHeight="7" refX="1" refY="3.5" orient="auto-start-reverse">
+    <polygon points="10 0, 0 3.5, 10 7" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+</defs>
+<polyline class="edge" data-from="_start" data-to="Planned" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="186.35119999999995,34 186.35119999999995,64" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Planned" data-to="Running" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="Size and limit
+written down" points="171.23733333333328,102.8 171.23733333333328,120.8 135.68039999999993,120.8 135.68039999999996,216.10000000000002" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Running" data-to="Running" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="Look only
+at planned
+points" points="90.33879999999996,229.03333333333336 80.33879999999996,229.03333333333336 80.33879999999996,241.9666666666667 90.33879999999996,241.9666666666667" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Running" data-to="Decided" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="Planned size
+reached or
+strict limit
+passed" points="120.5665333333333,254.90000000000003 120.5665333333333,283.8 91.87079999999995,283.8 91.87079999999995,395.5" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Running" data-to="Void" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="Version
+or labels
+changed" points="150.79426666666663,254.90000000000003 150.79426666666663,283.8 179.48999999999995,283.8 179.48999999999995,374.40000000000003 212.04999999999995,374.40000000000003 212.04999999999995,395.5" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Void" data-to="Planned" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="Fresh cases" points="233.15773333333328,395.5 233.15773333333328,374.40000000000003 243.11386666666664,374.40000000000003 243.11386666666664,247.60000000000002 201.46506666666662,247.60000000000002 201.46506666666662,102.8" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Decided" data-to="_end" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="91.87079999999995,434.3 91.87079999999995,473.40000000000003" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<g class="edge-label" data-from="Planned" data-to="Running" data-label="Size and limit
+written down">
+  <rect x="88.18039999999995" y="127.8" width="94.90959999999998" height="52.4" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="135.63519999999994" y="154" text-anchor="middle" font-size="14" font-weight="400" fill="var(--_text-sec)"><tspan x="135.63519999999994" dy="-4.2">Size and limit</tspan><tspan x="135.63519999999994" dy="18.2">written down</tspan></text>
+</g>
+<g class="edge-label" data-from="Running" data-to="Running" data-label="Look only
+at planned
+points">
+  <rect x="2.019999999999982" y="200.2" width="80.3188" height="70.6" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="42.17939999999998" y="235.5" text-anchor="middle" font-size="14" font-weight="400" fill="var(--_text-sec)"><tspan x="42.17939999999998" dy="-13.3">Look only</tspan><tspan x="42.17939999999998" dy="18.2">at planned</tspan><tspan x="42.17939999999998" dy="18.2">points</tspan></text>
+</g>
+<g class="edge-label" data-from="Running" data-to="Decided" data-label="Planned size
+reached or
+strict limit
+passed">
+  <rect x="43.37079999999994" y="290.8" width="96.11919999999999" height="88.8" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="91.43039999999993" y="335.2" text-anchor="middle" font-size="14" font-weight="400" fill="var(--_text-sec)"><tspan x="91.43039999999993" dy="-22.4">Planned size</tspan><tspan x="91.43039999999993" dy="18.2">reached or</tspan><tspan x="91.43039999999993" dy="18.2">strict limit</tspan><tspan x="91.43039999999993" dy="18.2">passed</tspan></text>
+</g>
+<g class="edge-label" data-from="Running" data-to="Void" data-label="Version
+or labels
+changed">
+  <rect x="143.48999999999995" y="290.8" width="71.02000000000001" height="70.6" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="178.99999999999994" y="326.1" text-anchor="middle" font-size="14" font-weight="400" fill="var(--_text-sec)"><tspan x="178.99999999999994" dy="-13.3">Version</tspan><tspan x="178.99999999999994" dy="18.2">or labels</tspan><tspan x="178.99999999999994" dy="18.2">changed</tspan></text>
+</g>
+<g class="edge-label" data-from="Void" data-to="Planned" data-label="Fresh cases">
+  <rect x="195.1138666666666" y="254.60000000000005" width="95.968" height="34.2" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="243.09786666666662" y="271.70000000000005" text-anchor="middle" font-size="14" font-weight="400" fill="var(--_text-sec)" dy="4.8999999999999995">Fresh cases</text>
+</g>
+<g class="node" data-id="_start" data-label="" data-shape="state-start">
+  <circle cx="186.35119999999995" cy="20" r="12" fill="var(--_text)" stroke="none" />
+</g>
+<g class="node" data-id="Planned" data-label="Planned" data-shape="rounded">
+  <rect x="141.00959999999995" y="64" width="90.68319999999999" height="38.8" rx="6" ry="6" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="186.35119999999995" y="83.4" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)" dy="5.6">Planned</text>
+</g>
+<g class="node" data-id="Running" data-label="Running" data-shape="rounded">
+  <rect x="90.33879999999996" y="216.10000000000002" width="90.6832" height="38.8" rx="6" ry="6" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="135.68039999999996" y="235.50000000000003" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)" dy="5.6">Running</text>
+</g>
+<g class="node" data-id="Decided" data-label="Decided" data-shape="rounded">
+  <rect x="46.529199999999946" y="395.5" width="90.6832" height="38.8" rx="6" ry="6" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="91.87079999999995" y="414.9" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)" dy="5.6">Decided</text>
+</g>
+<g class="node" data-id="Void" data-label="Void" data-shape="rounded">
+  <rect x="190.94226666666663" y="395.5" width="63.3232" height="38.8" rx="6" ry="6" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="222.60386666666662" y="414.9" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)" dy="5.6">Void</text>
+</g>
+<g class="node" data-id="_end" data-label="" data-shape="state-end">
+  <circle cx="91.87079999999995" cy="487.40000000000003" r="12" fill="none" stroke="var(--_text)" stroke-width="2.2" />
+  <circle cx="91.87079999999995" cy="487.40000000000003" r="8" fill="var(--_text)" stroke="none" />
+</g>
+</svg>

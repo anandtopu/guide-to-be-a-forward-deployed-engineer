@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 398.59999999999997" width="360" height="398.59999999999997" style="background:#f5f8ff">
+<style>text { font-family: Arial, Helvetica, sans-serif } .message text { paint-order: stroke; stroke: #f5f8ff; stroke-width: 5px; stroke-linejoin: round }</style>
+<defs>
+  <marker id="seq-arrow" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="9" refX="10" refY="4.5" orient="auto"><path d="M0 0L11 4.5L0 9Z" fill="#245fe6"/></marker>
+  <marker id="seq-arrow-open" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="10" refX="10" refY="5" orient="auto"><path d="M1 1L10 5L1 9" fill="none" stroke="#245fe6" stroke-width="1.6"/></marker>
+  <marker id="seq-cross" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" refX="14" refY="8"><path d="M2 2L14 14M2 14L14 2" stroke="#c0342b" stroke-width="2.4"/></marker>
+</defs>
+
+<line class="lifeline" x1="45.9896" y1="61.6" x2="45.9896" y2="392.59999999999997" stroke="#5f7ba8" stroke-width="1" stroke-dasharray="5 5"/>
+<line class="lifeline" x1="192.0026779252675" y1="61.6" x2="192.0026779252675" y2="392.59999999999997" stroke="#5f7ba8" stroke-width="1" stroke-dasharray="5 5"/>
+<line class="lifeline" x1="314.9224" y1="61.6" x2="314.9224" y2="392.59999999999997" stroke="#5f7ba8" stroke-width="1" stroke-dasharray="5 5"/>
+<g class="message"><text x="118.99613896263375" y="94.8" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f"><tspan x="118.99613896263375" dy="-4.2">Read-only script and</tspan><tspan x="118.99613896263375" dy="18.2">reason for each file</tspan></text>
+        <line x1="45.9896" y1="119" x2="192.0026779252675" y2="119" fill="none" stroke="#4a6592" stroke-width="1.6" marker-end="url(#seq-arrow)"/></g>
+<g class="message"><polyline points="192.0026779252675,144.2 174.0026779252675,144.2 174.0026779252675,166.2 192.0026779252675,166.2" fill="none" stroke="#4a6592" stroke-width="1.6" marker-end="url(#seq-arrow)"/>
+        <text x="167.0026779252675" y="155.2" font-size="14" text-anchor="end" font-weight="400" fill="#2b456f"><tspan x="167.0026779252675" dy="-4.2">Collect and redact</tspan><tspan x="167.0026779252675" dy="18.2">on the server</tspan></text></g>
+<g class="message"><text x="253.46253896263374" y="208.6" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f"><tspan x="253.46253896263374" dy="-4.2">Bundle with list</tspan><tspan x="253.46253896263374" dy="18.2">of held items</tspan></text>
+        <line x1="192.0026779252675" y1="232.8" x2="314.9224" y2="232.8" fill="none" stroke="#4a6592" stroke-width="1.6" marker-end="url(#seq-arrow)"/></g>
+<g class="message"><text x="180.456" y="258.90000000000003" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f" dy="4.8999999999999995">Approved bundle</text>
+        <line x1="314.9224" y1="274" x2="45.9896" y2="274" fill="none" stroke="#4a6592" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#seq-arrow)"/></g>
+<g class="message"><text x="118.99613896263375" y="309.2" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f"><tspan x="118.99613896263375" dy="-4.2">One test with</tspan><tspan x="118.99613896263375" dy="18.2">predicted results</tspan></text>
+        <line x1="45.9896" y1="333.4" x2="192.0026779252675" y2="333.4" fill="none" stroke="#4a6592" stroke-width="1.6" marker-end="url(#seq-arrow)"/></g>
+<g class="message"><text x="118.99613896263375" y="359.5" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f" dy="4.8999999999999995">Result code only</text>
+        <line x1="192.0026779252675" y1="374.59999999999997" x2="45.9896" y2="374.59999999999997" fill="none" stroke="#4a6592" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#seq-arrow)"/></g>
+<g class="actor"><rect x="6" y="6" width="79.9792" height="55.6"
+    rx="5" fill="#ffffff" stroke="#5f7ba8" stroke-width="1.4"/>
+    <text x="45.9896" y="33.8" font-size="16" text-anchor="middle" font-weight="500" fill="#172d55" dy="5.6">Engineer</text></g>
+<g class="actor"><rect x="153.3354779252675" y="6" width="77.3344" height="55.6"
+    rx="5" fill="#ffffff" stroke="#5f7ba8" stroke-width="1.4"/>
+    <text x="192.0026779252675" y="33.8" font-size="16" text-anchor="middle" font-weight="500" fill="#172d55"><tspan x="192.0026779252675" dy="-4.800000000000001">Hospital</tspan><tspan x="192.0026779252675" dy="20.8">operator</tspan></text></g>
+<g class="actor"><rect x="275.84479999999996" y="6" width="78.1552" height="55.6"
+    rx="5" fill="#ffffff" stroke="#5f7ba8" stroke-width="1.4"/>
+    <text x="314.9224" y="33.8" font-size="16" text-anchor="middle" font-weight="500" fill="#172d55"><tspan x="314.9224" dy="-4.800000000000001">Security</tspan><tspan x="314.9224" dy="20.8">reviewer</tspan></text></g>
+
+</svg>

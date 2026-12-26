@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 416.5999999999999" width="360" height="416.5999999999999" style="background:#f5f8ff">
+<style>text { font-family: Arial, Helvetica, sans-serif } .message text { paint-order: stroke; stroke: #f5f8ff; stroke-width: 5px; stroke-linejoin: round }</style>
+<defs>
+  <marker id="seq-arrow" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="9" refX="10" refY="4.5" orient="auto"><path d="M0 0L11 4.5L0 9Z" fill="#245fe6"/></marker>
+  <marker id="seq-arrow-open" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="10" refX="10" refY="5" orient="auto"><path d="M1 1L10 5L1 9" fill="none" stroke="#245fe6" stroke-width="1.6"/></marker>
+  <marker id="seq-cross" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" refX="14" refY="8"><path d="M2 2L14 14M2 14L14 2" stroke="#c0342b" stroke-width="2.4"/></marker>
+</defs>
+
+<line class="lifeline" x1="32.1596" y1="56.4" x2="32.1596" y2="410.5999999999999" stroke="#5f7ba8" stroke-width="1" stroke-dasharray="5 5"/>
+<line class="lifeline" x1="104.44578239063073" y1="56.4" x2="104.44578239063073" y2="410.5999999999999" stroke="#5f7ba8" stroke-width="1" stroke-dasharray="5 5"/>
+<line class="lifeline" x1="172.9778" y1="56.4" x2="172.9778" y2="410.5999999999999" stroke="#5f7ba8" stroke-width="1" stroke-dasharray="5 5"/>
+<line class="lifeline" x1="251.9253" y1="56.4" x2="251.9253" y2="410.5999999999999" stroke="#5f7ba8" stroke-width="1" stroke-dasharray="5 5"/>
+<line class="lifeline" x1="324.7681" y1="56.4" x2="324.7681" y2="410.5999999999999" stroke="#5f7ba8" stroke-width="1" stroke-dasharray="5 5"/>
+<g class="message"><text x="68.30269119531536" y="107.80000000000001" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f"><tspan x="68.30269119531536" dy="-22.4">Prompt</tspan><tspan x="68.30269119531536" dy="18.2">with the</tspan><tspan x="68.30269119531536" dy="18.2">customer</tspan><tspan x="68.30269119531536" dy="18.2">message</tspan></text>
+        <line x1="32.1596" y1="150.2" x2="104.44578239063073" y2="150.2" fill="none" stroke="#4a6592" stroke-width="1.6" marker-end="url(#seq-arrow)"/></g>
+<g class="message"><text x="68.30269119531536" y="176.29999999999998" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f" dy="4.8999999999999995">Raw text</text>
+        <line x1="104.44578239063073" y1="191.39999999999998" x2="32.1596" y2="191.39999999999998" fill="none" stroke="#4a6592" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#seq-arrow)"/></g>
+<g class="message"><text x="102.5687" y="226.59999999999997" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f"><tspan x="102.5687" dy="-4.2">Raw text and the</tspan><tspan x="102.5687" dy="18.2">original message</tspan></text>
+        <line x1="32.1596" y1="250.79999999999998" x2="172.9778" y2="250.79999999999998" fill="none" stroke="#4a6592" stroke-width="1.6" marker-end="url(#seq-arrow)"/></g>
+<g class="message"><text x="102.5687" y="285.99999999999994" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f"><tspan x="102.5687" dy="-4.2">Accept or a</tspan><tspan x="102.5687" dy="18.2">reason code</tspan></text>
+        <line x1="172.9778" y1="310.19999999999993" x2="32.1596" y2="310.19999999999993" fill="none" stroke="#4a6592" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#seq-arrow)"/></g>
+<g class="message"><text x="142.04245" y="336.29999999999995" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f" dy="4.8999999999999995">Accepted count with its quote</text>
+        <line x1="32.1596" y1="351.3999999999999" x2="251.9253" y2="351.3999999999999" fill="none" stroke="#4a6592" stroke-width="1.6" marker-end="url(#seq-arrow)"/></g>
+<g class="message"><text x="178.46385" y="377.49999999999994" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f" dy="4.8999999999999995">Everything else with its reason</text>
+        <line x1="32.1596" y1="392.5999999999999" x2="324.7681" y2="392.5999999999999" fill="none" stroke="#4a6592" stroke-width="1.6" marker-end="url(#seq-arrow)"/></g>
+<g class="actor"><rect x="5.9999999999999964" y="6" width="52.3192" height="50.4"
+    rx="5" fill="#ffffff" stroke="#5f7ba8" stroke-width="1.4"/>
+    <text x="32.1596" y="31.2" font-size="14" text-anchor="middle" font-weight="500" fill="#172d55"><tspan x="32.1596" dy="-4.2">Intake</tspan><tspan x="32.1596" dy="18.2">app</tspan></text></g>
+<g class="actor"><rect x="78.80488239063072" y="6" width="51.281800000000004" height="50.4"
+    rx="5" fill="#ffffff" stroke="#5f7ba8" stroke-width="1.4"/>
+    <text x="104.44578239063073" y="31.2" font-size="14" text-anchor="middle" font-weight="500" fill="#172d55" dy="4.8999999999999995">Model</text></g>
+<g class="actor"><rect x="137.6412" y="6" width="70.67320000000001" height="50.4"
+    rx="5" fill="#ffffff" stroke="#5f7ba8" stroke-width="1.4"/>
+    <text x="172.9778" y="31.2" font-size="14" text-anchor="middle" font-weight="500" fill="#172d55" dy="4.8999999999999995">Validator</text></g>
+<g class="actor"><rect x="214.31439999999998" y="6" width="75.2218" height="50.4"
+    rx="5" fill="#ffffff" stroke="#5f7ba8" stroke-width="1.4"/>
+    <text x="251.9253" y="31.2" font-size="14" text-anchor="middle" font-weight="500" fill="#172d55"><tspan x="251.9253" dy="-4.2">Mechanic</tspan><tspan x="251.9253" dy="18.2">queue</tspan></text></g>
+<g class="actor"><rect x="295.5362" y="6" width="58.4638" height="50.4"
+    rx="5" fill="#ffffff" stroke="#5f7ba8" stroke-width="1.4"/>
+    <text x="324.7681" y="31.2" font-size="14" text-anchor="middle" font-weight="500" fill="#172d55"><tspan x="324.7681" dy="-4.2">Review</tspan><tspan x="324.7681" dy="18.2">queue</tspan></text></g>
+
+</svg>

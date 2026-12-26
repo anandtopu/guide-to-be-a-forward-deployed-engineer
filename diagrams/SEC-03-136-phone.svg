@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 686.4" width="360" height="686.4" style="background:#f5f8ff">
+<style>text { font-family: Arial, Helvetica, sans-serif } .message text { paint-order: stroke; stroke: #f5f8ff; stroke-width: 5px; stroke-linejoin: round }</style>
+<defs>
+  <marker id="seq-arrow" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="9" refX="10" refY="4.5" orient="auto"><path d="M0 0L11 4.5L0 9Z" fill="#245fe6"/></marker>
+  <marker id="seq-arrow-open" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="10" refX="10" refY="5" orient="auto"><path d="M1 1L10 5L1 9" fill="none" stroke="#245fe6" stroke-width="1.6"/></marker>
+  <marker id="seq-cross" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" refX="14" refY="8"><path d="M2 2L14 14M2 14L14 2" stroke="#c0342b" stroke-width="2.4"/></marker>
+</defs>
+
+<line class="lifeline" x1="30.084799999999998" y1="56.4" x2="30.084799999999998" y2="630" stroke="#5f7ba8" stroke-width="1" stroke-dasharray="5 5"/>
+<line class="lifeline" x1="84.90389349119228" y1="56.4" x2="84.90389349119228" y2="630" stroke="#5f7ba8" stroke-width="1" stroke-dasharray="5 5"/>
+<line class="lifeline" x1="165.18665250938798" y1="56.4" x2="165.18665250938798" y2="630" stroke="#5f7ba8" stroke-width="1" stroke-dasharray="5 5"/>
+<line class="lifeline" x1="243.49329240678637" y1="56.4" x2="243.49329240678637" y2="630" stroke="#5f7ba8" stroke-width="1" stroke-dasharray="5 5"/>
+<line class="lifeline" x1="317.1472" y1="56.4" x2="317.1472" y2="630" stroke="#5f7ba8" stroke-width="1" stroke-dasharray="5 5"/>
+<g class="message"><text x="97.63572625469399" y="80.5" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f" dy="4.8999999999999995">Read ticket 42</text>
+        <line x1="30.084799999999998" y1="95.60000000000001" x2="165.18665250938798" y2="95.60000000000001" fill="none" stroke="#4a6592" stroke-width="1.6" marker-end="url(#seq-arrow)"/></g>
+<g class="message"><text x="204.33997245808717" y="130.8" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f"><tspan x="204.33997245808717" dy="-4.2">Look up</tspan><tspan x="204.33997245808717" dy="18.2">key 42</tspan></text>
+        <line x1="165.18665250938798" y1="155" x2="243.49329240678637" y2="155" fill="none" stroke="#4a6592" stroke-width="1.6" marker-end="url(#seq-arrow)"/></g>
+<g class="message"><text x="204.33997245808717" y="190.2" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f"><tspan x="204.33997245808717" dy="-4.2">Nothing</tspan><tspan x="204.33997245808717" dy="18.2">saved</tspan></text>
+        <line x1="243.49329240678637" y1="214.4" x2="165.18665250938798" y2="214.4" fill="none" stroke="#4a6592" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#seq-arrow)"/></g>
+<g class="message"><text x="241.16692625469398" y="240.5" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f" dy="4.8999999999999995">Fetch Alder ticket 42</text>
+        <line x1="165.18665250938798" y1="255.6" x2="317.1472" y2="255.6" fill="none" stroke="#4a6592" stroke-width="1.6" marker-end="url(#seq-arrow)"/></g>
+<g class="message"><text x="204.33997245808717" y="299.90000000000003" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f"><tspan x="204.33997245808717" dy="-13.3">Save</tspan><tspan x="204.33997245808717" dy="18.2">under</tspan><tspan x="204.33997245808717" dy="18.2">key 42</tspan></text>
+        <line x1="165.18665250938798" y1="333.20000000000005" x2="243.49329240678637" y2="333.20000000000005" fill="none" stroke="#4a6592" stroke-width="1.6" marker-end="url(#seq-arrow)"/></g>
+<g class="message"><text x="97.63572625469399" y="359.30000000000007" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f" dy="4.8999999999999995">Alder ticket</text>
+        <line x1="165.18665250938798" y1="374.40000000000003" x2="30.084799999999998" y2="374.40000000000003" fill="none" stroke="#4a6592" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#seq-arrow)"/></g>
+<g class="message"><text x="125.04527300029014" y="409.6" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f"><tspan x="125.04527300029014" dy="-4.2">Read</tspan><tspan x="125.04527300029014" dy="18.2">ticket 42</tspan></text>
+        <line x1="84.90389349119228" y1="433.8" x2="165.18665250938798" y2="433.8" fill="none" stroke="#4a6592" stroke-width="1.6" marker-end="url(#seq-arrow)"/></g>
+<g class="message"><text x="204.33997245808717" y="469" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f"><tspan x="204.33997245808717" dy="-4.2">Look up</tspan><tspan x="204.33997245808717" dy="18.2">key 42</tspan></text>
+        <line x1="165.18665250938798" y1="493.2" x2="243.49329240678637" y2="493.2" fill="none" stroke="#4a6592" stroke-width="1.6" marker-end="url(#seq-arrow)"/></g>
+<g class="message"><text x="204.33997245808717" y="519.3" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f" dy="4.8999999999999995">Alder ticket</text>
+        <line x1="243.49329240678637" y1="534.4" x2="165.18665250938798" y2="534.4" fill="none" stroke="#4a6592" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#seq-arrow)"/></g>
+<g class="message"><text x="125.04527300029014" y="578.6999999999999" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f"><tspan x="125.04527300029014" dy="-13.3">Alder ticket</tspan><tspan x="125.04527300029014" dy="18.2">shown to</tspan><tspan x="125.04527300029014" dy="18.2">Birch</tspan></text>
+        <line x1="165.18665250938798" y1="612" x2="84.90389349119228" y2="612" fill="none" stroke="#4a6592" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#seq-arrow)"/></g>
+<g class="actor"><rect x="6" y="6" width="48.169599999999996" height="50.4"
+    rx="5" fill="#ffffff" stroke="#5f7ba8" stroke-width="1.4"/>
+    <text x="30.084799999999998" y="31.2" font-size="14" text-anchor="middle" font-weight="500" fill="#172d55"><tspan x="30.084799999999998" dy="-4.2">Alder</tspan><tspan x="30.084799999999998" dy="18.2">agent</tspan></text></g>
+<g class="actor"><rect x="60.81909349119228" y="6" width="48.169599999999996" height="50.4"
+    rx="5" fill="#ffffff" stroke="#5f7ba8" stroke-width="1.4"/>
+    <text x="84.90389349119228" y="31.2" font-size="14" text-anchor="middle" font-weight="500" fill="#172d55"><tspan x="84.90389349119228" dy="-4.2">Birch</tspan><tspan x="84.90389349119228" dy="18.2">agent</tspan></text></g>
+<g class="actor"><rect x="134.35875250938798" y="6" width="61.6558" height="50.4"
+    rx="5" fill="#ffffff" stroke="#5f7ba8" stroke-width="1.4"/>
+    <text x="165.18665250938798" y="31.2" font-size="14" text-anchor="middle" font-weight="500" fill="#172d55"><tspan x="165.18665250938798" dy="-4.2">Ticket</tspan><tspan x="165.18665250938798" dy="18.2">service</tspan></text></g>
+<g class="actor"><rect x="213.50329240678636" y="6" width="59.98" height="50.4"
+    rx="5" fill="#ffffff" stroke="#5f7ba8" stroke-width="1.4"/>
+    <text x="243.49329240678637" y="31.2" font-size="14" text-anchor="middle" font-weight="500" fill="#172d55"><tspan x="243.49329240678637" dy="-4.2">Shared</tspan><tspan x="243.49329240678637" dy="18.2">cache</tspan></text></g>
+<g class="actor"><rect x="280.2944" y="6" width="73.7056" height="50.4"
+    rx="5" fill="#ffffff" stroke="#5f7ba8" stroke-width="1.4"/>
+    <text x="317.1472" y="31.2" font-size="14" text-anchor="middle" font-weight="500" fill="#172d55" dy="4.8999999999999995">Database</text></g>
+<g class="actor"><rect x="6" y="630" width="48.169599999999996" height="50.4"
+    rx="5" fill="#ffffff" stroke="#5f7ba8" stroke-width="1.4"/>
+    <text x="30.084799999999998" y="655.2" font-size="14" text-anchor="middle" font-weight="500" fill="#172d55"><tspan x="30.084799999999998" dy="-4.2">Alder</tspan><tspan x="30.084799999999998" dy="18.2">agent</tspan></text></g>
+<g class="actor"><rect x="60.81909349119228" y="630" width="48.169599999999996" height="50.4"
+    rx="5" fill="#ffffff" stroke="#5f7ba8" stroke-width="1.4"/>
+    <text x="84.90389349119228" y="655.2" font-size="14" text-anchor="middle" font-weight="500" fill="#172d55"><tspan x="84.90389349119228" dy="-4.2">Birch</tspan><tspan x="84.90389349119228" dy="18.2">agent</tspan></text></g>
+<g class="actor"><rect x="134.35875250938798" y="630" width="61.6558" height="50.4"
+    rx="5" fill="#ffffff" stroke="#5f7ba8" stroke-width="1.4"/>
+    <text x="165.18665250938798" y="655.2" font-size="14" text-anchor="middle" font-weight="500" fill="#172d55"><tspan x="165.18665250938798" dy="-4.2">Ticket</tspan><tspan x="165.18665250938798" dy="18.2">service</tspan></text></g>
+<g class="actor"><rect x="213.50329240678636" y="630" width="59.98" height="50.4"
+    rx="5" fill="#ffffff" stroke="#5f7ba8" stroke-width="1.4"/>
+    <text x="243.49329240678637" y="655.2" font-size="14" text-anchor="middle" font-weight="500" fill="#172d55"><tspan x="243.49329240678637" dy="-4.2">Shared</tspan><tspan x="243.49329240678637" dy="18.2">cache</tspan></text></g>
+<g class="actor"><rect x="280.2944" y="630" width="73.7056" height="50.4"
+    rx="5" fill="#ffffff" stroke="#5f7ba8" stroke-width="1.4"/>
+    <text x="317.1472" y="655.2" font-size="14" text-anchor="middle" font-weight="500" fill="#172d55" dy="4.8999999999999995">Database</text></g>
+</svg>

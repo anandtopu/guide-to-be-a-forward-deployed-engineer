@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 497.59999999999997" width="360" height="497.59999999999997" style="background:#f5f8ff">
+<style>text { font-family: Arial, Helvetica, sans-serif } .message text { paint-order: stroke; stroke: #f5f8ff; stroke-width: 5px; stroke-linejoin: round }</style>
+<defs>
+  <marker id="seq-arrow" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="9" refX="10" refY="4.5" orient="auto"><path d="M0 0L11 4.5L0 9Z" fill="#245fe6"/></marker>
+  <marker id="seq-arrow-open" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="10" refX="10" refY="5" orient="auto"><path d="M1 1L10 5L1 9" fill="none" stroke="#245fe6" stroke-width="1.6"/></marker>
+  <marker id="seq-cross" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" refX="14" refY="8"><path d="M2 2L14 14M2 14L14 2" stroke="#c0342b" stroke-width="2.4"/></marker>
+</defs>
+
+<line class="lifeline" x1="47.95040000000003" y1="40.8" x2="47.95040000000003" y2="491.59999999999997" stroke="#5f7ba8" stroke-width="1" stroke-dasharray="5 5"/>
+<line class="lifeline" x1="140.83864468901" y1="40.8" x2="140.83864468901" y2="491.59999999999997" stroke="#5f7ba8" stroke-width="1" stroke-dasharray="5 5"/>
+<line class="lifeline" x1="234.4152" y1="40.8" x2="234.4152" y2="491.59999999999997" stroke="#5f7ba8" stroke-width="1" stroke-dasharray="5 5"/>
+<line class="lifeline" x1="317.65840000000003" y1="40.8" x2="317.65840000000003" y2="491.59999999999997" stroke="#5f7ba8" stroke-width="1" stroke-dasharray="5 5"/>
+<g class="message"><text x="94.39452234450502" y="83.1" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f"><tspan x="94.39452234450502" dy="-13.3">Page A</tspan><tspan x="94.39452234450502" dy="18.2">values with</tspan><tspan x="94.39452234450502" dy="18.2">positions</tspan></text>
+        <line x1="47.95040000000003" y1="116.39999999999999" x2="140.83864468901" y2="116.39999999999999" fill="none" stroke="#4a6592" stroke-width="1.6" marker-end="url(#seq-arrow)"/></g>
+<g class="message"><text x="229.24852234450503" y="142.49999999999997" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f" dy="4.8999999999999995">Draft of 500 cents</text>
+        <line x1="140.83864468901" y1="157.59999999999997" x2="317.65840000000003" y2="157.59999999999997" fill="none" stroke="#4a6592" stroke-width="1.6" marker-end="url(#seq-arrow)"/></g>
+<g class="message"><text x="94.39452234450502" y="192.79999999999995" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f"><tspan x="94.39452234450502" dy="-4.2">Page B with</tspan><tspan x="94.39452234450502" dy="18.2">no price</tspan></text>
+        <line x1="47.95040000000003" y1="216.99999999999997" x2="140.83864468901" y2="216.99999999999997" fill="none" stroke="#4a6592" stroke-width="1.6" marker-end="url(#seq-arrow)"/></g>
+<g class="message"><text x="187.626922344505" y="261.29999999999995" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f"><tspan x="187.626922344505" dy="-13.3">Hold, price</tspan><tspan x="187.626922344505" dy="18.2">unreadable</tspan><tspan x="187.626922344505" dy="18.2">on page B</tspan></text>
+        <line x1="140.83864468901" y1="294.59999999999997" x2="234.4152" y2="294.59999999999997" fill="none" stroke="#4a6592" stroke-width="1.6" marker-end="url(#seq-arrow)"/></g>
+<g class="message"><polyline points="234.4152,313.59999999999997 216.4152,313.59999999999997 216.4152,335.59999999999997 234.4152,335.59999999999997" fill="none" stroke="#4a6592" stroke-width="1.6" marker-end="url(#seq-arrow)"/>
+        <text x="209.4152" y="324.59999999999997" font-size="14" text-anchor="end" font-weight="400" fill="#2b456f" dy="4.8999999999999995">Look at the marked area</text></g>
+<g class="message"><text x="187.626922344505" y="389.99999999999994" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f"><tspan x="187.626922344505" dy="-22.4">Price</tspan><tspan x="187.626922344505" dy="18.2">confirmed</tspan><tspan x="187.626922344505" dy="18.2">from the</tspan><tspan x="187.626922344505" dy="18.2">original</tspan></text>
+        <line x1="234.4152" y1="432.4" x2="140.83864468901" y2="432.4" fill="none" stroke="#4a6592" stroke-width="1.6" marker-end="url(#seq-arrow)"/></g>
+<g class="message"><text x="229.24852234450503" y="458.5" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f" dy="4.8999999999999995">Draft of 1200 cents</text>
+        <line x1="140.83864468901" y1="473.59999999999997" x2="317.65840000000003" y2="473.59999999999997" fill="none" stroke="#4a6592" stroke-width="1.6" marker-end="url(#seq-arrow)"/></g>
+<g class="actor"><rect x="6.000000000000028" y="6" width="83.9008" height="34.8"
+    rx="5" fill="#ffffff" stroke="#5f7ba8" stroke-width="1.4"/>
+    <text x="47.95040000000003" y="23.4" font-size="16" text-anchor="middle" font-weight="500" fill="#172d55" dy="5.6">Extractor</text></g>
+<g class="actor"><rect x="102.71864468901" y="6" width="76.24" height="34.8"
+    rx="5" fill="#ffffff" stroke="#5f7ba8" stroke-width="1.4"/>
+    <text x="140.83864468901" y="23.4" font-size="16" text-anchor="middle" font-weight="500" fill="#172d55" dy="5.6">Checker</text></g>
+<g class="actor"><rect x="193.5136" y="6" width="81.8032" height="34.8"
+    rx="5" fill="#ffffff" stroke="#5f7ba8" stroke-width="1.4"/>
+    <text x="234.4152" y="23.4" font-size="16" text-anchor="middle" font-weight="500" fill="#172d55" dy="5.6">Reviewer</text></g>
+<g class="actor"><rect x="281.31680000000006" y="6" width="72.68319999999999" height="34.8"
+    rx="5" fill="#ffffff" stroke="#5f7ba8" stroke-width="1.4"/>
+    <text x="317.65840000000003" y="23.4" font-size="16" text-anchor="middle" font-weight="500" fill="#172d55" dy="5.6">Finance</text></g>
+
+</svg>

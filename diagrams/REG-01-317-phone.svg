@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 407.0991999999999 476.19999999999993" width="407.0991999999999" height="476.19999999999993" style="background:#f5f8ff">
+<style>text { font-family: Arial, Helvetica, sans-serif } .message text { paint-order: stroke; stroke: #f5f8ff; stroke-width: 5px; stroke-linejoin: round }</style>
+<defs>
+  <marker id="seq-arrow" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="9" refX="10" refY="4.5" orient="auto"><path d="M0 0L11 4.5L0 9Z" fill="#245fe6"/></marker>
+  <marker id="seq-arrow-open" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="10" refX="10" refY="5" orient="auto"><path d="M1 1L10 5L1 9" fill="none" stroke="#245fe6" stroke-width="1.6"/></marker>
+  <marker id="seq-cross" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" refX="14" refY="8"><path d="M2 2L14 14M2 14L14 2" stroke="#c0342b" stroke-width="2.4"/></marker>
+</defs>
+
+<line class="lifeline" x1="53.331199999999995" y1="61.6" x2="53.331199999999995" y2="470.19999999999993" stroke="#5f7ba8" stroke-width="1" stroke-dasharray="5 5"/>
+<line class="lifeline" x1="145.73999999999998" y1="61.6" x2="145.73999999999998" y2="470.19999999999993" stroke="#5f7ba8" stroke-width="1" stroke-dasharray="5 5"/>
+<line class="lifeline" x1="245.62719999999996" y1="61.6" x2="245.62719999999996" y2="470.19999999999993" stroke="#5f7ba8" stroke-width="1" stroke-dasharray="5 5"/>
+<line class="lifeline" x1="353.7679999999999" y1="61.6" x2="353.7679999999999" y2="470.19999999999993" stroke="#5f7ba8" stroke-width="1" stroke-dasharray="5 5"/>
+<g class="message"><text x="99.53559999999999" y="103.89999999999999" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f"><tspan x="99.53559999999999" dy="-13.3">Fresh</tspan><tspan x="99.53559999999999" dy="18.2">export of all</tspan><tspan x="99.53559999999999" dy="18.2">accounts</tspan></text>
+        <line x1="53.331199999999995" y1="137.2" x2="145.73999999999998" y2="137.2" fill="none" stroke="#4a6592" stroke-width="1.6" marker-end="url(#seq-arrow)"/></g>
+<g class="message"><polyline points="145.73999999999998,162.39999999999998 163.73999999999998,162.39999999999998 163.73999999999998,184.39999999999998 145.73999999999998,184.39999999999998" fill="none" stroke="#4a6592" stroke-width="1.6" marker-end="url(#seq-arrow)"/>
+        <text x="170.73999999999998" y="173.39999999999998" font-size="14" text-anchor="start" font-weight="400" fill="#2b456f"><tspan x="170.73999999999998" dy="-4.2">Decide keep or</tspan><tspan x="170.73999999999998" dy="18.2">remove for each</tspan></text></g>
+<g class="message"><text x="195.68359999999996" y="226.79999999999998" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f"><tspan x="195.68359999999996" dy="-4.2">Remove this</tspan><tspan x="195.68359999999996" dy="18.2">account</tspan></text>
+        <line x1="145.73999999999998" y1="251" x2="245.62719999999996" y2="251" fill="none" stroke="#4a6592" stroke-width="1.6" marker-end="url(#seq-arrow)"/></g>
+<g class="message"><text x="149.4792" y="277.1" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f" dy="4.8999999999999995">Remove access</text>
+        <line x1="245.62719999999996" y1="292.2" x2="53.331199999999995" y2="292.2" fill="none" stroke="#4a6592" stroke-width="1.6" marker-end="url(#seq-arrow)"/></g>
+<g class="message"><text x="99.53559999999999" y="327.4" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f"><tspan x="99.53559999999999" dy="-4.2">Dated</tspan><tspan x="99.53559999999999" dy="18.2">removal entry</tspan></text>
+        <line x1="53.331199999999995" y1="351.59999999999997" x2="145.73999999999998" y2="351.59999999999997" fill="none" stroke="#4a6592" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#seq-arrow)"/></g>
+<g class="message"><text x="249.75399999999996" y="386.79999999999995" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f"><tspan x="249.75399999999996" dy="-4.2">Export, decisions</tspan><tspan x="249.75399999999996" dy="18.2">and removal entry</tspan></text>
+        <line x1="145.73999999999998" y1="410.99999999999994" x2="353.7679999999999" y2="410.99999999999994" fill="none" stroke="#4a6592" stroke-width="1.6" marker-end="url(#seq-arrow)"/></g>
+<g class="message"><text x="249.75399999999996" y="437.09999999999997" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f" dy="4.8999999999999995">Sign-off or questions</text>
+        <line x1="353.7679999999999" y1="452.19999999999993" x2="145.73999999999998" y2="452.19999999999993" fill="none" stroke="#4a6592" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#seq-arrow)"/></g>
+<g class="actor"><rect x="6" y="6" width="94.66239999999999" height="55.6"
+    rx="5" fill="#ffffff" stroke="#5f7ba8" stroke-width="1.4"/>
+    <text x="53.331199999999995" y="33.8" font-size="16" text-anchor="middle" font-weight="500" fill="#172d55"><tspan x="53.331199999999995" dy="-4.800000000000001">Scheduling</tspan><tspan x="53.331199999999995" dy="20.8">system</tspan></text></g>
+<g class="actor"><rect x="106.66239999999999" y="6" width="78.1552" height="55.6"
+    rx="5" fill="#ffffff" stroke="#5f7ba8" stroke-width="1.4"/>
+    <text x="145.73999999999998" y="33.8" font-size="16" text-anchor="middle" font-weight="500" fill="#172d55"><tspan x="145.73999999999998" dy="-4.800000000000001">Ines the</tspan><tspan x="145.73999999999998" dy="20.8">reviewer</tspan></text></g>
+<g class="actor"><rect x="190.81759999999997" y="6" width="109.61919999999999" height="55.6"
+    rx="5" fill="#ffffff" stroke="#5f7ba8" stroke-width="1.4"/>
+    <text x="245.62719999999996" y="33.8" font-size="16" text-anchor="middle" font-weight="500" fill="#172d55"><tspan x="245.62719999999996" dy="-4.800000000000001">Omar the</tspan><tspan x="245.62719999999996" dy="20.8">administrator</tspan></text></g>
+<g class="actor"><rect x="306.43679999999995" y="6" width="94.66239999999999" height="55.6"
+    rx="5" fill="#ffffff" stroke="#5f7ba8" stroke-width="1.4"/>
+    <text x="353.7679999999999" y="33.8" font-size="16" text-anchor="middle" font-weight="500" fill="#172d55"><tspan x="353.7679999999999" dy="-4.800000000000001">Ana in</tspan><tspan x="353.7679999999999" dy="20.8">compliance</tspan></text></g>
+
+</svg>

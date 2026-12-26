@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 318.5122 693" width="318.5122" height="693" style="--bg:#f5f8ff;--fg:#172d55;--line:#4a6592;--accent:#245fe6;--muted:#2b456f;--surface:#ffffff;--border:#5f7ba8;background:var(--bg)">
+<style>
+  
+  text { font-family: 'Arial', system-ui, sans-serif; }
+  svg {
+    /* Derived from --bg and --fg (overridable via --line, --accent, etc.) */
+    --_text:          var(--fg);
+    --_text-sec:      var(--muted, color-mix(in srgb, var(--fg) 60%, var(--bg)));
+    --_text-muted:    var(--muted, color-mix(in srgb, var(--fg) 40%, var(--bg)));
+    --_text-faint:    color-mix(in srgb, var(--fg) 25%, var(--bg));
+    --_line:          var(--line, color-mix(in srgb, var(--fg) 50%, var(--bg)));
+    --_arrow:         var(--accent, color-mix(in srgb, var(--fg) 85%, var(--bg)));
+    --_node-fill:     var(--surface, color-mix(in srgb, var(--fg) 3%, var(--bg)));
+    --_node-stroke:   var(--border, color-mix(in srgb, var(--fg) 20%, var(--bg)));
+    --_group-fill:    var(--bg);
+    --_group-hdr:     color-mix(in srgb, var(--fg) 5%, var(--bg));
+    --_inner-stroke:  color-mix(in srgb, var(--fg) 12%, var(--bg));
+    --_key-badge:     color-mix(in srgb, var(--fg) 10%, var(--bg));
+  }
+</style>
+<defs>
+  <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+    <polygon points="0 0, 10 3.5, 0 7" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+  <marker id="arrowhead-start" markerWidth="10" markerHeight="7" refX="1" refY="3.5" orient="auto-start-reverse">
+    <polygon points="10 0, 0 3.5, 10 7" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+</defs>
+<polyline class="edge" data-from="_start" data-to="Reproduce" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="146.9964,34 146.9964,64" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Reproduce" data-to="Trace" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="wrong output confirmed" points="146.9964,102.8 146.9964,187" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Trace" data-to="Mismatch" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="one step gives
+a wrong value" points="134.3297333333333,225.8 134.3297333333333,243.79999999999998 75,243.79999999999998 75,328.2" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Mismatch" data-to="Fix" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="change that step only" points="75,367 75,439.2 136.9964,439.2 136.9964,451.2" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Fix" data-to="Trace" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="the passing record broke" points="156.9964,451.2 156.9964,439.2 218.9928,439.2 218.9928,348.8 159.66306666666668,348.8 159.66306666666668,225.8" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Fix" data-to="Pinned" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="both records pass" points="146.9964,490 146.9964,574.2" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Pinned" data-to="_end" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="146.9964,613 146.9964,643" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<g class="edge-label" data-from="Reproduce" data-to="Trace" data-label="wrong output confirmed">
+  <rect x="67.49639999999998" y="127.80000000000001" width="158.4892" height="34.2" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="146.74099999999999" y="144.9" text-anchor="middle" font-size="14" font-weight="400" fill="var(--_text-sec)" dy="4.8999999999999995">wrong output confirmed</text>
+</g>
+<g class="edge-label" data-from="Trace" data-to="Mismatch" data-label="one step gives
+a wrong value">
+  <rect x="21.999999999999993" y="250.8" width="105.2668" height="52.4" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="74.6334" y="277" text-anchor="middle" font-size="14" font-weight="400" fill="var(--_text-sec)"><tspan x="74.6334" dy="-4.2">one step gives</tspan><tspan x="74.6334" dy="18.2">a wrong value</tspan></text>
+</g>
+<g class="edge-label" data-from="Mismatch" data-to="Fix" data-label="change that step only">
+  <rect x="2" y="392" width="145.6372" height="34.2" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="74.8186" y="409.1" text-anchor="middle" font-size="14" font-weight="400" fill="var(--_text-sec)" dy="4.8999999999999995">change that step only</text>
+</g>
+<g class="edge-label" data-from="Fix" data-to="Trace" data-label="the passing record broke">
+  <rect x="132.9928" y="355.8" width="171.0388" height="34.2" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="218.5122" y="372.90000000000003" text-anchor="middle" font-size="14" font-weight="400" fill="var(--_text-sec)" dy="4.8999999999999995">the passing record broke</text>
+</g>
+<g class="edge-label" data-from="Fix" data-to="Pinned" data-label="both records pass">
+  <rect x="81.99640000000002" y="515" width="129.3832" height="34.2" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="146.68800000000002" y="532.1" text-anchor="middle" font-size="14" font-weight="400" fill="var(--_text-sec)" dy="4.8999999999999995">both records pass</text>
+</g>
+<g class="node" data-id="_start" data-label="" data-shape="state-start">
+  <circle cx="146.9964" cy="20" r="12" fill="var(--_text)" stroke="none" />
+</g>
+<g class="node" data-id="Reproduce" data-label="Reproduce" data-shape="rounded">
+  <rect x="90.7564" y="64" width="112.48" height="38.8" rx="6" ry="6" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="146.9964" y="83.4" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)" dy="5.6">Reproduce</text>
+</g>
+<g class="node" data-id="Trace" data-label="Trace" data-shape="rounded">
+  <rect x="108.9964" y="187" width="76" height="38.8" rx="6" ry="6" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="146.9964" y="206.4" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)" dy="5.6">Trace</text>
+</g>
+<g class="node" data-id="Mismatch" data-label="Mismatch" data-shape="rounded">
+  <rect x="25.007199999999997" y="328.2" width="99.9856" height="38.8" rx="6" ry="6" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="75" y="347.59999999999997" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)" dy="5.6">Mismatch</text>
+</g>
+<g class="node" data-id="Fix" data-label="Fix" data-shape="rounded">
+  <rect x="116.99640000000001" y="451.2" width="60" height="38.8" rx="6" ry="6" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="146.9964" y="470.59999999999997" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)" dy="5.6">Fix</text>
+</g>
+<g class="node" data-id="Pinned" data-label="Pinned" data-shape="rounded">
+  <rect x="106.2148" y="574.2" width="81.5632" height="38.8" rx="6" ry="6" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="146.9964" y="593.6" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)" dy="5.6">Pinned</text>
+</g>
+<g class="node" data-id="_end" data-label="" data-shape="state-end">
+  <circle cx="146.9964" cy="657" r="12" fill="none" stroke="var(--_text)" stroke-width="2.2" />
+  <circle cx="146.9964" cy="657" r="8" fill="var(--_text)" stroke="none" />
+</g>
+</svg>

@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 712.983 446.79999999999995" width="712.983" height="446.79999999999995" style="--bg:#f5f8ff;--fg:#172d55;--line:#58729f;--accent:#245fe6;--muted:#344f79;--surface:#ffffff;--border:#728bb5;background:var(--bg)">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 649.088 486.40000000000003" width="649.088" height="486.40000000000003" style="--bg:#f5f8ff;--fg:#172d55;--line:#4a6592;--accent:#245fe6;--muted:#2b456f;--surface:#ffffff;--border:#5f7ba8;background:var(--bg)">
 <style>
   
   text { font-family: 'Arial', system-ui, sans-serif; }
@@ -19,59 +19,63 @@
   }
 </style>
 <defs>
-  <marker id="arrowhead" markerWidth="8" markerHeight="5" refX="7" refY="2.5" orient="auto">
-    <polygon points="0 0, 8 2.5, 0 5" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+    <polygon points="0 0, 10 3.5, 0 7" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
   </marker>
-  <marker id="arrowhead-start" markerWidth="8" markerHeight="5" refX="1" refY="2.5" orient="auto-start-reverse">
-    <polygon points="8 0, 0 2.5, 8 5" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  <marker id="arrowhead-start" markerWidth="10" markerHeight="7" refX="1" refY="3.5" orient="auto-start-reverse">
+    <polygon points="10 0, 0 3.5, 10 7" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
   </marker>
 </defs>
-<polyline class="edge" data-from="EVA01" data-to="EVA02" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="357.78824999999995,92.7 357.78824999999995,140.7" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
-<polyline class="edge" data-from="EVA02" data-to="EVA03" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="357.78824999999995,211.39999999999998 357.78824999999995,229.39999999999998 96.6975,229.39999999999998 96.6975,247.39999999999998" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
-<polyline class="edge" data-from="EVA02" data-to="EVA04" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="357.78824999999995,211.39999999999998 357.78824999999995,229.39999999999998 270.017,229.39999999999998 270.017,247.39999999999998" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
-<polyline class="edge" data-from="EVA02" data-to="EVA05" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="357.78824999999995,211.39999999999998 357.78824999999995,229.39999999999998 445.5595,229.39999999999998 445.5595,247.39999999999998" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
-<polyline class="edge" data-from="EVA02" data-to="EVA06" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="357.78824999999995,211.39999999999998 357.78824999999995,229.39999999999998 618.879,229.39999999999998 618.879,247.39999999999998" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
-<polyline class="edge" data-from="EVA06" data-to="EVA07" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="618.879,318.1 618.879,354.1" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="EVA01" data-to="EVA02" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="318.2056,100.4 318.2056,140.4" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="EVA02" data-to="EVA03" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="318.2056,220.8 318.2056,236.8 83.7184,236.8 83.7184,252.8" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="EVA02" data-to="EVA04" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="318.2056,220.8 318.2056,236.8 241.12240000000003,236.8 241.12240000000003,252.8" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="EVA02" data-to="EVA05" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="318.2056,220.8 318.2056,236.8 395.2888,236.8 395.2888,252.8" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="EVA02" data-to="EVA06" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="318.2056,220.8 318.2056,236.8 555.4287999999999,236.8 555.4287999999999,252.8" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="EVA06" data-to="EVA07" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="555.4287999999999,333.20000000000005 555.4287999999999,365.20000000000005" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
 <g class="node" data-id="EVA01" data-label="EVA-01
 Score a support
 routing pilot" data-shape="rectangle">
-  <rect x="289.38924999999995" y="22" width="136.798" height="70.7" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
-  <text x="357.78824999999995" y="57.35" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)"><tspan x="357.78824999999995" dy="-12.350000000000001">EVA-01</tspan><tspan x="357.78824999999995" dy="16.900000000000002">Score a support</tspan><tspan x="357.78824999999995" dy="16.900000000000002">routing pilot</tspan></text>
+  <rect x="244.09040000000005" y="20" width="148.23039999999997" height="80.4" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="318.2056" y="60.2" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)"><tspan x="318.2056" dy="-15.200000000000001">EVA-01</tspan><tspan x="318.2056" dy="20.8">Score a support</tspan><tspan x="318.2056" dy="20.8">routing pilot</tspan></text>
 </g>
 <g class="node" data-id="EVA02" data-label="EVA-02
 Representative
 evaluation sets" data-shape="rectangle">
-  <rect x="291.61224999999996" y="140.7" width="132.352" height="70.7" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
-  <text x="357.78824999999995" y="176.04999999999998" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)"><tspan x="357.78824999999995" dy="-12.350000000000001">EVA-02</tspan><tspan x="357.78824999999995" dy="16.900000000000002">Representative</tspan><tspan x="357.78824999999995" dy="16.900000000000002">evaluation sets</tspan></text>
+  <rect x="246.23360000000002" y="140.4" width="143.944" height="80.4" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="318.2056" y="180.60000000000002" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)"><tspan x="318.2056" dy="-15.200000000000001">EVA-02</tspan><tspan x="318.2056" dy="20.8">Representative</tspan><tspan x="318.2056" dy="20.8">evaluation sets</tspan></text>
 </g>
 <g class="node" data-id="EVA03" data-label="EVA-03
 Retrieval and
-answer evaluation" data-shape="rectangle">
-  <rect x="22" y="247.39999999999998" width="149.395" height="70.7" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
-  <text x="96.6975" y="282.75" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)"><tspan x="96.6975" dy="-12.350000000000001">EVA-03</tspan><tspan x="96.6975" dy="16.900000000000002">Retrieval and</tspan><tspan x="96.6975" dy="16.900000000000002">answer evaluation</tspan></text>
+answer
+evaluation" data-shape="rectangle">
+  <rect x="20" y="252.8" width="127.4368" height="101.2" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="83.7184" y="303.40000000000003" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)"><tspan x="83.7184" dy="-25.6">EVA-03</tspan><tspan x="83.7184" dy="20.8">Retrieval and</tspan><tspan x="83.7184" dy="20.8">answer</tspan><tspan x="83.7184" dy="20.8">evaluation</tspan></text>
 </g>
 <g class="node" data-id="EVA04" data-label="EVA-04
-Agent traces and
+Agent traces
+and
 model graders" data-shape="rectangle">
-  <rect x="199.39499999999998" y="247.39999999999998" width="141.244" height="70.7" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
-  <text x="270.017" y="282.75" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)"><tspan x="270.017" dy="-12.350000000000001">EVA-04</tspan><tspan x="270.017" dy="16.900000000000002">Agent traces and</tspan><tspan x="270.017" dy="16.900000000000002">model graders</tspan></text>
+  <rect x="173.4368" y="252.8" width="135.37120000000002" height="101.2" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="241.12240000000003" y="303.40000000000003" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)"><tspan x="241.12240000000003" dy="-25.6">EVA-04</tspan><tspan x="241.12240000000003" dy="20.8">Agent traces</tspan><tspan x="241.12240000000003" dy="20.8">and</tspan><tspan x="241.12240000000003" dy="20.8">model graders</tspan></text>
 </g>
 <g class="node" data-id="EVA05" data-label="EVA-05
-Online experiments
+Online
+experiments
 and drift" data-shape="rectangle">
-  <rect x="368.639" y="247.39999999999998" width="153.841" height="70.7" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
-  <text x="445.5595" y="282.75" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)"><tspan x="445.5595" dy="-12.350000000000001">EVA-05</tspan><tspan x="445.5595" dy="16.900000000000002">Online experiments</tspan><tspan x="445.5595" dy="16.900000000000002">and drift</tspan></text>
+  <rect x="334.808" y="252.8" width="120.96159999999999" height="101.2" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="395.2888" y="303.40000000000003" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)"><tspan x="395.2888" dy="-25.6">EVA-05</tspan><tspan x="395.2888" dy="20.8">Online</tspan><tspan x="395.2888" dy="20.8">experiments</tspan><tspan x="395.2888" dy="20.8">and drift</tspan></text>
 </g>
 <g class="node" data-id="EVA06" data-label="EVA-06
 Sample size and
 uncertainty" data-shape="rectangle">
-  <rect x="550.48" y="247.39999999999998" width="136.798" height="70.7" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
-  <text x="618.879" y="282.75" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)"><tspan x="618.879" dy="-12.350000000000001">EVA-06</tspan><tspan x="618.879" dy="16.900000000000002">Sample size and</tspan><tspan x="618.879" dy="16.900000000000002">uncertainty</tspan></text>
+  <rect x="481.76959999999997" y="252.8" width="147.3184" height="80.4" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="555.4287999999999" y="293" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)"><tspan x="555.4287999999999" dy="-15.200000000000001">EVA-06</tspan><tspan x="555.4287999999999" dy="20.8">Sample size and</tspan><tspan x="555.4287999999999" dy="20.8">uncertainty</tspan></text>
 </g>
 <g class="node" data-id="EVA07" data-label="EVA-07
-Release gates for
+Release
+gates for
 AI changes" data-shape="rectangle">
-  <rect x="546.775" y="354.1" width="144.208" height="70.7" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
-  <text x="618.879" y="389.45000000000005" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)"><tspan x="618.879" dy="-12.350000000000001">EVA-07</tspan><tspan x="618.879" dy="16.900000000000002">Release gates for</tspan><tspan x="618.879" dy="16.900000000000002">AI changes</tspan></text>
+  <rect x="499.09759999999994" y="365.20000000000005" width="112.66239999999999" height="101.2" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="555.4287999999999" y="415.80000000000007" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)"><tspan x="555.4287999999999" dy="-25.6">EVA-07</tspan><tspan x="555.4287999999999" dy="20.8">Release</tspan><tspan x="555.4287999999999" dy="20.8">gates for</tspan><tspan x="555.4287999999999" dy="20.8">AI changes</tspan></text>
 </g>
 </svg>

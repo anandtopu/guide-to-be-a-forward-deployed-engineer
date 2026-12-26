@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 358.87386666666663 378.2" width="358.87386666666663" height="378.2" style="--bg:#f5f8ff;--fg:#172d55;--line:#4a6592;--accent:#245fe6;--muted:#2b456f;--surface:#ffffff;--border:#5f7ba8;background:var(--bg)">
+<style>
+  
+  text { font-family: 'Arial', system-ui, sans-serif; }
+  svg {
+    /* Derived from --bg and --fg (overridable via --line, --accent, etc.) */
+    --_text:          var(--fg);
+    --_text-sec:      var(--muted, color-mix(in srgb, var(--fg) 60%, var(--bg)));
+    --_text-muted:    var(--muted, color-mix(in srgb, var(--fg) 40%, var(--bg)));
+    --_text-faint:    color-mix(in srgb, var(--fg) 25%, var(--bg));
+    --_line:          var(--line, color-mix(in srgb, var(--fg) 50%, var(--bg)));
+    --_arrow:         var(--accent, color-mix(in srgb, var(--fg) 85%, var(--bg)));
+    --_node-fill:     var(--surface, color-mix(in srgb, var(--fg) 3%, var(--bg)));
+    --_node-stroke:   var(--border, color-mix(in srgb, var(--fg) 20%, var(--bg)));
+    --_group-fill:    var(--bg);
+    --_group-hdr:     color-mix(in srgb, var(--fg) 5%, var(--bg));
+    --_inner-stroke:  color-mix(in srgb, var(--fg) 12%, var(--bg));
+    --_key-badge:     color-mix(in srgb, var(--fg) 10%, var(--bg));
+  }
+</style>
+<defs>
+  <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+    <polygon points="0 0, 10 3.5, 0 7" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+  <marker id="arrowhead-start" markerWidth="10" markerHeight="7" refX="1" refY="3.5" orient="auto-start-reverse">
+    <polygon points="10 0, 0 3.5, 10 7" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+</defs>
+<polyline class="edge" data-from="_start" data-to="Stale" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="173.8578,34 173.8578,64" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Stale" data-to="Catching_up" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="newest within
+90 seconds" points="156.8414,102.8 156.8414,120.8 66.42420000000001,120.8 66.42420000000001,193.2 99.67673333333333,193.2 99.67673333333333,205.2" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Catching_up" data-to="Current" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="no reading is late" points="99.67673333333333,244 99.67673333333333,268 62,268 62,316.2 156.27240000000003,316.2 156.27240000000003,328.2" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Current" data-to="Catching_up" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="a gap appears" points="178.28200000000004,328.2 178.282,262 140.60526666666667,262 140.60526666666667,244" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Current" data-to="Stale" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="newest passes
+90 seconds" points="200.29160000000002,328.2 200.29160000000002,316.2 258.88826666666665,316.2 258.88826666666665,120.8 190.8742,120.8 190.8742,102.8" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Catching_up" data-to="Stale" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="newest passes
+90 seconds" points="140.60526666666667,205.2 140.60526666666667,193.2 173.8578,193.2 173.8578,102.8" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<g class="edge-label" data-from="Stale" data-to="Catching_up" data-label="newest within
+90 seconds">
+  <rect x="17.42420000000002" y="127.8" width="97.9336" height="52.4" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="66.39100000000002" y="154" text-anchor="middle" font-size="14" font-weight="400" fill="var(--_text-sec)"><tspan x="66.39100000000002" dy="-4.2">newest within</tspan><tspan x="66.39100000000002" dy="18.2">90 seconds</tspan></text>
+</g>
+<g class="edge-label" data-from="Catching_up" data-to="Current" data-label="no reading is late">
+  <rect x="2" y="275" width="119.78200000000001" height="34.2" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="61.891000000000005" y="292.1" text-anchor="middle" font-size="14" font-weight="400" fill="var(--_text-sec)" dy="4.8999999999999995">no reading is late</text>
+</g>
+<g class="edge-label" data-from="Current" data-to="Catching_up" data-label="a gap appears">
+  <rect x="125.78200000000001" y="269" width="104.28399999999999" height="34.2" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="177.924" y="286.1" text-anchor="middle" font-size="14" font-weight="400" fill="var(--_text-sec)" dy="4.8999999999999995">a gap appears</text>
+</g>
+<g class="edge-label" data-from="Current" data-to="Stale" data-label="newest passes
+90 seconds">
+  <rect x="204.38826666666662" y="214.60000000000002" width="108.9712" height="52.4" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="258.87386666666663" y="240.8" text-anchor="middle" font-size="14" font-weight="400" fill="var(--_text-sec)"><tspan x="258.87386666666663" dy="-4.2">newest passes</tspan><tspan x="258.87386666666663" dy="18.2">90 seconds</tspan></text>
+</g>
+<g class="edge-label" data-from="Catching_up" data-to="Stale" data-label="newest passes
+90 seconds">
+  <rect x="119.3578" y="127.8" width="108.9712" height="52.4" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="173.8434" y="154" text-anchor="middle" font-size="14" font-weight="400" fill="var(--_text-sec)"><tspan x="173.8434" dy="-4.2">newest passes</tspan><tspan x="173.8434" dy="18.2">90 seconds</tspan></text>
+</g>
+<g class="node" data-id="_start" data-label="" data-shape="state-start">
+  <circle cx="173.8578" cy="20" r="12" fill="var(--_text)" stroke="none" />
+</g>
+<g class="node" data-id="Stale" data-label="Stale" data-shape="rounded">
+  <rect x="139.825" y="64" width="68.06559999999999" height="38.8" rx="6" ry="6" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="173.8578" y="83.4" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)" dy="5.6">Stale</text>
+</g>
+<g class="node" data-id="Catching_up" data-label="Catching_up" data-shape="rounded">
+  <rect x="58.7482" y="205.2" width="122.7856" height="38.8" rx="6" ry="6" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="120.14099999999999" y="224.6" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)" dy="5.6">Catching_up</text>
+</g>
+<g class="node" data-id="Current" data-label="Current" data-shape="rounded">
+  <rect x="134.26280000000003" y="328.2" width="88.0384" height="38.8" rx="6" ry="6" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="178.28200000000004" y="347.59999999999997" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)" dy="5.6">Current</text>
+</g>
+</svg>

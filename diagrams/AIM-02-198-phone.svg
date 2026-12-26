@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 476.3999999999999" width="360" height="476.3999999999999" style="background:#f5f8ff">
+<style>text { font-family: Arial, Helvetica, sans-serif } .message text { paint-order: stroke; stroke: #f5f8ff; stroke-width: 5px; stroke-linejoin: round }</style>
+<defs>
+  <marker id="seq-arrow" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="9" refX="10" refY="4.5" orient="auto"><path d="M0 0L11 4.5L0 9Z" fill="#245fe6"/></marker>
+  <marker id="seq-arrow-open" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="10" refX="10" refY="5" orient="auto"><path d="M1 1L10 5L1 9" fill="none" stroke="#245fe6" stroke-width="1.6"/></marker>
+  <marker id="seq-cross" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" refX="14" refY="8"><path d="M2 2L14 14M2 14L14 2" stroke="#c0342b" stroke-width="2.4"/></marker>
+</defs>
+
+<line class="lifeline" x1="45.488" y1="61.6" x2="45.488" y2="470.3999999999999" stroke="#5f7ba8" stroke-width="1" stroke-dasharray="5 5"/>
+<line class="lifeline" x1="143.4850503558343" y1="61.6" x2="143.4850503558343" y2="470.3999999999999" stroke="#5f7ba8" stroke-width="1" stroke-dasharray="5 5"/>
+<line class="lifeline" x1="223.39149092244395" y1="61.6" x2="223.39149092244395" y2="470.3999999999999" stroke="#5f7ba8" stroke-width="1" stroke-dasharray="5 5"/>
+<line class="lifeline" x1="317.65840000000003" y1="61.6" x2="317.65840000000003" y2="470.3999999999999" stroke="#5f7ba8" stroke-width="1" stroke-dasharray="5 5"/>
+<g class="message"><text x="94.48652517791714" y="103.89999999999999" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f"><tspan x="94.48652517791714" dy="-13.3">Instructions</tspan><tspan x="94.48652517791714" dy="18.2">and customer</tspan><tspan x="94.48652517791714" dy="18.2">message</tspan></text>
+        <line x1="45.488" y1="137.2" x2="143.4850503558343" y2="137.2" fill="none" stroke="#4a6592" stroke-width="1.6" marker-end="url(#seq-arrow)"/></g>
+<g class="message"><text x="183.43827063913912" y="163.29999999999998" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f" dy="4.8999999999999995">Token IDs</text>
+        <line x1="143.4850503558343" y1="178.39999999999998" x2="223.39149092244395" y2="178.39999999999998" fill="none" stroke="#4a6592" stroke-width="1.6" marker-end="url(#seq-arrow)"/></g>
+<g class="message"><text x="270.524945461222" y="231.79999999999998" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f"><tspan x="270.524945461222" dy="-22.4">A probability</tspan><tspan x="270.524945461222" dy="18.2">for every</tspan><tspan x="270.524945461222" dy="18.2">possible</tspan><tspan x="270.524945461222" dy="18.2">next token</tspan></text>
+        <line x1="223.39149092244395" y1="274.2" x2="317.65840000000003" y2="274.2" fill="none" stroke="#4a6592" stroke-width="1.6" marker-end="url(#seq-arrow)"/></g>
+<g class="message"><text x="270.524945461222" y="318.5" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f"><tspan x="270.524945461222" dy="-13.3">Chosen</tspan><tspan x="270.524945461222" dy="18.2">token added</tspan><tspan x="270.524945461222" dy="18.2">to the input</tspan></text>
+        <line x1="317.65840000000003" y1="351.79999999999995" x2="223.39149092244395" y2="351.79999999999995" fill="none" stroke="#4a6592" stroke-width="1.6" marker-end="url(#seq-arrow)"/></g>
+<g class="message"><text x="270.524945461222" y="386.99999999999994" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f"><tspan x="270.524945461222" dy="-4.2">New</tspan><tspan x="270.524945461222" dy="18.2">probabilities</tspan></text>
+        <line x1="223.39149092244395" y1="411.19999999999993" x2="317.65840000000003" y2="411.19999999999993" fill="none" stroke="#4a6592" stroke-width="1.6" marker-end="url(#seq-arrow)"/></g>
+<g class="message"><text x="181.5732" y="437.29999999999995" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f" dy="4.8999999999999995">Reply text and the reason it stopped</text>
+        <line x1="317.65840000000003" y1="452.3999999999999" x2="45.488" y2="452.3999999999999" fill="none" stroke="#4a6592" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#seq-arrow)"/></g>
+<g class="actor"><rect x="6" y="6" width="78.976" height="55.6"
+    rx="5" fill="#ffffff" stroke="#5f7ba8" stroke-width="1.4"/>
+    <text x="45.488" y="33.8" font-size="16" text-anchor="middle" font-weight="500" fill="#172d55"><tspan x="45.488" dy="-4.800000000000001">Help</tspan><tspan x="45.488" dy="20.8">desk app</tspan></text></g>
+<g class="actor"><rect x="98.93545035583429" y="6" width="89.0992" height="55.6"
+    rx="5" fill="#ffffff" stroke="#5f7ba8" stroke-width="1.4"/>
+    <text x="143.4850503558343" y="33.8" font-size="16" text-anchor="middle" font-weight="500" fill="#172d55" dy="5.6">Tokenizer</text></g>
+<g class="actor"><rect x="194.80189092244396" y="6" width="57.179199999999994" height="55.6"
+    rx="5" fill="#ffffff" stroke="#5f7ba8" stroke-width="1.4"/>
+    <text x="223.39149092244395" y="33.8" font-size="16" text-anchor="middle" font-weight="500" fill="#172d55" dy="5.6">Model</text></g>
+<g class="actor"><rect x="281.31680000000006" y="6" width="72.6832" height="55.6"
+    rx="5" fill="#ffffff" stroke="#5f7ba8" stroke-width="1.4"/>
+    <text x="317.65840000000003" y="33.8" font-size="16" text-anchor="middle" font-weight="500" fill="#172d55" dy="5.6">Sampler</text></g>
+
+</svg>

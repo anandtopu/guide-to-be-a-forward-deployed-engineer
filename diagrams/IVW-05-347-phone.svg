@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 347.4164 442.6" width="347.4164" height="442.6" style="--bg:#f5f8ff;--fg:#172d55;--line:#4a6592;--accent:#245fe6;--muted:#2b456f;--surface:#ffffff;--border:#5f7ba8;background:var(--bg)">
+<style>
+  
+  text { font-family: 'Arial', system-ui, sans-serif; }
+  svg {
+    /* Derived from --bg and --fg (overridable via --line, --accent, etc.) */
+    --_text:          var(--fg);
+    --_text-sec:      var(--muted, color-mix(in srgb, var(--fg) 60%, var(--bg)));
+    --_text-muted:    var(--muted, color-mix(in srgb, var(--fg) 40%, var(--bg)));
+    --_text-faint:    color-mix(in srgb, var(--fg) 25%, var(--bg));
+    --_line:          var(--line, color-mix(in srgb, var(--fg) 50%, var(--bg)));
+    --_arrow:         var(--accent, color-mix(in srgb, var(--fg) 85%, var(--bg)));
+    --_node-fill:     var(--surface, color-mix(in srgb, var(--fg) 3%, var(--bg)));
+    --_node-stroke:   var(--border, color-mix(in srgb, var(--fg) 20%, var(--bg)));
+    --_group-fill:    var(--bg);
+    --_group-hdr:     color-mix(in srgb, var(--fg) 5%, var(--bg));
+    --_inner-stroke:  color-mix(in srgb, var(--fg) 12%, var(--bg));
+    --_key-badge:     color-mix(in srgb, var(--fg) 10%, var(--bg));
+  }
+</style>
+<defs>
+  <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+    <polygon points="0 0, 10 3.5, 0 7" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+  <marker id="arrowhead-start" markerWidth="10" markerHeight="7" refX="1" refY="3.5" orient="auto-start-reverse">
+    <polygon points="10 0, 0 3.5, 10 7" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+</defs>
+<polyline class="edge" data-from="A" data-to="B" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="166.1356,44.8 166.1356,74.8" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="B" data-to="C" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="166.1356,134.39999999999998 166.1356,164.39999999999998" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="C" data-to="D" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="166.1356,224 166.1356,254" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="D" data-to="E" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="Yes" points="129.5972,292.8 129.5972,310.8 84.7208,310.8 84.7208,377" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="D" data-to="F" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="No" points="202.674,292.8 202.674,310.8 247.5504,310.8 247.5504,377" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<g class="edge-label" data-from="D" data-to="E" data-label="Yes">
+  <rect x="63.2208" y="317.8" width="42.292" height="34.2" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="84.3668" y="334.90000000000003" text-anchor="middle" font-size="14" font-weight="400" fill="var(--_text-sec)" dy="4.8999999999999995">Yes</text>
+</g>
+<g class="edge-label" data-from="D" data-to="F" data-label="No">
+  <rect x="230.0504" y="317.8" width="34.732000000000006" height="34.2" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="247.4164" y="334.90000000000003" text-anchor="middle" font-size="14" font-weight="400" fill="var(--_text-sec)" dy="4.8999999999999995">No</text>
+</g>
+<g class="node" data-id="A" data-label="Authenticated technician" data-shape="rectangle">
+  <rect x="60.60200000000002" y="6" width="211.06719999999999" height="38.8" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="166.1356" y="25.4" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)" dy="5.6">Authenticated technician</text>
+</g>
+<g class="node" data-id="B" data-label="Check account and
+equipment scope" data-shape="rectangle">
+  <rect x="81.0764" y="74.8" width="170.1184" height="59.6" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="166.1356" y="104.6" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)"><tspan x="166.1356" dy="-4.800000000000001">Check account and</tspan><tspan x="166.1356" dy="20.8">equipment scope</tspan></text>
+</g>
+<g class="node" data-id="C" data-label="Search eligible
+manual versions" data-shape="rectangle">
+  <rect x="91.10840000000002" y="164.39999999999998" width="150.0544" height="59.6" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="166.1356" y="194.2" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)"><tspan x="166.1356" dy="-4.800000000000001">Search eligible</tspan><tspan x="166.1356" dy="20.8">manual versions</tspan></text>
+</g>
+<g class="node" data-id="D" data-label="Evidence still readable?" data-shape="hexagon">
+  <polygon points="66.22040000000001,254 266.05080000000004,254 275.7508,273.4 266.05080000000004,292.8 66.22040000000001,292.8 56.52040000000001,273.4" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="166.1356" y="273.4" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)" dy="5.6">Evidence still readable?</text>
+</g>
+<g class="node" data-id="E" data-label="Answer with page
+and version" data-shape="rectangle">
+  <rect x="6" y="377" width="157.4416" height="59.6" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="84.7208" y="406.8" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)"><tspan x="84.7208" dy="-4.800000000000001">Answer with page</tspan><tspan x="84.7208" dy="20.8">and version</tspan></text>
+</g>
+<g class="node" data-id="F" data-label="Abstain and
+offer escalation" data-shape="rectangle">
+  <rect x="175.4416" y="377" width="144.2176" height="59.6" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="247.5504" y="406.8" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)"><tspan x="247.5504" dy="-4.800000000000001">Abstain and</tspan><tspan x="247.5504" dy="20.8">offer escalation</tspan></text>
+</g>
+</svg>

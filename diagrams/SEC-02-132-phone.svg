@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 710.2" width="360" height="710.2" style="background:#f5f8ff">
+<style>text { font-family: Arial, Helvetica, sans-serif } .message text { paint-order: stroke; stroke: #f5f8ff; stroke-width: 5px; stroke-linejoin: round }</style>
+<defs>
+  <marker id="seq-arrow" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="9" refX="10" refY="4.5" orient="auto"><path d="M0 0L11 4.5L0 9Z" fill="#245fe6"/></marker>
+  <marker id="seq-arrow-open" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="10" refX="10" refY="5" orient="auto"><path d="M1 1L10 5L1 9" fill="none" stroke="#245fe6" stroke-width="1.6"/></marker>
+  <marker id="seq-cross" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" refX="14" refY="8"><path d="M2 2L14 14M2 14L14 2" stroke="#c0342b" stroke-width="2.4"/></marker>
+</defs>
+
+<line class="lifeline" x1="43.20800000000003" y1="61.6" x2="43.20800000000003" y2="648.6" stroke="#5f7ba8" stroke-width="1" stroke-dasharray="5 5"/>
+<line class="lifeline" x1="134.94059710164123" y1="61.6" x2="134.94059710164123" y2="648.6" stroke="#5f7ba8" stroke-width="1" stroke-dasharray="5 5"/>
+<line class="lifeline" x1="227.52708635721382" y1="61.6" x2="227.52708635721382" y2="648.6" stroke="#5f7ba8" stroke-width="1" stroke-dasharray="5 5"/>
+<line class="lifeline" x1="314.37519999999995" y1="61.6" x2="314.37519999999995" y2="648.6" stroke="#5f7ba8" stroke-width="1" stroke-dasharray="5 5"/>
+<g class="message"><text x="89.07429855082063" y="94.8" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f"><tspan x="89.07429855082063" dy="-4.2">1 Open the</tspan><tspan x="89.07429855082063" dy="18.2">order screen</tspan></text>
+        <line x1="43.20800000000003" y1="119" x2="134.94059710164123" y2="119" fill="none" stroke="#4a6592" stroke-width="1.6" marker-end="url(#seq-arrow)"/></g>
+<g class="message"><text x="89.07429855082063" y="172.4" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f"><tspan x="89.07429855082063" dy="-22.4">2 Redirect</tspan><tspan x="89.07429855082063" dy="18.2">to sign in</tspan><tspan x="89.07429855082063" dy="18.2">with a code</tspan><tspan x="89.07429855082063" dy="18.2">challenge</tspan></text>
+        <line x1="134.94059710164123" y1="214.8" x2="43.20800000000003" y2="214.8" fill="none" stroke="#4a6592" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#seq-arrow)"/></g>
+<g class="message"><text x="135.36754317860692" y="240.9" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f" dy="4.8999999999999995">3 Sign in with password</text>
+        <line x1="43.20800000000003" y1="256" x2="227.52708635721382" y2="256" fill="none" stroke="#4a6592" stroke-width="1.6" marker-end="url(#seq-arrow)"/></g>
+<g class="message"><text x="135.36754317860692" y="291.2" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f"><tspan x="135.36754317860692" dy="-4.2">4 Redirect back</tspan><tspan x="135.36754317860692" dy="18.2">with a one-time code</tspan></text>
+        <line x1="227.52708635721382" y1="315.4" x2="43.20800000000003" y2="315.4" fill="none" stroke="#4a6592" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#seq-arrow)"/></g>
+<g class="message"><text x="89.07429855082063" y="350.59999999999997" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f"><tspan x="89.07429855082063" dy="-4.2">5 Deliver</tspan><tspan x="89.07429855082063" dy="18.2">the code</tspan></text>
+        <line x1="43.20800000000003" y1="374.79999999999995" x2="134.94059710164123" y2="374.79999999999995" fill="none" stroke="#4a6592" stroke-width="1.6" marker-end="url(#seq-arrow)"/></g>
+<g class="message"><text x="181.23384172942752" y="428.19999999999993" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f"><tspan x="181.23384172942752" dy="-22.4">6 Exchange</tspan><tspan x="181.23384172942752" dy="18.2">the code and</tspan><tspan x="181.23384172942752" dy="18.2">the code</tspan><tspan x="181.23384172942752" dy="18.2">verifier</tspan></text>
+        <line x1="134.94059710164123" y1="470.59999999999997" x2="227.52708635721382" y2="470.59999999999997" fill="none" stroke="#4a6592" stroke-width="1.6" marker-end="url(#seq-arrow)"/></g>
+<g class="message"><text x="181.23384172942752" y="505.79999999999995" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f"><tspan x="181.23384172942752" dy="-4.2">7 ID token and</tspan><tspan x="181.23384172942752" dy="18.2">access token</tspan></text>
+        <line x1="227.52708635721382" y1="530" x2="134.94059710164123" y2="530" fill="none" stroke="#4a6592" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#seq-arrow)"/></g>
+<g class="message"><text x="224.6578985508206" y="565.2" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f"><tspan x="224.6578985508206" dy="-4.2">8 Request with</tspan><tspan x="224.6578985508206" dy="18.2">the access token</tspan></text>
+        <line x1="134.94059710164123" y1="589.4" x2="314.37519999999995" y2="589.4" fill="none" stroke="#4a6592" stroke-width="1.6" marker-end="url(#seq-arrow)"/></g>
+<g class="message"><text x="224.6578985508206" y="615.5" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f" dy="4.8999999999999995">9 Shipment data</text>
+        <line x1="314.37519999999995" y1="630.6" x2="134.94059710164123" y2="630.6" fill="none" stroke="#4a6592" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#seq-arrow)"/></g>
+<g class="actor"><rect x="6.000000000000028" y="6" width="74.416" height="55.6"
+    rx="5" fill="#ffffff" stroke="#5f7ba8" stroke-width="1.4"/>
+    <text x="43.20800000000003" y="33.8" font-size="16" text-anchor="middle" font-weight="500" fill="#172d55"><tspan x="43.20800000000003" dy="-4.800000000000001">Clerk</tspan><tspan x="43.20800000000003" dy="20.8">browser</tspan></text></g>
+<g class="actor"><rect x="106.85259710164124" y="6" width="56.175999999999995" height="55.6"
+    rx="5" fill="#ffffff" stroke="#5f7ba8" stroke-width="1.4"/>
+    <text x="134.94059710164123" y="33.8" font-size="16" text-anchor="middle" font-weight="500" fill="#172d55"><tspan x="134.94059710164123" dy="-4.800000000000001">Order</tspan><tspan x="134.94059710164123" dy="20.8">app</tspan></text></g>
+<g class="actor"><rect x="189.36148635721383" y="6" width="76.3312" height="55.6"
+    rx="5" fill="#ffffff" stroke="#5f7ba8" stroke-width="1.4"/>
+    <text x="227.52708635721382" y="33.8" font-size="16" text-anchor="middle" font-weight="500" fill="#172d55"><tspan x="227.52708635721382" dy="-4.800000000000001">Identity</tspan><tspan x="227.52708635721382" dy="20.8">provider</tspan></text></g>
+<g class="actor"><rect x="274.75039999999996" y="6" width="79.2496" height="55.6"
+    rx="5" fill="#ffffff" stroke="#5f7ba8" stroke-width="1.4"/>
+    <text x="314.37519999999995" y="33.8" font-size="16" text-anchor="middle" font-weight="500" fill="#172d55"><tspan x="314.37519999999995" dy="-4.800000000000001">Shipment</tspan><tspan x="314.37519999999995" dy="20.8">API</tspan></text></g>
+<g class="actor"><rect x="6.000000000000028" y="648.6" width="74.416" height="55.6"
+    rx="5" fill="#ffffff" stroke="#5f7ba8" stroke-width="1.4"/>
+    <text x="43.20800000000003" y="676.4" font-size="16" text-anchor="middle" font-weight="500" fill="#172d55"><tspan x="43.20800000000003" dy="-4.800000000000001">Clerk</tspan><tspan x="43.20800000000003" dy="20.8">browser</tspan></text></g>
+<g class="actor"><rect x="106.85259710164124" y="648.6" width="56.175999999999995" height="55.6"
+    rx="5" fill="#ffffff" stroke="#5f7ba8" stroke-width="1.4"/>
+    <text x="134.94059710164123" y="676.4" font-size="16" text-anchor="middle" font-weight="500" fill="#172d55"><tspan x="134.94059710164123" dy="-4.800000000000001">Order</tspan><tspan x="134.94059710164123" dy="20.8">app</tspan></text></g>
+<g class="actor"><rect x="189.36148635721383" y="648.6" width="76.3312" height="55.6"
+    rx="5" fill="#ffffff" stroke="#5f7ba8" stroke-width="1.4"/>
+    <text x="227.52708635721382" y="676.4" font-size="16" text-anchor="middle" font-weight="500" fill="#172d55"><tspan x="227.52708635721382" dy="-4.800000000000001">Identity</tspan><tspan x="227.52708635721382" dy="20.8">provider</tspan></text></g>
+<g class="actor"><rect x="274.75039999999996" y="648.6" width="79.2496" height="55.6"
+    rx="5" fill="#ffffff" stroke="#5f7ba8" stroke-width="1.4"/>
+    <text x="314.37519999999995" y="676.4" font-size="16" text-anchor="middle" font-weight="500" fill="#172d55"><tspan x="314.37519999999995" dy="-4.800000000000001">Shipment</tspan><tspan x="314.37519999999995" dy="20.8">API</tspan></text></g>
+</svg>

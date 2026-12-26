@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 354.35 373.8" width="354.35" height="373.8" style="--bg:#f5f8ff;--fg:#172d55;--line:#4a6592;--accent:#245fe6;--muted:#2b456f;--surface:#ffffff;--border:#5f7ba8;background:var(--bg)">
+<style>
+  
+  text { font-family: 'Arial', system-ui, sans-serif; }
+  svg {
+    /* Derived from --bg and --fg (overridable via --line, --accent, etc.) */
+    --_text:          var(--fg);
+    --_text-sec:      var(--muted, color-mix(in srgb, var(--fg) 60%, var(--bg)));
+    --_text-muted:    var(--muted, color-mix(in srgb, var(--fg) 40%, var(--bg)));
+    --_text-faint:    color-mix(in srgb, var(--fg) 25%, var(--bg));
+    --_line:          var(--line, color-mix(in srgb, var(--fg) 50%, var(--bg)));
+    --_arrow:         var(--accent, color-mix(in srgb, var(--fg) 85%, var(--bg)));
+    --_node-fill:     var(--surface, color-mix(in srgb, var(--fg) 3%, var(--bg)));
+    --_node-stroke:   var(--border, color-mix(in srgb, var(--fg) 20%, var(--bg)));
+    --_group-fill:    var(--bg);
+    --_group-hdr:     color-mix(in srgb, var(--fg) 5%, var(--bg));
+    --_inner-stroke:  color-mix(in srgb, var(--fg) 12%, var(--bg));
+    --_key-badge:     color-mix(in srgb, var(--fg) 10%, var(--bg));
+  }
+</style>
+<defs>
+  <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+    <polygon points="0 0, 10 3.5, 0 7" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+  <marker id="arrowhead-start" markerWidth="10" markerHeight="7" refX="1" refY="3.5" orient="auto-start-reverse">
+    <polygon points="10 0, 0 3.5, 10 7" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+</defs>
+<polyline class="edge" data-from="CSV" data-to="Parse" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="125.22119999999998,44.8 125.22119999999998,74.8" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="JSON" data-to="Parse" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="61.1456,164.39999999999998 61.1456,152.39999999999998 105.63853333333333,152.39999999999998 105.63853333333333,134.39999999999998" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Parse" data-to="Validate" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="144.80386666666666,134.39999999999998 144.80386666666666,152.39999999999998 189.29680000000002,152.39999999999998 189.29680000000002,164.39999999999998" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Validate" data-to="Normalize" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="Complete" points="168.9616,224 168.9616,242 123.9788,242 123.9788,308.2" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Validate" data-to="Quarantine" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="Invalid" points="209.632,224 209.632,242 254.6148,242 254.6148,308.2" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<g class="edge-label" data-from="Validate" data-to="Normalize" data-label="Complete">
+  <rect x="86.9788" y="249.00000000000003" width="73.51480000000001" height="34.2" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="123.73620000000001" y="266.1" text-anchor="middle" font-size="14" font-weight="400" fill="var(--_text-sec)" dy="4.8999999999999995">Complete</text>
+</g>
+<g class="edge-label" data-from="Validate" data-to="Quarantine" data-label="Invalid">
+  <rect x="225.1148" y="249.00000000000003" width="58.4704" height="34.2" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="254.35" y="266.1" text-anchor="middle" font-size="14" font-weight="400" fill="var(--_text-sec)" dy="4.8999999999999995">Invalid</text>
+</g>
+<g class="node" data-id="CSV" data-label="CSV export" data-shape="rectangle">
+  <rect x="67.978" y="6" width="114.48639999999999" height="38.8" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="125.22119999999998" y="25.4" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)" dy="5.6">CSV export</text>
+</g>
+<g class="node" data-id="Parse" data-label="Parse into
+dictionaries" data-shape="rectangle">
+  <rect x="66.47319999999999" y="74.8" width="117.49600000000001" height="59.6" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="125.2212" y="104.6" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)"><tspan x="125.2212" dy="-4.800000000000001">Parse into</tspan><tspan x="125.2212" dy="20.8">dictionaries</tspan></text>
+</g>
+<g class="node" data-id="JSON" data-label="JSON
+attachment" data-shape="rectangle">
+  <rect x="6" y="164.39999999999998" width="110.2912" height="59.6" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="61.1456" y="194.2" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)"><tspan x="61.1456" dy="-4.800000000000001">JSON</tspan><tspan x="61.1456" dy="20.8">attachment</tspan></text>
+</g>
+<g class="node" data-id="Validate" data-label="Do the
+rules pass" data-shape="hexagon">
+  <polygon points="143.1912,164.39999999999998 235.4024,164.39999999999998 250.3024,194.2 235.4024,223.99999999999997 143.1912,223.99999999999997 128.2912,194.2" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="189.29680000000002" y="194.2" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)"><tspan x="189.29680000000002" dy="-4.800000000000001">Do the</tspan><tspan x="189.29680000000002" dy="20.8">rules pass</tspan></text>
+</g>
+<g class="node" data-id="Normalize" data-label="Normalize
+and accept" data-shape="rectangle">
+  <rect x="68.5596" y="308.2" width="110.83840000000001" height="59.6" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="123.9788" y="338" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)"><tspan x="123.9788" dy="-4.800000000000001">Normalize</tspan><tspan x="123.9788" dy="20.8">and accept</tspan></text>
+</g>
+<g class="node" data-id="Quarantine" data-label="Quarantine
+with a reason" data-shape="rectangle">
+  <rect x="191.39800000000002" y="308.2" width="126.4336" height="59.6" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="254.61480000000003" y="338" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)"><tspan x="254.61480000000003" dy="-4.800000000000001">Quarantine</tspan><tspan x="254.61480000000003" dy="20.8">with a reason</tspan></text>
+</g>
+</svg>

@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 267 775" width="267" height="775" style="--bg:#f5f8ff;--fg:#172d55;--line:#4a6592;--accent:#245fe6;--muted:#2b456f;--surface:#ffffff;--border:#5f7ba8;background:var(--bg)">
+<style>
+  
+  text { font-family: 'Arial', system-ui, sans-serif; }
+  svg {
+    /* Derived from --bg and --fg (overridable via --line, --accent, etc.) */
+    --_text:          var(--fg);
+    --_text-sec:      var(--muted, color-mix(in srgb, var(--fg) 60%, var(--bg)));
+    --_text-muted:    var(--muted, color-mix(in srgb, var(--fg) 40%, var(--bg)));
+    --_text-faint:    color-mix(in srgb, var(--fg) 25%, var(--bg));
+    --_line:          var(--line, color-mix(in srgb, var(--fg) 50%, var(--bg)));
+    --_arrow:         var(--accent, color-mix(in srgb, var(--fg) 85%, var(--bg)));
+    --_node-fill:     var(--surface, color-mix(in srgb, var(--fg) 3%, var(--bg)));
+    --_node-stroke:   var(--border, color-mix(in srgb, var(--fg) 20%, var(--bg)));
+    --_group-fill:    var(--bg);
+    --_group-hdr:     color-mix(in srgb, var(--fg) 5%, var(--bg));
+    --_inner-stroke:  color-mix(in srgb, var(--fg) 12%, var(--bg));
+    --_key-badge:     color-mix(in srgb, var(--fg) 10%, var(--bg));
+  }
+</style>
+<defs>
+  <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+    <polygon points="0 0, 10 3.5, 0 7" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+  <marker id="arrowhead-start" markerWidth="10" markerHeight="7" refX="1" refY="3.5" orient="auto-start-reverse">
+    <polygon points="10 0, 0 3.5, 10 7" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+</defs>
+<polyline class="edge" data-from="Submitted" data-to="Rejected" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="missing test or backout" points="20,100.8 20,172.1 48,172.1 48,207.2" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Deployed" data-to="Verified" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="checks pass" points="20,496.2 20,523.3 48,523.3 48,558.4" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="BackedOut" data-to="Closed" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="20,702.1999999999999 20,730.1999999999999" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Deployed" data-to="BackedOut" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="check fails" points="20,496.2 20,663.4" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Approved" data-to="Deployed" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="Saturday window" points="20,395.2 20,457.4" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Submitted" data-to="Approved" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="board on Wednesday" points="20,100.8 20,356.4" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="_start" data-to="Submitted" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="20,34 20,62" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Verified" data-to="Closed" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="122.2208,577.8 247.85600000000002,577.8 247.85600000000002,749.5999999999999 87.5632,749.5999999999999" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Rejected" data-to="Submitted" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="record corrected" points="113.4256,246 113.4256,273.1 247.85600000000002,273.1 247.85600000000002,81.4 107.99199999999999,81.4" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Submitted" data-to="Deployed" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="emergency approver" points="91.99199999999999,100.8 91.99199999999999,127.9 260.856,127.9 260.856,476.79999999999995 105.8032,476.79999999999995" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<g class="edge-label" data-from="Submitted" data-to="Rejected" data-label="missing test or backout">
+  <rect x="32" y="155" width="156.29680000000002" height="34.2" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="110.14840000000001" y="172.1" text-anchor="middle" font-size="14" font-weight="400" fill="var(--_text-sec)" dy="4.8999999999999995">missing test or backout</text>
+</g>
+<g class="edge-label" data-from="Deployed" data-to="Verified" data-label="checks pass">
+  <rect x="32.00000000000001" y="506.19999999999993" width="95.968" height="34.2" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="79.98400000000001" y="523.3" text-anchor="middle" font-size="14" font-weight="400" fill="var(--_text-sec)" dy="4.8999999999999995">checks pass</text>
+</g>
+<g class="edge-label" data-from="Deployed" data-to="BackedOut" data-label="check fails">
+  <rect x="4" y="611.1999999999999" width="83.4184" height="34.2" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="45.7092" y="628.3" text-anchor="middle" font-size="14" font-weight="400" fill="var(--_text-sec)" dy="4.8999999999999995">check fails</text>
+</g>
+<g class="edge-label" data-from="Approved" data-to="Deployed" data-label="Saturday window">
+  <rect x="4" y="405.2" width="121.1428" height="34.2" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="64.5714" y="422.3" text-anchor="middle" font-size="14" font-weight="400" fill="var(--_text-sec)" dy="4.8999999999999995">Saturday window</text>
+</g>
+<g class="edge-label" data-from="Submitted" data-to="Approved" data-label="board on Wednesday">
+  <rect x="4" y="304.2" width="145.864" height="34.2" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="76.932" y="321.3" text-anchor="middle" font-size="14" font-weight="400" fill="var(--_text-sec)" dy="4.8999999999999995">board on Wednesday</text>
+</g>
+<g class="edge-label" data-from="Rejected" data-to="Submitted" data-label="record corrected">
+  <rect x="103.4256" y="256" width="124.0912" height="34.2" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="165.4712" y="273.1" text-anchor="middle" font-size="14" font-weight="400" fill="var(--_text-sec)" dy="4.8999999999999995">record corrected</text>
+</g>
+<g class="edge-label" data-from="Submitted" data-to="Deployed" data-label="emergency approver">
+  <rect x="81.99199999999999" y="110.80000000000001" width="145.86400000000003" height="34.2" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="154.924" y="127.9" text-anchor="middle" font-size="14" font-weight="400" fill="var(--_text-sec)" dy="4.8999999999999995">emergency approver</text>
+</g>
+<g class="node" data-id="_start" data-label="" data-shape="state-start">
+  <circle cx="20" cy="20" r="12" fill="var(--_text)" stroke="none" />
+</g>
+<g class="node" data-id="Submitted" data-label="Submitted" data-shape="rounded">
+  <rect x="6" y="62" width="101.99199999999999" height="38.8" rx="6" ry="6" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="56.995999999999995" y="81.4" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)" dy="5.6">Submitted</text>
+</g>
+<g class="node" data-id="Rejected" data-label="Rejected" data-shape="rounded">
+  <rect x="34" y="207.2" width="95.4256" height="38.8" rx="6" ry="6" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="81.7128" y="226.6" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)" dy="5.6">Rejected</text>
+</g>
+<g class="node" data-id="Approved" data-label="Approved" data-shape="rounded">
+  <rect x="6" y="356.4" width="103.36" height="38.8" rx="6" ry="6" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="57.68" y="375.79999999999995" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)" dy="5.6">Approved</text>
+</g>
+<g class="node" data-id="Deployed" data-label="Deployed" data-shape="rounded">
+  <rect x="6" y="457.4" width="99.8032" height="38.8" rx="6" ry="6" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="55.9016" y="476.79999999999995" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)" dy="5.6">Deployed</text>
+</g>
+<g class="node" data-id="Verified" data-label="Verified" data-shape="rounded">
+  <rect x="34" y="558.4" width="88.2208" height="38.8" rx="6" ry="6" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="78.1104" y="577.8" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)" dy="5.6">Verified</text>
+</g>
+<g class="node" data-id="BackedOut" data-label="BackedOut" data-shape="rounded">
+  <rect x="6" y="663.4" width="111.7504" height="38.8" rx="6" ry="6" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="61.8752" y="682.8" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)" dy="5.6">BackedOut</text>
+</g>
+<g class="node" data-id="Closed" data-label="Closed" data-shape="rounded">
+  <rect x="6" y="730.1999999999999" width="81.5632" height="38.8" rx="6" ry="6" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="46.7816" y="749.5999999999999" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)" dy="5.6">Closed</text>
+</g>
+</svg>

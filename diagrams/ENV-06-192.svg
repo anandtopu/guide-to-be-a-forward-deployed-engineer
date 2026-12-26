@@ -1,79 +1,40 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 696.1880000000001 460" width="696.1880000000001" height="460" style="--bg:#f5f8ff;--fg:#172d55;--line:#58729f;--accent:#245fe6;--muted:#344f79;--surface:#ffffff;--border:#728bb5;background:var(--bg)">
-<style>
-  
-  text { font-family: 'Arial', system-ui, sans-serif; }
-  svg {
-    /* Derived from --bg and --fg (overridable via --line, --accent, etc.) */
-    --_text:          var(--fg);
-    --_text-sec:      var(--muted, color-mix(in srgb, var(--fg) 60%, var(--bg)));
-    --_text-muted:    var(--muted, color-mix(in srgb, var(--fg) 40%, var(--bg)));
-    --_text-faint:    color-mix(in srgb, var(--fg) 25%, var(--bg));
-    --_line:          var(--line, color-mix(in srgb, var(--fg) 50%, var(--bg)));
-    --_arrow:         var(--accent, color-mix(in srgb, var(--fg) 85%, var(--bg)));
-    --_node-fill:     var(--surface, color-mix(in srgb, var(--fg) 3%, var(--bg)));
-    --_node-stroke:   var(--border, color-mix(in srgb, var(--fg) 20%, var(--bg)));
-    --_group-fill:    var(--bg);
-    --_group-hdr:     color-mix(in srgb, var(--fg) 5%, var(--bg));
-    --_inner-stroke:  color-mix(in srgb, var(--fg) 12%, var(--bg));
-    --_key-badge:     color-mix(in srgb, var(--fg) 10%, var(--bg));
-  }
-
-      .message text { paint-order: stroke; stroke: var(--bg); stroke-width: 4px; }
-    </style>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 699.9999999999999 400.99999999999994" width="699.9999999999999" height="400.99999999999994" style="background:#f5f8ff">
+<style>text { font-family: Arial, Helvetica, sans-serif } .message text { paint-order: stroke; stroke: #f5f8ff; stroke-width: 5px; stroke-linejoin: round }</style>
 <defs>
-  <marker id="seq-arrow" markerWidth="8" markerHeight="5" refX="8" refY="2.5" orient="auto-start-reverse">
-    <polygon points="0 0, 8 2.5, 0 5" fill="var(--_arrow)" />
-  </marker>
-  <marker id="seq-arrow-open" markerWidth="8" markerHeight="5" refX="8" refY="2.5" orient="auto-start-reverse">
-    <polyline points="0 0, 8 2.5, 0 5" fill="none" stroke="var(--_arrow)" stroke-width="1" />
-  </marker>
+  <marker id="seq-arrow" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="9" refX="10" refY="4.5" orient="auto"><path d="M0 0L11 4.5L0 9Z" fill="#245fe6"/></marker>
+  <marker id="seq-arrow-open" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="10" refX="10" refY="5" orient="auto"><path d="M1 1L10 5L1 9" fill="none" stroke="#245fe6" stroke-width="1.6"/></marker>
+  <marker id="seq-cross" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" refX="14" refY="8"><path d="M2 2L14 14M2 14L14 2" stroke="#c0342b" stroke-width="2.4"/></marker>
 </defs>
-<line class="lifeline" data-actor="E" x1="74.392" y1="70" x2="74.392" y2="430" stroke="var(--_line)" stroke-width="0.75" stroke-dasharray="6 4" />
-<line class="lifeline" data-actor="T" x1="214.392" y1="70" x2="214.392" y2="430" stroke="var(--_line)" stroke-width="0.75" stroke-dasharray="6 4" />
-<line class="lifeline" data-actor="O" x1="354.392" y1="70" x2="354.392" y2="430" stroke="var(--_line)" stroke-width="0.75" stroke-dasharray="6 4" />
-<line class="lifeline" data-actor="R" x1="494.392" y1="70" x2="494.392" y2="430" stroke="var(--_line)" stroke-width="0.75" stroke-dasharray="6 4" />
-<g class="message" data-from="E" data-to="T" data-label="Disc with files and manifest" data-line-style="solid" data-arrow-head="filled" data-self="false">
-  <line x1="74.392" y1="90" x2="214.392" y2="90" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" />
-  <text x="144.392" y="80" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">Disc with files and manifest</text>
-</g>
-<g class="message" data-from="E" data-to="O" data-label="Form with the manifest digest" data-line-style="solid" data-arrow-head="filled" data-self="false">
-  <line x1="74.392" y1="130" x2="354.392" y2="130" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" />
-  <text x="214.392" y="120" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">Form with the manifest digest</text>
-</g>
-<g class="message" data-from="T" data-to="R" data-label="Disc by helicopter" data-line-style="solid" data-arrow-head="filled" data-self="false">
-  <line x1="214.392" y1="170" x2="494.392" y2="170" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" />
-  <text x="354.392" y="160" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">Disc by helicopter</text>
-</g>
-<g class="message" data-from="O" data-to="R" data-label="Form by approved route" data-line-style="solid" data-arrow-head="filled" data-self="false">
-  <line x1="354.392" y1="210" x2="494.392" y2="210" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" />
-  <text x="424.392" y="200" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">Form by approved route</text>
-</g>
-<g class="message" data-from="R" data-to="R" data-label="Compare manifest with form" data-line-style="solid" data-arrow-head="filled" data-self="true">
-  <polyline points="494.392,250 524.392,250 524.392,270 494.392,270" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" />
-  <text x="532.392" y="260" font-size="11" text-anchor="start" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">Compare manifest with form</text>
-</g>
-<g class="message" data-from="R" data-to="R" data-label="Compare files with manifest" data-line-style="solid" data-arrow-head="filled" data-self="true">
-  <polyline points="494.392,320 524.392,320 524.392,340 494.392,340" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" />
-  <text x="532.392" y="330" font-size="11" text-anchor="start" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">Compare files with manifest</text>
-</g>
-<g class="message" data-from="R" data-to="E" data-label="Accept or reject with reasons" data-line-style="dashed" data-arrow-head="filled" data-self="false">
-  <line x1="494.392" y1="390" x2="74.392" y2="390" stroke="var(--_line)" stroke-width="1" stroke-dasharray="6 4" marker-end="url(#seq-arrow)" />
-  <text x="284.392" y="380" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">Accept or reject with reasons</text>
-</g>
-<g class="actor" data-id="E" data-label="Engineer" data-type="participant">
-  <rect x="30" y="30" width="88.78399999999999" height="40" rx="4" ry="4" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
-  <text x="74.392" y="50" font-size="13" text-anchor="middle" font-weight="500" fill="var(--_text)" dy="4.55">Engineer</text>
-</g>
-<g class="actor" data-id="T" data-label="Tomas" data-type="participant">
-  <rect x="174.392" y="30" width="80" height="40" rx="4" ry="4" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
-  <text x="214.392" y="50" font-size="13" text-anchor="middle" font-weight="500" fill="var(--_text)" dy="4.55">Tomas</text>
-</g>
-<g class="actor" data-id="O" data-label="Platform office" data-type="participant">
-  <rect x="297.03249999999997" y="30" width="114.71900000000001" height="40" rx="4" ry="4" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
-  <text x="354.392" y="50" font-size="13" text-anchor="middle" font-weight="500" fill="var(--_text)" dy="4.55">Platform office</text>
-</g>
-<g class="actor" data-id="R" data-label="Rhea" data-type="participant">
-  <rect x="454.392" y="30" width="80" height="40" rx="4" ry="4" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
-  <text x="494.392" y="50" font-size="13" text-anchor="middle" font-weight="500" fill="var(--_text)" dy="4.55">Rhea</text>
-</g>
+
+<line class="lifeline" x1="66.9896" y1="58.8" x2="66.9896" y2="382.99999999999994" stroke="#5f7ba8" stroke-width="1" stroke-dasharray="5 5"/>
+<line class="lifeline" x1="233.05569653537788" y1="58.8" x2="233.05569653537788" y2="382.99999999999994" stroke="#5f7ba8" stroke-width="1" stroke-dasharray="5 5"/>
+<line class="lifeline" x1="368.2396965353779" y1="58.8" x2="368.2396965353779" y2="382.99999999999994" stroke="#5f7ba8" stroke-width="1" stroke-dasharray="5 5"/>
+<line class="lifeline" x1="531.6748080869536" y1="58.8" x2="531.6748080869536" y2="382.99999999999994" stroke="#5f7ba8" stroke-width="1" stroke-dasharray="5 5"/>
+<g class="message"><text x="150.02264826768894" y="92" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f"><tspan x="150.02264826768894" dy="-4.2">Disc with files</tspan><tspan x="150.02264826768894" dy="18.2">and manifest</tspan></text>
+        <line x1="66.9896" y1="116.19999999999999" x2="233.05569653537788" y2="116.19999999999999" fill="none" stroke="#4a6592" stroke-width="1.6" marker-end="url(#seq-arrow)"/></g>
+<g class="message"><text x="217.61464826768895" y="142.29999999999998" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f" dy="4.8999999999999995">Form with the manifest digest</text>
+        <line x1="66.9896" y1="157.39999999999998" x2="368.2396965353779" y2="157.39999999999998" fill="none" stroke="#4a6592" stroke-width="1.6" marker-end="url(#seq-arrow)"/></g>
+<g class="message"><text x="382.3652523111657" y="183.49999999999997" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f" dy="4.8999999999999995">Disc by helicopter</text>
+        <line x1="233.05569653537788" y1="198.59999999999997" x2="531.6748080869536" y2="198.59999999999997" fill="none" stroke="#4a6592" stroke-width="1.6" marker-end="url(#seq-arrow)"/></g>
+<g class="message"><text x="449.95725231116575" y="224.69999999999996" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f" dy="4.8999999999999995">Form by approved route</text>
+        <line x1="368.2396965353779" y1="239.79999999999995" x2="531.6748080869536" y2="239.79999999999995" fill="none" stroke="#4a6592" stroke-width="1.6" marker-end="url(#seq-arrow)"/></g>
+<g class="message"><polyline points="531.6748080869536,258.79999999999995 505.6748080869536,258.79999999999995 505.6748080869536,280.79999999999995 531.6748080869536,280.79999999999995" fill="none" stroke="#4a6592" stroke-width="1.6" marker-end="url(#seq-arrow)"/>
+        <text x="498.6748080869536" y="269.79999999999995" font-size="14" text-anchor="end" font-weight="400" fill="#2b456f" dy="4.8999999999999995">Compare manifest with form</text></g>
+<g class="message"><polyline points="531.6748080869536,300.79999999999995 505.6748080869536,300.79999999999995 505.6748080869536,322.79999999999995 531.6748080869536,322.79999999999995" fill="none" stroke="#4a6592" stroke-width="1.6" marker-end="url(#seq-arrow)"/>
+        <text x="498.6748080869536" y="311.79999999999995" font-size="14" text-anchor="end" font-weight="400" fill="#2b456f" dy="4.8999999999999995">Compare files with manifest</text></g>
+<g class="message"><text x="299.3322040434768" y="349.9" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f" dy="4.8999999999999995">Accept or reject with reasons</text>
+        <line x1="531.6748080869536" y1="364.99999999999994" x2="66.9896" y2="364.99999999999994" fill="none" stroke="#4a6592" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#seq-arrow)"/></g>
+<g class="actor"><rect x="17.999999999999993" y="18" width="97.9792" height="40.8"
+    rx="5" fill="#ffffff" stroke="#5f7ba8" stroke-width="1.4"/>
+    <text x="66.9896" y="38.4" font-size="16" text-anchor="middle" font-weight="500" fill="#172d55" dy="5.6">Engineer</text></g>
+<g class="actor"><rect x="191.05569653537788" y="18" width="84" height="40.8"
+    rx="5" fill="#ffffff" stroke="#5f7ba8" stroke-width="1.4"/>
+    <text x="233.05569653537788" y="38.4" font-size="16" text-anchor="middle" font-weight="500" fill="#172d55" dy="5.6">Tomas</text></g>
+<g class="actor"><rect x="301.05569653537793" y="18" width="134.368" height="40.8"
+    rx="5" fill="#ffffff" stroke="#5f7ba8" stroke-width="1.4"/>
+    <text x="368.2396965353779" y="38.4" font-size="16" text-anchor="middle" font-weight="500" fill="#172d55" dy="5.6">Platform office</text></g>
+<g class="actor"><rect x="489.6748080869536" y="18" width="84" height="40.8"
+    rx="5" fill="#ffffff" stroke="#5f7ba8" stroke-width="1.4"/>
+    <text x="531.6748080869536" y="38.4" font-size="16" text-anchor="middle" font-weight="500" fill="#172d55" dy="5.6">Rhea</text></g>
+
 </svg>

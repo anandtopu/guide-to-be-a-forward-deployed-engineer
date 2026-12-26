@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360.00000000000006 558.8" width="360.00000000000006" height="558.8" style="background:#f5f8ff">
+<style>text { font-family: Arial, Helvetica, sans-serif } .message text { paint-order: stroke; stroke: #f5f8ff; stroke-width: 5px; stroke-linejoin: round }</style>
+<defs>
+  <marker id="seq-arrow" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="9" refX="10" refY="4.5" orient="auto"><path d="M0 0L11 4.5L0 9Z" fill="#245fe6"/></marker>
+  <marker id="seq-arrow-open" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="10" refX="10" refY="5" orient="auto"><path d="M1 1L10 5L1 9" fill="none" stroke="#245fe6" stroke-width="1.6"/></marker>
+  <marker id="seq-cross" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" refX="14" refY="8"><path d="M2 2L14 14M2 14L14 2" stroke="#c0342b" stroke-width="2.4"/></marker>
+</defs>
+
+<line class="lifeline" x1="34.5896" y1="61.6" x2="34.5896" y2="552.8" stroke="#5f7ba8" stroke-width="1" stroke-dasharray="5 5"/>
+<line class="lifeline" x1="140.5268925069737" y1="61.6" x2="140.5268925069737" y2="552.8" stroke="#5f7ba8" stroke-width="1" stroke-dasharray="5 5"/>
+<line class="lifeline" x1="242.62320000000005" y1="61.6" x2="242.62320000000005" y2="552.8" stroke="#5f7ba8" stroke-width="1" stroke-dasharray="5 5"/>
+<line class="lifeline" x1="319.48240000000004" y1="61.6" x2="319.48240000000004" y2="552.8" stroke="#5f7ba8" stroke-width="1" stroke-dasharray="5 5"/>
+<g class="message"><text x="87.55824625348684" y="94.8" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f"><tspan x="87.55824625348684" dy="-4.2">order_status</tspan><tspan x="87.55824625348684" dy="18.2">with text 17</tspan></text>
+        <line x1="34.5896" y1="119" x2="140.5268925069737" y2="119" fill="none" stroke="#4a6592" stroke-width="1.6" marker-end="url(#seq-arrow)"/></g>
+<g class="message"><text x="87.55824625348684" y="163.3" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f"><tspan x="87.55824625348684" dy="-13.3">Invalid, order</tspan><tspan x="87.55824625348684" dy="18.2">must be a</tspan><tspan x="87.55824625348684" dy="18.2">whole number</tspan></text>
+        <line x1="140.5268925069737" y1="196.6" x2="34.5896" y2="196.6" fill="none" stroke="#4a6592" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#seq-arrow)"/></g>
+<g class="message"><text x="87.55824625348684" y="231.79999999999998" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f"><tspan x="87.55824625348684" dy="-4.2">order_status</tspan><tspan x="87.55824625348684" dy="18.2">with number 17</tspan></text>
+        <line x1="34.5896" y1="256" x2="140.5268925069737" y2="256" fill="none" stroke="#4a6592" stroke-width="1.6" marker-end="url(#seq-arrow)"/></g>
+<g class="message"><text x="191.57504625348687" y="291.2" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f"><tspan x="191.57504625348687" dy="-4.2">Who is</tspan><tspan x="191.57504625348687" dy="18.2">signed in?</tspan></text>
+        <line x1="140.5268925069737" y1="315.4" x2="242.62320000000005" y2="315.4" fill="none" stroke="#4a6592" stroke-width="1.6" marker-end="url(#seq-arrow)"/></g>
+<g class="message"><text x="191.57504625348687" y="359.7" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f"><tspan x="191.57504625348687" dy="-13.3">Account pine,</tspan><tspan x="191.57504625348687" dy="18.2">may read</tspan><tspan x="191.57504625348687" dy="18.2">order 17</tspan></text>
+        <line x1="242.62320000000005" y1="393" x2="140.5268925069737" y2="393" fill="none" stroke="#4a6592" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#seq-arrow)"/></g>
+<g class="message"><text x="230.00464625348687" y="419.1" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f" dy="4.8999999999999995">Read pine order 17</text>
+        <line x1="140.5268925069737" y1="434.2" x2="319.48240000000004" y2="434.2" fill="none" stroke="#4a6592" stroke-width="1.6" marker-end="url(#seq-arrow)"/></g>
+<g class="message"><text x="230.00464625348687" y="460.3" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f" dy="4.8999999999999995">ready</text>
+        <line x1="319.48240000000004" y1="475.4" x2="140.5268925069737" y2="475.4" fill="none" stroke="#4a6592" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#seq-arrow)"/></g>
+<g class="message"><text x="87.55824625348684" y="510.59999999999997" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f"><tspan x="87.55824625348684" dy="-4.2">Order 17</tspan><tspan x="87.55824625348684" dy="18.2">is ready</tspan></text>
+        <line x1="140.5268925069737" y1="534.8" x2="34.5896" y2="534.8" fill="none" stroke="#4a6592" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#seq-arrow)"/></g>
+<g class="actor"><rect x="6" y="6" width="57.179199999999994" height="55.6"
+    rx="5" fill="#ffffff" stroke="#5f7ba8" stroke-width="1.4"/>
+    <text x="34.5896" y="33.8" font-size="16" text-anchor="middle" font-weight="500" fill="#172d55" dy="5.6">Model</text></g>
+<g class="actor"><rect x="93.6060925069737" y="6" width="93.8416" height="55.6"
+    rx="5" fill="#ffffff" stroke="#5f7ba8" stroke-width="1.4"/>
+    <text x="140.5268925069737" y="33.8" font-size="16" text-anchor="middle" font-weight="500" fill="#172d55" dy="5.6">Dispatcher</text></g>
+<g class="actor"><rect x="206.28160000000005" y="6" width="72.6832" height="55.6"
+    rx="5" fill="#ffffff" stroke="#5f7ba8" stroke-width="1.4"/>
+    <text x="242.62320000000005" y="33.8" font-size="16" text-anchor="middle" font-weight="500" fill="#172d55"><tspan x="242.62320000000005" dy="-4.800000000000001">Session</tspan><tspan x="242.62320000000005" dy="20.8">store</tspan></text></g>
+<g class="actor"><rect x="284.9648" y="6" width="69.0352" height="55.6"
+    rx="5" fill="#ffffff" stroke="#5f7ba8" stroke-width="1.4"/>
+    <text x="319.48240000000004" y="33.8" font-size="16" text-anchor="middle" font-weight="500" fill="#172d55"><tspan x="319.48240000000004" dy="-4.800000000000001">Order</tspan><tspan x="319.48240000000004" dy="20.8">service</tspan></text></g>
+
+</svg>

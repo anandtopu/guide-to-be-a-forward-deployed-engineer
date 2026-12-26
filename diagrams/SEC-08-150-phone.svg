@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360.00000000000006 452.99999999999994" width="360.00000000000006" height="452.99999999999994" style="background:#f5f8ff">
+<style>text { font-family: Arial, Helvetica, sans-serif } .message text { paint-order: stroke; stroke: #f5f8ff; stroke-width: 5px; stroke-linejoin: round }</style>
+<defs>
+  <marker id="seq-arrow" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="9" refX="10" refY="4.5" orient="auto"><path d="M0 0L11 4.5L0 9Z" fill="#245fe6"/></marker>
+  <marker id="seq-arrow-open" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="10" refX="10" refY="5" orient="auto"><path d="M1 1L10 5L1 9" fill="none" stroke="#245fe6" stroke-width="1.6"/></marker>
+  <marker id="seq-cross" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" refX="14" refY="8"><path d="M2 2L14 14M2 14L14 2" stroke="#c0342b" stroke-width="2.4"/></marker>
+</defs>
+
+<line class="lifeline" x1="47.4488" y1="61.6" x2="47.4488" y2="446.99999999999994" stroke="#5f7ba8" stroke-width="1" stroke-dasharray="5 5"/>
+<line class="lifeline" x1="168.1021899400562" y1="61.6" x2="168.1021899400562" y2="446.99999999999994" stroke="#5f7ba8" stroke-width="1" stroke-dasharray="5 5"/>
+<line class="lifeline" x1="315.78880000000004" y1="61.6" x2="315.78880000000004" y2="446.99999999999994" stroke="#5f7ba8" stroke-width="1" stroke-dasharray="5 5"/>
+<g class="message"><polyline points="47.4488,84.8 65.4488,84.8 65.4488,106.8 47.4488,106.8" fill="none" stroke="#4a6592" stroke-width="1.6" marker-end="url(#seq-arrow)"/>
+        <text x="72.4488" y="95.8" font-size="14" text-anchor="start" font-weight="400" fill="#2b456f"><tspan x="72.4488" dy="-4.2">17:00 Tomas</tspan><tspan x="72.4488" dy="18.2">marked as gone</tspan></text></g>
+<g class="message"><text x="107.7754949700281" y="149.2" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f"><tspan x="107.7754949700281" dy="-4.2">17:10 Set</tspan><tspan x="107.7754949700281" dy="18.2">active to false</tspan></text>
+        <line x1="47.4488" y1="173.4" x2="168.1021899400562" y2="173.4" fill="none" stroke="#4a6592" stroke-width="1.6" marker-end="url(#seq-arrow)"/></g>
+<g class="message"><polyline points="168.1021899400562,198.6 186.1021899400562,198.6 186.1021899400562,220.6 168.1021899400562,220.6" fill="none" stroke="#4a6592" stroke-width="1.6" marker-end="url(#seq-arrow)"/>
+        <text x="193.1021899400562" y="209.6" font-size="14" text-anchor="start" font-weight="400" fill="#2b456f"><tspan x="193.1021899400562" dy="-4.2">End sessions and</tspan><tspan x="193.1021899400562" dy="18.2">revoke refresh tokens</tspan></text></g>
+<g class="message"><text x="241.9454949700281" y="263" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f"><tspan x="241.9454949700281" dy="-4.2">17:11 Request with</tspan><tspan x="241.9454949700281" dy="18.2">old access token</tspan></text>
+        <line x1="315.78880000000004" y1="287.2" x2="168.1021899400562" y2="287.2" fill="none" stroke="#4a6592" stroke-width="1.6" marker-end="url(#seq-arrow)"/></g>
+<g class="message"><text x="241.9454949700281" y="322.4" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f"><tspan x="241.9454949700281" dy="-4.2">Accepted until</tspan><tspan x="241.9454949700281" dy="18.2">the token expires</tspan></text>
+        <line x1="168.1021899400562" y1="346.59999999999997" x2="315.78880000000004" y2="346.59999999999997" fill="none" stroke="#4a6592" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#seq-arrow)"/></g>
+<g class="message"><text x="241.9454949700281" y="372.7" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f" dy="4.8999999999999995">Ask for a new token</text>
+        <line x1="315.78880000000004" y1="387.79999999999995" x2="168.1021899400562" y2="387.79999999999995" fill="none" stroke="#4a6592" stroke-width="1.6" marker-end="url(#seq-arrow)"/></g>
+<g class="message"><text x="241.9454949700281" y="413.9" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f" dy="4.8999999999999995">Refused</text>
+        <line x1="168.1021899400562" y1="428.99999999999994" x2="315.78880000000004" y2="428.99999999999994" fill="none" stroke="#4a6592" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#seq-arrow)"/></g>
+<g class="actor"><rect x="6" y="6" width="82.8976" height="55.6"
+    rx="5" fill="#ffffff" stroke="#5f7ba8" stroke-width="1.4"/>
+    <text x="47.4488" y="33.8" font-size="16" text-anchor="middle" font-weight="500" fill="#172d55" dy="5.6">Directory</text></g>
+<g class="actor"><rect x="128.6141899400562" y="6" width="78.976" height="55.6"
+    rx="5" fill="#ffffff" stroke="#5f7ba8" stroke-width="1.4"/>
+    <text x="168.1021899400562" y="33.8" font-size="16" text-anchor="middle" font-weight="500" fill="#172d55" dy="5.6">Your app</text></g>
+<g class="actor"><rect x="277.5776" y="6" width="76.4224" height="55.6"
+    rx="5" fill="#ffffff" stroke="#5f7ba8" stroke-width="1.4"/>
+    <text x="315.78880000000004" y="33.8" font-size="16" text-anchor="middle" font-weight="500" fill="#172d55"><tspan x="315.78880000000004" dy="-4.800000000000001">Phone of</tspan><tspan x="315.78880000000004" dy="20.8">Tomas</tspan></text></g>
+
+</svg>

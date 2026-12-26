@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 355.2104 729.4" width="355.2104" height="729.4" style="--bg:#f5f8ff;--fg:#172d55;--line:#4a6592;--accent:#245fe6;--muted:#2b456f;--surface:#ffffff;--border:#5f7ba8;background:var(--bg)">
+<style>
+  
+  text { font-family: 'Arial', system-ui, sans-serif; }
+  svg {
+    /* Derived from --bg and --fg (overridable via --line, --accent, etc.) */
+    --_text:          var(--fg);
+    --_text-sec:      var(--muted, color-mix(in srgb, var(--fg) 60%, var(--bg)));
+    --_text-muted:    var(--muted, color-mix(in srgb, var(--fg) 40%, var(--bg)));
+    --_text-faint:    color-mix(in srgb, var(--fg) 25%, var(--bg));
+    --_line:          var(--line, color-mix(in srgb, var(--fg) 50%, var(--bg)));
+    --_arrow:         var(--accent, color-mix(in srgb, var(--fg) 85%, var(--bg)));
+    --_node-fill:     var(--surface, color-mix(in srgb, var(--fg) 3%, var(--bg)));
+    --_node-stroke:   var(--border, color-mix(in srgb, var(--fg) 20%, var(--bg)));
+    --_group-fill:    var(--bg);
+    --_group-hdr:     color-mix(in srgb, var(--fg) 5%, var(--bg));
+    --_inner-stroke:  color-mix(in srgb, var(--fg) 12%, var(--bg));
+    --_key-badge:     color-mix(in srgb, var(--fg) 10%, var(--bg));
+  }
+</style>
+<defs>
+  <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+    <polygon points="0 0, 10 3.5, 0 7" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+  <marker id="arrowhead-start" markerWidth="10" markerHeight="7" refX="1" refY="3.5" orient="auto-start-reverse">
+    <polygon points="10 0, 0 3.5, 10 7" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+</defs>
+<polyline class="edge" data-from="_start" data-to="MayApply" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="113.0184,34 113.01840000000001,64" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="MayApply" data-to="RuledOut" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="counsel
+records why" points="95.62453333333335,102.8 95.62453333333335,120.8 61.79079999999999,120.8 61.79079999999999,205.2" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="MayApply" data-to="Waiting" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="rule applies" points="130.41226666666668,102.8 130.41226666666668,139 164.246,139 164.246,205.2" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Waiting" data-to="Running" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="trigger decided" points="164.246,244 164.246,336.6" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Running" data-to="Sent" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="notice delivered" points="141.5752,375.40000000000003 141.5752,385 60,385 60,457.4 138.60653333333332,457.4 138.60653333333332,469.4" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Running" data-to="LateSent" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="limit passed" points="186.9168,375.40000000000003 186.9168,385 255.4324,385 255.4324,469.4" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Sent" data-to="Running" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="next report
+falls due" points="160.04866666666666,469.4 160.04866666666666,457.4 164.246,457.4 164.246,375.40000000000003" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Sent" data-to="Closed" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="nothing
+more owed" points="149.3276,508.2 149.3276,598.6 186.68746666666667,598.6 186.68746666666667,610.6" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="LateSent" data-to="Closed" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="reasons
+recorded" points="255.4324,508.2 255.4324,598.6 213.8752,598.6 213.8752,610.6" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="RuledOut" data-to="_end" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="61.79079999999999,244 61.79079999999999,336.6" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Closed" data-to="_end2" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="200.28133333333332,649.4 200.28133333333332,679.4" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<g class="edge-label" data-from="MayApply" data-to="RuledOut" data-label="counsel
+records why">
+  <rect x="14.29079999999999" y="127.8" width="94.456" height="52.4" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="61.51879999999999" y="154" text-anchor="middle" font-size="14" font-weight="400" fill="var(--_text-sec)"><tspan x="61.51879999999999" dy="-4.2">counsel</tspan><tspan x="61.51879999999999" dy="18.2">records why</tspan></text>
+</g>
+<g class="edge-label" data-from="MayApply" data-to="Waiting" data-label="rule applies">
+  <rect x="119.74600000000001" y="146" width="88.6348" height="34.2" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="164.0634" y="163.1" text-anchor="middle" font-size="14" font-weight="400" fill="var(--_text-sec)" dy="4.8999999999999995">rule applies</text>
+</g>
+<g class="edge-label" data-from="Waiting" data-to="Running" data-label="trigger decided">
+  <rect x="108.74600000000001" y="269" width="110.63440000000001" height="34.2" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="164.06320000000002" y="286.1" text-anchor="middle" font-size="14" font-weight="400" fill="var(--_text-sec)" dy="4.8999999999999995">trigger decided</text>
+</g>
+<g class="edge-label" data-from="Running" data-to="Sent" data-label="notice delivered">
+  <rect x="2" y="410.2" width="115.24600000000001" height="34.2" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="59.623000000000005" y="427.3" text-anchor="middle" font-size="14" font-weight="400" fill="var(--_text-sec)" dy="4.8999999999999995">notice delivered</text>
+</g>
+<g class="edge-label" data-from="Running" data-to="LateSent" data-label="limit passed">
+  <rect x="210.93240000000003" y="410.2" width="88.03" height="34.2" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="254.94740000000002" y="427.3" text-anchor="middle" font-size="14" font-weight="400" fill="var(--_text-sec)" dy="4.8999999999999995">limit passed</text>
+</g>
+<g class="edge-label" data-from="Sent" data-to="Running" data-label="next report
+falls due">
+  <rect x="121.24600000000001" y="392" width="85.68639999999999" height="52.4" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="164.0892" y="418.2" text-anchor="middle" font-size="14" font-weight="400" fill="var(--_text-sec)"><tspan x="164.0892" dy="-4.2">next report</tspan><tspan x="164.0892" dy="18.2">falls due</tspan></text>
+</g>
+<g class="edge-label" data-from="Sent" data-to="Closed" data-label="nothing
+more owed">
+  <rect x="107.82759999999999" y="533.2" width="82.36" height="52.4" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="149.0076" y="559.4000000000001" text-anchor="middle" font-size="14" font-weight="400" fill="var(--_text-sec)"><tspan x="149.0076" dy="-4.2">nothing</tspan><tspan x="149.0076" dy="18.2">more owed</tspan></text>
+</g>
+<g class="edge-label" data-from="LateSent" data-to="Closed" data-label="reasons
+recorded">
+  <rect x="217.4324" y="533.2" width="75.556" height="52.4" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="255.2104" y="559.4000000000001" text-anchor="middle" font-size="14" font-weight="400" fill="var(--_text-sec)"><tspan x="255.2104" dy="-4.2">reasons</tspan><tspan x="255.2104" dy="18.2">recorded</tspan></text>
+</g>
+<g class="node" data-id="_start" data-label="" data-shape="state-start">
+  <circle cx="113.0184" cy="20" r="12" fill="var(--_text)" stroke="none" />
+</g>
+<g class="node" data-id="MayApply" data-label="MayApply" data-shape="rounded">
+  <rect x="60.83680000000001" y="64" width="104.36319999999999" height="38.8" rx="6" ry="6" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="113.01840000000001" y="83.4" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)" dy="5.6">MayApply</text>
+</g>
+<g class="node" data-id="RuledOut" data-label="RuledOut" data-shape="rounded">
+  <rect x="13.165999999999997" y="205.2" width="97.2496" height="38.8" rx="6" ry="6" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="61.7908" y="224.6" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)" dy="5.6">RuledOut</text>
+</g>
+<g class="node" data-id="Waiting" data-label="Waiting" data-shape="rounded">
+  <rect x="122.41560000000001" y="205.2" width="83.6608" height="38.8" rx="6" ry="6" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="164.246" y="224.6" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)" dy="5.6">Waiting</text>
+</g>
+<g class="node" data-id="Running" data-label="Running" data-shape="rounded">
+  <rect x="118.90440000000001" y="336.6" width="90.6832" height="38.8" rx="6" ry="6" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="164.246" y="356" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)" dy="5.6">Running</text>
+</g>
+<g class="node" data-id="Sent" data-label="Sent" data-shape="rounded">
+  <rect x="117.16439999999999" y="469.4" width="64.3264" height="38.8" rx="6" ry="6" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="149.3276" y="488.79999999999995" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)" dy="5.6">Sent</text>
+</g>
+<g class="node" data-id="LateSent" data-label="LateSent" data-shape="rounded">
+  <rect x="206.306" y="469.4" width="98.2528" height="38.8" rx="6" ry="6" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="255.4324" y="488.79999999999995" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)" dy="5.6">LateSent</text>
+</g>
+<g class="node" data-id="Closed" data-label="Closed" data-shape="rounded">
+  <rect x="159.49973333333332" y="610.6" width="81.5632" height="38.8" rx="6" ry="6" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="200.28133333333332" y="630" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)" dy="5.6">Closed</text>
+</g>
+<g class="node" data-id="_end" data-label="" data-shape="state-end">
+  <circle cx="61.79079999999999" cy="350.6" r="12" fill="none" stroke="var(--_text)" stroke-width="2.2" />
+  <circle cx="61.79079999999999" cy="350.6" r="8" fill="var(--_text)" stroke="none" />
+</g>
+<g class="node" data-id="_end2" data-label="" data-shape="state-end">
+  <circle cx="200.28133333333332" cy="693.4" r="12" fill="none" stroke="var(--_text)" stroke-width="2.2" />
+  <circle cx="200.28133333333332" cy="693.4" r="8" fill="var(--_text)" stroke="none" />
+</g>
+</svg>

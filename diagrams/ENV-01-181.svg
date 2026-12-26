@@ -1,62 +1,30 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 574.559 310" width="574.559" height="310" style="--bg:#f5f8ff;--fg:#172d55;--line:#58729f;--accent:#245fe6;--muted:#344f79;--surface:#ffffff;--border:#728bb5;background:var(--bg)">
-<style>
-  
-  text { font-family: 'Arial', system-ui, sans-serif; }
-  svg {
-    /* Derived from --bg and --fg (overridable via --line, --accent, etc.) */
-    --_text:          var(--fg);
-    --_text-sec:      var(--muted, color-mix(in srgb, var(--fg) 60%, var(--bg)));
-    --_text-muted:    var(--muted, color-mix(in srgb, var(--fg) 40%, var(--bg)));
-    --_text-faint:    color-mix(in srgb, var(--fg) 25%, var(--bg));
-    --_line:          var(--line, color-mix(in srgb, var(--fg) 50%, var(--bg)));
-    --_arrow:         var(--accent, color-mix(in srgb, var(--fg) 85%, var(--bg)));
-    --_node-fill:     var(--surface, color-mix(in srgb, var(--fg) 3%, var(--bg)));
-    --_node-stroke:   var(--border, color-mix(in srgb, var(--fg) 20%, var(--bg)));
-    --_group-fill:    var(--bg);
-    --_group-hdr:     color-mix(in srgb, var(--fg) 5%, var(--bg));
-    --_inner-stroke:  color-mix(in srgb, var(--fg) 12%, var(--bg));
-    --_key-badge:     color-mix(in srgb, var(--fg) 10%, var(--bg));
-  }
-
-      .message text { paint-order: stroke; stroke: var(--bg); stroke-width: 4px; }
-    </style>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 537.16 279.2" width="537.16" height="279.2" style="background:#f5f8ff">
+<style>text { font-family: Arial, Helvetica, sans-serif } .message text { paint-order: stroke; stroke: #f5f8ff; stroke-width: 5px; stroke-linejoin: round }</style>
 <defs>
-  <marker id="seq-arrow" markerWidth="8" markerHeight="5" refX="8" refY="2.5" orient="auto-start-reverse">
-    <polygon points="0 0, 8 2.5, 0 5" fill="var(--_arrow)" />
-  </marker>
-  <marker id="seq-arrow-open" markerWidth="8" markerHeight="5" refX="8" refY="2.5" orient="auto-start-reverse">
-    <polyline points="0 0, 8 2.5, 0 5" fill="none" stroke="var(--_arrow)" stroke-width="1" />
-  </marker>
+  <marker id="seq-arrow" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="9" refX="10" refY="4.5" orient="auto"><path d="M0 0L11 4.5L0 9Z" fill="#245fe6"/></marker>
+  <marker id="seq-arrow-open" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="10" refX="10" refY="5" orient="auto"><path d="M1 1L10 5L1 9" fill="none" stroke="#245fe6" stroke-width="1.6"/></marker>
+  <marker id="seq-cross" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" refX="14" refY="8"><path d="M2 2L14 14M2 14L14 2" stroke="#c0342b" stroke-width="2.4"/></marker>
 </defs>
-<line class="lifeline" data-actor="V" x1="107.737" y1="70" x2="107.737" y2="280" stroke="var(--_line)" stroke-width="0.75" stroke-dasharray="6 4" />
-<line class="lifeline" data-actor="C" x1="295.06" y1="70" x2="295.06" y2="280" stroke="var(--_line)" stroke-width="0.75" stroke-dasharray="6 4" />
-<line class="lifeline" data-actor="A" x1="474.6025" y1="70" x2="474.6025" y2="280" stroke="var(--_line)" stroke-width="0.75" stroke-dasharray="6 4" />
-<g class="message" data-from="V" data-to="C" data-label="Day 1 fix built and sent" data-line-style="solid" data-arrow-head="filled" data-self="false">
-  <line x1="107.737" y1="90" x2="295.06" y2="90" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" />
-  <text x="201.3985" y="80" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">Day 1 fix built and sent</text>
-</g>
-<g class="message" data-from="C" data-to="C" data-label="Days 2 to 4 review" data-line-style="solid" data-arrow-head="filled" data-self="true">
-  <polyline points="295.06,130 325.06,130 325.06,150 295.06,150" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" />
-  <text x="333.06" y="140" font-size="11" text-anchor="start" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">Days 2 to 4 review</text>
-</g>
-<g class="message" data-from="C" data-to="A" data-label="Day 5 approve and install" data-line-style="solid" data-arrow-head="filled" data-self="false">
-  <line x1="295.06" y1="200" x2="474.6025" y2="200" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" />
-  <text x="384.83125" y="190" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">Day 5 approve and install</text>
-</g>
-<g class="message" data-from="A" data-to="V" data-label="Version number and status only" data-line-style="dashed" data-arrow-head="filled" data-self="false">
-  <line x1="474.6025" y1="240" x2="107.737" y2="240" stroke="var(--_line)" stroke-width="1" stroke-dasharray="6 4" marker-end="url(#seq-arrow)" />
-  <text x="291.16975" y="230" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">Version number and status only</text>
-</g>
-<g class="actor" data-id="V" data-label="Vendor release team" data-type="participant">
-  <rect x="30" y="30" width="155.474" height="40" rx="4" ry="4" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
-  <text x="107.737" y="50" font-size="13" text-anchor="middle" font-weight="500" fill="var(--_text)" dy="4.55">Vendor release team</text>
-</g>
-<g class="actor" data-id="C" data-label="Utility change lead" data-type="participant">
-  <rect x="225.474" y="30" width="139.17200000000003" height="40" rx="4" ry="4" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
-  <text x="295.06" y="50" font-size="13" text-anchor="middle" font-weight="500" fill="var(--_text)" dy="4.55">Utility change lead</text>
-</g>
-<g class="actor" data-id="A" data-label="Customer account" data-type="participant">
-  <rect x="404.646" y="30" width="139.91299999999998" height="40" rx="4" ry="4" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
-  <text x="474.6025" y="50" font-size="13" text-anchor="middle" font-weight="500" fill="var(--_text)" dy="4.55">Customer account</text>
-</g>
+
+<line class="lifeline" x1="79.84879999999998" y1="79.6" x2="79.84879999999998" y2="261.2" stroke="#5f7ba8" stroke-width="1" stroke-dasharray="5 5"/>
+<line class="lifeline" x1="248.92639999999997" y1="79.6" x2="248.92639999999997" y2="261.2" stroke="#5f7ba8" stroke-width="1" stroke-dasharray="5 5"/>
+<line class="lifeline" x1="437.6576" y1="79.6" x2="437.6576" y2="261.2" stroke="#5f7ba8" stroke-width="1" stroke-dasharray="5 5"/>
+<g class="message"><text x="164.38759999999996" y="103.69999999999999" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f" dy="4.8999999999999995">Day 1 fix built and sent</text>
+        <line x1="79.84879999999998" y1="118.8" x2="248.92639999999997" y2="118.8" fill="none" stroke="#4a6592" stroke-width="1.6" marker-end="url(#seq-arrow)"/></g>
+<g class="message"><polyline points="248.92639999999997,137.8 274.92639999999994,137.8 274.92639999999994,159.8 248.92639999999997,159.8" fill="none" stroke="#4a6592" stroke-width="1.6" marker-end="url(#seq-arrow)"/>
+        <text x="281.92639999999994" y="148.8" font-size="14" text-anchor="start" font-weight="400" fill="#2b456f" dy="4.8999999999999995">Days 2 to 4 review</text></g>
+<g class="message"><text x="343.292" y="186.9" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f" dy="4.8999999999999995">Day 5 approve and install</text>
+        <line x1="248.92639999999997" y1="202" x2="437.6576" y2="202" fill="none" stroke="#4a6592" stroke-width="1.6" marker-end="url(#seq-arrow)"/></g>
+<g class="message"><text x="258.7532" y="228.1" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f" dy="4.8999999999999995">Version number and status only</text>
+        <line x1="437.6576" y1="243.2" x2="79.84879999999998" y2="243.2" fill="none" stroke="#4a6592" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#seq-arrow)"/></g>
+<g class="actor"><rect x="17.999999999999993" y="18" width="123.69759999999998" height="61.6"
+    rx="5" fill="#ffffff" stroke="#5f7ba8" stroke-width="1.4"/>
+    <text x="79.84879999999998" y="48.8" font-size="16" text-anchor="middle" font-weight="500" fill="#172d55"><tspan x="79.84879999999998" dy="-4.800000000000001">Vendor</tspan><tspan x="79.84879999999998" dy="20.8">release team</tspan></text></g>
+<g class="actor"><rect x="167.69759999999997" y="18" width="162.45759999999999" height="61.6"
+    rx="5" fill="#ffffff" stroke="#5f7ba8" stroke-width="1.4"/>
+    <text x="248.92639999999997" y="48.8" font-size="16" text-anchor="middle" font-weight="500" fill="#172d55" dy="5.6">Utility change lead</text></g>
+<g class="actor"><rect x="356.15520000000004" y="18" width="163.0048" height="61.6"
+    rx="5" fill="#ffffff" stroke="#5f7ba8" stroke-width="1.4"/>
+    <text x="437.6576" y="48.8" font-size="16" text-anchor="middle" font-weight="500" fill="#172d55" dy="5.6">Customer account</text></g>
+
 </svg>

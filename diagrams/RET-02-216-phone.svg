@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 347 409.20000000000005" width="347" height="409.20000000000005" style="--bg:#f5f8ff;--fg:#172d55;--line:#4a6592;--accent:#245fe6;--muted:#2b456f;--surface:#ffffff;--border:#5f7ba8;background:var(--bg)">
+<style>
+  
+  text { font-family: 'Arial', system-ui, sans-serif; }
+  svg {
+    /* Derived from --bg and --fg (overridable via --line, --accent, etc.) */
+    --_text:          var(--fg);
+    --_text-sec:      var(--muted, color-mix(in srgb, var(--fg) 60%, var(--bg)));
+    --_text-muted:    var(--muted, color-mix(in srgb, var(--fg) 40%, var(--bg)));
+    --_text-faint:    color-mix(in srgb, var(--fg) 25%, var(--bg));
+    --_line:          var(--line, color-mix(in srgb, var(--fg) 50%, var(--bg)));
+    --_arrow:         var(--accent, color-mix(in srgb, var(--fg) 85%, var(--bg)));
+    --_node-fill:     var(--surface, color-mix(in srgb, var(--fg) 3%, var(--bg)));
+    --_node-stroke:   var(--border, color-mix(in srgb, var(--fg) 20%, var(--bg)));
+    --_group-fill:    var(--bg);
+    --_group-hdr:     color-mix(in srgb, var(--fg) 5%, var(--bg));
+    --_inner-stroke:  color-mix(in srgb, var(--fg) 12%, var(--bg));
+    --_key-badge:     color-mix(in srgb, var(--fg) 10%, var(--bg));
+  }
+</style>
+<defs>
+  <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+    <polygon points="0 0, 10 3.5, 0 7" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+  <marker id="arrowhead-start" markerWidth="10" markerHeight="7" refX="1" refY="3.5" orient="auto-start-reverse">
+    <polygon points="10 0, 0 3.5, 10 7" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+</defs>
+<polyline class="edge" data-from="Q" data-to="N" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="178.8124,44.8 178.8124,74.8" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="N" data-to="O" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="178.8124,134.4 178.8124,149.39999999999998 92.0624,149.39999999999998 92.0624,164.40000000000003" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="N" data-to="S" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="178.8124,134.4 178.8124,149.39999999999998 265.56239999999997,149.39999999999998 265.56239999999997,164.39999999999998" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="O" data-to="C" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="92.0624,224.00000000000006 92.0624,254.00000000000006" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="C" data-to="R" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="92.0624,313.6 92.0624,343.6" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="S" data-to="X" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="265.56239999999997,224 265.5624,254" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<g class="node" data-id="Q" data-label="Query vector" data-shape="rectangle">
+  <rect x="115.1852" y="6" width="127.2544" height="38.8" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="178.8124" y="25.4" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)" dy="5.6">Query vector</text>
+</g>
+<g class="node" data-id="N" data-label="Compare with
+group centers" data-shape="rectangle">
+  <rect x="111.5372" y="74.8" width="134.5504" height="59.6" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="178.8124" y="104.6" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)"><tspan x="178.8124" dy="-4.800000000000001">Compare with</tspan><tspan x="178.8124" dy="20.8">group centers</tspan></text>
+</g>
+<g class="node" data-id="O" data-label="Open the
+nearest groups" data-shape="rectangle">
+  <rect x="20.227200000000003" y="164.40000000000003" width="143.6704" height="59.6" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="92.0624" y="194.20000000000005" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)"><tspan x="92.0624" dy="-4.800000000000001">Open the</tspan><tspan x="92.0624" dy="20.8">nearest groups</tspan></text>
+</g>
+<g class="node" data-id="S" data-label="Skip the
+other groups" data-shape="rectangle">
+  <rect x="202.8472" y="164.39999999999998" width="125.43039999999999" height="59.6" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="265.56239999999997" y="194.2" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)"><tspan x="265.56239999999997" dy="-4.800000000000001">Skip the</tspan><tspan x="265.56239999999997" dy="20.8">other groups</tspan></text>
+</g>
+<g class="node" data-id="C" data-label="Compare with
+every vector inside" data-shape="rectangle">
+  <rect x="6" y="254.00000000000006" width="172.1248" height="59.6" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="92.0624" y="283.80000000000007" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)"><tspan x="92.0624" dy="-4.800000000000001">Compare with</tspan><tspan x="92.0624" dy="20.8">every vector inside</tspan></text>
+</g>
+<g class="node" data-id="R" data-label="Return the
+closest passages" data-shape="rectangle">
+  <rect x="11.973599999999998" y="343.6" width="160.1776" height="59.6" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="92.0624" y="373.40000000000003" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)"><tspan x="92.0624" dy="-4.800000000000001">Return the</tspan><tspan x="92.0624" dy="20.8">closest passages</tspan></text>
+</g>
+<g class="node" data-id="X" data-label="A close passage
+filed here is
+never seen" data-shape="rectangle">
+  <rect x="190.1248" y="254" width="150.8752" height="80.4" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="265.5624" y="294.2" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)"><tspan x="265.5624" dy="-15.200000000000001">A close passage</tspan><tspan x="265.5624" dy="20.8">filed here is</tspan><tspan x="265.5624" dy="20.8">never seen</tspan></text>
+</g>
+</svg>

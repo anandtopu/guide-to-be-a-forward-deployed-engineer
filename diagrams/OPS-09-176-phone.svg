@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360.00000000000006 331.59999999999997" width="360.00000000000006" height="331.59999999999997" style="background:#f5f8ff">
+<style>text { font-family: Arial, Helvetica, sans-serif } .message text { paint-order: stroke; stroke: #f5f8ff; stroke-width: 5px; stroke-linejoin: round }</style>
+<defs>
+  <marker id="seq-arrow" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="9" refX="10" refY="4.5" orient="auto"><path d="M0 0L11 4.5L0 9Z" fill="#245fe6"/></marker>
+  <marker id="seq-arrow-open" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="10" refX="10" refY="5" orient="auto"><path d="M1 1L10 5L1 9" fill="none" stroke="#245fe6" stroke-width="1.6"/></marker>
+  <marker id="seq-cross" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" refX="14" refY="8"><path d="M2 2L14 14M2 14L14 2" stroke="#c0342b" stroke-width="2.4"/></marker>
+</defs>
+
+<line class="lifeline" x1="35.912" y1="61.6" x2="35.912" y2="325.59999999999997" stroke="#5f7ba8" stroke-width="1" stroke-dasharray="5 5"/>
+<line class="lifeline" x1="156.4223828118067" y1="61.6" x2="156.4223828118067" y2="325.59999999999997" stroke="#5f7ba8" stroke-width="1" stroke-dasharray="5 5"/>
+<line class="lifeline" x1="246.34012560242235" y1="61.6" x2="246.34012560242235" y2="325.59999999999997" stroke="#5f7ba8" stroke-width="1" stroke-dasharray="5 5"/>
+<line class="lifeline" x1="328.96720000000005" y1="61.6" x2="328.96720000000005" y2="325.59999999999997" stroke="#5f7ba8" stroke-width="1" stroke-dasharray="5 5"/>
+<g class="message"><text x="96.16719140590335" y="85.69999999999999" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f" dy="4.8999999999999995">Abort release 12</text>
+        <line x1="35.912" y1="100.8" x2="156.4223828118067" y2="100.8" fill="none" stroke="#4a6592" stroke-width="1.6" marker-end="url(#seq-arrow)"/></g>
+<g class="message"><polyline points="156.4223828118067,119.80000000000001 174.4223828118067,119.80000000000001 174.4223828118067,141.8 156.4223828118067,141.8" fill="none" stroke="#4a6592" stroke-width="1.6" marker-end="url(#seq-arrow)"/>
+        <text x="181.4223828118067" y="130.8" font-size="14" text-anchor="start" font-weight="400" fill="#2b456f" dy="4.8999999999999995">Set canary share to 0</text></g>
+<g class="message"><text x="96.16719140590335" y="168.9" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f" dy="4.8999999999999995">Share is now 0</text>
+        <line x1="156.4223828118067" y1="184" x2="35.912" y2="184" fill="none" stroke="#4a6592" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#seq-arrow)"/></g>
+<g class="message"><text x="141.12606280121116" y="210.1" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f" dy="4.8999999999999995">Send one test reservation</text>
+        <line x1="35.912" y1="225.2" x2="246.34012560242235" y2="225.2" fill="none" stroke="#4a6592" stroke-width="1.6" marker-end="url(#seq-arrow)"/></g>
+<g class="message"><text x="141.12606280121116" y="251.29999999999998" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f" dy="4.8999999999999995">Reserved</text>
+        <line x1="246.34012560242235" y1="266.4" x2="35.912" y2="266.4" fill="none" stroke="#4a6592" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#seq-arrow)"/></g>
+<g class="message"><text x="182.4396" y="292.5" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f" dy="4.8999999999999995">Aborted at minute 50 and old path works</text>
+        <line x1="35.912" y1="307.59999999999997" x2="328.96720000000005" y2="307.59999999999997" fill="none" stroke="#4a6592" stroke-width="1.6" marker-end="url(#seq-arrow)"/></g>
+<g class="actor"><rect x="6" y="6" width="59.824" height="55.6"
+    rx="5" fill="#ffffff" stroke="#5f7ba8" stroke-width="1.4"/>
+    <text x="35.912" y="33.8" font-size="16" text-anchor="middle" font-weight="500" fill="#172d55" dy="5.6">Judge</text></g>
+<g class="actor"><rect x="125.0511828118067" y="6" width="62.742399999999996" height="55.6"
+    rx="5" fill="#ffffff" stroke="#5f7ba8" stroke-width="1.4"/>
+    <text x="156.4223828118067" y="33.8" font-size="16" text-anchor="middle" font-weight="500" fill="#172d55" dy="5.6">Router</text></g>
+<g class="actor"><rect x="211.82252560242233" y="6" width="69.0352" height="55.6"
+    rx="5" fill="#ffffff" stroke="#5f7ba8" stroke-width="1.4"/>
+    <text x="246.34012560242235" y="33.8" font-size="16" text-anchor="middle" font-weight="500" fill="#172d55"><tspan x="246.34012560242235" dy="-4.800000000000001">Old</tspan><tspan x="246.34012560242235" dy="20.8">version</tspan></text></g>
+<g class="actor"><rect x="303.93440000000004" y="6" width="50.065599999999996" height="55.6"
+    rx="5" fill="#ffffff" stroke="#5f7ba8" stroke-width="1.4"/>
+    <text x="328.96720000000005" y="33.8" font-size="16" text-anchor="middle" font-weight="500" fill="#172d55" dy="5.6">Imani</text></g>
+
+</svg>

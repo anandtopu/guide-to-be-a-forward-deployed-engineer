@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 351.27599999999995 463.40000000000003" width="351.27599999999995" height="463.40000000000003" style="--bg:#f5f8ff;--fg:#172d55;--line:#4a6592;--accent:#245fe6;--muted:#2b456f;--surface:#ffffff;--border:#5f7ba8;background:var(--bg)">
+<style>
+  
+  text { font-family: 'Arial', system-ui, sans-serif; }
+  svg {
+    /* Derived from --bg and --fg (overridable via --line, --accent, etc.) */
+    --_text:          var(--fg);
+    --_text-sec:      var(--muted, color-mix(in srgb, var(--fg) 60%, var(--bg)));
+    --_text-muted:    var(--muted, color-mix(in srgb, var(--fg) 40%, var(--bg)));
+    --_text-faint:    color-mix(in srgb, var(--fg) 25%, var(--bg));
+    --_line:          var(--line, color-mix(in srgb, var(--fg) 50%, var(--bg)));
+    --_arrow:         var(--accent, color-mix(in srgb, var(--fg) 85%, var(--bg)));
+    --_node-fill:     var(--surface, color-mix(in srgb, var(--fg) 3%, var(--bg)));
+    --_node-stroke:   var(--border, color-mix(in srgb, var(--fg) 20%, var(--bg)));
+    --_group-fill:    var(--bg);
+    --_group-hdr:     color-mix(in srgb, var(--fg) 5%, var(--bg));
+    --_inner-stroke:  color-mix(in srgb, var(--fg) 12%, var(--bg));
+    --_key-badge:     color-mix(in srgb, var(--fg) 10%, var(--bg));
+  }
+</style>
+<defs>
+  <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+    <polygon points="0 0, 10 3.5, 0 7" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+  <marker id="arrowhead-start" markerWidth="10" markerHeight="7" refX="1" refY="3.5" orient="auto-start-reverse">
+    <polygon points="10 0, 0 3.5, 10 7" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+</defs>
+<polyline class="edge" data-from="A" data-to="B" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="170.35359999999997,65.6 170.35359999999997,95.6" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="B" data-to="C" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="170.35359999999997,155.2 170.35359999999997,185.2" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="C" data-to="D" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="Queue wait" points="136.45999999999998,224 136.45999999999998,242 89.23519999999999,242 89.23519999999999,308.2" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="C" data-to="E" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="Work" points="204.2472,224 204.2472,242 251.47199999999998,242 251.47199999999998,308.2" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="D" data-to="F" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="89.23519999999999,367.8 89.23519999999999,382.8 170.3536,382.8 170.3536,397.8" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="E" data-to="F" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="251.47199999999998,367.8 251.47199999999998,382.8 170.3536,382.8 170.3536,397.8" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<g class="edge-label" data-from="C" data-to="D" data-label="Queue wait">
+  <rect x="47.2352" y="249.00000000000003" width="83.3428" height="34.2" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="88.9066" y="266.1" text-anchor="middle" font-size="14" font-weight="400" fill="var(--_text-sec)" dy="4.8999999999999995">Queue wait</text>
+</g>
+<g class="edge-label" data-from="C" data-to="E" data-label="Work">
+  <rect x="225.97199999999998" y="249.00000000000003" width="50.608000000000004" height="34.2" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="251.27599999999998" y="266.1" text-anchor="middle" font-size="14" font-weight="400" fill="var(--_text-sec)" dy="4.8999999999999995">Work</text>
+</g>
+<g class="node" data-id="A" data-label="Metric shows some
+tickets are slow" data-shape="rectangle">
+  <rect x="85.70479999999998" y="6" width="169.2976" height="59.6" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="170.35359999999997" y="35.8" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)"><tspan x="170.35359999999997" dy="-4.800000000000001">Metric shows some</tspan><tspan x="170.35359999999997" dy="20.8">tickets are slow</tspan></text>
+</g>
+<g class="node" data-id="B" data-label="Pick one slow trace
+and one normal trace" data-shape="rectangle">
+  <rect x="79.32079999999996" y="95.6" width="182.06560000000002" height="59.6" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="170.35359999999997" y="125.39999999999999" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)"><tspan x="170.35359999999997" dy="-4.800000000000001">Pick one slow trace</tspan><tspan x="170.35359999999997" dy="20.8">and one normal trace</tspan></text>
+</g>
+<g class="node" data-id="C" data-label="Which span is longer?" data-shape="hexagon">
+  <polygon points="78.37279999999997,185.2 262.3344,185.2 272.0344,204.6 262.3344,224 78.37279999999997,224 68.67279999999997,204.6" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="170.35359999999997" y="204.6" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)" dy="5.6">Which span is longer?</text>
+</g>
+<g class="node" data-id="D" data-label="Check queue
+depth and workers" data-shape="rectangle">
+  <rect x="6" y="308.2" width="166.47039999999998" height="59.6" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="89.23519999999999" y="338" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)"><tspan x="89.23519999999999" dy="-4.800000000000001">Check queue</tspan><tspan x="89.23519999999999" dy="20.8">depth and workers</tspan></text>
+</g>
+<g class="node" data-id="E" data-label="Read that step
+in the logs" data-shape="rectangle">
+  <rect x="184.47039999999998" y="308.2" width="134.0032" height="59.6" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="251.47199999999998" y="338" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)"><tspan x="251.47199999999998" dy="-4.800000000000001">Read that step</tspan><tspan x="251.47199999999998" dy="20.8">in the logs</tspan></text>
+</g>
+<g class="node" data-id="F" data-label="Confirm on
+many tickets" data-shape="rectangle">
+  <rect x="109.7816" y="397.8" width="121.14399999999999" height="59.6" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="170.3536" y="427.6" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)"><tspan x="170.3536" dy="-4.800000000000001">Confirm on</tspan><tspan x="170.3536" dy="20.8">many tickets</tspan></text>
+</g>
+</svg>

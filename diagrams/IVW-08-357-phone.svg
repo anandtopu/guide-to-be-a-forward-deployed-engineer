@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 287.8786666666667 588.2" width="287.8786666666667" height="588.2" style="--bg:#f5f8ff;--fg:#172d55;--line:#4a6592;--accent:#245fe6;--muted:#2b456f;--surface:#ffffff;--border:#5f7ba8;background:var(--bg)">
+<style>
+  
+  text { font-family: 'Arial', system-ui, sans-serif; }
+  svg {
+    /* Derived from --bg and --fg (overridable via --line, --accent, etc.) */
+    --_text:          var(--fg);
+    --_text-sec:      var(--muted, color-mix(in srgb, var(--fg) 60%, var(--bg)));
+    --_text-muted:    var(--muted, color-mix(in srgb, var(--fg) 40%, var(--bg)));
+    --_text-faint:    color-mix(in srgb, var(--fg) 25%, var(--bg));
+    --_line:          var(--line, color-mix(in srgb, var(--fg) 50%, var(--bg)));
+    --_arrow:         var(--accent, color-mix(in srgb, var(--fg) 85%, var(--bg)));
+    --_node-fill:     var(--surface, color-mix(in srgb, var(--fg) 3%, var(--bg)));
+    --_node-stroke:   var(--border, color-mix(in srgb, var(--fg) 20%, var(--bg)));
+    --_group-fill:    var(--bg);
+    --_group-hdr:     color-mix(in srgb, var(--fg) 5%, var(--bg));
+    --_inner-stroke:  color-mix(in srgb, var(--fg) 12%, var(--bg));
+    --_key-badge:     color-mix(in srgb, var(--fg) 10%, var(--bg));
+  }
+</style>
+<defs>
+  <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+    <polygon points="0 0, 10 3.5, 0 7" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+  <marker id="arrowhead-start" markerWidth="10" markerHeight="7" refX="1" refY="3.5" orient="auto-start-reverse">
+    <polygon points="10 0, 0 3.5, 10 7" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+</defs>
+<polyline class="edge" data-from="_start" data-to="Hold" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="125.56800000000001,34 125.56800000000001,64" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Hold" data-to="Retest" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="Sponsor
+approves" points="109.7372,102.8 109.7372,120.8 41,120.8 41,193.2 70.25253333333333,193.2 70.25253333333333,205.2" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Retest" data-to="Hold" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="Urgent row
+missed" points="96.31546666666668,205.2 96.31546666666668,193.2 125.56800000000001,193.2 125.56800000000001,102.8" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Retest" data-to="OneStore" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="All cases clean" points="83.28400000000002,244 83.28400000000002,316.2 111.28013333333334,316.2 111.28013333333334,328.2" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="OneStore" data-to="Hold" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="Urgent row
+missed" points="144.88226666666668,328.2 144.88226666666668,316.2 187.9890666666667,316.2 187.9890666666667,120.8 141.39880000000002,120.8 141.39880000000002,102.8" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="OneStore" data-to="NextReview" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="Agreed period
+ends clean" points="128.08120000000002,367 128.08120000000002,469.4" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="NextReview" data-to="_end" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="128.08120000000002,508.2 128.08120000000002,538.2" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<g class="edge-label" data-from="Hold" data-to="Retest" data-label="Sponsor
+approves">
+  <rect x="2" y="127.8" width="77.06800000000001" height="52.4" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="40.534000000000006" y="154" text-anchor="middle" font-size="14" font-weight="400" fill="var(--_text-sec)"><tspan x="40.534000000000006" dy="-4.2">Sponsor</tspan><tspan x="40.534000000000006" dy="18.2">approves</tspan></text>
+</g>
+<g class="edge-label" data-from="Retest" data-to="Hold" data-label="Urgent row
+missed">
+  <rect x="83.06800000000001" y="127.8" width="84.77919999999999" height="52.4" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="125.45760000000001" y="154" text-anchor="middle" font-size="14" font-weight="400" fill="var(--_text-sec)"><tspan x="125.45760000000001" dy="-4.2">Urgent row</tspan><tspan x="125.45760000000001" dy="18.2">missed</tspan></text>
+</g>
+<g class="edge-label" data-from="Retest" data-to="OneStore" data-label="All cases clean">
+  <rect x="28.284" y="269" width="109.0468" height="34.2" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="82.8074" y="286.1" text-anchor="middle" font-size="14" font-weight="400" fill="var(--_text-sec)" dy="4.8999999999999995">All cases clean</text>
+</g>
+<g class="edge-label" data-from="OneStore" data-to="Hold" data-label="Urgent row
+missed">
+  <rect x="145.48906666666667" y="250.8" width="84.77919999999999" height="52.4" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="187.87866666666667" y="277" text-anchor="middle" font-size="14" font-weight="400" fill="var(--_text-sec)"><tspan x="187.87866666666667" dy="-4.2">Urgent row</tspan><tspan x="187.87866666666667" dy="18.2">missed</tspan></text>
+</g>
+<g class="edge-label" data-from="OneStore" data-to="NextReview" data-label="Agreed period
+ends clean">
+  <rect x="75.0812" y="392" width="105.11560000000001" height="52.4" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="127.63900000000001" y="418.2" text-anchor="middle" font-size="14" font-weight="400" fill="var(--_text-sec)"><tspan x="127.63900000000001" dy="-4.2">Agreed period</tspan><tspan x="127.63900000000001" dy="18.2">ends clean</tspan></text>
+</g>
+<g class="node" data-id="_start" data-label="" data-shape="state-start">
+  <circle cx="125.56800000000001" cy="20" r="12" fill="var(--_text)" stroke="none" />
+</g>
+<g class="node" data-id="Hold" data-label="Hold" data-shape="rounded">
+  <rect x="93.90640000000002" y="64" width="63.3232" height="38.8" rx="6" ry="6" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="125.56800000000001" y="83.4" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)" dy="5.6">Hold</text>
+</g>
+<g class="node" data-id="Retest" data-label="Retest" data-shape="rounded">
+  <rect x="44.18960000000001" y="205.2" width="78.18879999999999" height="38.8" rx="6" ry="6" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="83.284" y="224.6" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)" dy="5.6">Retest</text>
+</g>
+<g class="node" data-id="OneStore" data-label="OneStore" data-shape="rounded">
+  <rect x="77.67800000000001" y="328.2" width="100.8064" height="38.8" rx="6" ry="6" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="128.08120000000002" y="347.59999999999997" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)" dy="5.6">OneStore</text>
+</g>
+<g class="node" data-id="NextReview" data-label="NextReview" data-shape="rounded">
+  <rect x="69.42440000000002" y="469.4" width="117.3136" height="38.8" rx="6" ry="6" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="128.08120000000002" y="488.79999999999995" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)" dy="5.6">NextReview</text>
+</g>
+<g class="node" data-id="_end" data-label="" data-shape="state-end">
+  <circle cx="128.08120000000002" cy="552.2" r="12" fill="none" stroke="var(--_text)" stroke-width="2.2" />
+  <circle cx="128.08120000000002" cy="552.2" r="8" fill="var(--_text)" stroke="none" />
+</g>
+</svg>

@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 388.00939999999997 447.9999999999999" width="388.00939999999997" height="447.9999999999999" style="background:#f5f8ff">
+<style>text { font-family: Arial, Helvetica, sans-serif } .message text { paint-order: stroke; stroke: #f5f8ff; stroke-width: 5px; stroke-linejoin: round }</style>
+<defs>
+  <marker id="seq-arrow" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="9" refX="10" refY="4.5" orient="auto"><path d="M0 0L11 4.5L0 9Z" fill="#245fe6"/></marker>
+  <marker id="seq-arrow-open" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="10" refX="10" refY="5" orient="auto"><path d="M1 1L10 5L1 9" fill="none" stroke="#245fe6" stroke-width="1.6"/></marker>
+  <marker id="seq-cross" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" refX="14" refY="8"><path d="M2 2L14 14M2 14L14 2" stroke="#c0342b" stroke-width="2.4"/></marker>
+</defs>
+
+<line class="lifeline" x1="36.8279" y1="56.4" x2="36.8279" y2="441.9999999999999" stroke="#5f7ba8" stroke-width="1" stroke-dasharray="5 5"/>
+<line class="lifeline" x1="113.4213" y1="56.4" x2="113.4213" y2="441.9999999999999" stroke="#5f7ba8" stroke-width="1" stroke-dasharray="5 5"/>
+<line class="lifeline" x1="198.5134" y1="56.4" x2="198.5134" y2="441.9999999999999" stroke="#5f7ba8" stroke-width="1" stroke-dasharray="5 5"/>
+<line class="lifeline" x1="278.6579" y1="56.4" x2="278.6579" y2="441.9999999999999" stroke="#5f7ba8" stroke-width="1" stroke-dasharray="5 5"/>
+<line class="lifeline" x1="350.7426" y1="56.4" x2="350.7426" y2="441.9999999999999" stroke="#5f7ba8" stroke-width="1" stroke-dasharray="5 5"/>
+<g class="message"><text x="75.1246" y="98.7" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f"><tspan x="75.1246" dy="-13.3">Actor, time,</tspan><tspan x="75.1246" dy="18.2">action and</tspan><tspan x="75.1246" dy="18.2">outcome</tspan></text>
+        <line x1="36.8279" y1="132" x2="113.4213" y2="132" fill="none" stroke="#4a6592" stroke-width="1.6" marker-end="url(#seq-arrow)"/></g>
+<g class="message"><text x="117.67065" y="158.1" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f" dy="4.8999999999999995">Full event</text>
+        <line x1="36.8279" y1="173.2" x2="198.5134" y2="173.2" fill="none" stroke="#4a6592" stroke-width="1.6" marker-end="url(#seq-arrow)"/></g>
+<g class="message"><text x="238.58565" y="217.5" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f"><tspan x="238.58565" dy="-13.3">Three</tspan><tspan x="238.58565" dy="18.2">approved</tspan><tspan x="238.58565" dy="18.2">codes</tspan></text>
+        <line x1="198.5134" y1="250.79999999999998" x2="278.6579" y2="250.79999999999998" fill="none" stroke="#4a6592" stroke-width="1.6" marker-end="url(#seq-arrow)"/></g>
+<g class="message"><polyline points="278.6579,275.99999999999994 260.6579,275.99999999999994 260.6579,297.99999999999994 278.6579,297.99999999999994" fill="none" stroke="#4a6592" stroke-width="1.6" marker-end="url(#seq-arrow)"/>
+        <text x="253.65789999999998" y="286.99999999999994" font-size="14" text-anchor="end" font-weight="400" fill="#2b456f"><tspan x="253.65789999999998" dy="-4.2">Check group size</tspan><tspan x="253.65789999999998" dy="18.2">and purpose</tspan></text></g>
+<g class="message"><text x="196.0396" y="331.29999999999995" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f" dy="4.8999999999999995">Decision and approver</text>
+        <line x1="278.6579" y1="346.3999999999999" x2="113.4213" y2="346.3999999999999" fill="none" stroke="#4a6592" stroke-width="1.6" marker-end="url(#seq-arrow)"/></g>
+<g class="message"><text x="314.70025" y="390.69999999999993" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f"><tspan x="314.70025" dy="-13.3">Three</tspan><tspan x="314.70025" dy="18.2">approved</tspan><tspan x="314.70025" dy="18.2">codes</tspan></text>
+        <line x1="278.6579" y1="423.9999999999999" x2="350.7426" y2="423.9999999999999" fill="none" stroke="#4a6592" stroke-width="1.6" marker-end="url(#seq-arrow)"/></g>
+<g class="actor"><rect x="6" y="6" width="61.6558" height="50.4"
+    rx="5" fill="#ffffff" stroke="#5f7ba8" stroke-width="1.4"/>
+    <text x="36.8279" y="31.2" font-size="14" text-anchor="middle" font-weight="500" fill="#172d55"><tspan x="36.8279" dy="-4.2">Profile</tspan><tspan x="36.8279" dy="18.2">service</tspan></text></g>
+<g class="actor"><rect x="73.6558" y="6" width="79.53099999999999" height="50.4"
+    rx="5" fill="#ffffff" stroke="#5f7ba8" stroke-width="1.4"/>
+    <text x="113.4213" y="31.2" font-size="14" text-anchor="middle" font-weight="500" fill="#172d55"><tspan x="113.4213" dy="-4.2">Restricted</tspan><tspan x="113.4213" dy="18.2">audit</tspan></text></g>
+<g class="actor"><rect x="159.1868" y="6" width="78.65319999999998" height="50.4"
+    rx="5" fill="#ffffff" stroke="#5f7ba8" stroke-width="1.4"/>
+    <text x="198.5134" y="31.2" font-size="14" text-anchor="middle" font-weight="500" fill="#172d55" dy="4.8999999999999995">Projection</text></g>
+<g class="actor"><rect x="243.83999999999997" y="6" width="69.63579999999999" height="50.4"
+    rx="5" fill="#ffffff" stroke="#5f7ba8" stroke-width="1.4"/>
+    <text x="278.6579" y="31.2" font-size="14" text-anchor="middle" font-weight="500" fill="#172d55"><tspan x="278.6579" dy="-4.2">Privacy</tspan><tspan x="278.6579" dy="18.2">reviewer</tspan></text></g>
+<g class="actor"><rect x="319.4758" y="6" width="62.53359999999999" height="50.4"
+    rx="5" fill="#ffffff" stroke="#5f7ba8" stroke-width="1.4"/>
+    <text x="350.7426" y="31.2" font-size="14" text-anchor="middle" font-weight="500" fill="#172d55" dy="4.8999999999999995">Partner</text></g>
+
+</svg>

@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340.98079999999993 331.20000000000005" width="340.98079999999993" height="331.20000000000005" style="--bg:#f5f8ff;--fg:#172d55;--line:#4a6592;--accent:#245fe6;--muted:#2b456f;--surface:#ffffff;--border:#5f7ba8;background:var(--bg)">
+<style>
+  
+  text { font-family: 'Arial', system-ui, sans-serif; }
+  svg {
+    /* Derived from --bg and --fg (overridable via --line, --accent, etc.) */
+    --_text:          var(--fg);
+    --_text-sec:      var(--muted, color-mix(in srgb, var(--fg) 60%, var(--bg)));
+    --_text-muted:    var(--muted, color-mix(in srgb, var(--fg) 40%, var(--bg)));
+    --_text-faint:    color-mix(in srgb, var(--fg) 25%, var(--bg));
+    --_line:          var(--line, color-mix(in srgb, var(--fg) 50%, var(--bg)));
+    --_arrow:         var(--accent, color-mix(in srgb, var(--fg) 85%, var(--bg)));
+    --_node-fill:     var(--surface, color-mix(in srgb, var(--fg) 3%, var(--bg)));
+    --_node-stroke:   var(--border, color-mix(in srgb, var(--fg) 20%, var(--bg)));
+    --_group-fill:    var(--bg);
+    --_group-hdr:     color-mix(in srgb, var(--fg) 5%, var(--bg));
+    --_inner-stroke:  color-mix(in srgb, var(--fg) 12%, var(--bg));
+    --_key-badge:     color-mix(in srgb, var(--fg) 10%, var(--bg));
+  }
+</style>
+<defs>
+  <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+    <polygon points="0 0, 10 3.5, 0 7" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+  <marker id="arrowhead-start" markerWidth="10" markerHeight="7" refX="1" refY="3.5" orient="auto-start-reverse">
+    <polygon points="10 0, 0 3.5, 10 7" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+</defs>
+<polyline class="edge" data-from="Change" data-to="Before" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="168.68919999999997,44.8 168.68919999999997,74.8" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Before" data-to="Old" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="168.68919999999997,113.6 168.68919999999997,128.6 83.44399999999999,128.6 83.44399999999999,143.6" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Before" data-to="New" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="168.68919999999997,113.6 168.68919999999997,128.6 253.93439999999998,128.6 253.93439999999998,143.6" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Old" data-to="Rebuild" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="83.44399999999999,182.39999999999998 83.44399999999999,197.39999999999998 168.68919999999997,197.39999999999998 168.68919999999997,212.4" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="New" data-to="Rebuild" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="253.93439999999998,182.39999999999998 253.93439999999998,197.39999999999998 168.68919999999997,197.39999999999998 168.68919999999997,212.4" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Rebuild" data-to="Check" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="168.68919999999997,251.20000000000002 168.68919999999997,281.20000000000005" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<g class="node" data-id="Change" data-label="Newer revision of a shipment" data-shape="rectangle">
+  <rect x="50.11399999999998" y="6" width="237.1504" height="38.8" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="168.68919999999997" y="25.4" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)" dy="5.6">Newer revision of a shipment</text>
+</g>
+<g class="node" data-id="Before" data-label="Read the date stored now" data-shape="rectangle">
+  <rect x="62.471599999999974" y="74.8" width="212.4352" height="38.8" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="168.68919999999997" y="94.19999999999999" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)" dy="5.6">Read the date stored now</text>
+</g>
+<g class="node" data-id="Old" data-label="Mark the old date" data-shape="rectangle">
+  <rect x="6" y="143.6" width="154.88799999999998" height="38.8" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="83.44399999999999" y="163" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)" dy="5.6">Mark the old date</text>
+</g>
+<g class="node" data-id="New" data-label="Mark the new date" data-shape="rectangle">
+  <rect x="172.88799999999998" y="143.6" width="162.09279999999998" height="38.8" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="253.93439999999998" y="163" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)" dy="5.6">Mark the new date</text>
+</g>
+<g class="node" data-id="Rebuild" data-label="Rebuild marked dates" data-shape="rectangle">
+  <rect x="75.33079999999998" y="212.4" width="186.7168" height="38.8" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="168.68919999999997" y="231.8" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)" dy="5.6">Rebuild marked dates</text>
+</g>
+<g class="node" data-id="Check" data-label="Compare with a full recount" data-shape="rectangle">
+  <rect x="56.86279999999997" y="281.20000000000005" width="223.6528" height="38.8" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="168.68919999999997" y="300.6" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)" dy="5.6">Compare with a full recount</text>
+</g>
+</svg>

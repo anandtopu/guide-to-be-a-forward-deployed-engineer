@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 715" width="360" height="715" style="background:#f5f8ff">
+<style>text { font-family: Arial, Helvetica, sans-serif } .message text { paint-order: stroke; stroke: #f5f8ff; stroke-width: 5px; stroke-linejoin: round }</style>
+<defs>
+  <marker id="seq-arrow" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="9" refX="10" refY="4.5" orient="auto"><path d="M0 0L11 4.5L0 9Z" fill="#245fe6"/></marker>
+  <marker id="seq-arrow-open" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="10" refX="10" refY="5" orient="auto"><path d="M1 1L10 5L1 9" fill="none" stroke="#245fe6" stroke-width="1.6"/></marker>
+  <marker id="seq-cross" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" refX="14" refY="8"><path d="M2 2L14 14M2 14L14 2" stroke="#c0342b" stroke-width="2.4"/></marker>
+</defs>
+
+<line class="lifeline" x1="47.403200000000005" y1="61.6" x2="47.403200000000005" y2="653.4" stroke="#5f7ba8" stroke-width="1" stroke-dasharray="5 5"/>
+<line class="lifeline" x1="139.40225996152907" y1="61.6" x2="139.40225996152907" y2="653.4" stroke="#5f7ba8" stroke-width="1" stroke-dasharray="5 5"/>
+<line class="lifeline" x1="230.82586916192798" y1="61.6" x2="230.82586916192798" y2="653.4" stroke="#5f7ba8" stroke-width="1" stroke-dasharray="5 5"/>
+<line class="lifeline" x1="316.7464" y1="61.6" x2="316.7464" y2="653.4" stroke="#5f7ba8" stroke-width="1" stroke-dasharray="5 5"/>
+<g class="message"><text x="93.40272998076453" y="103.89999999999999" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f"><tspan x="93.40272998076453" dy="-13.3">Rule and</tspan><tspan x="93.40272998076453" dy="18.2">confirmed</tspan><tspan x="93.40272998076453" dy="18.2">examples</tspan></text>
+        <line x1="47.403200000000005" y1="137.2" x2="139.40225996152907" y2="137.2" fill="none" stroke="#4a6592" stroke-width="1.6" marker-end="url(#seq-arrow)"/></g>
+<g class="message"><text x="185.11406456172853" y="181.5" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f"><tspan x="185.11406456172853" dy="-13.3">Task with</tspan><tspan x="185.11406456172853" dy="18.2">invented</tspan><tspan x="185.11406456172853" dy="18.2">codes only</tspan></text>
+        <line x1="139.40225996152907" y1="214.79999999999998" x2="230.82586916192798" y2="214.79999999999998" fill="none" stroke="#4a6592" stroke-width="1.6" marker-end="url(#seq-arrow)"/></g>
+<g class="message"><text x="185.11406456172853" y="249.99999999999997" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f"><tspan x="185.11406456172853" dy="-4.2">Patch and</tspan><tspan x="185.11406456172853" dy="18.2">its own tests</tspan></text>
+        <line x1="230.82586916192798" y1="274.2" x2="139.40225996152907" y2="274.2" fill="none" stroke="#4a6592" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#seq-arrow)"/></g>
+<g class="message"><text x="228.07432998076453" y="309.4" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f"><tspan x="228.07432998076453" dy="-4.2">Run the patch on the</tspan><tspan x="228.07432998076453" dy="18.2">confirmed examples</tspan></text>
+        <line x1="139.40225996152907" y1="333.59999999999997" x2="316.7464" y2="333.59999999999997" fill="none" stroke="#4a6592" stroke-width="1.6" marker-end="url(#seq-arrow)"/></g>
+<g class="message"><text x="228.07432998076453" y="359.7" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f" dy="4.8999999999999995">007 became 7</text>
+        <line x1="316.7464" y1="374.79999999999995" x2="139.40225996152907" y2="374.79999999999995" fill="none" stroke="#4a6592" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#seq-arrow)"/></g>
+<g class="message"><text x="185.11406456172853" y="409.99999999999994" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f"><tspan x="185.11406456172853" dy="-4.2">Ask for a trim</tspan><tspan x="185.11406456172853" dy="18.2">only change</tspan></text>
+        <line x1="139.40225996152907" y1="434.19999999999993" x2="230.82586916192798" y2="434.19999999999993" fill="none" stroke="#4a6592" stroke-width="1.6" marker-end="url(#seq-arrow)"/></g>
+<g class="message"><text x="185.11406456172853" y="460.29999999999995" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f" dy="4.8999999999999995">Smaller patch</text>
+        <line x1="230.82586916192798" y1="475.3999999999999" x2="139.40225996152907" y2="475.3999999999999" fill="none" stroke="#4a6592" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#seq-arrow)"/></g>
+<g class="message"><text x="228.07432998076453" y="501.49999999999994" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f" dy="4.8999999999999995">Run again</text>
+        <line x1="139.40225996152907" y1="516.5999999999999" x2="316.7464" y2="516.5999999999999" fill="none" stroke="#4a6592" stroke-width="1.6" marker-end="url(#seq-arrow)"/></g>
+<g class="message"><text x="228.07432998076453" y="542.6999999999999" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f" dy="4.8999999999999995">All examples pass</text>
+        <line x1="316.7464" y1="557.8" x2="139.40225996152907" y2="557.8" fill="none" stroke="#4a6592" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#seq-arrow)"/></g>
+<g class="message"><text x="93.40272998076453" y="602.0999999999999" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f"><tspan x="93.40272998076453" dy="-13.3">Change with</tspan><tspan x="93.40272998076453" dy="18.2">evidence</tspan><tspan x="93.40272998076453" dy="18.2">and limits</tspan></text>
+        <line x1="139.40225996152907" y1="635.4" x2="47.403200000000005" y2="635.4" fill="none" stroke="#4a6592" stroke-width="1.6" marker-end="url(#seq-arrow)"/></g>
+<g class="actor"><rect x="6" y="6" width="82.80640000000001" height="55.6"
+    rx="5" fill="#ffffff" stroke="#5f7ba8" stroke-width="1.4"/>
+    <text x="47.403200000000005" y="33.8" font-size="16" text-anchor="middle" font-weight="500" fill="#172d55" dy="5.6">Customer</text></g>
+<g class="actor"><rect x="99.41265996152907" y="6" width="79.9792" height="55.6"
+    rx="5" fill="#ffffff" stroke="#5f7ba8" stroke-width="1.4"/>
+    <text x="139.40225996152907" y="33.8" font-size="16" text-anchor="middle" font-weight="500" fill="#172d55" dy="5.6">Engineer</text></g>
+<g class="actor"><rect x="189.74186916192798" y="6" width="82.168" height="55.6"
+    rx="5" fill="#ffffff" stroke="#5f7ba8" stroke-width="1.4"/>
+    <text x="230.82586916192798" y="33.8" font-size="16" text-anchor="middle" font-weight="500" fill="#172d55" dy="5.6">Assistant</text></g>
+<g class="actor"><rect x="279.4928" y="6" width="74.5072" height="55.6"
+    rx="5" fill="#ffffff" stroke="#5f7ba8" stroke-width="1.4"/>
+    <text x="316.7464" y="33.8" font-size="16" text-anchor="middle" font-weight="500" fill="#172d55"><tspan x="316.7464" dy="-4.800000000000001">Example</tspan><tspan x="316.7464" dy="20.8">checks</tspan></text></g>
+<g class="actor"><rect x="6" y="653.4" width="82.80640000000001" height="55.6"
+    rx="5" fill="#ffffff" stroke="#5f7ba8" stroke-width="1.4"/>
+    <text x="47.403200000000005" y="681.1999999999999" font-size="16" text-anchor="middle" font-weight="500" fill="#172d55" dy="5.6">Customer</text></g>
+<g class="actor"><rect x="99.41265996152907" y="653.4" width="79.9792" height="55.6"
+    rx="5" fill="#ffffff" stroke="#5f7ba8" stroke-width="1.4"/>
+    <text x="139.40225996152907" y="681.1999999999999" font-size="16" text-anchor="middle" font-weight="500" fill="#172d55" dy="5.6">Engineer</text></g>
+<g class="actor"><rect x="189.74186916192798" y="653.4" width="82.168" height="55.6"
+    rx="5" fill="#ffffff" stroke="#5f7ba8" stroke-width="1.4"/>
+    <text x="230.82586916192798" y="681.1999999999999" font-size="16" text-anchor="middle" font-weight="500" fill="#172d55" dy="5.6">Assistant</text></g>
+<g class="actor"><rect x="279.4928" y="653.4" width="74.5072" height="55.6"
+    rx="5" fill="#ffffff" stroke="#5f7ba8" stroke-width="1.4"/>
+    <text x="316.7464" y="681.1999999999999" font-size="16" text-anchor="middle" font-weight="500" fill="#172d55"><tspan x="316.7464" dy="-4.800000000000001">Example</tspan><tspan x="316.7464" dy="20.8">checks</tspan></text></g>
+</svg>

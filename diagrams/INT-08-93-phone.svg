@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 348" width="360" height="348" style="background:#f5f8ff">
+<style>text { font-family: Arial, Helvetica, sans-serif } .message text { paint-order: stroke; stroke: #f5f8ff; stroke-width: 5px; stroke-linejoin: round }</style>
+<defs>
+  <marker id="seq-arrow" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="9" refX="10" refY="4.5" orient="auto"><path d="M0 0L11 4.5L0 9Z" fill="#245fe6"/></marker>
+  <marker id="seq-arrow-open" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="10" refX="10" refY="5" orient="auto"><path d="M1 1L10 5L1 9" fill="none" stroke="#245fe6" stroke-width="1.6"/></marker>
+  <marker id="seq-cross" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" refX="14" refY="8"><path d="M2 2L14 14M2 14L14 2" stroke="#c0342b" stroke-width="2.4"/></marker>
+</defs>
+
+<line class="lifeline" x1="50.6408" y1="40.8" x2="50.6408" y2="342" stroke="#5f7ba8" stroke-width="1" stroke-dasharray="5 5"/>
+<line class="lifeline" x1="144.34700498096336" y1="40.8" x2="144.34700498096336" y2="342" stroke="#5f7ba8" stroke-width="1" stroke-dasharray="5 5"/>
+<line class="lifeline" x1="244.56601121939295" y1="40.8" x2="244.56601121939295" y2="342" stroke="#5f7ba8" stroke-width="1" stroke-dasharray="5 5"/>
+<line class="lifeline" x1="325.3192" y1="40.8" x2="325.3192" y2="342" stroke="#5f7ba8" stroke-width="1" stroke-dasharray="5 5"/>
+<g class="message"><text x="97.49390249048167" y="64.89999999999999" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f" dy="4.8999999999999995">Payments file</text>
+        <line x1="50.6408" y1="80" x2="144.34700498096336" y2="80" fill="none" stroke="#4a6592" stroke-width="1.6" marker-end="url(#seq-arrow)"/></g>
+<g class="message"><text x="194.45650810017816" y="115.2" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f"><tspan x="194.45650810017816" dy="-4.2">Same bytes in</tspan><tspan x="194.45650810017816" dy="18.2">binary mode</tspan></text>
+        <line x1="144.34700498096336" y1="139.4" x2="244.56601121939295" y2="139.4" fill="none" stroke="#4a6592" stroke-width="1.6" marker-end="url(#seq-arrow)"/></g>
+<g class="message"><polyline points="244.56601121939295,158.4 226.56601121939295,158.4 226.56601121939295,180.4 244.56601121939295,180.4" fill="none" stroke="#4a6592" stroke-width="1.6" marker-end="url(#seq-arrow)"/>
+        <text x="219.56601121939295" y="169.4" font-size="14" text-anchor="end" font-weight="400" fill="#2b456f" dy="4.8999999999999995">Check length and trailer</text></g>
+<g class="message"><polyline points="244.56601121939295,200.4 226.56601121939295,200.4 226.56601121939295,222.4 244.56601121939295,222.4" fill="none" stroke="#4a6592" stroke-width="1.6" marker-end="url(#seq-arrow)"/>
+        <text x="219.56601121939295" y="211.4" font-size="14" text-anchor="end" font-weight="400" fill="#2b456f" dy="4.8999999999999995">Decode, count and add</text></g>
+<g class="message"><text x="284.9426056096965" y="258.6" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f"><tspan x="284.9426056096965" dy="-4.2">Publish</tspan><tspan x="284.9426056096965" dy="18.2">all rows</tspan></text>
+        <line x1="244.56601121939295" y1="282.8" x2="325.3192" y2="282.8" fill="none" stroke="#4a6592" stroke-width="1.6" marker-end="url(#seq-arrow)"/></g>
+<g class="message"><text x="147.60340560969647" y="308.90000000000003" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f" dy="4.8999999999999995">Accepted count and total</text>
+        <line x1="244.56601121939295" y1="324" x2="50.6408" y2="324" fill="none" stroke="#4a6592" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#seq-arrow)"/></g>
+<g class="actor"><rect x="6" y="6" width="89.2816" height="34.8"
+    rx="5" fill="#ffffff" stroke="#5f7ba8" stroke-width="1.4"/>
+    <text x="50.6408" y="23.4" font-size="16" text-anchor="middle" font-weight="500" fill="#172d55" dy="5.6">Mainframe</text></g>
+<g class="actor"><rect x="104.76780498096336" y="6" width="79.1584" height="34.8"
+    rx="5" fill="#ffffff" stroke="#5f7ba8" stroke-width="1.4"/>
+    <text x="144.34700498096336" y="23.4" font-size="16" text-anchor="middle" font-weight="500" fill="#172d55" dy="5.6">Transfer</text></g>
+<g class="actor"><rect x="207.17561121939295" y="6" width="74.78079999999999" height="34.8"
+    rx="5" fill="#ffffff" stroke="#5f7ba8" stroke-width="1.4"/>
+    <text x="244.56601121939295" y="23.4" font-size="16" text-anchor="middle" font-weight="500" fill="#172d55" dy="5.6">Importer</text></g>
+<g class="actor"><rect x="296.63840000000005" y="6" width="57.36159999999999" height="34.8"
+    rx="5" fill="#ffffff" stroke="#5f7ba8" stroke-width="1.4"/>
+    <text x="325.3192" y="23.4" font-size="16" text-anchor="middle" font-weight="500" fill="#172d55" dy="5.6">Portal</text></g>
+
+</svg>

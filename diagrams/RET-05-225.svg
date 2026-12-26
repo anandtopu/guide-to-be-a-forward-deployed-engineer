@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 281.85400000000004 692.5" width="281.85400000000004" height="692.5" style="--bg:#f5f8ff;--fg:#172d55;--line:#58729f;--accent:#245fe6;--muted:#344f79;--surface:#ffffff;--border:#728bb5;background:var(--bg)">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 347.5852 579.6" width="347.5852" height="579.6" style="--bg:#f5f8ff;--fg:#172d55;--line:#4a6592;--accent:#245fe6;--muted:#2b456f;--surface:#ffffff;--border:#5f7ba8;background:var(--bg)">
 <style>
   
   text { font-family: 'Arial', system-ui, sans-serif; }
@@ -19,56 +19,56 @@
   }
 </style>
 <defs>
-  <marker id="arrowhead" markerWidth="8" markerHeight="5" refX="7" refY="2.5" orient="auto">
-    <polygon points="0 0, 8 2.5, 0 5" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+    <polygon points="0 0, 10 3.5, 0 7" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
   </marker>
-  <marker id="arrowhead-start" markerWidth="8" markerHeight="5" refX="1" refY="2.5" orient="auto-start-reverse">
-    <polygon points="8 0, 0 2.5, 8 5" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  <marker id="arrowhead-start" markerWidth="10" markerHeight="7" refX="1" refY="3.5" orient="auto-start-reverse">
+    <polygon points="10 0, 0 3.5, 10 7" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
   </marker>
 </defs>
-<polyline class="edge" data-from="_start" data-to="Current" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="123.499,50 123.49900000000001,98" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
-<polyline class="edge" data-from="Current" data-to="Obsolete" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="source changes" points="123.49900000000001,134.9 123.499,251.20000000000002" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
-<polyline class="edge" data-from="Obsolete" data-to="Removed" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="cleanup arrives" points="107.86233333333334,288.1 107.86233333333334,477.30000000000007 65,477.30000000000007 65,545.6000000000001 107.36833333333334,545.6000000000001 107.36833333333334,557.6000000000001" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
-<polyline class="edge" data-from="Obsolete" data-to="Overdue" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="deadline passes" points="139.13566666666668,288.1 139.13566666666668,324.1 181.99800000000002,324.1 181.99800000000002,404.40000000000003" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
-<polyline class="edge" data-from="Overdue" data-to="Removed" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="retry succeeds" points="181.99800000000002,441.3 181.99800000000002,545.6000000000001 139.62966666666668,545.6000000000001 139.62966666666668,557.6000000000001" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
-<polyline class="edge" data-from="Removed" data-to="_end" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="123.49900000000002,594.5 123.49900000000002,642.5" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="_start" data-to="Current" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="182.96959999999999,48 182.96959999999999,88" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Current" data-to="Obsolete" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="source changes" points="182.96959999999999,126.8 182.96959999999999,231" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Obsolete" data-to="Removed" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="cleanup arrives" points="167.0653333333333,269.8 167.0653333333333,297.8 117.99759999999999,297.8 117.99759999999999,374" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Obsolete" data-to="Overdue" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="deadline passes" points="198.87386666666666,269.8 198.87386666666666,444.6 247.9416,444.6 247.9416,508.8 190.51893333333334,508.8 190.51893333333334,520.8" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Overdue" data-to="Removed" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="retry succeeds" points="159.10559999999998,520.8 159.10559999999998,508.8 72,508.8 72,444.6 101.68293333333332,444.6 101.68293333333332,412.8" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Removed" data-to="_end" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="134.31226666666666,412.8 134.31226666666666,440.8 163.9952,440.8 163.9952,452.8" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
 <g class="edge-label" data-from="Current" data-to="Obsolete" data-label="source changes">
-  <rect x="75.49900000000002" y="177.9" width="95.46400000000001" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
-  <text x="123.23100000000002" y="193.05" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">source changes</text>
+  <rect x="123.96959999999999" y="161.8" width="117.13600000000001" height="34.2" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="182.5376" y="178.9" text-anchor="middle" font-size="14" font-weight="400" fill="var(--_text-sec)" dy="4.8999999999999995">source changes</text>
 </g>
 <g class="edge-label" data-from="Obsolete" data-to="Removed" data-label="cleanup arrives">
-  <rect x="18" y="484.30000000000007" width="93.08800000000002" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
-  <text x="64.54400000000001" y="499.45000000000005" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">cleanup arrives</text>
+  <rect x="60.49759999999999" y="304.8" width="114.26320000000001" height="34.2" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="117.6292" y="321.90000000000003" text-anchor="middle" font-size="14" font-weight="400" fill="var(--_text-sec)" dy="4.8999999999999995">cleanup arrives</text>
 </g>
 <g class="edge-label" data-from="Obsolete" data-to="Overdue" data-label="deadline passes">
-  <rect x="133.998" y="331.1" width="95.46400000000003" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
-  <text x="181.73000000000002" y="346.25" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">deadline passes</text>
+  <rect x="188.9416" y="451.6" width="117.2872" height="34.2" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="247.5852" y="468.70000000000005" text-anchor="middle" font-size="14" font-weight="400" fill="var(--_text-sec)" dy="4.8999999999999995">deadline passes</text>
 </g>
 <g class="edge-label" data-from="Overdue" data-to="Removed" data-label="retry succeeds">
-  <rect x="136.49800000000005" y="484.30000000000007" width="90.71200000000002" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
-  <text x="181.85400000000004" y="499.45000000000005" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">retry succeeds</text>
+  <rect x="16.000000000000007" y="451.6" width="111.9952" height="34.2" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="71.9976" y="468.70000000000005" text-anchor="middle" font-size="14" font-weight="400" fill="var(--_text-sec)" dy="4.8999999999999995">retry succeeds</text>
 </g>
 <g class="node" data-id="_start" data-label="" data-shape="state-start">
-  <circle cx="123.499" cy="36" r="12" fill="var(--_text)" stroke="none" />
+  <circle cx="182.96959999999999" cy="34" r="12" fill="var(--_text)" stroke="none" />
 </g>
 <g class="node" data-id="Current" data-label="Current" data-shape="rounded">
-  <rect x="79.55300000000001" y="98" width="87.892" height="36.900000000000006" rx="6" ry="6" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
-  <text x="123.49900000000001" y="116.45" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Current</text>
+  <rect x="138.9504" y="88" width="88.0384" height="38.8" rx="6" ry="6" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="182.9696" y="107.4" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)" dy="5.6">Current</text>
 </g>
 <g class="node" data-id="Obsolete" data-label="Obsolete" data-shape="rounded">
-  <rect x="76.589" y="251.20000000000002" width="93.82000000000001" height="36.900000000000006" rx="6" ry="6" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
-  <text x="123.499" y="269.65000000000003" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Obsolete</text>
+  <rect x="135.2568" y="231" width="95.4256" height="38.8" rx="6" ry="6" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="182.9696" y="250.4" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)" dy="5.6">Obsolete</text>
 </g>
 <g class="node" data-id="Removed" data-label="Removed" data-shape="rounded">
-  <rect x="75.10700000000003" y="557.6000000000001" width="96.78399999999999" height="36.900000000000006" rx="6" ry="6" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
-  <text x="123.49900000000002" y="576.0500000000002" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Removed</text>
+  <rect x="69.05359999999999" y="374" width="97.888" height="38.8" rx="6" ry="6" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="117.99759999999999" y="393.4" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)" dy="5.6">Removed</text>
 </g>
 <g class="node" data-id="Overdue" data-label="Overdue" data-shape="rounded">
-  <rect x="135.08800000000002" y="404.40000000000003" width="93.82" height="36.900000000000006" rx="6" ry="6" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
-  <text x="181.99800000000002" y="422.85" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Overdue</text>
+  <rect x="127.69226666666667" y="520.8" width="94.24" height="38.8" rx="6" ry="6" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="174.81226666666666" y="540.1999999999999" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)" dy="5.6">Overdue</text>
 </g>
 <g class="node" data-id="_end" data-label="" data-shape="state-end">
-  <circle cx="123.49900000000002" cy="656.5" r="12" fill="none" stroke="var(--_text)" stroke-width="1.5" />
-  <circle cx="123.49900000000002" cy="656.5" r="8" fill="var(--_text)" stroke="none" />
+  <circle cx="163.9952" cy="466.8" r="12" fill="none" stroke="var(--_text)" stroke-width="2.2" />
+  <circle cx="163.9952" cy="466.8" r="8" fill="var(--_text)" stroke="none" />
 </g>
 </svg>

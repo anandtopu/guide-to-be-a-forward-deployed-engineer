@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 277 989" width="277" height="989" style="--bg:#f5f8ff;--fg:#172d55;--line:#4a6592;--accent:#245fe6;--muted:#2b456f;--surface:#ffffff;--border:#5f7ba8;background:var(--bg)">
+<style>
+  
+  text { font-family: 'Arial', system-ui, sans-serif; }
+  svg {
+    /* Derived from --bg and --fg (overridable via --line, --accent, etc.) */
+    --_text:          var(--fg);
+    --_text-sec:      var(--muted, color-mix(in srgb, var(--fg) 60%, var(--bg)));
+    --_text-muted:    var(--muted, color-mix(in srgb, var(--fg) 40%, var(--bg)));
+    --_text-faint:    color-mix(in srgb, var(--fg) 25%, var(--bg));
+    --_line:          var(--line, color-mix(in srgb, var(--fg) 50%, var(--bg)));
+    --_arrow:         var(--accent, color-mix(in srgb, var(--fg) 85%, var(--bg)));
+    --_node-fill:     var(--surface, color-mix(in srgb, var(--fg) 3%, var(--bg)));
+    --_node-stroke:   var(--border, color-mix(in srgb, var(--fg) 20%, var(--bg)));
+    --_group-fill:    var(--bg);
+    --_group-hdr:     color-mix(in srgb, var(--fg) 5%, var(--bg));
+    --_inner-stroke:  color-mix(in srgb, var(--fg) 12%, var(--bg));
+    --_key-badge:     color-mix(in srgb, var(--fg) 10%, var(--bg));
+  }
+</style>
+<defs>
+  <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+    <polygon points="0 0, 10 3.5, 0 7" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+  <marker id="arrowhead-start" markerWidth="10" markerHeight="7" refX="1" refY="3.5" orient="auto-start-reverse">
+    <polygon points="10 0, 0 3.5, 10 7" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+</defs>
+<polyline class="edge" data-from="Proposed" data-to="Declined" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="reason recorded" points="20,403.8 20,430.90000000000003 48,430.90000000000003 48,466" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Proposed" data-to="Parked" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="waiting for more evidence" points="20,403.8 20,535.9 48,535.9 48,571" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Reviewed" data-to="_end" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="20,926.8 20,954.8" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Shipped" data-to="Reviewed" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="first month of support cases read" points="20,825.8 20,888" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Accepted" data-to="Shipped" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="20,759 20,787" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Proposed" data-to="Accepted" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="product owner agrees" points="20,403.8 20,720.2" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Grouped" data-to="Proposed" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="evidence and cost added" points="20,302.8 20,365" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Clarified" data-to="Grouped" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="matched with other customers" points="20,201.8 20,264" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Logged" data-to="Clarified" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="rule sentence written" points="20,100.8 20,163" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="_start" data-to="Logged" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="20,34 20,62" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Parked" data-to="Proposed" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="another customer asks" points="103.12,609.8 103.12,636.9 270.6264,636.9 270.6264,384.4 109.36,384.4" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<g class="edge-label" data-from="Proposed" data-to="Declined" data-label="reason recorded">
+  <rect x="32" y="413.8" width="121.672" height="34.2" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="92.836" y="430.90000000000003" text-anchor="middle" font-size="14" font-weight="400" fill="var(--_text-sec)" dy="4.8999999999999995">reason recorded</text>
+</g>
+<g class="edge-label" data-from="Proposed" data-to="Parked" data-label="waiting for more evidence">
+  <rect x="32" y="518.8" width="170.58520000000001" height="34.2" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="117.29260000000001" y="535.9" text-anchor="middle" font-size="14" font-weight="400" fill="var(--_text-sec)" dy="4.8999999999999995">waiting for more evidence</text>
+</g>
+<g class="edge-label" data-from="Shipped" data-to="Reviewed" data-label="first month of support cases read">
+  <rect x="4" y="835.8" width="215.4916" height="34.2" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="111.7458" y="852.9" text-anchor="middle" font-size="14" font-weight="400" fill="var(--_text-sec)" dy="4.8999999999999995">first month of support cases read</text>
+</g>
+<g class="edge-label" data-from="Proposed" data-to="Accepted" data-label="product owner agrees">
+  <rect x="4" y="668" width="152.06320000000002" height="34.2" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="80.03160000000001" y="685.1" text-anchor="middle" font-size="14" font-weight="400" fill="var(--_text-sec)" dy="4.8999999999999995">product owner agrees</text>
+</g>
+<g class="edge-label" data-from="Grouped" data-to="Proposed" data-label="evidence and cost added">
+  <rect x="4" y="312.8" width="168.0148" height="34.2" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="88.0074" y="329.90000000000003" text-anchor="middle" font-size="14" font-weight="400" fill="var(--_text-sec)" dy="4.8999999999999995">evidence and cost added</text>
+</g>
+<g class="edge-label" data-from="Clarified" data-to="Grouped" data-label="matched with other customers">
+  <rect x="4" y="211.8" width="196.4404" height="34.2" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="102.2202" y="228.9" text-anchor="middle" font-size="14" font-weight="400" fill="var(--_text-sec)" dy="4.8999999999999995">matched with other customers</text>
+</g>
+<g class="edge-label" data-from="Logged" data-to="Clarified" data-label="rule sentence written">
+  <rect x="4" y="110.80000000000001" width="144.95680000000002" height="34.2" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="76.47840000000001" y="127.9" text-anchor="middle" font-size="14" font-weight="400" fill="var(--_text-sec)" dy="4.8999999999999995">rule sentence written</text>
+</g>
+<g class="edge-label" data-from="Parked" data-to="Proposed" data-label="another customer asks">
+  <rect x="93.12" y="619.8" width="157.50639999999999" height="34.2" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="171.8732" y="636.9" text-anchor="middle" font-size="14" font-weight="400" fill="var(--_text-sec)" dy="4.8999999999999995">another customer asks</text>
+</g>
+<g class="node" data-id="_start" data-label="" data-shape="state-start">
+  <circle cx="20" cy="20" r="12" fill="var(--_text)" stroke="none" />
+</g>
+<g class="node" data-id="Logged" data-label="Logged" data-shape="rounded">
+  <rect x="6" y="62" width="86.94399999999999" height="38.8" rx="6" ry="6" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="49.471999999999994" y="81.4" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)" dy="5.6">Logged</text>
+</g>
+<g class="node" data-id="Clarified" data-label="Clarified" data-shape="rounded">
+  <rect x="6" y="163" width="91.96" height="38.8" rx="6" ry="6" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="51.98" y="182.4" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)" dy="5.6">Clarified</text>
+</g>
+<g class="node" data-id="Grouped" data-label="Grouped" data-shape="rounded">
+  <rect x="6" y="264" width="94.24" height="38.8" rx="6" ry="6" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="53.12" y="283.4" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)" dy="5.6">Grouped</text>
+</g>
+<g class="node" data-id="Proposed" data-label="Proposed" data-shape="rounded">
+  <rect x="6" y="365" width="103.36" height="38.8" rx="6" ry="6" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="57.68" y="384.4" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)" dy="5.6">Proposed</text>
+</g>
+<g class="node" data-id="Declined" data-label="Declined" data-shape="rounded">
+  <rect x="34" y="466" width="94.42240000000001" height="38.8" rx="6" ry="6" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="81.2112" y="485.4" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)" dy="5.6">Declined</text>
+</g>
+<g class="node" data-id="Parked" data-label="Parked" data-shape="rounded">
+  <rect x="34" y="571" width="85.12" height="38.8" rx="6" ry="6" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="76.56" y="590.4" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)" dy="5.6">Parked</text>
+</g>
+<g class="node" data-id="Accepted" data-label="Accepted" data-shape="rounded">
+  <rect x="6" y="720.2" width="100.80640000000001" height="38.8" rx="6" ry="6" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="56.403200000000005" y="739.6" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)" dy="5.6">Accepted</text>
+</g>
+<g class="node" data-id="Shipped" data-label="Shipped" data-shape="rounded">
+  <rect x="6" y="787" width="90.6832" height="38.8" rx="6" ry="6" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="51.3416" y="806.4" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)" dy="5.6">Shipped</text>
+</g>
+<g class="node" data-id="Reviewed" data-label="Reviewed" data-shape="rounded">
+  <rect x="6" y="888" width="101.6272" height="38.8" rx="6" ry="6" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="56.8136" y="907.4" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)" dy="5.6">Reviewed</text>
+</g>
+<g class="node" data-id="_end" data-label="" data-shape="state-end">
+  <circle cx="20" cy="968.8" r="12" fill="none" stroke="var(--_text)" stroke-width="2.2" />
+  <circle cx="20" cy="968.8" r="8" fill="var(--_text)" stroke="none" />
+</g>
+</svg>

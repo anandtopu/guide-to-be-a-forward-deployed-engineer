@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 380.59999999999997" width="360" height="380.59999999999997" style="background:#f5f8ff">
+<style>text { font-family: Arial, Helvetica, sans-serif } .message text { paint-order: stroke; stroke: #f5f8ff; stroke-width: 5px; stroke-linejoin: round }</style>
+<defs>
+  <marker id="seq-arrow" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="9" refX="10" refY="4.5" orient="auto"><path d="M0 0L11 4.5L0 9Z" fill="#245fe6"/></marker>
+  <marker id="seq-arrow-open" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="10" refX="10" refY="5" orient="auto"><path d="M1 1L10 5L1 9" fill="none" stroke="#245fe6" stroke-width="1.6"/></marker>
+  <marker id="seq-cross" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" refX="14" refY="8"><path d="M2 2L14 14M2 14L14 2" stroke="#c0342b" stroke-width="2.4"/></marker>
+</defs>
+
+<line class="lifeline" x1="28" y1="61.6" x2="28" y2="374.59999999999997" stroke="#5f7ba8" stroke-width="1" stroke-dasharray="5 5"/>
+<line class="lifeline" x1="146.34709764607553" y1="61.6" x2="146.34709764607553" y2="374.59999999999997" stroke="#5f7ba8" stroke-width="1" stroke-dasharray="5 5"/>
+<line class="lifeline" x1="235.33192724308205" y1="61.6" x2="235.33192724308205" y2="374.59999999999997" stroke="#5f7ba8" stroke-width="1" stroke-dasharray="5 5"/>
+<line class="lifeline" x1="315.88" y1="61.6" x2="315.88" y2="374.59999999999997" stroke="#5f7ba8" stroke-width="1" stroke-dasharray="5 5"/>
+<g class="message"><text x="87.17354882303776" y="103.89999999999999" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f"><tspan x="87.17354882303776" dy="-13.3">Invitation with</tspan><tspan x="87.17354882303776" dy="18.2">a way back to</tspan><tspan x="87.17354882303776" dy="18.2">Classic</tspan></text>
+        <line x1="28" y1="137.2" x2="146.34709764607553" y2="137.2" fill="none" stroke="#4a6592" stroke-width="1.6" marker-end="url(#seq-arrow)"/></g>
+<g class="message"><text x="131.66596362154104" y="172.39999999999998" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f"><tspan x="131.66596362154104" dy="-4.2">Notice that Classic</tspan><tspan x="131.66596362154104" dy="18.2">stays for one week</tspan></text>
+        <line x1="28" y1="196.6" x2="235.33192724308205" y2="196.6" fill="none" stroke="#4a6592" stroke-width="1.6" marker-end="url(#seq-arrow)"/></g>
+<g class="message"><text x="87.17354882303776" y="240.89999999999998" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f"><tspan x="87.17354882303776" dy="-13.3">Reviews</tspan><tspan x="87.17354882303776" dy="18.2">completed in</tspan><tspan x="87.17354882303776" dy="18.2">either view</tspan></text>
+        <line x1="146.34709764607553" y1="274.2" x2="28" y2="274.2" fill="none" stroke="#4a6592" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#seq-arrow)"/></g>
+<g class="message"><text x="131.66596362154104" y="300.3" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f" dy="4.8999999999999995">Reviews completed in Classic</text>
+        <line x1="235.33192724308205" y1="315.4" x2="28" y2="315.4" fill="none" stroke="#4a6592" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#seq-arrow)"/></g>
+<g class="message"><text x="171.94" y="341.5" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f" dy="4.8999999999999995">Adoption and both changes with denominators</text>
+        <line x1="28" y1="356.59999999999997" x2="315.88" y2="356.59999999999997" fill="none" stroke="#4a6592" stroke-width="1.6" marker-end="url(#seq-arrow)"/></g>
+<g class="actor"><rect x="6" y="6" width="44" height="55.6"
+    rx="5" fill="#ffffff" stroke="#5f7ba8" stroke-width="1.4"/>
+    <text x="28" y="33.8" font-size="16" text-anchor="middle" font-weight="500" fill="#172d55" dy="5.6">You</text></g>
+<g class="actor"><rect x="112.60469764607552" y="6" width="67.48479999999999" height="55.6"
+    rx="5" fill="#ffffff" stroke="#5f7ba8" stroke-width="1.4"/>
+    <text x="146.34709764607553" y="33.8" font-size="16" text-anchor="middle" font-weight="500" fill="#172d55"><tspan x="146.34709764607553" dy="-4.800000000000001">Offered</tspan><tspan x="146.34709764607553" dy="20.8">ten</tspan></text></g>
+<g class="actor"><rect x="201.17912724308206" y="6" width="68.3056" height="55.6"
+    rx="5" fill="#ffffff" stroke="#5f7ba8" stroke-width="1.4"/>
+    <text x="235.33192724308205" y="33.8" font-size="16" text-anchor="middle" font-weight="500" fill="#172d55"><tspan x="235.33192724308205" dy="-4.800000000000001">Holdout</tspan><tspan x="235.33192724308205" dy="20.8">ten</tspan></text></g>
+<g class="actor"><rect x="277.76" y="6" width="76.24" height="55.6"
+    rx="5" fill="#ffffff" stroke="#5f7ba8" stroke-width="1.4"/>
+    <text x="315.88" y="33.8" font-size="16" text-anchor="middle" font-weight="500" fill="#172d55" dy="5.6">Sponsor</text></g>
+
+</svg>

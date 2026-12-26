@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 274.9378 674.8" width="274.9378" height="674.8" style="--bg:#f5f8ff;--fg:#172d55;--line:#4a6592;--accent:#245fe6;--muted:#2b456f;--surface:#ffffff;--border:#5f7ba8;background:var(--bg)">
+<style>
+  
+  text { font-family: 'Arial', system-ui, sans-serif; }
+  svg {
+    /* Derived from --bg and --fg (overridable via --line, --accent, etc.) */
+    --_text:          var(--fg);
+    --_text-sec:      var(--muted, color-mix(in srgb, var(--fg) 60%, var(--bg)));
+    --_text-muted:    var(--muted, color-mix(in srgb, var(--fg) 40%, var(--bg)));
+    --_text-faint:    color-mix(in srgb, var(--fg) 25%, var(--bg));
+    --_line:          var(--line, color-mix(in srgb, var(--fg) 50%, var(--bg)));
+    --_arrow:         var(--accent, color-mix(in srgb, var(--fg) 85%, var(--bg)));
+    --_node-fill:     var(--surface, color-mix(in srgb, var(--fg) 3%, var(--bg)));
+    --_node-stroke:   var(--border, color-mix(in srgb, var(--fg) 20%, var(--bg)));
+    --_group-fill:    var(--bg);
+    --_group-hdr:     color-mix(in srgb, var(--fg) 5%, var(--bg));
+    --_inner-stroke:  color-mix(in srgb, var(--fg) 12%, var(--bg));
+    --_key-badge:     color-mix(in srgb, var(--fg) 10%, var(--bg));
+  }
+</style>
+<defs>
+  <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+    <polygon points="0 0, 10 3.5, 0 7" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+  <marker id="arrowhead-start" markerWidth="10" markerHeight="7" refX="1" refY="3.5" orient="auto-start-reverse">
+    <polygon points="10 0, 0 3.5, 10 7" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+</defs>
+<polyline class="edge" data-from="_start" data-to="OldOnly" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="118.1204,34 118.1204,64" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="OldOnly" data-to="BothWritten" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="send changes to both" points="118.1204,102.8 118.1204,187" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="BothWritten" data-to="Compared" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="backfill complete" points="98.65933333333332,225.8 98.65933333333332,243.8 61,243.8 61,298 100.58973333333333,298 100.58973333333333,310" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Compared" data-to="BothWritten" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="fix and rebuild" points="135.65106666666668,310 135.65106666666668,298 175.24079999999998,298 175.24079999999998,243.8 137.58146666666664,243.8 137.58146666666664,225.8" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Compared" data-to="NewLive" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="checks pass" points="100.58973333333333,348.8 100.58973333333333,366.8 74.3864,366.8 74.3864,421 102.39853333333333,421 102.39853333333333,433" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="NewLive" data-to="Compared" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="roll back" points="133.84226666666666,433 133.84226666666666,421 161.8544,421 161.8544,366.8 135.65106666666668,366.8 135.65106666666668,348.8" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="NewLive" data-to="OldRetired" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="agreed period ends" points="118.1204,471.8 118.1204,556" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="OldRetired" data-to="_end" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="118.1204,594.8 118.12039999999999,624.8" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<g class="edge-label" data-from="OldOnly" data-to="BothWritten" data-label="send changes to both">
+  <rect x="44.62039999999999" y="127.80000000000001" width="146.1664" height="34.2" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="117.7036" y="144.9" text-anchor="middle" font-size="14" font-weight="400" fill="var(--_text-sec)" dy="4.8999999999999995">send changes to both</text>
+</g>
+<g class="edge-label" data-from="BothWritten" data-to="Compared" data-label="backfill complete">
+  <rect x="2" y="250.80000000000004" width="117.7408" height="34.2" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="60.8704" y="267.90000000000003" text-anchor="middle" font-size="14" font-weight="400" fill="var(--_text-sec)" dy="4.8999999999999995">backfill complete</text>
+</g>
+<g class="edge-label" data-from="Compared" data-to="BothWritten" data-label="fix and rebuild">
+  <rect x="123.74079999999998" y="250.80000000000004" width="102.39399999999999" height="34.2" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="174.93779999999998" y="267.90000000000003" text-anchor="middle" font-size="14" font-weight="400" fill="var(--_text-sec)" dy="4.8999999999999995">fix and rebuild</text>
+</g>
+<g class="edge-label" data-from="Compared" data-to="NewLive" data-label="checks pass">
+  <rect x="26.386399999999988" y="373.8" width="95.968" height="34.2" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="74.37039999999999" y="390.90000000000003" text-anchor="middle" font-size="14" font-weight="400" fill="var(--_text-sec)" dy="4.8999999999999995">checks pass</text>
+</g>
+<g class="edge-label" data-from="NewLive" data-to="Compared" data-label="roll back">
+  <rect x="126.35440000000001" y="373.8" width="70.4152" height="34.2" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="161.562" y="390.90000000000003" text-anchor="middle" font-size="14" font-weight="400" fill="var(--_text-sec)" dy="4.8999999999999995">roll back</text>
+</g>
+<g class="edge-label" data-from="NewLive" data-to="OldRetired" data-label="agreed period ends">
+  <rect x="49.62039999999999" y="496.79999999999995" width="136.1116" height="34.2" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="117.6762" y="513.9" text-anchor="middle" font-size="14" font-weight="400" fill="var(--_text-sec)" dy="4.8999999999999995">agreed period ends</text>
+</g>
+<g class="node" data-id="_start" data-label="" data-shape="state-start">
+  <circle cx="118.1204" cy="20" r="12" fill="var(--_text)" stroke="none" />
+</g>
+<g class="node" data-id="OldOnly" data-label="OldOnly" data-shape="rounded">
+  <rect x="74.55720000000001" y="64" width="87.12639999999999" height="38.8" rx="6" ry="6" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="118.1204" y="83.4" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)" dy="5.6">OldOnly</text>
+</g>
+<g class="node" data-id="BothWritten" data-label="BothWritten" data-shape="rounded">
+  <rect x="59.737199999999994" y="187" width="116.7664" height="38.8" rx="6" ry="6" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="118.12039999999999" y="206.4" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)" dy="5.6">BothWritten</text>
+</g>
+<g class="node" data-id="Compared" data-label="Compared" data-shape="rounded">
+  <rect x="65.52839999999999" y="310" width="105.184" height="38.8" rx="6" ry="6" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="118.12039999999999" y="329.4" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)" dy="5.6">Compared</text>
+</g>
+<g class="node" data-id="NewLive" data-label="NewLive" data-shape="rounded">
+  <rect x="70.95479999999999" y="433" width="94.33120000000001" height="38.8" rx="6" ry="6" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="118.12039999999999" y="452.4" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)" dy="5.6">NewLive</text>
+</g>
+<g class="node" data-id="OldRetired" data-label="OldRetired" data-shape="rounded">
+  <rect x="63.978" y="556" width="108.28479999999999" height="38.8" rx="6" ry="6" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="118.12039999999999" y="575.4" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)" dy="5.6">OldRetired</text>
+</g>
+<g class="node" data-id="_end" data-label="" data-shape="state-end">
+  <circle cx="118.12039999999999" cy="638.8" r="12" fill="none" stroke="var(--_text)" stroke-width="2.2" />
+  <circle cx="118.12039999999999" cy="638.8" r="8" fill="var(--_text)" stroke="none" />
+</g>
+</svg>

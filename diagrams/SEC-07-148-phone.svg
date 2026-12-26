@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 428.19999999999993" width="360" height="428.19999999999993" style="background:#f5f8ff">
+<style>text { font-family: Arial, Helvetica, sans-serif } .message text { paint-order: stroke; stroke: #f5f8ff; stroke-width: 5px; stroke-linejoin: round }</style>
+<defs>
+  <marker id="seq-arrow" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="9" refX="10" refY="4.5" orient="auto"><path d="M0 0L11 4.5L0 9Z" fill="#245fe6"/></marker>
+  <marker id="seq-arrow-open" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="10" refX="10" refY="5" orient="auto"><path d="M1 1L10 5L1 9" fill="none" stroke="#245fe6" stroke-width="1.6"/></marker>
+  <marker id="seq-cross" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" refX="14" refY="8"><path d="M2 2L14 14M2 14L14 2" stroke="#c0342b" stroke-width="2.4"/></marker>
+</defs>
+
+<line class="lifeline" x1="57.9824" y1="40.8" x2="57.9824" y2="422.19999999999993" stroke="#5f7ba8" stroke-width="1" stroke-dasharray="5 5"/>
+<line class="lifeline" x1="202.6272473860352" y1="40.8" x2="202.6272473860352" y2="422.19999999999993" stroke="#5f7ba8" stroke-width="1" stroke-dasharray="5 5"/>
+<line class="lifeline" x1="328.9672" y1="40.8" x2="328.9672" y2="422.19999999999993" stroke="#5f7ba8" stroke-width="1" stroke-dasharray="5 5"/>
+<g class="message"><text x="265.7972236930176" y="83.1" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f"><tspan x="265.7972236930176" dy="-13.3">Agree signer,</tspan><tspan x="265.7972236930176" dy="18.2">builder and source</tspan><tspan x="265.7972236930176" dy="18.2">in advance</tspan></text>
+        <line x1="328.9672" y1="116.39999999999999" x2="202.6272473860352" y2="116.39999999999999" fill="none" stroke="#4a6592" stroke-width="1.6" marker-end="url(#seq-arrow)"/></g>
+<g class="message"><text x="130.3048236930176" y="160.7" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f"><tspan x="130.3048236930176" dy="-13.3">Publish file, signature,</tspan><tspan x="130.3048236930176" dy="18.2">provenance and</tspan><tspan x="130.3048236930176" dy="18.2">SBOM</tspan></text>
+        <line x1="57.9824" y1="193.99999999999997" x2="202.6272473860352" y2="193.99999999999997" fill="none" stroke="#4a6592" stroke-width="1.6" marker-end="url(#seq-arrow)"/></g>
+<g class="message"><text x="265.7972236930176" y="229.19999999999996" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f"><tspan x="265.7972236930176" dy="-4.2">Download</tspan><tspan x="265.7972236930176" dy="18.2">the release</tspan></text>
+        <line x1="202.6272473860352" y1="253.39999999999998" x2="328.9672" y2="253.39999999999998" fill="none" stroke="#4a6592" stroke-width="1.6" marker-end="url(#seq-arrow)"/></g>
+<g class="message"><polyline points="328.9672,272.4 310.9672,272.4 310.9672,294.4 328.9672,294.4" fill="none" stroke="#4a6592" stroke-width="1.6" marker-end="url(#seq-arrow)"/>
+        <text x="303.9672" y="283.4" font-size="14" text-anchor="end" font-weight="400" fill="#2b456f" dy="4.8999999999999995">Check signature and digest</text></g>
+<g class="message"><polyline points="328.9672,320.59999999999997 310.9672,320.59999999999997 310.9672,342.59999999999997 328.9672,342.59999999999997" fill="none" stroke="#4a6592" stroke-width="1.6" marker-end="url(#seq-arrow)"/>
+        <text x="303.9672" y="331.59999999999997" font-size="14" text-anchor="end" font-weight="400" fill="#2b456f"><tspan x="303.9672" dy="-4.2">Compare provenance</tspan><tspan x="303.9672" dy="18.2">with agreed values</tspan></text></g>
+<g class="message"><polyline points="328.9672,374.99999999999994 310.9672,374.99999999999994 310.9672,396.99999999999994 328.9672,396.99999999999994" fill="none" stroke="#4a6592" stroke-width="1.6" marker-end="url(#seq-arrow)"/>
+        <text x="303.9672" y="385.99999999999994" font-size="14" text-anchor="end" font-weight="400" fill="#2b456f"><tspan x="303.9672" dy="-4.2">Match SBOM to digest</tspan><tspan x="303.9672" dy="18.2">and triage flaws</tspan></text></g>
+<g class="actor"><rect x="6" y="6" width="103.9648" height="34.8"
+    rx="5" fill="#ffffff" stroke="#5f7ba8" stroke-width="1.4"/>
+    <text x="57.9824" y="23.4" font-size="16" text-anchor="middle" font-weight="500" fill="#172d55" dy="5.6">Build system</text></g>
+<g class="actor"><rect x="165.32804738603522" y="6" width="74.5984" height="34.8"
+    rx="5" fill="#ffffff" stroke="#5f7ba8" stroke-width="1.4"/>
+    <text x="202.6272473860352" y="23.4" font-size="16" text-anchor="middle" font-weight="500" fill="#172d55" dy="5.6">Supplier</text></g>
+<g class="actor"><rect x="303.9344" y="6" width="50.065599999999996" height="34.8"
+    rx="5" fill="#ffffff" stroke="#5f7ba8" stroke-width="1.4"/>
+    <text x="328.9672" y="23.4" font-size="16" text-anchor="middle" font-weight="500" fill="#172d55" dy="5.6">Imani</text></g>
+
+</svg>

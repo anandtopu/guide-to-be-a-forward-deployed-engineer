@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 348.53846666666664 747.5999999999999" width="348.53846666666664" height="747.5999999999999" style="--bg:#f5f8ff;--fg:#172d55;--line:#4a6592;--accent:#245fe6;--muted:#2b456f;--surface:#ffffff;--border:#5f7ba8;background:var(--bg)">
+<style>
+  
+  text { font-family: 'Arial', system-ui, sans-serif; }
+  svg {
+    /* Derived from --bg and --fg (overridable via --line, --accent, etc.) */
+    --_text:          var(--fg);
+    --_text-sec:      var(--muted, color-mix(in srgb, var(--fg) 60%, var(--bg)));
+    --_text-muted:    var(--muted, color-mix(in srgb, var(--fg) 40%, var(--bg)));
+    --_text-faint:    color-mix(in srgb, var(--fg) 25%, var(--bg));
+    --_line:          var(--line, color-mix(in srgb, var(--fg) 50%, var(--bg)));
+    --_arrow:         var(--accent, color-mix(in srgb, var(--fg) 85%, var(--bg)));
+    --_node-fill:     var(--surface, color-mix(in srgb, var(--fg) 3%, var(--bg)));
+    --_node-stroke:   var(--border, color-mix(in srgb, var(--fg) 20%, var(--bg)));
+    --_group-fill:    var(--bg);
+    --_group-hdr:     color-mix(in srgb, var(--fg) 5%, var(--bg));
+    --_inner-stroke:  color-mix(in srgb, var(--fg) 12%, var(--bg));
+    --_key-badge:     color-mix(in srgb, var(--fg) 10%, var(--bg));
+  }
+</style>
+<defs>
+  <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+    <polygon points="0 0, 10 3.5, 0 7" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+  <marker id="arrowhead-start" markerWidth="10" markerHeight="7" refX="1" refY="3.5" orient="auto-start-reverse">
+    <polygon points="10 0, 0 3.5, 10 7" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+</defs>
+<polyline class="edge" data-from="_start" data-to="Requested" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="162.66506666666666,34 162.66506666666666,64" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Requested" data-to="Approved" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="approver
+says yes" points="135.18346666666667,102.8 135.18346666666667,120.8 75.76600000000002,120.8 75.766,205.2" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Requested" data-to="Refused" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="approver
+says no" points="162.66506666666666,102.8 162.66506666666666,193.2 190.41199999999998,193.2 190.41199999999998,205.2" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Refused" data-to="Requested" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="ask for less" points="220.97413333333333,205.2 220.97413333333333,193.2 248.72106666666667,193.2 248.72106666666667,120.8 190.14666666666665,120.8 190.14666666666665,102.8" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Approved" data-to="Granted" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="someone
+sets it up" points="58.53933333333334,244 58.53933333333334,262 38.5,262 38.5,334.4 60.78893333333334,334.4 60.78893333333334,346.4" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Granted" data-to="Tested" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="one small
+action works" points="75.76599999999999,385.2 75.76599999999999,487.59999999999997" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Granted" data-to="Approved" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="test fails" points="90.74306666666666,346.4 90.74306666666666,334.4 113.03200000000001,334.4 113.03200000000001,280.2 92.99266666666668,280.2 92.99266666666668,244" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Tested" data-to="Removed" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="end date
+reached" points="75.76599999999999,526.4 75.766,628.8" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Removed" data-to="_end" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="75.766,667.5999999999999 75.76599999999999,697.5999999999999" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<g class="edge-label" data-from="Requested" data-to="Approved" data-label="approver
+says yes">
+  <rect x="37.76600000000001" y="127.8" width="75.556" height="52.4" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="75.54400000000001" y="154" text-anchor="middle" font-size="14" font-weight="400" fill="var(--_text-sec)"><tspan x="75.54400000000001" dy="-4.2">approver</tspan><tspan x="75.54400000000001" dy="18.2">says yes</tspan></text>
+</g>
+<g class="edge-label" data-from="Requested" data-to="Refused" data-label="approver
+says no">
+  <rect x="124.66506666666666" y="127.8" width="75.556" height="52.4" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="162.44306666666665" y="154" text-anchor="middle" font-size="14" font-weight="400" fill="var(--_text-sec)"><tspan x="162.44306666666665" dy="-4.2">approver</tspan><tspan x="162.44306666666665" dy="18.2">says no</tspan></text>
+</g>
+<g class="edge-label" data-from="Refused" data-to="Requested" data-label="ask for less">
+  <rect x="204.22106666666667" y="146" width="88.6348" height="34.2" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="248.53846666666666" y="163.1" text-anchor="middle" font-size="14" font-weight="400" fill="var(--_text-sec)" dy="4.8999999999999995">ask for less</text>
+</g>
+<g class="edge-label" data-from="Approved" data-to="Granted" data-label="someone
+sets it up">
+  <rect x="2" y="269" width="72.53200000000001" height="52.4" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="38.266000000000005" y="295.2" text-anchor="middle" font-size="14" font-weight="400" fill="var(--_text-sec)"><tspan x="38.266000000000005" dy="-4.2">someone</tspan><tspan x="38.266000000000005" dy="18.2">sets it up</tspan></text>
+</g>
+<g class="edge-label" data-from="Granted" data-to="Tested" data-label="one small
+action works">
+  <rect x="27.766" y="410.2" width="95.4388" height="52.4" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="75.4854" y="436.4" text-anchor="middle" font-size="14" font-weight="400" fill="var(--_text-sec)"><tspan x="75.4854" dy="-4.2">one small</tspan><tspan x="75.4854" dy="18.2">action works</tspan></text>
+</g>
+<g class="edge-label" data-from="Granted" data-to="Approved" data-label="test fails">
+  <rect x="78.53200000000001" y="287.2" width="68.60079999999999" height="34.2" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="112.8324" y="304.3" text-anchor="middle" font-size="14" font-weight="400" fill="var(--_text-sec)" dy="4.8999999999999995">test fails</text>
+</g>
+<g class="edge-label" data-from="Tested" data-to="Removed" data-label="end date
+reached">
+  <rect x="40.76599999999999" y="551.4" width="69.6592" height="52.4" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="75.59559999999999" y="577.6" text-anchor="middle" font-size="14" font-weight="400" fill="var(--_text-sec)"><tspan x="75.59559999999999" dy="-4.2">end date</tspan><tspan x="75.59559999999999" dy="18.2">reached</tspan></text>
+</g>
+<g class="node" data-id="_start" data-label="" data-shape="state-start">
+  <circle cx="162.66506666666666" cy="20" r="12" fill="var(--_text)" stroke="none" />
+</g>
+<g class="node" data-id="Requested" data-label="Requested" data-shape="rounded">
+  <rect x="107.70186666666666" y="64" width="109.9264" height="38.8" rx="6" ry="6" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="162.66506666666666" y="83.4" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)" dy="5.6">Requested</text>
+</g>
+<g class="node" data-id="Approved" data-label="Approved" data-shape="rounded">
+  <rect x="24.086000000000006" y="205.2" width="103.36" height="38.8" rx="6" ry="6" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="75.766" y="224.6" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)" dy="5.6">Approved</text>
+</g>
+<g class="node" data-id="Refused" data-label="Refused" data-shape="rounded">
+  <rect x="159.84986666666666" y="205.2" width="91.68639999999999" height="38.8" rx="6" ry="6" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="205.69306666666665" y="224.6" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)" dy="5.6">Refused</text>
+</g>
+<g class="node" data-id="Granted" data-label="Granted" data-shape="rounded">
+  <rect x="30.83480000000001" y="346.4" width="89.86239999999998" height="38.8" rx="6" ry="6" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="75.76599999999999" y="365.79999999999995" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)" dy="5.6">Granted</text>
+</g>
+<g class="node" data-id="Tested" data-label="Tested" data-shape="rounded">
+  <rect x="34.4828" y="487.59999999999997" width="82.5664" height="38.8" rx="6" ry="6" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="75.76599999999999" y="506.99999999999994" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)" dy="5.6">Tested</text>
+</g>
+<g class="node" data-id="Removed" data-label="Removed" data-shape="rounded">
+  <rect x="26.822000000000003" y="628.8" width="97.888" height="38.8" rx="6" ry="6" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="75.766" y="648.1999999999999" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)" dy="5.6">Removed</text>
+</g>
+<g class="node" data-id="_end" data-label="" data-shape="state-end">
+  <circle cx="75.76599999999999" cy="711.5999999999999" r="12" fill="none" stroke="var(--_text)" stroke-width="2.2" />
+  <circle cx="75.76599999999999" cy="711.5999999999999" r="8" fill="var(--_text)" stroke="none" />
+</g>
+</svg>

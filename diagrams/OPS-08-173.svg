@@ -1,79 +1,40 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 571.061 430" width="571.061" height="430" style="--bg:#f5f8ff;--fg:#172d55;--line:#58729f;--accent:#245fe6;--muted:#344f79;--surface:#ffffff;--border:#728bb5;background:var(--bg)">
-<style>
-  
-  text { font-family: 'Arial', system-ui, sans-serif; }
-  svg {
-    /* Derived from --bg and --fg (overridable via --line, --accent, etc.) */
-    --_text:          var(--fg);
-    --_text-sec:      var(--muted, color-mix(in srgb, var(--fg) 60%, var(--bg)));
-    --_text-muted:    var(--muted, color-mix(in srgb, var(--fg) 40%, var(--bg)));
-    --_text-faint:    color-mix(in srgb, var(--fg) 25%, var(--bg));
-    --_line:          var(--line, color-mix(in srgb, var(--fg) 50%, var(--bg)));
-    --_arrow:         var(--accent, color-mix(in srgb, var(--fg) 85%, var(--bg)));
-    --_node-fill:     var(--surface, color-mix(in srgb, var(--fg) 3%, var(--bg)));
-    --_node-stroke:   var(--border, color-mix(in srgb, var(--fg) 20%, var(--bg)));
-    --_group-fill:    var(--bg);
-    --_group-hdr:     color-mix(in srgb, var(--fg) 5%, var(--bg));
-    --_inner-stroke:  color-mix(in srgb, var(--fg) 12%, var(--bg));
-    --_key-badge:     color-mix(in srgb, var(--fg) 10%, var(--bg));
-  }
-
-      .message text { paint-order: stroke; stroke: var(--bg); stroke-width: 4px; }
-    </style>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 699.9999999999999 418.4" width="699.9999999999999" height="418.4" style="background:#f5f8ff">
+<style>text { font-family: Arial, Helvetica, sans-serif } .message text { paint-order: stroke; stroke: #f5f8ff; stroke-width: 5px; stroke-linejoin: round }</style>
 <defs>
-  <marker id="seq-arrow" markerWidth="8" markerHeight="5" refX="8" refY="2.5" orient="auto-start-reverse">
-    <polygon points="0 0, 8 2.5, 0 5" fill="var(--_arrow)" />
-  </marker>
-  <marker id="seq-arrow-open" markerWidth="8" markerHeight="5" refX="8" refY="2.5" orient="auto-start-reverse">
-    <polyline points="0 0, 8 2.5, 0 5" fill="none" stroke="var(--_arrow)" stroke-width="1" />
-  </marker>
+  <marker id="seq-arrow" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="9" refX="10" refY="4.5" orient="auto"><path d="M0 0L11 4.5L0 9Z" fill="#245fe6"/></marker>
+  <marker id="seq-arrow-open" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="10" refX="10" refY="5" orient="auto"><path d="M1 1L10 5L1 9" fill="none" stroke="#245fe6" stroke-width="1.6"/></marker>
+  <marker id="seq-cross" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" refX="14" refY="8"><path d="M2 2L14 14M2 14L14 2" stroke="#c0342b" stroke-width="2.4"/></marker>
 </defs>
-<line class="lifeline" data-actor="D" x1="81.061" y1="70" x2="81.061" y2="400" stroke="var(--_line)" stroke-width="0.75" stroke-dasharray="6 4" />
-<line class="lifeline" data-actor="N" x1="221.061" y1="70" x2="221.061" y2="400" stroke="var(--_line)" stroke-width="0.75" stroke-dasharray="6 4" />
-<line class="lifeline" data-actor="S" x1="361.06100000000004" y1="70" x2="361.06100000000004" y2="400" stroke="var(--_line)" stroke-width="0.75" stroke-dasharray="6 4" />
-<line class="lifeline" data-actor="O" x1="501.06100000000004" y1="70" x2="501.06100000000004" y2="400" stroke="var(--_line)" stroke-width="0.75" stroke-dasharray="6 4" />
-<g class="message" data-from="D" data-to="N" data-label="Start one extra copy" data-line-style="solid" data-arrow-head="filled" data-self="false">
-  <line x1="81.061" y1="90" x2="221.061" y2="90" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" />
-  <text x="151.061" y="80" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">Start one extra copy</text>
-</g>
-<g class="message" data-from="N" data-to="D" data-label="Not ready while warming" data-line-style="dashed" data-arrow-head="filled" data-self="false">
-  <line x1="221.061" y1="130" x2="81.061" y2="130" stroke="var(--_line)" stroke-width="1" stroke-dasharray="6 4" marker-end="url(#seq-arrow)" />
-  <text x="151.061" y="120" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">Not ready while warming</text>
-</g>
-<g class="message" data-from="S" data-to="O" data-label="Traffic still goes to old copies" data-line-style="solid" data-arrow-head="filled" data-self="false">
-  <line x1="361.06100000000004" y1="170" x2="501.06100000000004" y2="170" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" />
-  <text x="431.06100000000004" y="160" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">Traffic still goes to old copies</text>
-</g>
-<g class="message" data-from="N" data-to="D" data-label="Ready" data-line-style="dashed" data-arrow-head="filled" data-self="false">
-  <line x1="221.061" y1="210" x2="81.061" y2="210" stroke="var(--_line)" stroke-width="1" stroke-dasharray="6 4" marker-end="url(#seq-arrow)" />
-  <text x="151.061" y="200" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">Ready</text>
-</g>
-<g class="message" data-from="S" data-to="N" data-label="Traffic now includes the new copy" data-line-style="solid" data-arrow-head="filled" data-self="false">
-  <line x1="361.06100000000004" y1="250" x2="221.061" y2="250" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" />
-  <text x="291.06100000000004" y="240" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">Traffic now includes the new copy</text>
-</g>
-<g class="message" data-from="D" data-to="O" data-label="Finish your work and stop" data-line-style="solid" data-arrow-head="filled" data-self="false">
-  <line x1="81.061" y1="290" x2="501.06100000000004" y2="290" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" />
-  <text x="291.06100000000004" y="280" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">Finish your work and stop</text>
-</g>
-<g class="message" data-from="D" data-to="D" data-label="Repeat for the next copy" data-line-style="solid" data-arrow-head="filled" data-self="true">
-  <polyline points="81.061,330 111.061,330 111.061,350 81.061,350" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" />
-  <text x="119.061" y="340" font-size="11" text-anchor="start" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">Repeat for the next copy</text>
-</g>
-<g class="actor" data-id="D" data-label="Deployment" data-type="participant">
-  <rect x="30.000000000000007" y="30" width="102.122" height="40" rx="4" ry="4" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
-  <text x="81.061" y="50" font-size="13" text-anchor="middle" font-weight="500" fill="var(--_text)" dy="4.55">Deployment</text>
-</g>
-<g class="actor" data-id="N" data-label="New pod" data-type="participant">
-  <rect x="179.2625" y="30" width="83.59700000000001" height="40" rx="4" ry="4" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
-  <text x="221.061" y="50" font-size="13" text-anchor="middle" font-weight="500" fill="var(--_text)" dy="4.55">New pod</text>
-</g>
-<g class="actor" data-id="S" data-label="Service" data-type="participant">
-  <rect x="320.374" y="30" width="81.374" height="40" rx="4" ry="4" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
-  <text x="361.06100000000004" y="50" font-size="13" text-anchor="middle" font-weight="500" fill="var(--_text)" dy="4.55">Service</text>
-</g>
-<g class="actor" data-id="O" data-label="Old pod" data-type="participant">
-  <rect x="461.06100000000004" y="30" width="80" height="40" rx="4" ry="4" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
-  <text x="501.06100000000004" y="50" font-size="13" text-anchor="middle" font-weight="500" fill="var(--_text)" dy="4.55">Old pod</text>
-</g>
+
+<line class="lifeline" x1="75.7448" y1="58.8" x2="75.7448" y2="400.4" stroke="#5f7ba8" stroke-width="1" stroke-dasharray="5 5"/>
+<line class="lifeline" x1="242.43604435762919" y1="58.8" x2="242.43604435762919" y2="400.4" stroke="#5f7ba8" stroke-width="1" stroke-dasharray="5 5"/>
+<line class="lifeline" x1="452.51468454068527" y1="58.8" x2="452.51468454068527" y2="400.4" stroke="#5f7ba8" stroke-width="1" stroke-dasharray="5 5"/>
+<line class="lifeline" x1="639.8503999999999" y1="58.8" x2="639.8503999999999" y2="400.4" stroke="#5f7ba8" stroke-width="1" stroke-dasharray="5 5"/>
+<g class="message"><text x="159.0904221788146" y="82.89999999999999" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f" dy="4.8999999999999995">Start one extra copy</text>
+        <line x1="75.7448" y1="98" x2="242.43604435762919" y2="98" fill="none" stroke="#4a6592" stroke-width="1.6" marker-end="url(#seq-arrow)"/></g>
+<g class="message"><text x="159.0904221788146" y="124.1" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f" dy="4.8999999999999995">Not ready while warming</text>
+        <line x1="242.43604435762919" y1="139.2" x2="75.7448" y2="139.2" fill="none" stroke="#4a6592" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#seq-arrow)"/></g>
+<g class="message"><text x="546.1825422703425" y="174.39999999999998" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f"><tspan x="546.1825422703425" dy="-4.2">Traffic still goes</tspan><tspan x="546.1825422703425" dy="18.2">to old copies</tspan></text>
+        <line x1="452.51468454068527" y1="198.6" x2="639.8503999999999" y2="198.6" fill="none" stroke="#4a6592" stroke-width="1.6" marker-end="url(#seq-arrow)"/></g>
+<g class="message"><text x="159.0904221788146" y="224.7" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f" dy="4.8999999999999995">Ready</text>
+        <line x1="242.43604435762919" y1="239.79999999999998" x2="75.7448" y2="239.79999999999998" fill="none" stroke="#4a6592" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#seq-arrow)"/></g>
+<g class="message"><text x="347.4753644491572" y="275" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f"><tspan x="347.4753644491572" dy="-4.2">Traffic now includes</tspan><tspan x="347.4753644491572" dy="18.2">the new copy</tspan></text>
+        <line x1="452.51468454068527" y1="299.2" x2="242.43604435762919" y2="299.2" fill="none" stroke="#4a6592" stroke-width="1.6" marker-end="url(#seq-arrow)"/></g>
+<g class="message"><text x="357.7976" y="325.3" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f" dy="4.8999999999999995">Finish your work and stop</text>
+        <line x1="75.7448" y1="340.4" x2="639.8503999999999" y2="340.4" fill="none" stroke="#4a6592" stroke-width="1.6" marker-end="url(#seq-arrow)"/></g>
+<g class="message"><polyline points="75.7448,359.4 101.7448,359.4 101.7448,381.4 75.7448,381.4" fill="none" stroke="#4a6592" stroke-width="1.6" marker-end="url(#seq-arrow)"/>
+        <text x="108.7448" y="370.4" font-size="14" text-anchor="start" font-weight="400" fill="#2b456f" dy="4.8999999999999995">Repeat for the next copy</text></g>
+<g class="actor"><rect x="18" y="18" width="115.4896" height="40.8"
+    rx="5" fill="#ffffff" stroke="#5f7ba8" stroke-width="1.4"/>
+    <text x="75.7448" y="38.4" font-size="16" text-anchor="middle" font-weight="500" fill="#172d55" dy="5.6">Deployment</text></g>
+<g class="actor"><rect x="196.6840443576292" y="18" width="91.50399999999999" height="40.8"
+    rx="5" fill="#ffffff" stroke="#5f7ba8" stroke-width="1.4"/>
+    <text x="242.43604435762919" y="38.4" font-size="16" text-anchor="middle" font-weight="500" fill="#172d55" dy="5.6">New pod</text></g>
+<g class="actor"><rect x="408.0850845406853" y="18" width="88.85919999999999" height="40.8"
+    rx="5" fill="#ffffff" stroke="#5f7ba8" stroke-width="1.4"/>
+    <text x="452.51468454068527" y="38.4" font-size="16" text-anchor="middle" font-weight="500" fill="#172d55" dy="5.6">Service</text></g>
+<g class="actor"><rect x="597.7008" y="18" width="84.29919999999998" height="40.8"
+    rx="5" fill="#ffffff" stroke="#5f7ba8" stroke-width="1.4"/>
+    <text x="639.8503999999999" y="38.4" font-size="16" text-anchor="middle" font-weight="500" fill="#172d55" dy="5.6">Old pod</text></g>
+
 </svg>

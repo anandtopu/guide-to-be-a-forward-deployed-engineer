@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 281.24479999999994 567.6" width="281.24479999999994" height="567.6" style="--bg:#f5f8ff;--fg:#172d55;--line:#4a6592;--accent:#245fe6;--muted:#2b456f;--surface:#ffffff;--border:#5f7ba8;background:var(--bg)">
+<style>
+  
+  text { font-family: 'Arial', system-ui, sans-serif; }
+  svg {
+    /* Derived from --bg and --fg (overridable via --line, --accent, etc.) */
+    --_text:          var(--fg);
+    --_text-sec:      var(--muted, color-mix(in srgb, var(--fg) 60%, var(--bg)));
+    --_text-muted:    var(--muted, color-mix(in srgb, var(--fg) 40%, var(--bg)));
+    --_text-faint:    color-mix(in srgb, var(--fg) 25%, var(--bg));
+    --_line:          var(--line, color-mix(in srgb, var(--fg) 50%, var(--bg)));
+    --_arrow:         var(--accent, color-mix(in srgb, var(--fg) 85%, var(--bg)));
+    --_node-fill:     var(--surface, color-mix(in srgb, var(--fg) 3%, var(--bg)));
+    --_node-stroke:   var(--border, color-mix(in srgb, var(--fg) 20%, var(--bg)));
+    --_group-fill:    var(--bg);
+    --_group-hdr:     color-mix(in srgb, var(--fg) 5%, var(--bg));
+    --_inner-stroke:  color-mix(in srgb, var(--fg) 12%, var(--bg));
+    --_key-badge:     color-mix(in srgb, var(--fg) 10%, var(--bg));
+  }
+</style>
+<defs>
+  <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+    <polygon points="0 0, 10 3.5, 0 7" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+  <marker id="arrowhead-start" markerWidth="10" markerHeight="7" refX="1" refY="3.5" orient="auto-start-reverse">
+    <polygon points="10 0, 0 3.5, 10 7" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+</defs>
+<polyline class="edge" data-from="A" data-to="B" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="141.2608,65.6 141.2608,95.6" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="B" data-to="C" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="141.2608,155.2 141.2608,185.2" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="C" data-to="D" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="141.2608,224 141.2608,239 70.9496,239 70.9496,253.99999999999997" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="C" data-to="E" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="141.2608,224 141.2608,239 211.572,239 211.572,253.99999999999997" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="D" data-to="F" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="70.9496,313.59999999999997 70.9496,328.59999999999997 141.26080000000002,328.59999999999997 141.26080000000002,343.59999999999997" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="E" data-to="F" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="211.572,313.59999999999997 211.572,328.59999999999997 141.26080000000002,328.59999999999997 141.26080000000002,343.59999999999997" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="F" data-to="G" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="141.2608,382.4 141.2608,412.4" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="G" data-to="H" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="141.2608,472 141.2608,502" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<g class="node" data-id="A" data-label="Decide what
+one case is" data-shape="rectangle">
+  <rect x="82.148" y="6" width="118.22559999999999" height="59.6" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="141.2608" y="35.8" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)"><tspan x="141.2608" dy="-4.800000000000001">Decide what</tspan><tspan x="141.2608" dy="20.8">one case is</tspan></text>
+</g>
+<g class="node" data-id="B" data-label="Choose routine, rare
+and unclear cases" data-shape="rectangle">
+  <rect x="50.13679999999998" y="95.6" width="182.24800000000002" height="59.6" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="141.2608" y="125.39999999999999" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)"><tspan x="141.2608" dy="-4.800000000000001">Choose routine, rare</tspan><tspan x="141.2608" dy="20.8">and unclear cases</tspan></text>
+</g>
+<g class="node" data-id="C" data-label="Write the labeling guide" data-shape="rectangle">
+  <rect x="42.658399999999986" y="185.2" width="197.2048" height="38.8" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="141.2608" y="204.6" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)" dy="5.6">Write the labeling guide</text>
+</g>
+<g class="node" data-id="D" data-label="Reviewer one
+labels alone" data-shape="rectangle">
+  <rect x="6" y="253.99999999999997" width="129.8992" height="59.6" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="70.9496" y="283.79999999999995" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)"><tspan x="70.9496" dy="-4.800000000000001">Reviewer one</tspan><tspan x="70.9496" dy="20.8">labels alone</tspan></text>
+</g>
+<g class="node" data-id="E" data-label="Reviewer two
+labels alone" data-shape="rectangle">
+  <rect x="147.8992" y="253.99999999999997" width="127.34559999999999" height="59.6" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="211.572" y="283.79999999999995" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)"><tspan x="211.572" dy="-4.800000000000001">Reviewer two</tspan><tspan x="211.572" dy="20.8">labels alone</tspan></text>
+</g>
+<g class="node" data-id="F" data-label="Measure agreement" data-shape="rectangle">
+  <rect x="52.5536" y="343.59999999999997" width="177.4144" height="38.8" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="141.26080000000002" y="362.99999999999994" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)" dy="5.6">Measure agreement</text>
+</g>
+<g class="node" data-id="G" data-label="Settle differences
+and record reasons" data-shape="rectangle">
+  <rect x="53.10080000000001" y="412.4" width="176.32" height="59.6" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="141.26080000000002" y="442.2" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)"><tspan x="141.26080000000002" dy="-4.800000000000001">Settle differences</tspan><tspan x="141.26080000000002" dy="20.8">and record reasons</tspan></text>
+</g>
+<g class="node" data-id="H" data-label="Split and freeze
+version one" data-shape="rectangle">
+  <rect x="69.2432" y="502" width="144.0352" height="59.6" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="141.26080000000002" y="531.8" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)"><tspan x="141.26080000000002" dy="-4.800000000000001">Split and freeze</tspan><tspan x="141.26080000000002" dy="20.8">version one</tspan></text>
+</g>
+</svg>

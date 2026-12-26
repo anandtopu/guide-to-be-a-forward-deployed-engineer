@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 481.19999999999993" width="360" height="481.19999999999993" style="background:#f5f8ff">
+<style>text { font-family: Arial, Helvetica, sans-serif } .message text { paint-order: stroke; stroke: #f5f8ff; stroke-width: 5px; stroke-linejoin: round }</style>
+<defs>
+  <marker id="seq-arrow" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="9" refX="10" refY="4.5" orient="auto"><path d="M0 0L11 4.5L0 9Z" fill="#245fe6"/></marker>
+  <marker id="seq-arrow-open" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="10" refX="10" refY="5" orient="auto"><path d="M1 1L10 5L1 9" fill="none" stroke="#245fe6" stroke-width="1.6"/></marker>
+  <marker id="seq-cross" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" refX="14" refY="8"><path d="M2 2L14 14M2 14L14 2" stroke="#c0342b" stroke-width="2.4"/></marker>
+</defs>
+
+<line class="lifeline" x1="47.403200000000005" y1="61.6" x2="47.403200000000005" y2="475.19999999999993" stroke="#5f7ba8" stroke-width="1" stroke-dasharray="5 5"/>
+<line class="lifeline" x1="143.8351079877266" y1="61.6" x2="143.8351079877266" y2="475.19999999999993" stroke="#5f7ba8" stroke-width="1" stroke-dasharray="5 5"/>
+<line class="lifeline" x1="235.66502922369597" y1="61.6" x2="235.66502922369597" y2="475.19999999999993" stroke="#5f7ba8" stroke-width="1" stroke-dasharray="5 5"/>
+<line class="lifeline" x1="317.65840000000003" y1="61.6" x2="317.65840000000003" y2="475.19999999999993" stroke="#5f7ba8" stroke-width="1" stroke-dasharray="5 5"/>
+<g class="message"><text x="95.61915399386329" y="94.8" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f"><tspan x="95.61915399386329" dy="-4.2">Can you</tspan><tspan x="95.61915399386329" dy="18.2">add this</tspan></text>
+        <line x1="47.403200000000005" y1="119" x2="143.8351079877266" y2="119" fill="none" stroke="#4a6592" stroke-width="1.6" marker-end="url(#seq-arrow)"/></g>
+<g class="message"><text x="189.75006860571128" y="154.2" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f"><tspan x="189.75006860571128" dy="-4.2">Is any of it</tspan><tspan x="189.75006860571128" dy="18.2">shared work</tspan></text>
+        <line x1="143.8351079877266" y1="178.4" x2="235.66502922369597" y2="178.4" fill="none" stroke="#4a6592" stroke-width="1.6" marker-end="url(#seq-arrow)"/></g>
+<g class="message"><text x="189.75006860571128" y="213.6" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f"><tspan x="189.75006860571128" dy="-4.2">Written</tspan><tspan x="189.75006860571128" dy="18.2">yes or no</tspan></text>
+        <line x1="235.66502922369597" y1="237.8" x2="143.8351079877266" y2="237.8" fill="none" stroke="#4a6592" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#seq-arrow)"/></g>
+<g class="message"><text x="230.7467539938633" y="263.90000000000003" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f" dy="4.8999999999999995">Days, price and new ceiling</text>
+        <line x1="143.8351079877266" y1="279" x2="317.65840000000003" y2="279" fill="none" stroke="#4a6592" stroke-width="1.6" marker-end="url(#seq-arrow)"/></g>
+<g class="message"><text x="230.7467539938633" y="305.1" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f" dy="4.8999999999999995">Approved to offer</text>
+        <line x1="317.65840000000003" y1="320.2" x2="143.8351079877266" y2="320.2" fill="none" stroke="#4a6592" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#seq-arrow)"/></g>
+<g class="message"><text x="95.61915399386329" y="364.5" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f"><tspan x="95.61915399386329" dy="-13.3">One page</tspan><tspan x="95.61915399386329" dy="18.2">change</tspan><tspan x="95.61915399386329" dy="18.2">request</tspan></text>
+        <line x1="143.8351079877266" y1="397.79999999999995" x2="47.403200000000005" y2="397.79999999999995" fill="none" stroke="#4a6592" stroke-width="1.6" marker-end="url(#seq-arrow)"/></g>
+<g class="message"><text x="95.61915399386329" y="432.99999999999994" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f"><tspan x="95.61915399386329" dy="-4.2">Signed and</tspan><tspan x="95.61915399386329" dy="18.2">work can start</tspan></text>
+        <line x1="47.403200000000005" y1="457.19999999999993" x2="143.8351079877266" y2="457.19999999999993" fill="none" stroke="#4a6592" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#seq-arrow)"/></g>
+<g class="actor"><rect x="6" y="6" width="82.80640000000001" height="55.6"
+    rx="5" fill="#ffffff" stroke="#5f7ba8" stroke-width="1.4"/>
+    <text x="47.403200000000005" y="33.8" font-size="16" text-anchor="middle" font-weight="500" fill="#172d55"><tspan x="47.403200000000005" dy="-4.800000000000001">Customer</tspan><tspan x="47.403200000000005" dy="20.8">sponsor</tspan></text></g>
+<g class="actor"><rect x="103.84550798772659" y="6" width="79.9792" height="55.6"
+    rx="5" fill="#ffffff" stroke="#5f7ba8" stroke-width="1.4"/>
+    <text x="143.8351079877266" y="33.8" font-size="16" text-anchor="middle" font-weight="500" fill="#172d55" dy="5.6">Engineer</text></g>
+<g class="actor"><rect x="197.54502922369596" y="6" width="76.24" height="55.6"
+    rx="5" fill="#ffffff" stroke="#5f7ba8" stroke-width="1.4"/>
+    <text x="235.66502922369597" y="33.8" font-size="16" text-anchor="middle" font-weight="500" fill="#172d55"><tspan x="235.66502922369597" dy="-4.800000000000001">Product</tspan><tspan x="235.66502922369597" dy="20.8">manager</tspan></text></g>
+<g class="actor"><rect x="281.31680000000006" y="6" width="72.68319999999999" height="55.6"
+    rx="5" fill="#ffffff" stroke="#5f7ba8" stroke-width="1.4"/>
+    <text x="317.65840000000003" y="33.8" font-size="16" text-anchor="middle" font-weight="500" fill="#172d55" dy="5.6">Finance</text></g>
+
+</svg>

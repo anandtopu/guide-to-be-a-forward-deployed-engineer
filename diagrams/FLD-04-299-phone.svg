@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 387.59999999999997" width="360" height="387.59999999999997" style="background:#f5f8ff">
+<style>text { font-family: Arial, Helvetica, sans-serif } .message text { paint-order: stroke; stroke: #f5f8ff; stroke-width: 5px; stroke-linejoin: round }</style>
+<defs>
+  <marker id="seq-arrow" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="9" refX="10" refY="4.5" orient="auto"><path d="M0 0L11 4.5L0 9Z" fill="#245fe6"/></marker>
+  <marker id="seq-arrow-open" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="10" refX="10" refY="5" orient="auto"><path d="M1 1L10 5L1 9" fill="none" stroke="#245fe6" stroke-width="1.6"/></marker>
+  <marker id="seq-cross" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" refX="14" refY="8"><path d="M2 2L14 14M2 14L14 2" stroke="#c0342b" stroke-width="2.4"/></marker>
+</defs>
+
+<line class="lifeline" x1="45.5792" y1="40.8" x2="45.5792" y2="381.59999999999997" stroke="#5f7ba8" stroke-width="1" stroke-dasharray="5 5"/>
+<line class="lifeline" x1="206.91300258675898" y1="40.8" x2="206.91300258675898" y2="381.59999999999997" stroke="#5f7ba8" stroke-width="1" stroke-dasharray="5 5"/>
+<line class="lifeline" x1="314.2384" y1="40.8" x2="314.2384" y2="381.59999999999997" stroke="#5f7ba8" stroke-width="1" stroke-dasharray="5 5"/>
+<g class="message"><text x="126.2461012933795" y="64.89999999999999" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f" dy="4.8999999999999995">Test order on Classic</text>
+        <line x1="45.5792" y1="80" x2="206.91300258675898" y2="80" fill="none" stroke="#4a6592" stroke-width="1.6" marker-end="url(#seq-arrow)"/></g>
+<g class="message"><text x="126.2461012933795" y="106.1" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f" dy="4.8999999999999995">15 minutes</text>
+        <line x1="206.91300258675898" y1="121.2" x2="45.5792" y2="121.2" fill="none" stroke="#4a6592" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#seq-arrow)"/></g>
+<g class="message"><text x="126.2461012933795" y="156.39999999999998" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f"><tspan x="126.2461012933795" dy="-4.2">Switch to version</tspan><tspan x="126.2461012933795" dy="18.2">two and test again</tspan></text>
+        <line x1="45.5792" y1="180.6" x2="206.91300258675898" y2="180.6" fill="none" stroke="#4a6592" stroke-width="1.6" marker-end="url(#seq-arrow)"/></g>
+<g class="message"><text x="126.2461012933795" y="206.7" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f" dy="4.8999999999999995">120 minutes</text>
+        <line x1="206.91300258675898" y1="221.79999999999998" x2="45.5792" y2="221.79999999999998" fill="none" stroke="#4a6592" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#seq-arrow)"/></g>
+<g class="message"><text x="126.2461012933795" y="257" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f"><tspan x="126.2461012933795" dy="-4.2">Switch to Classic</tspan><tspan x="126.2461012933795" dy="18.2">and test again</tspan></text>
+        <line x1="45.5792" y1="281.2" x2="206.91300258675898" y2="281.2" fill="none" stroke="#4a6592" stroke-width="1.6" marker-end="url(#seq-arrow)"/></g>
+<g class="message"><text x="126.2461012933795" y="307.3" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f" dy="4.8999999999999995">15 minutes</text>
+        <line x1="206.91300258675898" y1="322.4" x2="45.5792" y2="322.4" fill="none" stroke="#4a6592" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#seq-arrow)"/></g>
+<g class="message"><text x="179.9088" y="348.5" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f" dy="4.8999999999999995">Version two disabled and fallback verified</text>
+        <line x1="45.5792" y1="363.59999999999997" x2="314.2384" y2="363.59999999999997" fill="none" stroke="#4a6592" stroke-width="1.6" marker-end="url(#seq-arrow)"/></g>
+<g class="actor"><rect x="6" y="6" width="79.1584" height="34.8"
+    rx="5" fill="#ffffff" stroke="#5f7ba8" stroke-width="1.4"/>
+    <text x="45.5792" y="23.4" font-size="16" text-anchor="middle" font-weight="500" fill="#172d55" dy="5.6">Operator</text></g>
+<g class="actor"><rect x="165.82900258675897" y="6" width="82.16799999999999" height="34.8"
+    rx="5" fill="#ffffff" stroke="#5f7ba8" stroke-width="1.4"/>
+    <text x="206.91300258675898" y="23.4" font-size="16" text-anchor="middle" font-weight="500" fill="#172d55" dy="5.6">Estimator</text></g>
+<g class="actor"><rect x="274.4768" y="6" width="79.5232" height="34.8"
+    rx="5" fill="#ffffff" stroke="#5f7ba8" stroke-width="1.4"/>
+    <text x="314.2384" y="23.4" font-size="16" text-anchor="middle" font-weight="500" fill="#172d55" dy="5.6">Shift lead</text></g>
+
+</svg>

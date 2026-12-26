@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 279.3296 262.4" width="279.3296" height="262.4" style="--bg:#f5f8ff;--fg:#172d55;--line:#4a6592;--accent:#245fe6;--muted:#2b456f;--surface:#ffffff;--border:#5f7ba8;background:var(--bg)">
+<style>
+  
+  text { font-family: 'Arial', system-ui, sans-serif; }
+  svg {
+    /* Derived from --bg and --fg (overridable via --line, --accent, etc.) */
+    --_text:          var(--fg);
+    --_text-sec:      var(--muted, color-mix(in srgb, var(--fg) 60%, var(--bg)));
+    --_text-muted:    var(--muted, color-mix(in srgb, var(--fg) 40%, var(--bg)));
+    --_text-faint:    color-mix(in srgb, var(--fg) 25%, var(--bg));
+    --_line:          var(--line, color-mix(in srgb, var(--fg) 50%, var(--bg)));
+    --_arrow:         var(--accent, color-mix(in srgb, var(--fg) 85%, var(--bg)));
+    --_node-fill:     var(--surface, color-mix(in srgb, var(--fg) 3%, var(--bg)));
+    --_node-stroke:   var(--border, color-mix(in srgb, var(--fg) 20%, var(--bg)));
+    --_group-fill:    var(--bg);
+    --_group-hdr:     color-mix(in srgb, var(--fg) 5%, var(--bg));
+    --_inner-stroke:  color-mix(in srgb, var(--fg) 12%, var(--bg));
+    --_key-badge:     color-mix(in srgb, var(--fg) 10%, var(--bg));
+  }
+</style>
+<defs>
+  <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+    <polygon points="0 0, 10 3.5, 0 7" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+  <marker id="arrowhead-start" markerWidth="10" markerHeight="7" refX="1" refY="3.5" orient="auto-start-reverse">
+    <polygon points="10 0, 0 3.5, 10 7" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+</defs>
+<polyline class="edge" data-from="Feed" data-to="Profile" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="174.36386666666667,44.8 174.36386666666667,74.8" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Profile" data-to="Shape" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="174.36386666666667,113.6 174.36386666666667,128.6 112.67866666666666,128.6 112.67866666666666,143.6" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Shape" data-to="Normalize" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="112.67866666666666,182.39999999999998 112.67866666666666,197.39999999999998 77.744,197.39999999999998 77.744,212.4" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Shape" data-to="Hold" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="112.67866666666666,182.39999999999998 112.67866666666666,197.39999999999998 217.40879999999999,197.39999999999998 217.40879999999999,212.4" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Profile" data-to="Hold" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="174.36386666666667,113.6 174.36386666666667,128.6 217.40879999999999,128.6 217.40879999999999,212.4" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<g class="node" data-id="Feed" data-label="Feed" data-shape="rectangle">
+  <rect x="140.01186666666666" y="6" width="68.704" height="38.8" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="174.36386666666667" y="25.4" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)" dy="5.6">Feed</text>
+</g>
+<g class="node" data-id="Profile" data-label="Count repeated IDs" data-shape="rectangle">
+  <rect x="89.12226666666668" y="74.8" width="170.48319999999998" height="38.8" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="174.36386666666667" y="94.19999999999999" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)" dy="5.6">Count repeated IDs</text>
+</g>
+<g class="node" data-id="Shape" data-label="Check version and fields" data-shape="rectangle">
+  <rect x="7.874666666666656" y="143.6" width="209.608" height="38.8" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="112.67866666666666" y="163" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)" dy="5.6">Check version and fields</text>
+</g>
+<g class="node" data-id="Normalize" data-label="Grams and UTC" data-shape="rectangle">
+  <rect x="6" y="212.4" width="143.488" height="38.8" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="77.744" y="231.8" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)" dy="5.6">Grams and UTC</text>
+</g>
+<g class="node" data-id="Hold" data-label="Quarantine" data-shape="rectangle">
+  <rect x="161.488" y="212.4" width="111.8416" height="38.8" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="217.40879999999999" y="231.8" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)" dy="5.6">Quarantine</text>
+</g>
+</svg>

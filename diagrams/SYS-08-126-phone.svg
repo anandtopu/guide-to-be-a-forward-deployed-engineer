@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 365.4" width="360" height="365.4" style="background:#f5f8ff">
+<style>text { font-family: Arial, Helvetica, sans-serif } .message text { paint-order: stroke; stroke: #f5f8ff; stroke-width: 5px; stroke-linejoin: round }</style>
+<defs>
+  <marker id="seq-arrow" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="9" refX="10" refY="4.5" orient="auto"><path d="M0 0L11 4.5L0 9Z" fill="#245fe6"/></marker>
+  <marker id="seq-arrow-open" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="10" refX="10" refY="5" orient="auto"><path d="M1 1L10 5L1 9" fill="none" stroke="#245fe6" stroke-width="1.6"/></marker>
+  <marker id="seq-cross" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" refX="14" refY="8"><path d="M2 2L14 14M2 14L14 2" stroke="#c0342b" stroke-width="2.4"/></marker>
+</defs>
+
+<line class="lifeline" x1="28" y1="40.8" x2="28" y2="359.4" stroke="#5f7ba8" stroke-width="1" stroke-dasharray="5 5"/>
+<line class="lifeline" x1="172.99109866117402" y1="40.8" x2="172.99109866117402" y2="359.4" stroke="#5f7ba8" stroke-width="1" stroke-dasharray="5 5"/>
+<line class="lifeline" x1="321.352" y1="40.8" x2="321.352" y2="359.4" stroke="#5f7ba8" stroke-width="1" stroke-dasharray="5 5"/>
+<g class="message"><text x="100.49554933058701" y="64.89999999999999" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f" dy="4.8999999999999995">Order, first attempt</text>
+        <line x1="28" y1="80" x2="172.99109866117402" y2="80" fill="none" stroke="#4a6592" stroke-width="1.6" marker-end="url(#seq-arrow)"/></g>
+<g class="message"><polyline points="28,99 46,99 46,121 28,121" fill="none" stroke="#4a6592" stroke-width="1.6" marker-end="url(#seq-arrow)"/>
+        <text x="53" y="110" font-size="14" text-anchor="start" font-weight="400" fill="#2b456f" dy="4.8999999999999995">Give up after 3 ticks</text></g>
+<g class="message"><text x="100.49554933058701" y="157.2" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f"><tspan x="100.49554933058701" dy="-4.2">Same order,</tspan><tspan x="100.49554933058701" dy="18.2">second attempt</tspan></text>
+        <line x1="28" y1="181.4" x2="172.99109866117402" y2="181.4" fill="none" stroke="#4a6592" stroke-width="1.6" marker-end="url(#seq-arrow)"/></g>
+<g class="message"><text x="247.171549330587" y="216.6" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f"><tspan x="247.171549330587" dy="-4.2">First attempt,</tspan><tspan x="247.171549330587" dy="18.2">now too old</tspan></text>
+        <line x1="172.99109866117402" y1="240.8" x2="321.352" y2="240.8" fill="none" stroke="#4a6592" stroke-width="1.6" marker-end="url(#seq-arrow)"/></g>
+<g class="message"><text x="174.676" y="266.90000000000003" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f" dy="4.8999999999999995">Answer nobody waits for</text>
+        <line x1="321.352" y1="282" x2="28" y2="282" fill="none" stroke="#4a6592" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#seq-arrow)"/></g>
+<g class="message"><text x="247.171549330587" y="317.2" font-size="14" text-anchor="middle" font-weight="400" fill="#2b456f"><tspan x="247.171549330587" dy="-4.2">Second attempt,</tspan><tspan x="247.171549330587" dy="18.2">also too old</tspan></text>
+        <line x1="172.99109866117402" y1="341.4" x2="321.352" y2="341.4" fill="none" stroke="#4a6592" stroke-width="1.6" marker-end="url(#seq-arrow)"/></g>
+<g class="actor"><rect x="6" y="6" width="44" height="34.8"
+    rx="5" fill="#ffffff" stroke="#5f7ba8" stroke-width="1.4"/>
+    <text x="28" y="23.4" font-size="16" text-anchor="middle" font-weight="500" fill="#172d55" dy="5.6">App</text></g>
+<g class="actor"><rect x="143.07909866117402" y="6" width="59.824" height="34.8"
+    rx="5" fill="#ffffff" stroke="#5f7ba8" stroke-width="1.4"/>
+    <text x="172.99109866117402" y="23.4" font-size="16" text-anchor="middle" font-weight="500" fill="#172d55" dy="5.6">Queue</text></g>
+<g class="actor"><rect x="288.70399999999995" y="6" width="65.29599999999999" height="34.8"
+    rx="5" fill="#ffffff" stroke="#5f7ba8" stroke-width="1.4"/>
+    <text x="321.352" y="23.4" font-size="16" text-anchor="middle" font-weight="500" fill="#172d55" dy="5.6">Server</text></g>
+
+</svg>

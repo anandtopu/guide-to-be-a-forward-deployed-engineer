@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 331.2460666666667 711.2" width="331.2460666666667" height="711.2" style="--bg:#f5f8ff;--fg:#172d55;--line:#4a6592;--accent:#245fe6;--muted:#2b456f;--surface:#ffffff;--border:#5f7ba8;background:var(--bg)">
+<style>
+  
+  text { font-family: 'Arial', system-ui, sans-serif; }
+  svg {
+    /* Derived from --bg and --fg (overridable via --line, --accent, etc.) */
+    --_text:          var(--fg);
+    --_text-sec:      var(--muted, color-mix(in srgb, var(--fg) 60%, var(--bg)));
+    --_text-muted:    var(--muted, color-mix(in srgb, var(--fg) 40%, var(--bg)));
+    --_text-faint:    color-mix(in srgb, var(--fg) 25%, var(--bg));
+    --_line:          var(--line, color-mix(in srgb, var(--fg) 50%, var(--bg)));
+    --_arrow:         var(--accent, color-mix(in srgb, var(--fg) 85%, var(--bg)));
+    --_node-fill:     var(--surface, color-mix(in srgb, var(--fg) 3%, var(--bg)));
+    --_node-stroke:   var(--border, color-mix(in srgb, var(--fg) 20%, var(--bg)));
+    --_group-fill:    var(--bg);
+    --_group-hdr:     color-mix(in srgb, var(--fg) 5%, var(--bg));
+    --_inner-stroke:  color-mix(in srgb, var(--fg) 12%, var(--bg));
+    --_key-badge:     color-mix(in srgb, var(--fg) 10%, var(--bg));
+  }
+</style>
+<defs>
+  <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+    <polygon points="0 0, 10 3.5, 0 7" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+  <marker id="arrowhead-start" markerWidth="10" markerHeight="7" refX="1" refY="3.5" orient="auto-start-reverse">
+    <polygon points="10 0, 0 3.5, 10 7" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+</defs>
+<polyline class="edge" data-from="_start" data-to="Planned" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="153.61759999999998,34 153.6176,64" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Planned" data-to="Pilot" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="Roster fixed and
+draw recorded" points="153.6176,102.8 153.6176,205.2" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Pilot" data-to="Paused" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="Stop rule hit" points="137.9464,244 137.9464,262 47,262 47,334.4 85.81813333333335,334.4 85.81813333333335,346.4" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Pilot" data-to="Wave" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="Review passed" points="169.2888,244 169.2888,262 231.4202666666667,262 231.4202666666667,457.4 165.45146666666668,457.4 165.45146666666668,469.4" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Wave" data-to="Paused" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="Stop rule hit" points="141.63813333333334,469.4 141.63813333333334,457.4 100.30880000000002,457.4 100.30880000000002,385.2" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Wave" data-to="Everyone" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="Last wave reviewed" points="153.5448,508.2 153.5448,592.4000000000001" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Paused" data-to="Pilot" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="Cause fixed and
+sponsor agrees" points="114.79946666666667,346.4 114.79946666666667,334.4 153.6176,334.4 153.6176,244" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Everyone" data-to="_end" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="153.5448,631.2 153.5448,661.2" fill="none" stroke="var(--_line)" stroke-width="1.6" marker-end="url(#arrowhead)" />
+<g class="edge-label" data-from="Planned" data-to="Pilot" data-label="Roster fixed and
+draw recorded">
+  <rect x="95.1176" y="127.8" width="116.75800000000001" height="52.4" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="153.4966" y="154" text-anchor="middle" font-size="14" font-weight="400" fill="var(--_text-sec)"><tspan x="153.4966" dy="-4.2">Roster fixed and</tspan><tspan x="153.4966" dy="18.2">draw recorded</tspan></text>
+</g>
+<g class="edge-label" data-from="Pilot" data-to="Paused" data-label="Stop rule hit">
+  <rect x="2" y="287.2" width="89.6176" height="34.2" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="46.8088" y="304.3" text-anchor="middle" font-size="14" font-weight="400" fill="var(--_text-sec)" dy="4.8999999999999995">Stop rule hit</text>
+</g>
+<g class="edge-label" data-from="Pilot" data-to="Wave" data-label="Review passed">
+  <rect x="176.4202666666667" y="410.2" width="109.6516" height="34.2" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="231.2460666666667" y="427.3" text-anchor="middle" font-size="14" font-weight="400" fill="var(--_text-sec)" dy="4.8999999999999995">Review passed</text>
+</g>
+<g class="edge-label" data-from="Wave" data-to="Paused" data-label="Stop rule hit">
+  <rect x="55.30880000000001" y="410.2" width="89.6176" height="34.2" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="100.11760000000001" y="427.3" text-anchor="middle" font-size="14" font-weight="400" fill="var(--_text-sec)" dy="4.8999999999999995">Stop rule hit</text>
+</g>
+<g class="edge-label" data-from="Wave" data-to="Everyone" data-label="Last wave reviewed">
+  <rect x="84.04480000000001" y="533.2" width="138.5308" height="34.2" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="153.3102" y="550.3000000000001" text-anchor="middle" font-size="14" font-weight="400" fill="var(--_text-sec)" dy="4.8999999999999995">Last wave reviewed</text>
+</g>
+<g class="edge-label" data-from="Paused" data-to="Pilot" data-label="Cause fixed and
+sponsor agrees">
+  <rect x="95.6176" y="269" width="115.624" height="52.4" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="153.4296" y="295.2" text-anchor="middle" font-size="14" font-weight="400" fill="var(--_text-sec)"><tspan x="153.4296" dy="-4.2">Cause fixed and</tspan><tspan x="153.4296" dy="18.2">sponsor agrees</tspan></text>
+</g>
+<g class="node" data-id="_start" data-label="" data-shape="state-start">
+  <circle cx="153.61759999999998" cy="20" r="12" fill="var(--_text)" stroke="none" />
+</g>
+<g class="node" data-id="Planned" data-label="Planned" data-shape="rounded">
+  <rect x="108.27600000000001" y="64" width="90.68319999999999" height="38.8" rx="6" ry="6" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="153.6176" y="83.4" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)" dy="5.6">Planned</text>
+</g>
+<g class="node" data-id="Pilot" data-label="Pilot" data-shape="rounded">
+  <rect x="122.27520000000001" y="205.2" width="62.684799999999996" height="38.8" rx="6" ry="6" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="153.6176" y="224.6" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)" dy="5.6">Pilot</text>
+</g>
+<g class="node" data-id="Paused" data-label="Paused" data-shape="rounded">
+  <rect x="56.83680000000002" y="346.4" width="86.94399999999999" height="38.8" rx="6" ry="6" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="100.30880000000002" y="365.79999999999995" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)" dy="5.6">Paused</text>
+</g>
+<g class="node" data-id="Wave" data-label="Wave" data-shape="rounded">
+  <rect x="117.82480000000001" y="469.4" width="71.44" height="38.8" rx="6" ry="6" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="153.5448" y="488.79999999999995" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)" dy="5.6">Wave</text>
+</g>
+<g class="node" data-id="Everyone" data-label="Everyone" data-shape="rounded">
+  <rect x="101.8648" y="592.4000000000001" width="103.36" height="38.8" rx="6" ry="6" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1.1" />
+  <text x="153.5448" y="611.8000000000001" text-anchor="middle" font-size="16" font-weight="500" fill="var(--_text)" dy="5.6">Everyone</text>
+</g>
+<g class="node" data-id="_end" data-label="" data-shape="state-end">
+  <circle cx="153.5448" cy="675.2" r="12" fill="none" stroke="var(--_text)" stroke-width="2.2" />
+  <circle cx="153.5448" cy="675.2" r="8" fill="var(--_text)" stroke="none" />
+</g>
+</svg>
