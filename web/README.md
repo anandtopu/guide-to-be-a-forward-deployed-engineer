@@ -17,9 +17,9 @@ Open [localhost on port 3000](http://localhost:3000/). Rebuild after editing the
 ## Edit course content
 
 - Edit the Markdown in `lessons/`, `topics/`, [CATALOG.md](../CATALOG.md), [PLAN.md](../PLAN.md) and [CHECKPOINTS.md](../CHECKPOINTS.md). Follow [the lesson template](../templates/lesson.md) to preserve section headings, exercise disclosures and quiz formatting.
-- [The Python exporter](../tools/site_data.py) uses the same quiz parser as the [standalone quiz](../quiz.html). Run `python3 tools/quiz.py` after changing quiz content, introductions or titles to refresh the standalone file. Run `python3 tools/maps.py` after changing the catalog to redraw the topic maps.
+- [The Python exporter](../tools/site_data.py) uses the same quiz parser as the [standalone quiz](../quiz.html). Run `python3 tools/quiz.py` after changing quiz content, introductions or titles to refresh the standalone file. Run `python3 tools/maps.py` after changing the catalog to redraw the topic maps, `python3 tools/levels.py` to regroup lessons by level and `python3 tools/glossary.py` to rebuild the glossary.
 - To introduce a new topic, add its section to the catalog and create its Markdown guide. Set a short card description, color and icon in [ui.js](ui.js). A generic book icon is used until you do.
-- [The build script](build.mjs) converts Markdown, highlights code and renders diagrams as local SVGs. It bundles the course data with the site in `dist/`. The output is regenerated on every build.
+- [The build script](build.mjs) converts Markdown, highlights code and renders diagrams as local SVGs. It writes the text of each lesson, topic guide and study page to its own file in `dist/content/`, with a word list for search, so the site loads only the page a reader opens. The output is regenerated on every build.
 
 ## Check and publish
 

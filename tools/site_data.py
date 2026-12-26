@@ -11,6 +11,10 @@ import roadmap
 
 
 ROOT = Path(__file__).resolve().parents[1]
+SECTIONS = (r"^## (Before you start|Key idea|Scenario|Worked example|Field case|Practice|Quiz|Interview|"
+            r"Handoff(?: · .+)?|Go deeper|Sources)$")
+TOPIC_PARTS = {"why": "Why this matters", "start": "Before you start",
+               "project": "Topic project", "further": "Go further"}
 
 
 def topic_data(root, code, title):
@@ -33,27 +37,32 @@ def topic_data(root, code, title):
     # Omit the generated heading. The site supplies its own.
     chart = body.partition(maps.START)[2].partition(maps.END)[0]
     chart = chart.partition("\n## How the lessons connect\n")[2].strip()
-    return {"id": code, "title": title, "intro": intro, "map": chart,
+    parts = dict(zip(*[iter(re.split(r"^## (.+)$", body, flags=re.M)[1:])] * 2))
+    extra = {}
+    for key, heading in TOPIC_PARTS.items():
+        text = re.sub(r"<!--.*?-->", "", parts.get(heading, ""), flags=re.S).partition("\n---\n")[0].strip()
+        if not text:
+            raise ValueError(f"{path} needs a section named {heading}")
+        extra[key] = text
+    return {"id": code, "title": title, "intro": intro, "map": chart, **extra,
             "challenge": challenge.strip(), "answer": answer.strip()}
 
 
 def lesson_header(path, header):
     """Separate structured metadata from introductory notes and tool requirements."""
-    timing = re.search(r"^\*\*([1-9]\d*) minutes\*\* · ([^·\n]+)(?: · (.*))?$", header, re.M)
-    goal = re.search(r"^\*\*Goal\.\*\* (\S.*)$", header, re.M)
-    if not timing or not timing[2].strip() or not goal:
-        raise ValueError(f"{path} needs minutes, level and goal above ## Key idea")
+    try:
+        meta = roadmap.lesson_meta(path, header)
+    except ValueError as exc:
+        raise ValueError(f"{path} needs minutes, level and goal above the first section") from exc
     notes = []
-    tools = [part for part in (timing[3] or "").split(" · ")
-             if part and part != "No prerequisites" and not part.startswith("Builds on ")]
-    if tools:
-        notes.append("**Tools.** " + " · ".join(tools))
+    if meta["tools"]:
+        notes.append("**Tools.** " + " · ".join(meta["tools"]))
     for block in header.strip().split("\n\n"):
-        if block.startswith(("# ", "[Home](", "[Key idea](#key-idea)")):
+        if block.startswith(("# ", "[Home](", "[Before you start](#before-you-start)", "[Key idea](#key-idea)")):
             continue
-        if block.strip() not in (timing[0], goal[0]):
+        if block.strip() not in (meta["timing"], meta["goal_line"]):
             notes.append(block)
-    return int(timing[1]), timing[2].strip(), goal[1].strip(), notes
+    return meta["minutes"], meta["level"], meta["kind"], meta["goal"], notes
 
 
 def lesson_sections(path, parts, notes):
@@ -71,7 +80,7 @@ def lesson_sections(path, parts, notes):
             continue  # quiz.collect supplies the questions and explanations.
         if key == "sources":
             body = body.partition("\n---\n")[0]
-        if key == "key-idea" and notes and body.strip():
+        if not sections and notes and body.strip():
             body = "\n\n".join([*notes, body.strip()])
         if key == "interview":
             # Some interviews end with a bold handoff prompt instead of a heading.
@@ -101,14 +110,13 @@ def collect(root):
                 raise ValueError(f"{lesson.file} needs an unpublished lesson {need}")
         body = (root / lesson.file).read_text(encoding="utf-8")
         roadmap.check_lesson(lesson, body)
-        parts = re.split(r"^## (Key idea|Scenario|Worked example|Field case|Practice|Quiz|Interview|"
-                         r"Handoff(?: · .+)?|Sources)$", body, flags=re.M)
-        minutes, level, goal, notes = lesson_header(lesson.file, parts[0])
+        parts = re.split(SECTIONS, body, flags=re.M)
+        minutes, level, kind, goal, notes = lesson_header(lesson.file, parts[0])
         sections = lesson_sections(lesson.file, parts, notes)
         case = next(s for s in sections if s["id"] == "field-case")
         lessons.append({
             "id": lesson.id, "topic": code, "title": lesson.skill,
-            "minutes": minutes, "level": level, "goal": goal, "needs": list(lesson.needs),
+            "minutes": minutes, "level": level, "kind": kind, "goal": goal, "needs": list(lesson.needs),
             "questions": entry["questions"],
             "caseTitle": case["markdown"].splitlines()[0].removeprefix("### "),
             "sections": sections,
@@ -121,7 +129,11 @@ def collect(root):
     checkpoints = (root / "CHECKPOINTS.md").read_text(encoding="utf-8")
     if not checkpoints.strip():
         raise ValueError("CHECKPOINTS.md is empty")
-    return {"topics": list(topics.values()), "lessons": lessons, "plan": plan, "checkpoints": checkpoints}
+    glossary = (root / "GLOSSARY.md").read_text(encoding="utf-8")
+    if not glossary.strip():
+        raise ValueError("GLOSSARY.md is empty")
+    return {"topics": list(topics.values()), "lessons": lessons, "plan": plan,
+            "checkpoints": checkpoints, "glossary": glossary}
 
 
 if __name__ == "__main__":

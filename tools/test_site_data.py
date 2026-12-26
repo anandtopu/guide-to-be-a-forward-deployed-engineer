@@ -19,6 +19,8 @@ class SiteDataTests(unittest.TestCase):
         data = json.loads(output)
         self.assertEqual(data["plan"], (root / "PLAN.md").read_text(encoding="utf-8"))
         self.assertIn("## Checkpoint 1", data["checkpoints"])
+        self.assertIn("\n## A\n", data["glossary"])
+        self.assertTrue(all(t["why"] and t["start"] and t["project"] and t["further"] for t in data["topics"]))
         self.assertTrue(all(t["map"].startswith("```mermaid") for t in data["topics"]))
         published = [item for item in roadmap.catalog(root).values() if item.available]
         self.assertEqual([lesson["id"] for lesson in data["lessons"]], [item.id for item in published])
@@ -33,8 +35,10 @@ class SiteDataTests(unittest.TestCase):
                 self.assertGreater(lesson["minutes"], 0)
                 self.assertTrue(lesson["level"] and lesson["goal"])
                 ids = [s["id"] for s in lesson["sections"] if s["id"] != "handoff"]
-                self.assertEqual(ids, ["key-idea", "scenario", "worked-example", "field-case",
-                                       "practice", "interview", "sources"])
+                self.assertEqual(ids, ["before-you-start", "key-idea", "scenario", "worked-example",
+                                       "field-case", "practice", "interview", "go-deeper", "sources"])
+                self.assertIn(lesson["level"], roadmap.LEVELS)
+                self.assertIn(lesson["kind"], ("", *roadmap.KINDS))
                 case = next(s for s in lesson["sections"] if s["id"] == "field-case")
                 self.assertTrue(case["markdown"].startswith("### " + lesson["caseTitle"] + "\n"))
                 self.assertIn("<summary>", case["markdown"])
@@ -50,20 +54,20 @@ class SiteDataTests(unittest.TestCase):
 
 [Home](../../README.md) / [Drills](../../topics/TST.md)
 
-**35 minutes** · Timed interview · Python 3.10+ · Builds on [ABC-01](../ABC-01/README.md)
+**35 minutes** · Advanced · Timed interview · Python 3.10+ · Builds on [ABC-01](../ABC-01/README.md)
 
 **Goal.** Explain your result.
 
-[Key idea](#key-idea) · [Practice](#practice)
+[Before you start](#before-you-start) · [Key idea](#key-idea) · [Practice](#practice)
 
 Use a timer.
 
 **Timed attempt.** Take the [quiz](#quiz) last.
 """
         self.assertEqual(site_data.lesson_header("lesson.md", header), (
-            35, "Timed interview", "Explain your result.",
+            35, "Advanced", "Timed interview", "Explain your result.",
             ["**Tools.** Python 3.10+", "Use a timer.", "**Timed attempt.** Take the [quiz](#quiz) last."]))
-        for marker in ["**Goal.**", "**35 minutes**", " · Timed interview"]:
+        for marker in ["**Goal.**", "**35 minutes**", " · Advanced"]:
             with self.subTest(marker=marker), self.assertRaisesRegex(ValueError, "lesson.md"):
                 site_data.lesson_header("lesson.md", header.replace(marker, "broken", 1))
 
@@ -93,9 +97,23 @@ Review the steps.
 
 **Start here** · No prior lessons required.
 
+## Why this matters
+
+It saves a day.
+
+## Before you start
+
+Know [the basics](../PLAN.md).
+
+<!-- A generated block may follow. -->
+
 ## Choose a drill
 
 A linked lesson.
+
+## Topic project
+
+Build one.
 
 ## Try it without notes
 
@@ -107,6 +125,14 @@ What went wrong?
 Explain [the output](../PLAN.md).
 
 </details>
+
+## Go further
+
+Read more.
+
+---
+
+[All topics](../README.md)
 """
         with TemporaryDirectory() as folder:
             root = Path(folder)
@@ -115,9 +141,11 @@ Explain [the output](../PLAN.md).
             path.write_text(source, encoding="utf-8")
             self.assertEqual(site_data.topic_data(root, "TST", "Drills"), {
                 "id": "TST", "title": "Drills", "intro": "Review the steps.",
-                "map": "", "challenge": "What went wrong?", "answer": "Explain [the output](../PLAN.md)."})
+                "map": "", "why": "It saves a day.", "start": "Know [the basics](../PLAN.md).",
+                "project": "Build one.", "further": "Read more.",
+                "challenge": "What went wrong?", "answer": "Explain [the output](../PLAN.md)."})
             for marker in ["Review the steps.", "What went wrong?", "Explain [the output](../PLAN.md).",
-                           "</details>", "# Drills"]:
+                           "</details>", "# Drills", "It saves a day.", "Build one.", "## Go further"]:
                 with self.subTest(marker=marker), self.assertRaisesRegex(ValueError, "topics/TST.md"):
                     path.write_text(source.replace(marker, ""), encoding="utf-8")
                     site_data.topic_data(root, "TST", "Drills")

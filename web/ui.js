@@ -1,5 +1,5 @@
 import {
-  ArrowLeft, ArrowRight, ArrowUpRight, BookOpen, Bookmark, BookmarkCheck,
+  ArrowLeft, ArrowRight, ArrowUpRight, BookA, BookOpen, Bookmark, BookmarkCheck,
   Bot, BrainCircuit, BriefcaseBusiness, Building2, CalendarDays, ChartNoAxesColumn, Check,
   ChevronDown, ChevronRight, Circle, CircleCheck, ClipboardCheck, Clock3,
   CloudCog, CodeXml, Compass, Copy, Cpu, Database,
@@ -9,7 +9,7 @@ import {
 } from "lucide";
 
 const icons = {
-  ArrowLeft, ArrowRight, ArrowUpRight, BookOpen, Bookmark, BookmarkCheck,
+  ArrowLeft, ArrowRight, ArrowUpRight, BookA, BookOpen, Bookmark, BookmarkCheck,
   Bot, BrainCircuit, BriefcaseBusiness, Building2, CalendarDays, ChartNoAxesColumn, Check,
   ChevronDown, ChevronRight, Circle, CircleCheck, ClipboardCheck, Clock3,
   CloudCog, CodeXml, Compass, Copy, Cpu, Database,
@@ -64,6 +64,12 @@ export function meter(n, total, label) {
 
 export function badge(topic, size = 24) {
   return `<span class="topic-icon ${topic.color}">${icon(topic.icon, size)}</span>`;
+}
+
+export const levels = ["Basic", "Intermediate", "Advanced"];
+
+export function levelTag(lesson) {
+  return `<span class="level ${lesson.level.toLowerCase()}">${lesson.level}</span>`;
 }
 
 export function stats(items) {

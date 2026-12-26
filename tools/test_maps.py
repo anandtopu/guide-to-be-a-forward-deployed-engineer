@@ -29,8 +29,12 @@ class MapTests(unittest.TestCase):
         self.assertIn("AAA01 --> CCC02", block)
 
     def test_titles_cannot_break_the_diagram(self):
-        self.assertIn("AAA01[AAA-01 Plan first]", topic_map(TOPICS, "AAA"))
+        self.assertIn("AAA01[AAA-01<br/>Plan first]", topic_map(TOPICS, "AAA"))
         self.assertNotIn("From other topics", topic_map(TOPICS, "AAA"))
+
+    def test_long_titles_wrap(self):
+        topics = {"AAA-01": Topic("AAA-01", "Diagnosing a system you cannot reach", (), "x", True)}
+        self.assertIn("[AAA-01<br/>Diagnosing a<br/>system you cannot<br/>reach]", topic_map(topics, "AAA"))
 
     def test_insert_then_update_in_place(self):
         body = "# Topic\n\nIntro.\n\n## Lessons\n\nList.\n"

@@ -453,3 +453,20 @@ dialog::backdrop, #backdrop { background: #0f1a326b; backdrop-filter: blur(3px) 
 @media(prefers-reduced-motion:reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important }
 }
+
+/* Levels and callouts */
+.level { display: inline-flex; align-items: center; border-radius: 999px; padding: 3px 10px; font-size: 12px; font-weight: 640; letter-spacing: .01em; --tone: var(--accent); color: var(--tone); background: color-mix(in srgb, var(--tone) 12%, var(--surface)) }
+.level.basic { --tone: var(--green) }
+.level.advanced { --tone: #7a4fd6 }
+[data-theme="dark"] .level.advanced { --tone: #b79cff }
+.level-heading { display: flex; align-items: center; gap: 12px; margin: 26px 0 12px; font-size: 14px; font-weight: 520; color: var(--muted) }
+.level-heading .level { font-size: 13px; padding: 4px 12px }
+.level-note { color: var(--muted); font-size: 14.5px; line-height: 1.65; margin-bottom: 4px }
+.level-note a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px }
+.callout { border: 1px solid var(--line); border-left: 4px solid var(--tone); border-radius: 11px; background: var(--surface); padding: 14px 18px; --tone: var(--accent) }
+.callout.tip { --tone: var(--green) }
+.callout.warning, .callout.caution { --tone: #c2410c }
+[data-theme="dark"] .callout.warning, [data-theme="dark"] .callout.caution { --tone: #fb923c }
+.callout > * + * { margin-top: 8px }
+.callout-title { color: var(--tone); font-size: 13px; font-weight: 680; letter-spacing: .04em; text-transform: uppercase }
+.glossary h2 { border-bottom: 1px solid var(--line); padding-bottom: 6px }

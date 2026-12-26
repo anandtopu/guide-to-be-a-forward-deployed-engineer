@@ -4,7 +4,7 @@
 
 Start with the role description. Underline the verbs. “Integrate our platform with customer systems” calls for a different demonstration from “optimize GPU inference.” If you don’t have a listing, use the support integration project.
 
-Each lesson has two practice exercises and a three-question quiz. Allow about five extra minutes for the optional **Field case** in each lesson. Use it to try the same skill under a different constraint. You can retry the quiz [offline](README.md#offline-quiz). For a timed interview, save the field case and quiz for after the timer.
+Each lesson has at least three practice exercises, from Basic to Advanced, and a three-question quiz. Allow about five extra minutes for the optional **Field case** in each lesson. Use it to try the same skill under a different constraint. You can retry the quiz [offline](README.md#offline-quiz). For a timed interview, save the field case and quiz for after the timer.
 
 ## Start with one case
 
@@ -12,12 +12,12 @@ A retailer wants faster help for stores. The help desk retries requests, differe
 
 | Session | Open this lesson | What to keep |
 | --- | --- | --- |
-| 25 min | [DSC-01 · Scope a pilot](lessons/DSC-01/README.md) | A five-line proposal with a measurable outcome and a stop condition. |
-| 25 min | [DAT-01 · Model ticket ownership](lessons/DAT-01/README.md) | A callback list that survives a handoff and a reused ticket number. |
-| 45 min | [INT-03 · Handle a lost reply](lessons/INT-03/README.md) | A retry function that passes the four practice checks. |
-| 25 min | [EVA-01 · Evaluate routing](lessons/EVA-01/README.md) | A decision with counts of urgent misses and false alarms. |
+| 45 min | [DSC-01 · Scope a pilot](lessons/DSC-01/README.md) | A five-line proposal with a measurable outcome and a stop condition. |
+| 45 min | [DAT-01 · Model ticket ownership](lessons/DAT-01/README.md) | A callback list that survives a handoff and a reused ticket number. |
+| 60 min | [INT-03 · Handle a lost reply](lessons/INT-03/README.md) | A retry function that passes the four practice checks. |
+| 40 min | [EVA-01 · Evaluate routing](lessons/EVA-01/README.md) | A decision with counts of urgent misses and false alarms. |
 
-The estimates total **two hours** if you already know basic Python and SQL. New to code? Start with the two paper exercises and the table in [EVA-01](lessons/EVA-01/README.md). Use [ENG-01](lessons/ENG-01/README.md), [ENG-02](lessons/ENG-02/README.md), [DAT-02](lessons/DAT-02/README.md) and [DAT-03](lessons/DAT-03/README.md) in the [catalog](CATALOG.md) to build up to [INT-03](lessons/INT-03/README.md).
+The estimates total **a little over three hours** if you already know basic Python and SQL. New to code? Start with the two paper exercises and the table in [EVA-01](lessons/EVA-01/README.md). Use [ENG-01](lessons/ENG-01/README.md), [ENG-02](lessons/ENG-02/README.md), [DAT-02](lessons/DAT-02/README.md) and [DAT-03](lessons/DAT-03/README.md) in the [catalog](CATALOG.md) to build up to [INT-03](lessons/INT-03/README.md).
 
 ## Audit a pickup dashboard
 
@@ -117,7 +117,7 @@ For a diagnostic test, change `LEFT JOIN` to `JOIN`. The row-count check should 
 
 ### 3. Handle new evidence · 10 minutes
 
-At 09:20 a delayed mobile upload reports that South 17 was accepted at **09:06**. The driver was offline. The business wants to know both when someone accepted the work and whether a dispatcher knew by the deadline. Recalculate each answer. Assume every other message was visible immediately and this event's device clock was verified.
+At 09:20 a delayed mobile upload reports that South 17 was accepted at **09:06**. The driver was offline. The business wants to know both when someone accepted the work and whether a dispatcher knew by the deadline. Recalculate each answer. Assume every other message was visible immediately and this event’s device clock was verified.
 
 <details>
 <summary>Test the change without rewriting the old observation</summary>
@@ -148,11 +148,11 @@ The sample is small enough that one request moves the rate by almost 17 percenta
 
 </details>
 
-For the underlying rules, see [the SQLite developers’ example of preserving unmatched rows](https://github.com/sqlite/sqlite/blob/master/src/select.c#L426-L442) and [the source notes for SQL joins](lessons/DAT-02/README.md#sources). The numbers and rollout gate are exercise assumptions.
+For the underlying rules, see [the SQLite developers’ example of preserving unmatched rows](https://github.com/sqlite/sqlite/blob/b67e86f7304968052d2a0427dd48d70f23e5ddb8/src/select.c#L426-L442) and [the source notes for SQL joins](lessons/DAT-02/README.md#sources). The numbers and rollout gate are exercise assumptions.
 
 ## Ten sessions before an interview
 
-Budget about an hour per session. This is a rehearsal schedule for someone who can already build a small program. Follow the linked IDs below for instructions and worked answers. If you stall on a prerequisite, use the longer path below.
+Budget one to two hours per session. Go straight to the exercises and use the rest of each lesson as reference. This is a rehearsal schedule for someone who can already build a small program. Follow the linked IDs below for instructions and worked answers. If you stall on a prerequisite, use the longer path below.
 
 | Session | Rehearse | Evidence to save |
 | --- | --- | --- |
@@ -171,7 +171,7 @@ For session 4, update the matching SQL conflict target in your scratch copy as w
 
 ## Six-week project path
 
-Allow four to six hours a week for a first pass. These are suggested milestones. A newcomer can split each week into as many sessions as needed. Pick one portfolio project and keep a single case throughout.
+Allow seven to nine hours a week for a first pass. The core lessons take about four to five of them. These are suggested milestones. A newcomer can split each week into as many sessions as needed. Pick one portfolio project and keep a single case throughout.
 
 | Week | Work | Move on when |
 | --- | --- | --- |
@@ -205,11 +205,86 @@ python3 tools/roadmap.py path CAP-04 REG-03
 python3 tools/roadmap.py path CAP-05
 ```
 
+<!-- Begin study by level generated by tools/levels.py -->
+## Study by level
+
+Every lesson has one level. A lesson builds only on lessons at its own level or below, so you can finish all the Basic lessons before you open an Intermediate one. Inside each lesson, the practice also runs from a Basic check to an Advanced task.
+
+| Level | Lessons | Core time | Choose it when |
+| --- | ---: | ---: | --- |
+| [Basic](#basic-lessons) | 21 | 16h 10m | You are new to customer-facing engineering, or to this subject. |
+| [Intermediate](#intermediate-lessons) | 61 | 53h 55m | You can already build a small program and want realistic failures. |
+| [Advanced](#advanced-lessons) | 46 | 55h 25m | You are preparing for senior interviews or a specialist role. |
+
+Core time covers each lesson through its quiz. The Advanced task and the **Go deeper** section at the end of a lesson are extra.
+
+### Basic lessons
+
+| Topic | Lessons in study order |
+| --- | --- |
+| [Discovery and scope](topics/DSC.md) | [DSC-01](lessons/DSC-01/README.md) Turn a vague request into a pilot · [DSC-02](lessons/DSC-02/README.md) Stakeholders and decision rights · [DSC-03](lessons/DSC-03/README.md) Workflow observation and decomposition |
+| [Software engineering](topics/ENG.md) | [ENG-01](lessons/ENG-01/README.md) Terminal, Git and reproducible setup · [ENG-02](lessons/ENG-02/README.md) Python, files and data validation · [ENG-03](lessons/ENG-03/README.md) Collections, algorithms and complexity · [ENG-05](lessons/ENG-05/README.md) Unit, integration and contract tests |
+| [Data and SQL](topics/DAT.md) | [DAT-01](lessons/DAT-01/README.md) Relational models and business objects · [DAT-02](lessons/DAT-02/README.md) SQL joins, aggregation and nulls |
+| [Integrations](topics/INT.md) | [INT-01](lessons/INT-01/README.md) HTTP, REST and API contracts |
+| [Systems design](topics/SYS.md) | [SYS-01](lessons/SYS-01/README.md) Requirements and capacity estimates · [SYS-03](lessons/SYS-03/README.md) DNS, TCP, TLS and load balancing |
+| [Security and governance](topics/SEC.md) | [SEC-01](lessons/SEC-01/README.md) Data classification and trust boundaries |
+| [Deployment and operations](topics/OPS.md) | [OPS-01](lessons/OPS-01/README.md) Linux processes and runtime diagnosis |
+| [Models and prompts](topics/AIM.md) | [AIM-01](lessons/AIM-01/README.md) Machine learning and baselines · [AIM-02](lessons/AIM-02/README.md) Tokens, attention and generation · [AIM-04](lessons/AIM-04/README.md) Prompt design and structured responses |
+| [Evaluation and experiments](topics/EVA.md) | [EVA-01](lessons/EVA-01/README.md) Score a support routing pilot |
+| [Customer delivery](topics/FLD.md) | [FLD-01](lessons/FLD-01/README.md) Prototypes and user testing |
+| [Interview practice](topics/IVW.md) | [IVW-01](lessons/IVW-01/README.md) Customer discovery and decomposition · [IVW-07](lessons/IVW-07/README.md) Behavioral stories and project deep dive |
+
+### Intermediate lessons
+
+| Topic | Lessons in study order |
+| --- | --- |
+| [Discovery and scope](topics/DSC.md) | [DSC-04](lessons/DSC-04/README.md) Value, feasibility and uncertainty · [DSC-05](lessons/DSC-05/README.md) Scope, constraints and acceptance |
+| [Software engineering](topics/ENG.md) | [ENG-04](lessons/ENG-04/README.md) Graphs, intervals and state · [ENG-06](lessons/ENG-06/README.md) Debugging an unfamiliar codebase · [ENG-08](lessons/ENG-08/README.md) Code review and coding assistants |
+| [Data and SQL](topics/DAT.md) | [DAT-03](lessons/DAT-03/README.md) Transactions, constraints and isolation · [DAT-04](lessons/DAT-04/README.md) Windows, time series and cohorts · [DAT-05](lessons/DAT-05/README.md) Indexes and query plans · [DAT-06](lessons/DAT-06/README.md) Data quality and schema evolution |
+| [Integrations](topics/INT.md) | [INT-02](lessons/INT-02/README.md) Pagination, rate limits and retry budgets · [INT-03](lessons/INT-03/README.md) Retry a support ticket import safely · [INT-04](lessons/INT-04/README.md) Webhooks and message queues · [INT-06](lessons/INT-06/README.md) Legacy connectors and offline transfer |
+| [Customer applications](topics/APP.md) | [APP-01](lessons/APP-01/README.md) Backend service and persistence · [APP-02](lessons/APP-02/README.md) Frontend state and accessible interaction · [APP-03](lessons/APP-03/README.md) Concurrent edits and optimistic UI |
+| [Systems design](topics/SYS.md) | [SYS-02](lessons/SYS-02/README.md) Service boundaries and storage choices · [SYS-04](lessons/SYS-04/README.md) Caching and consistency · [SYS-06](lessons/SYS-06/README.md) Backpressure and graceful degradation |
+| [Security and governance](topics/SEC.md) | [SEC-02](lessons/SEC-02/README.md) Authentication, SSO and delegation · [SEC-03](lessons/SEC-03/README.md) Authorization and tenant isolation · [SEC-04](lessons/SEC-04/README.md) Service permissions and secret rotation · [SEC-05](lessons/SEC-05/README.md) Privacy review and auditability · [SEC-06](lessons/SEC-06/README.md) Threat modeling a customer deployment |
+| [Deployment and operations](topics/OPS.md) | [OPS-02](lessons/OPS-02/README.md) Containers and repeatable environments · [OPS-03](lessons/OPS-03/README.md) Cloud, private networks and infrastructure as code · [OPS-04](lessons/OPS-04/README.md) Delivery pipelines and rollback · [OPS-05](lessons/OPS-05/README.md) Logs, metrics and distributed traces · [OPS-06](lessons/OPS-06/README.md) Reliability targets and incident response · [OPS-10](lessons/OPS-10/README.md) Cloud cost and unit economics |
+| [Customer environments](topics/ENV.md) | [ENV-01](lessons/ENV-01/README.md) Choosing a deployment model · [ENV-02](lessons/ENV-02/README.md) Access requests and the first week onsite · [ENV-03](lessons/ENV-03/README.md) Corporate proxies and private certificates · [ENV-04](lessons/ENV-04/README.md) Diagnosing a system you cannot reach |
+| [Models and prompts](topics/AIM.md) | [AIM-03](lessons/AIM-03/README.md) Model choice and hosting · [AIM-05](lessons/AIM-05/README.md) Context management and fallback · [AIM-06](lessons/AIM-06/README.md) AI serving costs and routing |
+| [Search and retrieval](topics/RET.md) | [RET-01](lessons/RET-01/README.md) Ingestion, OCR and chunk boundaries · [RET-02](lessons/RET-02/README.md) Lexical and vector search · [RET-03](lessons/RET-03/README.md) Hybrid search and reranking · [RET-04](lessons/RET-04/README.md) Citations, abstention and permissions |
+| [Tools and agents](topics/AGT.md) | [AGT-01](lessons/AGT-01/README.md) Workflows and model decisions · [AGT-02](lessons/AGT-02/README.md) Function calling and validation · [AGT-04](lessons/AGT-04/README.md) Prompt injection defenses and tool limits · [AGT-05](lessons/AGT-05/README.md) Model Context Protocol and connectors |
+| [Evaluation and experiments](topics/EVA.md) | [EVA-02](lessons/EVA-02/README.md) Representative evaluation sets · [EVA-03](lessons/EVA-03/README.md) Retrieval and answer evaluation · [EVA-06](lessons/EVA-06/README.md) Sample size and uncertainty |
+| [Customer delivery](topics/FLD.md) | [FLD-02](lessons/FLD-02/README.md) Pilot rollout and adoption · [FLD-03](lessons/FLD-03/README.md) Escalation and expectation management · [FLD-04](lessons/FLD-04/README.md) Runbooks and technical handoff · [FLD-05](lessons/FLD-05/README.md) Product feedback and reusable patterns · [FLD-08](lessons/FLD-08/README.md) Status reports, risks and decisions |
+| [Regulated delivery](topics/REG.md) | [REG-01](lessons/REG-01/README.md) From a requirement to a control and evidence · [REG-02](lessons/REG-02/README.md) Change windows, freezes and approvals · [REG-05](lessons/REG-05/README.md) Residency and support access |
+| [Interview practice](topics/IVW.md) | [IVW-02](lessons/IVW-02/README.md) Practical coding and SQL · [IVW-03](lessons/IVW-03/README.md) Learning and debugging live · [IVW-06](lessons/IVW-06/README.md) Take-home and live defense · [IVW-09](lessons/IVW-09/README.md) Repositioning your background |
+| [Portfolio projects](topics/CAP.md) | [CAP-01](lessons/CAP-01/README.md) Support ticket integration |
+
+### Advanced lessons
+
+| Topic | Lessons in study order |
+| --- | --- |
+| [Software engineering](topics/ENG.md) | [ENG-07](lessons/ENG-07/README.md) Concurrency and bounded work |
+| [Data and SQL](topics/DAT.md) | [DAT-07](lessons/DAT-07/README.md) Pipelines, backfills and change capture · [DAT-08](lessons/DAT-08/README.md) Warehouses, lineage and operational analytics · [DAT-09](lessons/DAT-09/README.md) Live schema changes and cutover |
+| [Integrations](topics/INT.md) | [INT-05](lessons/INT-05/README.md) Synchronization and reconciliation · [INT-07](lessons/INT-07/README.md) Long-running jobs and compensation · [INT-08](lessons/INT-08/README.md) Fixed-width, mainframe and EDI files |
+| [Customer applications](topics/APP.md) | [APP-04](lessons/APP-04/README.md) Streaming and cancellation |
+| [Systems design](topics/SYS.md) | [SYS-05](lessons/SYS-05/README.md) Replication, partitioning and availability · [SYS-07](lessons/SYS-07/README.md) Tenancy models and noisy neighbors · [SYS-08](lessons/SYS-08/README.md) Retry storms and overload recovery |
+| [Security and governance](topics/SEC.md) | [SEC-07](lessons/SEC-07/README.md) Software supply chain evidence · [SEC-08](lessons/SEC-08/README.md) User provisioning and offboarding |
+| [Deployment and operations](topics/OPS.md) | [OPS-07](lessons/OPS-07/README.md) Recovery, backups and continuity · [OPS-08](lessons/OPS-08/README.md) Kubernetes rollout and scaling · [OPS-09](lessons/OPS-09/README.md) Canary releases and automated aborts |
+| [Customer environments](topics/ENV.md) | [ENV-05](lessons/ENV-05/README.md) Versions, upgrades and compatibility · [ENV-06](lessons/ENV-06/README.md) Delivering to a disconnected network |
+| [Models and prompts](topics/AIM.md) | [AIM-07](lessons/AIM-07/README.md) Prompt caching and batch work |
+| [Search and retrieval](topics/RET.md) | [RET-05](lessons/RET-05/README.md) Index freshness and invalidation · [RET-06](lessons/RET-06/README.md) Natural language to SQL · [RET-07](lessons/RET-07/README.md) Replacing an embedding model |
+| [Tools and agents](topics/AGT.md) | [AGT-03](lessons/AGT-03/README.md) State, durable execution and approvals · [AGT-06](lessons/AGT-06/README.md) Memory, delegation and handoffs · [AGT-07](lessons/AGT-07/README.md) Choosing a level of autonomy · [AGT-08](lessons/AGT-08/README.md) Sandboxing generated code |
+| [Evaluation and experiments](topics/EVA.md) | [EVA-04](lessons/EVA-04/README.md) Agent traces and model graders · [EVA-05](lessons/EVA-05/README.md) Online experiments and drift · [EVA-07](lessons/EVA-07/README.md) Release gates for AI changes |
+| [Specialist systems](topics/SPC.md) | [SPC-01](lessons/SPC-01/README.md) Inference performance and GPU sizing · [SPC-02](lessons/SPC-02/README.md) Model adaptation and fine-tuning · [SPC-03](lessons/SPC-03/README.md) Voice and real-time interaction · [SPC-04](lessons/SPC-04/README.md) Multimodal document processing · [SPC-05](lessons/SPC-05/README.md) Edge deployments and disconnected sites |
+| [Customer delivery](topics/FLD.md) | [FLD-06](lessons/FLD-06/README.md) Executive readout and expansion · [FLD-07](lessons/FLD-07/README.md) Engagement economics and statements of work |
+| [Regulated delivery](topics/REG.md) | [REG-03](lessons/REG-03/README.md) Security questionnaires and review meetings · [REG-04](lessons/REG-04/README.md) Incident notification clocks · [REG-06](lessons/REG-06/README.md) AI risk classification and model records |
+| [Interview practice](topics/IVW.md) | [IVW-04](lessons/IVW-04/README.md) System design at a whiteboard · [IVW-05](lessons/IVW-05/README.md) Applied AI design · [IVW-08](lessons/IVW-08/README.md) Customer presentation and pushback |
+| [Portfolio projects](topics/CAP.md) | [CAP-02](lessons/CAP-02/README.md) Permission-aware knowledge assistant · [CAP-03](lessons/CAP-03/README.md) Reliable remote-site telemetry · [CAP-04](lessons/CAP-04/README.md) Customer-hosted release bundle · [CAP-05](lessons/CAP-05/README.md) Approval-gated exceptions agent |
+
+<!-- End study by level -->
+
 ## Twelve-week roadmap
 
-Use this when you have three months and five to seven hours a week. It covers the shared core, then one specialty. Each stage ends with something another person can check.
+Use this when you have three months and seven to nine hours a week. It covers the shared core, then one specialty. Each stage ends with something another person can check.
 
-In weeks 1 to 9 the lessons take about three to four hours a week, including practice, quizzes and field cases. Spend the rest on setup, retries and the **Prove it** column. If you are new to code, allow more weeks.
+In weeks 1 to 9 the core of the lessons takes about four to six hours a week, including the Basic and Intermediate practice and the quizzes. Spend the rest on setup, retries, field cases and the **Prove it** column. Treat each lesson’s Advanced exercise and **Go deeper** section as extra. If you are new to code, allow more weeks.
 
 ```mermaid
 flowchart TD

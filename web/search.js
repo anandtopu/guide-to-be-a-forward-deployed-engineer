@@ -1,9 +1,11 @@
 import { createSearch } from "./study.js";
 import { icon, escape, badge } from "./ui.js";
 
-export function setupSearch(lessons, topics, study) {
+export function setupSearch(lessons, topics, study, load) {
   const dialog = document.querySelector("#search");
-  const lookup = createSearch(lessons, topics);
+  // Titles and goals are searchable at once. Lesson text joins when its index arrives.
+  let lookup = createSearch(lessons, topics);
+  let textIndex = "";
   dialog.innerHTML = `<div class="search-input">${icon("Search", 22)}
     <input type="search" autocomplete="off" aria-label="Search lessons and topics"
       placeholder="Search the guide…" role="combobox" aria-expanded="true"
@@ -33,7 +35,8 @@ export function setupSearch(lessons, topics, study) {
       ? study.recent.slice(0, 5).map(id => lessons.find(l => l.id === id)) : lessons.slice(0, 5);
     const rows = [...matchingTopics, ...matches];
     dialog.querySelector("#result-caption").textContent = q
-      ? `${rows.length} result${rows.length === 1 ? "" : "s"}`
+      ? `${rows.length} result${rows.length === 1 ? "" : "s"}${textIndex === "ready" ? "" :
+        textIndex === "failed" ? " in titles. The lesson text did not load" : " in titles. Loading the lesson text…"}`
       : study.recent.length ? "Recently viewed" : "Start exploring";
     results.innerHTML = rows.map((r, i) => {
       const topic = r.topic ? topics.find(t => t.id === r.topic) : r;
@@ -46,12 +49,23 @@ export function setupSearch(lessons, topics, study) {
     input.removeAttribute("aria-activedescendant");
     highlight(0);
   }
+  async function loadIndex() {
+    if (textIndex === "ready" || textIndex === "loading") return;
+    textIndex = "loading";
+    try {
+      const found = await load("search");
+      lookup = createSearch(lessons.map(l => ({...l, body: found[l.id]})), topics);
+      textIndex = "ready";
+    } catch { textIndex = "failed"; }
+    if (dialog.open) update();
+  }
   function show() {
     if (document.body.classList.contains("menu-open")) document.querySelector("#close-menu").click();
     input.value = "";
     update();
     dialog.showModal();
     input.focus();
+    loadIndex();
   }
   document.querySelector("#find").onclick = show;
   dialog.querySelector("button").onclick = () => dialog.close();

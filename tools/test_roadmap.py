@@ -21,7 +21,26 @@ CATALOG = """## DSC
 
 LESSON = """# DSC-01 · Ask
 [Catalog](../../CATALOG.md#dsc)
+**20 minutes** · Basic · Paper
 **Goal.** Trace a delay.
+## Before you start
+**You should be able to**
+- Read a table.
+
+**Words to know**
+- **Event.** One thing that happened. New in this lesson.
+- **Delay.** Time spent waiting. New in this lesson.
+- **Owner.** The person who acts next. New in this lesson.
+
+**Ready check**
+<details>
+<summary>What is an event?</summary>
+One thing that happened.
+</details>
+<details>
+<summary>Who is the owner?</summary>
+The person who acts next.
+</details>
 ## Key idea
 Follow one event.
 ## Scenario
@@ -31,6 +50,10 @@ flowchart LR
 ```
 ## Worked example
 Trace one event.
+```mermaid
+flowchart LR
+    B --> C
+```
 ## Field case
 ### A second delivery
 What if two delays overlap?
@@ -39,21 +62,37 @@ What if two delays overlap?
 Count the overlap once.
 </details>
 ## Practice
-### 1. Trace it
+### 1. Basic · Trace it
 <details>
 <summary>Answer</summary>
 Two minutes
 </details>
-### 2. Repeat it
+### 2. Intermediate · Repeat it
 <details>
 <summary>Answer</summary>
 Three minutes
 </details>
+### 3. Advanced · Defend it
+<details>
+<summary>Answer</summary>
+Four minutes
+</details>
 ## Quiz
 ## Interview
-## Sources
+## Go deeper
+### In the field
+Queues hide delays.
+### A real case
+[A public report](https://case.example) describes one.
+### Project task
+Time ten events.
+### Keep learning
 - [One](https://one.example)
 - [Two](https://two.example)
+- [Three](https://three.example)
+## Sources
+- [Four](https://four.example)
+- [Five](https://five.example)
 """
 
 
@@ -117,7 +156,11 @@ class RoadmapTests(unittest.TestCase):
     def test_incomplete_lesson_and_links(self):
         for token in ("# DSC-01", "**Goal.**", "## Key idea", "## Worked example", "## Practice",
                       "## Field case", "### A second delivery", "<summary>Check the timeline",
-                      "### 2.", "<summary>", "## Quiz", "mermaid", "https://two.example", "CATALOG.md"):
+                      "### 2.", "<summary>", "## Quiz", "mermaid", "CATALOG.md",
+                      "https://five.example", "· Basic ·", "## Before you start",
+                      "**Words to know**", "- **Owner.**", "<summary>Who is the owner?", "Advanced · Defend",
+                      "3. Advanced", "```mermaid\nflowchart LR\n    B --> C\n```", "## Go deeper", "### Project task", "https://case.example",
+                      "https://three.example"):
             with self.subTest(token=token):
                 self.lesson.write_text(LESSON.replace(token, "broken"), encoding="utf-8")
                 self.cli("check", 1)
@@ -126,3 +169,17 @@ class RoadmapTests(unittest.TestCase):
             self.assertIn("unfinished", self.cli("check", 1))
         self.lesson.unlink()
         self.cli("check", 1)
+
+    def test_a_lesson_builds_only_on_its_level_or_below(self):
+        self.catalog.write_text(CATALOG.replace("| DSC-02 | Measure |",
+                                "| DSC-02 | [Measure](lessons/DSC-02/README.md) |"), encoding="utf-8")
+        second = self.root / "lessons/DSC-02/README.md"
+        second.parent.mkdir()
+        body = LESSON.replace("DSC-01", "DSC-02").replace("- Read a table.",
+                              "- Finish [DSC-01](../DSC-01/README.md).")
+        second.write_text(body, encoding="utf-8")
+        self.cli("check")
+        self.lesson.write_text(LESSON.replace("· Basic ·", "· Advanced ·"), encoding="utf-8")
+        self.assertIn("builds on DSC-01, which is Advanced", self.cli("check", 1))
+        second.write_text(body.replace("- Finish [DSC-01](../DSC-01/README.md).", "- Read."), encoding="utf-8")
+        self.assertIn("must link DSC-01", self.cli("check", 1))

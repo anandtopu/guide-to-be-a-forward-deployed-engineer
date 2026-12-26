@@ -21,6 +21,33 @@ class Topic:
         return Path("lessons", self.id, "README.md")
 
 
+LEVELS = ("Basic", "Intermediate", "Advanced")
+KINDS = ("Field exercise", "Timed interview", "Project")
+DEEPER = ("In the field", "A real case", "Project task", "Keep learning")
+WORD = re.compile(r"^- \*\*([^*\n]+?)\.\*\* (\S.*)$", re.M)
+
+
+def lesson_meta(file, header):
+    """Read minutes, level, kind, extra requirements and the goal from the lines above the first section."""
+    timing = re.search(r"^\*\*([1-9]\d*) minutes\*\* · ([^·\n]+)(?: · (.*))?$", header, re.M)
+    goal = re.search(r"^\*\*Goal\.\*\* (\S.*)$", header, re.M)
+    if not timing or not goal:
+        raise ValueError(f"{file} needs minutes, level and goal above the first section")
+    level = timing[2].strip()
+    if level not in LEVELS:
+        raise ValueError(f"{file} level must be one of {', '.join(LEVELS)}, found {level!r}")
+    rest = [part for part in (timing[3] or "").split(" · ") if part]
+    kind = rest.pop(0) if rest and rest[0] in KINDS else ""
+    tools = [part for part in rest if part != "No prerequisites" and not part.startswith("Builds on ")]
+    return {"minutes": int(timing[1]), "level": level, "kind": kind, "tools": tools,
+            "goal": goal[1].strip(), "timing": timing[0], "goal_line": goal[0]}
+
+
+def section(body, name, following):
+    """Return the text between one second-level heading and the next required one."""
+    return body.split(f"\n## {name}\n", 1)[1].split(f"\n## {following}\n", 1)[0]
+
+
 def catalog(root):
     topics = {}
     lines = (root / "CATALOG.md").read_text(encoding="utf-8").splitlines()
@@ -60,24 +87,70 @@ def check_lesson(topic, body):
         raise ValueError(f"{topic.file} has unfinished template text")
     if not re.search(r"^\*\*Goal\.\*\* \S", body, re.M):
         raise ValueError(f"{topic.file} needs a goal")
-    sections = ("Key idea", "Scenario", "Worked example", "Field case", "Practice", "Quiz", "Interview", "Sources")
+    lesson_meta(topic.file, body.partition("\n## ")[0])
+    sections = ("Before you start", "Key idea", "Scenario", "Worked example", "Field case",
+                "Practice", "Quiz", "Interview", "Go deeper", "Sources")
     headings = re.findall(r"^## (.+)$", body, re.M)
     if tuple(h for h in headings if h in sections) != sections:
         raise ValueError(f"{topic.file} expected one section each in this order: {', '.join(sections)}")
-    practice = body.split("\n## Practice\n", 1)[1].split("\n## Quiz\n", 1)[0]
-    parts = re.split(r"^### (\d+)\. ", practice, flags=re.M)
     answer = re.compile(r"<details>\s*<summary>.+?</summary>.+?</details>", re.S)
-    case = body.split("\n## Field case\n", 1)[1].split("\n## Practice\n", 1)[0].strip()
+
+    start = section(body, "Before you start", "Key idea")
+    for label in ("**You should be able to**", "**Words to know**", "**Ready check**"):
+        if label not in start:
+            raise ValueError(f"{topic.file} needs {label} under Before you start")
+    for need in topic.needs:
+        if f"](../{need}/README.md" not in start:
+            raise ValueError(f"{topic.file} must link {need} under Before you start")
+    if len(WORD.findall(start)) < 3:
+        raise ValueError(f"{topic.file} needs three defined words to know")
+    if len(answer.findall(start.split("**Ready check**", 1)[1])) < 2:
+        raise ValueError(f"{topic.file} needs two ready-check questions with hidden answers")
+
+    case = section(body, "Field case", "Practice").strip()
     if not re.match(r"^### \S.+\n", case) or not answer.search(case):
         raise ValueError(f"{topic.file} needs a titled field case with a hidden answer")
-    if parts[1::2] != ["1", "2"] or not all(answer.search(ex) for ex in parts[2::2]):
-        raise ValueError(f"{topic.file} needs two numbered exercises with answers")
-    diagram = re.search(r"^```mermaid\s*\n(.*?)^```", body, re.M | re.S)
-    if not diagram or not diagram[1].strip():
-        raise ValueError(f"{topic.file} needs a Mermaid diagram")
+
+    parts = re.split(r"^### (\d+)\. ", section(body, "Practice", "Quiz"), flags=re.M)
+    numbers, tasks = parts[1::2], parts[2::2]
+    levels = [task.partition(" · ")[0] for task in tasks]
+    if (numbers != [str(n) for n in range(1, len(tasks) + 1)] or len(tasks) < 3
+            or not all(answer.search(task) for task in tasks)):
+        raise ValueError(f"{topic.file} needs at least three numbered exercises with answers")
+    if (set(levels) != set(LEVELS) or levels != sorted(levels, key=LEVELS.index)
+            or not all(" · " in task.partition("\n")[0] for task in tasks)):
+        raise ValueError(f"{topic.file} exercises must run from Basic through Intermediate to Advanced, "
+                         "each titled like '### 1. Basic · Name'")
+
+    if len(re.findall(r"^```mermaid\s*\n(?=.*?\S)", body, re.M | re.S)) < 2:
+        raise ValueError(f"{topic.file} needs two Mermaid diagrams")
+
+    deeper = section(body, "Go deeper", "Sources")
+    if tuple(h for h in re.findall(r"^### (.+)$", deeper, re.M) if h in DEEPER) != DEEPER:
+        raise ValueError(f"{topic.file} Go deeper needs these parts in order: {', '.join(DEEPER)}")
+    links = lambda text: set(re.findall(r"https://[^\s)>#]+", text))
+    if not links(deeper.split("### A real case", 1)[1].split("\n### ", 1)[0]):
+        raise ValueError(f"{topic.file} needs a linked real case")
+    if len(links(deeper.split("### Keep learning", 1)[1])) < 3:
+        raise ValueError(f"{topic.file} needs three links under Keep learning")
     sources = re.split(r"^## Sources\b", body, maxsplit=1, flags=re.M)[1]
-    if len(set(re.findall(r"https://[^\s)>#]+", sources))) < 2:
+    if len(links(sources)) < 2:
         raise ValueError(f"{topic.file} needs two distinct HTTPS sources")
+
+
+def check_levels(root, topics):
+    """A lesson may build only on lessons at its own level or below."""
+    found = {}
+    for topic in topics.values():
+        if topic.available:
+            body = (root / topic.file).read_text(encoding="utf-8")
+            found[topic.id] = LEVELS.index(lesson_meta(topic.file, body.partition("\n## ")[0])["level"])
+    for topic in topics.values():
+        for need in topic.needs:
+            if topic.id in found and found.get(need, 0) > found[topic.id]:
+                raise ValueError(f"{topic.file} is {LEVELS[found[topic.id]]} but builds on "
+                                 f"{need}, which is {LEVELS[found[need]]}")
+    return found
 
 
 def check_links(root):
@@ -109,6 +182,7 @@ def check(root, topics):
     for topic in topics.values():
         if topic.available:
             check_lesson(topic, (root / topic.file).read_text(encoding="utf-8"))
+    check_levels(root, topics)
     check_links(root)
     print(f"OK · {len(topics)} topics · {len(linked)} available · {len(topics)-len(linked)} planned")
 

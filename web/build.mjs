@@ -8,7 +8,9 @@ import { Marked } from "marked";
 import { slug } from "github-slugger";
 import sanitize from "sanitize-html";
 import hljs from "highlight.js";
+import { createHash } from "node:crypto";
 import { renderChart } from "./charts.mjs";
+import { searchWords } from "./study.js";
 
 process.chdir(fileURLToPath(new URL("..", import.meta.url)));
 const course = JSON.parse(execFileSync("python3", ["-B", "tools/site_data.py"], {
@@ -16,7 +18,7 @@ const course = JSON.parse(execFileSync("python3", ["-B", "tools/site_data.py"], 
 }));
 const out = resolve("dist");
 rmSync(out, { recursive: true, force: true });
-mkdirSync(out + "/diagrams", { recursive: true });
+for (const folder of ["diagrams", "content/lessons", "content/topics"]) mkdirSync(out + "/" + folder, { recursive: true });
 const repo = "https://github.com/anandtopu/guide-to-be-a-forward-deployed-engineer";
 const read = path => readFileSync(path, "utf8");
 
@@ -27,6 +29,7 @@ function internalLink(href, file) {
   const suffix = anchor ? "/" + anchor : "";
   if (path === "PLAN.md") return "#/plans" + suffix;
   if (path === "CHECKPOINTS.md") return "#/checkpoints" + suffix;
+  if (path === "GLOSSARY.md") return "#/glossary" + suffix;
   if (path === "README.md" || path === "CATALOG.md") {
     return anchor === "offline-quiz" ? "#/quizzes" : "#/";
   }
@@ -43,6 +46,15 @@ function markdown(source, file, id) {
     renderer: {
       heading({ depth, text, tokens }) {
         return `<h${depth} id="${slug(text)}">${this.parser.parseInline(tokens)}</h${depth}>`;
+      },
+      blockquote({ tokens }) {
+        // GitHub alerts such as "> [!TIP]" become labeled callouts.
+        const body = this.parser.parse(tokens);
+        const alert = body.match(/^<p>\[!(NOTE|TIP|IMPORTANT|WARNING|CAUTION)\]\s*/);
+        if (!alert) return `<blockquote>${body}</blockquote>`;
+        const kind = alert[1].toLowerCase();
+        const label = {note: "Note", tip: "Tip", important: "Key point", warning: "Common mistake", caution: "Caution"}[kind];
+        return `<div class="callout ${kind}"><p class="callout-title">${label}</p><p>${body.slice(alert[0].length)}</div>`;
       },
       code({ text, lang }) {
         if (lang === "mermaid") {
@@ -65,6 +77,7 @@ function markdown(source, file, id) {
       h2: ["id"], h3: ["id"], h4: ["id"], code: ["class"], span: ["class"],
       td: ["align"], th: ["align"], ol: ["start"],
     },
+    allowedClasses: { div: ["callout", "note", "tip", "important", "warning", "caution"], p: ["callout-title"] },
     transformTags: {
       a(tagName, attribs) {
         if (attribs.href && attribs.class !== "diagram") {
@@ -77,16 +90,41 @@ function markdown(source, file, id) {
   });
 }
 
+// Pages load their own text. The main bundle keeps titles, goals and quiz questions.
+const version = createHash("sha256");
+let largest = 0;
+function publish(name, content) {
+  const json = JSON.stringify(content);
+  version.update(json);
+  largest = Math.max(largest, json.length);
+  writeFileSync(`${out}/content/${name}.json`, json);
+}
+
+const search = {};
 for (const lesson of course.lessons) {
   const file = "lessons/" + lesson.id + "/README.md";
   for (const section of lesson.sections) {
     section.html = markdown(section.markdown, file, lesson.id);
     delete section.markdown;
   }
+  search[lesson.id] = searchWords(lesson.sections);
+  publish("lessons/" + lesson.id, lesson.sections);
+  delete lesson.sections;
 }
-for (const topic of course.topics) topic.map = markdown(topic.map, "topics/" + topic.id + ".md", topic.id);
-course.checkpoints = markdown(course.checkpoints.split("\n").slice(4).join("\n"), "CHECKPOINTS.md", "checkpoint");
-course.plan = markdown(course.plan.split("\n").slice(4).join("\n"), "PLAN.md", "study");
+publish("search", search);
+for (const topic of course.topics) {
+  const text = {};
+  for (const part of ["map", "why", "start", "project", "further"]) {
+    text[part] = markdown(topic[part], "topics/" + topic.id + ".md", topic.id);
+    delete topic[part];
+  }
+  publish("topics/" + topic.id, text);
+}
+publish("glossary", markdown(course.glossary.split("\n").slice(4).join("\n"), "GLOSSARY.md", "glossary"));
+publish("checkpoints", markdown(course.checkpoints.split("\n").slice(4).join("\n"), "CHECKPOINTS.md", "checkpoint"));
+publish("plans", markdown(course.plan.split("\n").slice(4).join("\n"), "PLAN.md", "study"));
+for (const key of ["glossary", "checkpoints", "plan"]) delete course[key];
+course.version = version.digest("hex").slice(0, 10);
 course.repo = repo;
 const bundle = await build({
   entryPoints: ["web/app.js", "web/styles.css"],
@@ -110,3 +148,5 @@ writeFileSync(out + "/licenses.txt", ["@fontsource-variable/inter", "lucide"]
   .map(name => read("node_modules/" + name + "/LICENSE")).join("\n\n"));
 writeFileSync(out + "/.nojekyll", "");
 console.log(`Built ${course.topics.length} topics, ${course.lessons.length} lessons and ${charts} diagrams in dist/`);
+const kilobytes = size => Math.round(size / 1024) + " KB";
+console.log(`Main script ${kilobytes(readFileSync(out + "/" + asset(".js")).length)}, largest page ${kilobytes(largest)} before compression`);

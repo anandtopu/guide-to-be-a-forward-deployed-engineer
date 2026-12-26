@@ -1,11 +1,13 @@
 import course from "course-data";
-import { icon, badge, descriptions, stats, meter, escape as esc } from "./ui.js";
+import { icon, badge, descriptions, stats, meter, levels, levelTag, escape as esc } from "./ui.js";
 import { createStudy, storageKey } from "./study.js";
 import { setupSearch } from "./search.js";
 import { renderQuiz } from "./quiz.js";
+import { createLoader } from "./content.js";
 
 const { lessons, topics, repo } = course;
 const study = createStudy(lessons);
+const load = createLoader(course.version);
 const findLesson = id => lessons.find(l => l.id === id);
 const findTopic = id => topics.find(t => t.id === id);
 const count = items => items.filter(l => study.completed.has(l.id)).length;
@@ -23,7 +25,7 @@ for (const t of topics) {
 }
 const nav = [
   ["", "Map", "Roadmap"], ["plans", "CalendarDays", "Study plans"],
-  ["quizzes", "ListChecks", "Quizzes"], ["bookmarks", "Bookmark", "Bookmarks"],
+  ["quizzes", "ListChecks", "Quizzes"], ["glossary", "BookA", "Glossary"], ["bookmarks", "Bookmark", "Bookmarks"],
   ["progress", "ChartNoAxesColumn", "My progress"],
 ];
 const navLink = ([key, symbol, label]) =>
@@ -184,7 +186,8 @@ function rows(items, quizMode = false) {
     const done = study.completed.has(l.id);
     const score = study.scores.get(l.id);
     const status = quizMode ? score !== undefined : done;
-    const detail = quizMode ? `${l.questions.length} questions` : `${l.minutes} min · ${esc(l.level)}`;
+    const detail = quizMode ? `${l.questions.length} questions` :
+      `${l.minutes} min · ${esc(l.level)}${l.kind ? " · " + esc(l.kind) : ""}`;
     return `<div class="lesson-row">
       <a href="#/${quizMode ? "quiz" : "lesson"}/${l.id}">
         <span class="pair ${status ? "done" : "unfinished"}" title="${status ? "Completed" : "Not completed"}">
@@ -197,6 +200,7 @@ function rows(items, quizMode = false) {
 
 function topic(t) {
   const n = count(t.lessons);
+  const { why, start, map, project, further } = t.text;
   const first = topicPreview(t);
   layout(t.title, `${back("", "Roadmap")}
     <div class="topic-heading">${badge(t, 29)}<h1>${esc(t.title)}</h1></div>
@@ -204,8 +208,17 @@ function topic(t) {
     <div class="topic-progress"><div><b>${n} of ${t.lessons.length} lessons completed</b>
       ${meter(n,t.lessons.length,t.title)}</div>
       ${link(first, !n ? "Start topic" : n < t.lessons.length ? "Continue topic" : "Review topic")}</div>
-    <h2 class="subheading">Lessons</h2>${rows(t.lessons)}
-    ${t.map ? `<section class="prose"><h2 class="subheading">How the lessons connect</h2>${t.map}</section>` : ""}
+    <section class="prose"><h2 class="subheading">Why this matters</h2>${why}
+      <h2 class="subheading">Before you start</h2>${start}</section>
+    <h2 class="subheading">Lessons by level</h2>
+    <p class="level-note">A lesson builds only on lessons at its own level or below. Start with Basic if the topic is new to you.</p>
+    ${levels.map(level => {
+      const group = t.lessons.filter(l => l.level === level);
+      return `<h3 class="level-heading">${levelTag({level})}<span>${group.length} lesson${group.length === 1 ? "" : "s"}</span></h3>
+        ${group.length ? rows(group) : `<p class="level-note">${levelGap(t, level)}</p>`}`;
+    }).join("")}
+    ${map ? `<section class="prose"><h2 class="subheading">How the lessons connect</h2>${map}</section>` : ""}
+    <section class="prose"><h2 class="subheading">Topic project</h2>${project}</section>
     <section class="prose field-cases">
       <h2 class="subheading">Field cases</h2>
       <p>Try a customer decision in about five extra minutes. Make your call before opening the answer. All examples use fictional data.</p>
@@ -213,7 +226,29 @@ function topic(t) {
     </section>
     <section class="challenge prose"><h2>${icon("Target", 21)}Topic challenge</h2>
       <p>${esc(t.challenge)}</p><details><summary>Check your reasoning</summary><p>${esc(t.answer)}</p></details>
-    </section>`, "narrow");
+    </section>
+    <section class="prose"><h2 class="subheading">Go further</h2>${further}</section>`, "narrow");
+  enhanceReading();
+}
+
+// For a level with no lessons, point to the nearest lessons in other topics.
+function levelGap(t, level) {
+  const own = t.lessons.map(l => levels.indexOf(l.level));
+  const lower = levels.indexOf(level) < Math.min(...own);
+  const seen = new Set();
+  const queue = t.lessons.flatMap(l => l.needs);
+  while (lower && queue.length) {
+    const id = queue.pop();
+    if (seen.has(id)) continue;
+    seen.add(id);
+    queue.push(...findLesson(id).needs);
+  }
+  const found = lessons.filter(l => l.topic !== t.id && l.level === level &&
+    (lower ? seen.has(l.id) : l.needs.some(id => findLesson(id).topic === t.id)));
+  const list = found.map(l => `<a href="#/lesson/${l.id}" title="${esc(l.title)}">${l.id}</a>`).join(", ");
+  if (!found.length) return `This topic has no ${level} lessons.`;
+  return lower ? `This topic has no ${level} lessons. Build the foundation with ${list}.`
+    : `This topic has no ${level} lessons. Take these skills further with ${list}.`;
 }
 
 function bookmarks() {
@@ -250,9 +285,14 @@ function quizzes() {
   $(".filter select").onchange = update;
   update();
 }
-function checkpoints() {
+function checkpoints(text) {
   layout("Checkpoints", `${back("quizzes", "Quizzes")}<h1>Checkpoints</h1>
-    <article class="prose">${course.checkpoints}</article>`, "narrow");
+    <article class="prose">${text}</article>`, "narrow");
+  enhanceReading();
+}
+
+function glossary(text) {
+  layout("Glossary", `<h1>Glossary</h1><article class="prose glossary">${text}</article>`, "narrow");
   enhanceReading();
 }
 
@@ -293,11 +333,12 @@ function progress() {
     dialog.showModal();
   };
 }
-function studyPlans() {
+function studyPlans(text) {
   const choices = [
     ["Database","audit-a-pickup-dashboard","30-minute SQL lab"],
-    ["Clock3","start-with-one-case","Two-hour introduction"],
+    ["Clock3","start-with-one-case","Three-hour introduction"],
     ["CalendarDays","ten-sessions-before-an-interview","Ten interview sessions"],
+    ["ChartNoAxesColumn","study-by-level","Study by level"],
     ["Map","twelve-week-roadmap","Twelve-week roadmap"],
     ["Compass","start-from-your-background","Start from your background"],
     ["BriefcaseBusiness","six-week-project-path","Six-week project path"],
@@ -307,7 +348,7 @@ function studyPlans() {
   layout("Study plans", `<h1>Study plans</h1>
     <div class="plan-options">${choices.map(([symbol, id, label]) =>
       `<a href="#/plans/${id}">${icon(symbol, 21)}${label}${icon("ChevronRight", 16)}</a>`).join("")}</div>
-    <article class="prose">${course.plan}</article>`, "narrow");
+    <article class="prose">${text}</article>`, "narrow");
   enhanceReading();
 }
 
@@ -345,6 +386,13 @@ function enhanceReading() {
   }
 }
 
+function loadError() {
+  layout("Page not loaded", `<div class="empty">${icon("Search", 32)}<h2>This page did not load</h2>
+    <p>Check your connection, then try again. You can also <a href="${repo}" target="_blank" rel="noopener">read the guide on GitHub</a>.</p>
+    <button type="button" class="secondary" id="retry">Try again</button></div>`);
+  $("#retry").onclick = route;
+}
+
 let currentLesson;
 function completionButton(l) {
   const done = study.completed.has(l.id);
@@ -352,10 +400,10 @@ function completionButton(l) {
     ${icon(done ? "CircleCheck" : "Circle", 17)}${done ? "Completed" : "Mark complete"}</button>`;
 }
 
-function lessonPage(l) {
+function lessonPage(l, text) {
   study.visit(l.id);
   const t = findTopic(l.topic);
-  const sections = l.sections.slice();
+  const sections = text.slice();
   sections.splice(sections.findIndex(s => s.id === "interview"), 0, {id:"quiz", title:"Quiz"});
   const jumps = sections.map(s => `<a href="#/lesson/${l.id}/${s.id}" data-jump="${s.id}">${esc(s.title)}</a>`).join("");
   const before = lessons[lessons.indexOf(l) - 1];
@@ -366,7 +414,7 @@ function lessonPage(l) {
     <h1>${esc(l.title)}</h1>
     <div class="lesson-toolbar">
       <div class="meta"><span class="pair">${icon("Clock3", 16)}${l.minutes} min</span>
-      <span class="pair">${icon("ChartNoAxesColumn", 16)}${esc(l.level)}</span></div>
+      ${levelTag(l)}${l.kind ? `<span class="pair">${icon("ChartNoAxesColumn", 16)}${esc(l.kind)}</span>` : ""}</div>
       <div class="controls">${bookmarkButton(l)}${completionButton(l)}</div>
     </div>
     <div class="goal"><strong>${icon("Target", 18)}Learning goal</strong>${esc(l.goal)}</div>
@@ -430,25 +478,49 @@ main.addEventListener("click", e => {
   syncProgress();
 });
 
-function route() {
+// Name the file that holds a page's text. Other pages need only the main bundle.
+function contentFile(page, t, l) {
+  if (page === "topic" && t) return "topics/" + t.id;
+  if (page === "lesson" && l) return "lessons/" + l.id;
+  return ["plans", "checkpoints", "glossary"].includes(page) ? page : "";
+}
+
+let visit = 0;
+async function route() {
+  const turn = ++visit;
   document.querySelector("dialog[open]")?.close();
   menu(false);
   const [page, id, section] = location.hash.replace(/^#\/?/, "").split("/");
   const t = findTopic(id);
   const l = findLesson(id);
-  const target = (["plans", "checkpoints"].includes(page) ? id : section) || "";
+  const target = (["plans", "checkpoints", "glossary"].includes(page) ? id : section) || "";
   const sameLesson = page === "lesson" && l && l === currentLesson;
+  const file = contentFile(page, t, l);
+  let text;
+  if (!sameLesson && file) {
+    const slow = setTimeout(() => {
+      if (turn !== visit) return;
+      currentLesson = null;
+      layout("Loading", '<p class="hint" role="status">Loading the page…</p>', "narrow");
+    }, 300);
+    text = await load(file).catch(() => null);
+    clearTimeout(slow);
+    // The reader may have opened another page while this one was loading.
+    if (turn !== visit) return;
+  }
   if (!sameLesson) {
     currentLesson = null;
-    if (!page) roadmap();
-    else if (page === "topic" && t) topic(t);
-    else if (page === "lesson" && l) lessonPage(l);
+    if (file && !text) loadError();
+    else if (!page) roadmap();
+    else if (page === "topic" && t) { t.text = text; topic(t); }
+    else if (page === "lesson" && l) lessonPage(l, text);
     else if (page === "quizzes") quizzes();
     else if (page === "quiz" && l) quiz(l);
     else if (page === "bookmarks") bookmarks();
     else if (page === "progress") progress();
-    else if (page === "plans") studyPlans();
-    else if (page === "checkpoints") checkpoints();
+    else if (page === "plans") studyPlans(text);
+    else if (page === "checkpoints") checkpoints(text);
+    else if (page === "glossary") glossary(text);
     else layout("Page not found", empty("Search", "Page not found", "Choose a topic to continue."));
     main.focus({preventScroll:true});
   }
@@ -489,9 +561,9 @@ window.addEventListener("storage", event => {
   else if (location.hash === "#/" || !location.hash) roadmap();
   else if (location.hash.startsWith("#/topic/")) {
     const t = findTopic(location.hash.split("/")[2]);
-    if (t) topic(t);
+    if (t?.text) topic(t);
   }
 });
-setupSearch(lessons, topics, study);
+setupSearch(lessons, topics, study, load);
 window.addEventListener("hashchange", route);
 route();

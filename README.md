@@ -6,7 +6,7 @@ A **forward deployed engineer (FDE)** works with customers to understand a probl
 
 On the website, press `/` to search by skill, concept or lesson ID. Bookmark a lesson to revisit it and select **Mark complete** when you finish. The guide saves progress and best quiz scores in your browser on this device. No account is required.
 
-**[Start lesson 1](lessons/DSC-01/README.md) · [Explore topics](#learn-by-topic) · [Follow a 12-week roadmap](PLAN.md#twelve-week-roadmap) · [Prepare for an interview](topics/IVW.md) · [Test yourself](CHECKPOINTS.md)**
+**[Start lesson 1](lessons/DSC-01/README.md) · [Pick your level](#pick-your-level) · [Explore topics](#learn-by-topic) · [Follow a 12-week roadmap](PLAN.md#twelve-week-roadmap) · [Prepare for an interview](topics/IVW.md) · [Test yourself](CHECKPOINTS.md)**
 
 ## Try a customer problem in two minutes
 
@@ -31,10 +31,11 @@ In [Stakeholders and decision rights](lessons/DSC-02/README.md#worked-example), 
 
 | If you want to… | Start with |
 | --- | --- |
-| Understand the role without writing code | [Scope a pilot on paper](lessons/DSC-01/README.md) · 25 min |
+| Start from zero | [The Basic lessons](PLAN.md#basic-lessons), 21 lessons that need no earlier experience |
+| Understand the role without writing code | [Scope a pilot on paper](lessons/DSC-01/README.md) · 45 min |
 | Investigate a misleading customer dashboard | [Audit a pickup report on paper or with Python and SQL](PLAN.md#audit-a-pickup-dashboard) · 30 min |
-| Build technical skills | [Reproduce a bug with Git](lessons/ENG-01/README.md) · 30 min |
-| Follow one customer problem end to end | [Four lessons in two hours](PLAN.md#start-with-one-case) |
+| Build technical skills | [Reproduce a bug with Git](lessons/ENG-01/README.md) · 55 min |
+| Follow one customer problem end to end | [Four lessons in about three hours](PLAN.md#start-with-one-case) |
 | Plan three months of study | [The 12-week roadmap](PLAN.md#twelve-week-roadmap) with an AI route and an infrastructure route |
 | Move from testing, operations, data or sales | [Start from your background](PLAN.md#start-from-your-background) |
 | Work with banks, hospitals or government | [Customer environments](topics/ENV.md), then [regulated delivery](topics/REG.md) |
@@ -105,15 +106,29 @@ For a quick **field case**, try [two planners overbooking a loading bay](lessons
 
 For a compact list of prerequisites and pass criteria, use the [full catalog](CATALOG.md). To match your practice to a job description, [choose a role](PLAN.md#choose-a-role).
 
+## Pick your level
+
+Every lesson is **Basic**, **Intermediate** or **Advanced**. A lesson builds only on lessons at its own level or below, so the Basic lessons form a complete first course.
+
+| Level | Who it is for | Where to begin |
+| --- | --- | --- |
+| Basic | You are new to customer-facing engineering or to the subject. No lesson assumes more than the Basic lessons before it. | [The Basic lessons in study order](PLAN.md#basic-lessons) |
+| Intermediate | You can build a small program and want the failures that real projects meet. | [The Intermediate lessons](PLAN.md#intermediate-lessons) |
+| Advanced | You want production depth, specialist areas or senior interview practice. | [The Advanced lessons](PLAN.md#advanced-lessons) |
+
+Each topic guide groups its lessons the same way. Inside a lesson, the practice also climbs from a Basic check to an Advanced task, and **Go deeper** adds field detail, a real case and a project task. Look up any unfamiliar word in the [glossary](GLOSSARY.md).
+
 ## How to study a lesson
 
-1. Read the **key idea** and the customer scenario. Say what you would do first.
-2. Follow the **worked example** and diagram. Predict the result before expanding the code.
-3. Do both **practice exercises**. Write down your answer before opening each solution.
-4. Take the **three-question quiz**. Reveal the explanations, revisit a missed idea and try again.
-5. Answer the **interview prompt** aloud. Use its scoring guide to identify one thing to improve.
+1. Open **Before you start**. Read the words to know and answer the two ready-check questions. If one stumps you, follow its link first.
+2. Read the **key idea** and the customer scenario. Say what you would do first.
+3. Follow the **worked example** and its diagrams. Predict the result before expanding the code, then read the common mistakes.
+4. Do the **practice exercises** in order: Basic, then Intermediate. Write down your answer before opening each solution. Try the Advanced exercise when you want a stretch.
+5. Take the **three-question quiz**. Reveal the explanations, revisit a missed idea and try again.
+6. Answer the **interview prompt** aloud. Use its scoring guide to identify one thing to improve.
+7. Use **Go deeper** when you want to see how the idea works on a real project, read a public case, build the project task or follow the reading list.
 
-For a timed interview drill, keep the quiz and solutions closed until the timer stops. Lesson times are estimates. Allow about five extra minutes for each optional **Field case** and extra time for setup, retries and review.
+For a timed interview drill, keep the quiz and solutions closed until the timer stops. Lesson times cover steps 1 to 5 without the Advanced exercise. Allow about five extra minutes for each optional **Field case** and extra time for setup, retries and review.
 
 ## Offline quiz
 

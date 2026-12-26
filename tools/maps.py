@@ -4,6 +4,7 @@ import argparse
 from pathlib import Path
 import re
 import sys
+import textwrap
 
 from roadmap import catalog
 
@@ -25,7 +26,9 @@ def topic_map(topics, code):
     for topic in inside:
         # Mermaid treats some punctuation as syntax. Titles use only plain words here.
         label = re.sub(r"[^\w ,/-]", "", topic.skill)
-        lines.append(f"    {topic.id.replace('-', '')}[{topic.id} {label}]")
+        # Short lines keep a wide topic readable on a phone.
+        label = "<br/>".join([topic.id, *textwrap.wrap(label, 18)])
+        lines.append(f"    {topic.id.replace('-', '')}[{label}]")
     for topic in inside:
         for need in topic.needs:
             if sparse or need.startswith(code):

@@ -84,15 +84,22 @@ function words(text) {
     .match(/[\p{L}\p{N}]+(?:\+\+|#)?/gu) ?? [];
 }
 
+// The site ships each lesson's distinct words instead of its full text.
+export function searchWords(sections) {
+  return [...new Set(words(plainText(sections)))].join(" ");
+}
+
+// Keep link labels. URLs would otherwise make every citation match HTTP.
+function plainText(sections, body = "") {
+  return [body, ...sections.flatMap(s => [s.title, s.markdown ?? s.html?.replace(/<[^>]*>/g, " ")])]
+    .join(" ").replace(/https?:\/\/[^\s)]+/gi, " ");
+}
+
 export function createSearch(lessons, topics) {
   const names = new Map(topics.map(topic => [topic.id, topic.title]));
   const index = lessons.map(lesson => {
     const { id, title, topic, goal, sections = [], body = "" } = lesson;
-    // Keep link labels. URLs would otherwise make every citation match HTTP.
-    const text = [body, ...sections.flatMap(s => [
-      s.title, s.markdown ?? s.html?.replace(/<[^>]*>/g, " "),
-    ])]
-      .join(" ").replace(/https?:\/\/[^\s)]+/gi, " ");
+    const text = plainText(sections, body);
     const alias = topic === "RET" ? "rag retrieval augmented generation" : "";
     const weights = new Map();
     function add(field, weight) {
